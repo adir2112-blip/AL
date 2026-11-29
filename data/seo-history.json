@@ -1467,7 +1467,7 @@
     "avgPosition": 63.3,
     "clicks": 0,
     "impressions": 67,
-    "provisional": true,
+    "provisional": false,
     "queries": 24,
     "top10": 6,
     "topQueries": [
@@ -1500,6 +1500,47 @@
         "clicks": 0,
         "impressions": 5,
         "position": 78.4
+      }
+    ]
+  },
+  {
+    "date": "2026-11-27",
+    "avgPosition": 60,
+    "clicks": 0,
+    "impressions": 71,
+    "provisional": true,
+    "queries": 26,
+    "top10": 4,
+    "topQueries": [
+      {
+        "query": "crm לעסקים קטנים",
+        "clicks": 0,
+        "impressions": 9,
+        "position": 94.1
+      },
+      {
+        "query": "מערכת crm",
+        "clicks": 0,
+        "impressions": 7,
+        "position": 4.4
+      },
+      {
+        "query": "מערכת ניהול מסמכים עסקיים",
+        "clicks": 0,
+        "impressions": 7,
+        "position": 57
+      },
+      {
+        "query": "איך בוחרים מערכת ניהול מסמכים",
+        "clicks": 0,
+        "impressions": 6,
+        "position": 47.3
+      },
+      {
+        "query": "מערכת ניהול מסמכים",
+        "clicks": 0,
+        "impressions": 6,
+        "position": 83.7
       }
     ]
   }
