@@ -595,7 +595,10 @@
       if (sec.heading) out.push(s(sec.heading));
       nonEmpty(sec.paragraphs).forEach(function (p) { out.push(p); });
       nonEmpty(sec.bullets).forEach(function (b) { out.push('• ' + b); });
-      if (sec.kind === 'table' && sec.table) arr(sec.table.rows).forEach(function (r) { out.push(arr(r).join(' | ')); });
+      if (sec.kind === 'table' && sec.table) {
+        if (nonEmpty(sec.table.headers).length) out.push(arr(sec.table.headers).join(' | '));
+        arr(sec.table.rows).forEach(function (r) { out.push(arr(r).join(' | ')); });
+      }
       if (sec.kind === 'pricing' && sec.pricing && newPricing(sec.pricing)) {
         var T = priceTotals(sec.pricing, doc.vat_pct);
         arr(sec.pricing.rows).forEach(function (r, i) { out.push(s(r.description) + ' | ' + r.quantity + ' ' + s(r.unit) + ' × ' + nis(r.unit_price) + ' = ' + nis(T.lines[i])); });

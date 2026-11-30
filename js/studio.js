@@ -24,6 +24,7 @@
     deck_editable: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
     doc: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
     analyze: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11h6M11 8v6"/>',
+    kb: '<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 21a2 2 0 0 1 2-2h12M8 7h6M8 11h6"/>',
     research: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
     free: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'
   };
@@ -33,6 +34,7 @@
     { k: 'deck_editable', t: 'הפיכה לעריכה', d: 'תמונות / PDF ← מצגת שאפשר לערוך', accept: 'image/*,.pdf', ph: 'העלה צילומי מסך או PDF של המצגת. הכל יועתק למצגת PowerPoint שאפשר לערוך.', needFile: true },
     { k: 'doc', t: 'מסמך Word / PDF', d: 'הצעת מחיר, דוח, מכתב', accept: '.xlsx,.xls,.csv,.pptx,.docx,.pdf,.txt,image/*', ph: 'איזה מסמך? למשל: הצעת מחיר לחברת מובמנט על חיבור תיבת גיבוי מיילים, 3 שעות עבודה, 300 ₪ לשעה' },
     { k: 'analyze', t: 'ניתוח קובץ', d: 'סיכום ותובנות מקובץ', accept: '.xlsx,.xls,.csv,.pptx,.docx,.pdf,.txt,image/*', ph: 'העלה קובץ. על מה לשים דגש? (לא חובה)', needFile: true },
+    { k: 'kb', t: 'תוכן למאגר ידע', d: 'מצגת / PDF ← טקסט תמציתי ומסודר', accept: '.pptx,.pdf,.docx,.txt,image/*', ph: 'העלה מצגת או PDF. למי התוכן מיועד או על מה לשים דגש? (לא חובה)\nבסוף לוחצים "העתק טקסט" ומדביקים במערכת ניהול הידע.', needFile: true },
     { k: 'research', t: 'מחקר על נושא', d: 'איסוף מידע מהאינטרנט', accept: '.xlsx,.xls,.csv,.pptx,.docx,.pdf,.txt,image/*', ph: 'מה לחקור? למשל: מתחרים של Callio בישראל, מחירים ויכולות' },
     { k: 'free', t: 'משימה חופשית', d: 'כל דבר אחר', accept: '.xlsx,.xls,.csv,.pptx,.docx,.pdf,.txt,image/*', ph: 'מה צריך?' }
   ];
