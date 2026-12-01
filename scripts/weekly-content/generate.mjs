@@ -210,6 +210,17 @@ function readTakenTopics() {
     for (const h of h2s) headlines.push(`${h} (סעיף קיים בתוך "${headline}")`);
   }
 
+  // Posts that were merged into a hub are left as redirect stubs (meta refresh)
+  // and removed from blog.html. Their old titles still count as taken, so the
+  // bot can't re-create a post that was consolidated away on purpose.
+  for (const f of fs.readdirSync(path.join(ROOT, "blog"))) {
+    if (!f.endsWith(".html")) continue;
+    const html = fs.readFileSync(path.join(ROOT, "blog", f), "utf8");
+    if (!/http-equiv="refresh"/.test(html)) continue;
+    const t = html.match(/<title>([^<|]+)/)?.[1]?.trim();
+    if (t) headlines.push(t);
+  }
+
   const sitemapXml = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
   const titles = [];
   for (const block of sitemapXml.match(/<url>[\s\S]*?<\/url>/g) || []) {
