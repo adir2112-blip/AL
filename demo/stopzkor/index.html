@@ -277,11 +277,11 @@ input{font-family:inherit}
 
             <div class="card" id="regCard">
               <h3>הצטרפות בפחות מדקה</h3>
-              <div class="tagline" style="margin-bottom:8px">שם, מספר וקוד בוואטסאפ, וזהו, מחוברים.</div>
+              <div class="tagline" style="margin-bottom:8px">שם, מספר וקוד אימות, וזהו, מחוברים.</div>
               <div class="field"><label>שם מלא</label><input id="inName" autocomplete="off" placeholder="ישראל ישראלי"></div>
               <div class="field"><label>מספר טלפון (למשל 050-1234567)</label><input id="inPhone" inputmode="tel" autocomplete="off" placeholder="050-1234567" dir="ltr" style="text-align:right"></div>
-              <button class="gold-btn" id="sendCode">📱 שלח לי קוד בוואטסאפ</button>
-              <div class="field" id="codeField" style="display:none;margin-top:10px"><label>הקוד שקיבלת בוואטסאפ</label><input id="inCode" inputmode="numeric" maxlength="6" autocomplete="off" dir="ltr" style="text-align:center;letter-spacing:6px;font-size:18px"></div>
+              <button class="gold-btn" id="sendCode">📱 שלח לי קוד</button>
+              <div class="field" id="codeField" style="display:none;margin-top:10px"><label>הקוד שקיבלת</label><input id="inCode" inputmode="numeric" maxlength="6" autocomplete="off" dir="ltr" style="text-align:center;letter-spacing:6px;font-size:18px"></div>
               <button class="gold-btn" id="verify" style="display:none;margin-top:6px">התחברות</button>
               <div class="msg" id="regMsg"></div>
             </div>
@@ -371,7 +371,7 @@ input{font-family:inherit}
               <h5>💡 תובנה</h5>
               <div>חשוב להיערך מראש עם דוחות וחשבוניות כדי להקל על תהליך התביעה מול חברת הביטוח.</div>
             </div>
-            <div class="acts"><span>שתף בוואטסאפ</span><span>העתק</span><span id="sumClose">סגור</span></div>
+            <div class="acts"><span>שתף</span><span>העתק</span><span id="sumClose">סגור</span></div>
           </div>
         </div>
 
@@ -465,7 +465,7 @@ input{font-family:inherit}
 
   /* ---------- tour ---------- */
   var STEPS = [
-    { t: 'ברוכים הבאים להדגמה של StopZkor', h: '<p>בתוך הטלפון תעברו את כל המסלול של לקוח אמיתי: מהורדת האפליקציה, דרך שיחה עם לקוח, ועד הסיכום, התזכורת והדשבורד.</p><p>זה לוקח בערך 2 דקות. הכול מדומה: שום דבר לא נשלח ולא מוקלט באמת.</p>', a: [{ l: 'בואו נתחיל', gold: true, fn: function () { go(1); } }] },
+    { t: 'ברוכים הבאים להדגמה של StopZkor', h: '<p>בתוך הטלפון תעברו את כל המסלול של לקוח אמיתי: מהורדת האפליקציה, דרך שיחה עם לקוח, ועד הסיכום, התזכורת והדשבורד.</p><p>זה לוקח בערך 2 דקות. הכול מדומה: שום דבר לא נשלח ולא מוקלט באמת.</p>', a: [{ l: 'התחילו ←', gold: true, fn: function () { go(1); } }] },
     { t: 'הורדת האפליקציה מהחנות', h: '<p>זה דף האפליקציה בחנות של אנדרואיד (Google Play).</p><p><b>1.</b> לחצו על הכפתור הכחול <b>התקנה</b> בתוך הטלפון.<br><b>2.</b> חכו כמה שניות עד שההתקנה מסתיימת.<br><b>3.</b> לחצו על הכפתור הירוק <b>פתיחה</b>.</p>' },
     { t: 'הרשמה עם שם וטלפון', h: '<p>ממלאים שם מלא ומספר טלפון ולוחצים <b>שלח לי קוד</b>. קוד אימות מגיע בהודעה, מקלידים אותו ולוחצים <b>התחברות</b>.</p><p>בהדגמה אפשר לכתוב כל שם ומספר, שום דבר לא נשלח.</p>' },
     { t: 'אישור הרשאות', h: '<p>כדי שהאפליקציה תעבוד ברקע צריך לאשר שלוש הרשאות. לוחצים <b>אשר</b> ליד כל אחת ומאשרים בחלון שנפתח.</p><p>כשהכול מאושר, מופיע <b>🟢 פעיל: הכל מוכן</b>.</p>' },
@@ -538,10 +538,10 @@ input{font-family:inherit}
     var n = $('inName').value.trim(), ph = $('inPhone').value.replace(/\D/g, '');
     if (n.split(/\s+/).length < 2) { $('regMsg').textContent = '❌ הזן שם מלא'; return; }
     if (ph.length < 9) { $('regMsg').textContent = '❌ הזן מספר טלפון תקין'; return; }
-    $('regMsg').textContent = '🔄 שולח קוד לוואטסאפ…';
+    $('regMsg').textContent = '🔄 שולח קוד…';
     code = String(Math.floor(100000 + Math.random() * 900000));
     later(function () {
-      $('regMsg').textContent = '✅ נשלח קוד לוואטסאפ, הזן אותו כאן';
+      $('regMsg').textContent = '✅ נשלח קוד, הזן אותו כאן';
       $('codeField').style.display = ''; $('verify').style.display = '';
       heads('StopZkor', code + ' הוא קוד האימות שלך. מטעמי אבטחה, אין לשתף אותו.', function () { $('inCode').value = code; toast('הקוד הודבק'); pulse($('verify'), '👇 לחצו התחברות'); }, { app: 'WhatsApp', hint: '👆 לחצו כדי להדביק את הקוד' });
       later(function () { if ($('hu').classList.contains('on')) toast('לחצו על ההתראה כדי להדביק את הקוד'); }, 2500);

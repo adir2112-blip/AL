@@ -116,8 +116,9 @@
   // Layout offsets keep it off each demo's own controls; a new demo may need its own line here.
   function brand() {
     var css = document.createElement('style');
-    css.textContent = '#alBrand{position:fixed;top:10px;left:10px;z-index:3150;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.96);border:1px solid rgba(201,166,92,.55);border-radius:12px;padding:5px 12px 5px 8px;box-shadow:0 6px 18px rgba(0,0,0,.18);text-decoration:none;direction:ltr;font-family:Heebo,Assistant,system-ui,sans-serif;line-height:1.1}' +
-      '#alBrand img{width:30px;height:27px;object-fit:contain}#alBrand b{display:block;color:#1a1a1a;font-size:13.5px;letter-spacing:.2px}#alBrand small{display:block;color:#8a6a2c;font-size:10.5px;direction:rtl;text-align:left}' +
+    css.textContent = '#alBrand{position:fixed;top:10px;left:10px;z-index:3150;display:flex;align-items:center;gap:8px;background:rgba(11,18,32,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(221,176,95,.45);border-radius:12px;padding:5px 12px 5px 8px;box-shadow:0 10px 24px -8px rgba(0,0,0,.45);text-decoration:none;direction:ltr;font-family:Heebo,Assistant,system-ui,sans-serif;line-height:1.1;transition:border-color .18s ease,transform .14s cubic-bezier(.23,1,.32,1)}' +
+      '#alBrand:active{transform:scale(.97)}@media (hover:hover) and (pointer:fine){#alBrand:hover{border-color:#DDB05F}}' +
+      '#alBrand img{width:30px;height:27px;object-fit:contain}#alBrand b{display:block;color:#fff;font-size:13.5px;letter-spacing:.2px}#alBrand small{display:block;color:#DDB05F;font-size:10.5px;direction:rtl;text-align:left}' +
       'body.al-brand .stage{padding-top:64px}' +                      /* StopZkor */
       'body.al-brand .topbar{padding-left:176px}' +                   /* ShiftSync / FileManager top bars */
       'body.al-brand .mtop{padding-left:176px}' +                     /* Callio mobile nav */
@@ -138,11 +139,11 @@
   function leadForm(demo) {
     if (leadBox) return;
     var css = document.createElement('style');
-    css.textContent = '#alLead{position:relative;margin:12px 14px 14px;padding:14px;border-radius:14px;background:rgba(221,176,95,.1);border:1px solid rgba(221,176,95,.45);color:#f1efe8;direction:rtl;font:13.5px/1.5 Heebo,Assistant,system-ui,sans-serif}' +
+    css.textContent = '#alLead{position:relative;margin:12px 14px 14px;padding:16px;border-radius:16px;background:linear-gradient(180deg,rgba(221,176,95,.12),rgba(221,176,95,.04));border:1px solid rgba(221,176,95,.4);color:#f1efe8;direction:rtl;font:13.5px/1.5 Heebo,Assistant,system-ui,sans-serif}' +
       '#alLead b.t{display:block;font-size:15px;color:#fff;margin-bottom:2px}#alLead p{margin:0 0 10px;color:#cfd3de;font-size:12.5px}' +
       '#alLead input[type=text],#alLead input[type=tel]{width:100%;box-sizing:border-box;margin:0 0 8px;padding:9px 11px;border-radius:9px;border:1px solid rgba(255,255,255,.25);background:#fff;color:#111;font:inherit;font-size:14px}' +
       '#alLead label.c{display:flex;gap:7px;align-items:flex-start;font-size:11.5px;color:#cfd3de;margin:2px 0 10px;cursor:pointer}#alLead label.c input{margin-top:3px}' +
-      '#alLead button{width:100%;border:0;border-radius:10px;padding:10px;font:inherit;font-weight:800;font-size:14px;cursor:pointer;background:linear-gradient(135deg,#DDB05F,#9C7530);color:#141b2d}#alLead button:disabled{opacity:.6}' +
+      '#alLead button{width:100%;border:0;border-radius:999px;padding:11px;font:inherit;font-weight:800;font-size:14.5px;cursor:pointer;background:linear-gradient(100deg,#F6DC97 0%,#DDB05F 45%,#B5893F 100%);color:#1A140C;transition:transform .14s cubic-bezier(.23,1,.32,1)}#alLead button:active{transform:scale(.97)}#alLead button:disabled{opacity:.6}' +
       '#alLead .s{font-size:11px;color:#9aa1b2;margin-top:8px}#alLead .s a{color:#DDB05F}#alLead .err{color:#ffb4a8;font-size:12px;margin-top:6px}#alLead .hp{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;opacity:0;clip-path:inset(50%);pointer-events:none}' +
       '#alLead.done{text-align:center}#alLead.done b.t{font-size:16px}';
     document.head.appendChild(css);
@@ -191,6 +192,50 @@
     if (step === 'complete') setTimeout(function () { leadForm(demo); }, 50);
   };
 
-  function boot() { brand(); banner(); }
+
+  // v2 wrapper theme (demo-theme.css): guide panel, intro + final screens, hint
+  // bubble, back-to-site link. Product screens are not touched.
+  function theme() {
+    document.body.classList.add('al-demo');
+    if (!document.querySelector('link[data-al-theme]')) {
+      var f = document.createElement('link'); f.rel = 'stylesheet'; f.setAttribute('data-al-theme', 'font');
+      f.href = 'https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;800;900&display=swap';
+      var l = document.createElement('link'); l.rel = 'stylesheet'; l.setAttribute('data-al-theme', 'css');
+      l.href = '/demo/demo-theme.css?v=6';
+      document.head.appendChild(f); document.head.appendChild(l);
+    }
+    var lastKey = null;
+    function decorate(panel) {
+      var body = panel.querySelector('.tb, .t-body, .dt-body');
+      var head = panel.querySelector('.tt > span, .t-head, .dt-icons');
+      // back-to-site link in the header (re-added after each re-render)
+      if (head && !head.querySelector('.al-back')) {
+        var a = document.createElement('a'); a.className = 'al-back'; a.href = '/systems.html';
+        a.innerHTML = '<span class="al-back-l">חזרה </span>לאתר';
+        var ref = head.querySelector('#restart, .t-restart, [data-ui="restart"]');
+        if (ref && ref.parentNode === head) head.insertBefore(a, ref); else head.insertBefore(a, head.firstChild);
+      }
+      // intro state flags for CSS (A: #tour panels, B: StopZkor's .tour)
+      var noStep = !panel.querySelector('.sn, .t-step, .dt-step');
+      document.body.classList.toggle('al-intro-a', noStep && panel.id === 'tour' && !panel.classList.contains('tour') && !panel.classList.contains('col'));
+      document.body.classList.toggle('al-intro-b', noStep && panel.classList.contains('tour'));
+      // animate the content only when the step changed, not on a same-step re-render
+      if (body) {
+        var t = panel.querySelector('h4, h2, h3'), sn = panel.querySelector('.sn, .t-step, .dt-step');
+        var key = (sn ? sn.textContent : '') + '|' + (t ? t.textContent : '');
+        if (key === lastKey) body.classList.add('al-same');
+        lastKey = key;
+      }
+    }
+    var tries = 0;
+    (function find() {
+      var panel = document.getElementById('demoTour') || document.getElementById('tour');
+      if (!panel) { if (tries++ < 100) setTimeout(find, 100); return; }
+      decorate(panel);
+      new MutationObserver(function () { decorate(panel); }).observe(panel, { childList: true });
+    })();
+  }
+
+  function boot() { theme(); brand(); banner(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

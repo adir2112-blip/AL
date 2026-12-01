@@ -1,0 +1,268 @@
+/* =========================================================
+   A.L Systems demos: wrapper theme, v2 "Midnight & Gold" (DEMO, not live)
+   Restyles only what wraps a demo: the guide panel, the intro and final
+   screens, the "click here" bubble, the logo badge and the back link.
+   The product screens inside each demo are NOT touched.
+   Three panel markups are covered:
+     A  #tour  .tt / .tb / .sn / .dots / .ta / .tbtn / .ct / .note
+        (Callio, CRM, FileManager, LearnIx)
+     B  #tour.tour  .t-head / .t-body / .t-step / .t-prog / .t-actions / .t-btn / .t-contact / .t-note
+        (StopZkor)
+     C  #demoTour  .dt-head / .dt-body / .dt-step / .dt-progress / .dt-actions / .dt-btn / .dt-contact / .dt-note
+        (ShiftSync)
+   Loaded by demo-analytics.js. Intro / final states are pure CSS (:has),
+   so they apply in the same frame the demo renders: hint bubbles that
+   point at panel buttons stay aligned.
+   ========================================================= */
+body.al-demo{
+  --al-mid: #0B1220;
+  --al-mid-2: #111B2D;
+  --al-line: rgba(232,214,170,0.14);
+  --al-gold: #DDB05F;
+  --al-gold-hi: #F6DC97;
+  --al-gold-grad: linear-gradient(100deg, #F6DC97 0%, #DDB05F 45%, #B5893F 100%);
+  --al-cream: #F7F2E8;
+  --al-ease: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* ---------- panel shell ---------- */
+body.al-demo #tour,
+body.al-demo #demoTour{
+  background: radial-gradient(120% 80% at 100% 0%, rgba(221,176,95,0.10), transparent 55%), linear-gradient(180deg, var(--al-mid-2), var(--al-mid));
+  color: #E9E6DD;
+  border: 1px solid rgba(221,176,95,0.28);
+  border-radius: 20px;
+  box-shadow: 0 30px 70px -20px rgba(0,0,0,0.6), 0 0 0 5px rgba(247,242,232,0.03);
+  font-family: 'Heebo', 'Segoe UI', Arial, sans-serif;
+}
+body.al-demo :is(#tour, #demoTour) :is(button, a, input){ font-family: inherit; }
+
+/* header row */
+body.al-demo :is(#tour .tt, #tour .t-head, #demoTour .dt-head){
+  background: transparent;
+  border-bottom: 1px solid var(--al-line);
+  gap: 8px;
+}
+body.al-demo :is(#tour .tt b, #tour .t-badge, #demoTour .dt-badge){
+  display: inline-flex; align-items: center; gap: 7px;
+  color: var(--al-gold-hi);
+  font-weight: 700; letter-spacing: .02em;
+  font-size: 12px;
+}
+body.al-demo :is(#tour .tt b, #tour .t-badge, #demoTour .dt-badge)::before{
+  content: ''; width: 7px; height: 7px; border-radius: 50%;
+  background: #4ADE80; box-shadow: 0 0 0 3px rgba(74,222,128,0.18);
+  flex: none;
+}
+body.al-demo :is(#tour .tt button, #tour .t-restart, #demoTour .dt-icon, .al-back){
+  background: rgba(247,242,232,0.05);
+  border: 1px solid rgba(247,242,232,0.14);
+  color: rgba(247,242,232,0.78);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 140ms var(--al-ease);
+}
+body.al-demo :is(#tour .tt button, #tour .t-restart, #demoTour .dt-icon, .al-back):active{ transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine){
+  body.al-demo :is(#tour .tt button, #tour .t-restart, #demoTour .dt-icon, .al-back):hover{ border-color: rgba(221,176,95,0.6); color: #fff; }
+}
+/* back-to-site link (inserted by demo-analytics.js into the header) */
+body.al-demo .al-back{
+  display: inline-flex; align-items: center; gap: 4px;
+  text-decoration: none; font-size: 11px; font-weight: 600;
+  padding: 3px 9px; line-height: 1.5; white-space: nowrap;
+}
+body.al-demo :is(#tour .tt > span, #demoTour .dt-icons){ display: inline-flex; gap: 6px; align-items: center; flex-wrap: nowrap; }
+body.al-demo #tour .t-head .al-back{ margin-inline-start: auto; margin-inline-end: 6px; }
+
+/* step label + title + copy */
+body.al-demo :is(#tour .sn, #tour .t-step, #demoTour .dt-step){
+  color: var(--al-gold); font-weight: 700; letter-spacing: .04em; font-size: 11.5px;
+}
+body.al-demo :is(#tour h4, #tour.tour h2, #demoTour h3){
+  color: #fff; font-weight: 800; letter-spacing: -0.01em; line-height: 1.25; text-wrap: balance;
+}
+body.al-demo :is(#tour p, #demoTour p){ color: rgba(233,230,221,0.80); text-wrap: pretty; }
+body.al-demo :is(#tour p b, #tour.tour b, #demoTour p b){ color: #fff; }
+body.al-demo #tour .cred{ background: rgba(247,242,232,0.05); border: 1px solid var(--al-line); }
+body.al-demo #tour .cred code, body.al-demo #demoTour code{ background: rgba(221,176,95,0.14); color: var(--al-gold-hi); }
+
+/* progress: segments read as one continuous bar, the newest segment fills in */
+body.al-demo :is(#tour .dots, #tour .t-prog, #demoTour .dt-progress){
+  gap: 3px; border-radius: 999px; overflow: hidden;
+}
+body.al-demo :is(#tour .dots i, #tour .t-prog span, #demoTour .dt-progress span){
+  height: 5px; border-radius: 0; background: rgba(247,242,232,0.10);
+}
+body.al-demo :is(#tour .dots i.on, #tour .t-prog span.on, #demoTour .dt-progress span.on){
+  background: var(--al-gold-grad);
+}
+body.al-demo :is(#tour .dots i.on:not(:has(+ i.on)), #tour .t-prog span.on:not(:has(+ span.on)), #demoTour .dt-progress span.on:not(:has(+ span.on))){
+  transform-origin: right center;
+  animation: alFill 600ms var(--al-ease) both;
+}
+@keyframes alFill{ from{ transform: scaleX(0); } to{ transform: scaleX(1); } }
+
+/* step transition: content fades in with a light blur (opacity/filter only,
+   so nothing moves under a hint bubble that points into the panel) */
+body.al-demo :is(#tour .tb, #tour .t-body, #demoTour .dt-body){
+  animation: alStepIn 340ms var(--al-ease) both;
+}
+body.al-demo :is(#tour .tb, #tour .t-body, #demoTour .dt-body).al-same{ animation: none; }
+@keyframes alStepIn{ from{ opacity: 0; filter: blur(4px); } to{ opacity: 1; filter: blur(0); } }
+
+/* buttons */
+body.al-demo :is(#tour .tbtn, #tour .t-btn, #demoTour .dt-btn){
+  border-radius: 12px;
+  font-weight: 700;
+  transition: transform 140ms var(--al-ease), box-shadow 200ms var(--al-ease), background-color 180ms ease, border-color 180ms ease;
+}
+body.al-demo :is(#tour .tbtn:not(.gold), #tour .t-ghost, #demoTour .dt-btn-ghost){
+  background: rgba(247,242,232,0.06); color: #F1EEE6; border: 1px solid rgba(247,242,232,0.16);
+}
+body.al-demo :is(#tour .tbtn.gold, #tour .t-gold, #demoTour .dt-btn-gold){
+  background: var(--al-gold-grad); color: #1A140C; border: 0;
+  box-shadow: 0 10px 24px -12px rgba(221,176,95,0.8);
+}
+body.al-demo :is(#tour .tbtn, #tour .t-btn, #demoTour .dt-btn):active{ transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine){
+  body.al-demo :is(#tour .tbtn.gold, #tour .t-gold, #demoTour .dt-btn-gold):hover{ box-shadow: 0 14px 30px -12px rgba(221,176,95,0.95); }
+  body.al-demo :is(#tour .tbtn:not(.gold), #tour .t-ghost, #demoTour .dt-btn-ghost):hover{ border-color: rgba(221,176,95,0.55); }
+}
+
+/* "questions?" row + note */
+body.al-demo :is(#tour .ct, #tour .t-contact, #demoTour .dt-contact){ border-top-color: var(--al-line); color: rgba(233,230,221,0.6); }
+body.al-demo :is(#tour .ct a, #tour .t-contact a, #demoTour .dt-contact a){
+  color: var(--al-gold-hi); border-color: rgba(221,176,95,0.35); border-radius: 999px;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+@media (hover: hover) and (pointer: fine){
+  body.al-demo :is(#tour .ct a, #tour .t-contact a, #demoTour .dt-contact a):hover{ background: rgba(221,176,95,0.12); border-color: var(--al-gold); }
+}
+body.al-demo :is(#tour .note, #tour .t-note, #demoTour .dt-note){ color: rgba(233,230,221,0.45); }
+
+/* ---------- intro screen (step 0: no step label yet) ----------
+   Fixed guide panels become a centred welcome card over a dimmed app. */
+body.al-demo #tour:not(.tour):not(.col):not(:has(.sn)),
+body.al-demo #demoTour:not(.min):not(:has(.dt-step)){
+  position: fixed !important;
+  left: 50% !important; right: auto !important;
+  top: 50% !important; bottom: auto !important;
+  transform: translate(-50%, -50%);
+  width: min(500px, calc(100vw - 24px)) !important;
+  max-width: none !important;
+  max-height: calc(100vh - 32px) !important;
+  overflow: auto !important;
+  z-index: 3400;
+  box-shadow: 0 0 0 100vmax rgba(5,9,18,0.62), 0 40px 90px -20px rgba(0,0,0,0.7);
+  animation: alIntroIn 520ms var(--al-ease) both;
+}
+body.al-demo #demoTour:not(.min):not(:has(.dt-step)){ z-index: 100000; }
+@keyframes alIntroIn{ from{ opacity: 0; } to{ opacity: 1; } }
+/* StopZkor's guide sits next to the phone, fixed only on wide screens */
+@media (min-width: 1180px){
+  body.al-demo #tour.tour:not(:has(.t-step)){
+    left: 50% !important; top: 50% !important;
+    transform: translate(-50%, -50%);
+    width: min(500px, calc(100vw - 24px));
+    z-index: 3400;
+    box-shadow: 0 0 0 100vmax rgba(5,9,18,0.62), 0 40px 90px -20px rgba(0,0,0,0.7);
+    animation: alIntroIn 520ms var(--al-ease) both;
+  }
+}
+/* intro content: eyebrow, big title, big start button */
+body.al-demo :is(#tour:not(:has(.sn, .t-step)) :is(.tb, .t-body), #demoTour:not(:has(.dt-step)) .dt-body){ padding: 26px 26px 22px; }
+body.al-demo :is(#tour:not(:has(.sn, .t-step)) :is(.tb, .t-body), #demoTour:not(:has(.dt-step)) .dt-body)::before{
+  content: 'הדגמה חיה · נסו בעצמכם';
+  display: inline-block; margin-bottom: 12px;
+  padding: 4px 12px; border-radius: 999px;
+  background: rgba(221,176,95,0.12); border: 1px solid rgba(221,176,95,0.35);
+  color: var(--al-gold-hi); font-size: 12px; font-weight: 700; letter-spacing: .03em;
+}
+body.al-demo :is(#tour:not(:has(.sn)) h4, #tour.tour:not(:has(.t-step)) h2, #demoTour:not(:has(.dt-step)) h3){
+  font-size: clamp(1.45rem, 4.4vw, 1.9rem); font-weight: 900; letter-spacing: -0.02em; margin-bottom: 12px;
+}
+body.al-demo :is(#tour:not(:has(.sn, .t-step)), #demoTour:not(:has(.dt-step))) p{ font-size: 15px; line-height: 1.65; }
+body.al-demo :is(#tour:not(:has(.sn, .t-step)) :is(.ta, .t-actions), #demoTour:not(:has(.dt-step)) .dt-actions){ margin-top: 18px; }
+body.al-demo :is(#tour:not(:has(.sn)) .tbtn.gold, #tour:not(:has(.t-step)) .t-gold, #demoTour:not(:has(.dt-step)) .dt-btn-gold){
+  font-size: 16px; font-weight: 800; padding: 13px 30px; border-radius: 999px;
+}
+
+/* ---------- final screen ----------
+   A: last step shows big buttons (.tbtn.big); B: StopZkor's last step links to
+   its site; C: ShiftSync's last step drops the "questions?" row. */
+body.al-demo :is(
+  #tour:has(.tbtn.big) .tb,
+  #tour.tour:has(.t-actions a[href*="stopzkor.co.il"]) .t-body,
+  #demoTour:has(.dt-step):not(:has(.dt-contact)) .dt-body
+)::before{
+  content: '✓ הנה מה שבנית';
+  display: inline-block; margin-bottom: 8px;
+  padding: 4px 12px; border-radius: 999px;
+  background: rgba(74,222,128,0.12); border: 1px solid rgba(74,222,128,0.35);
+  color: #86EFAC; font-size: 12px; font-weight: 700;
+}
+body.al-demo :is(#tour:has(.tbtn.big), #tour.tour:has(.t-actions a[href*="stopzkor.co.il"]), #demoTour:has(.dt-step):not(:has(.dt-contact))){
+  border-color: rgba(221,176,95,0.5);
+}
+/* big contact buttons */
+body.al-demo #tour .tbtn.big{ padding: 13px; font-size: 15px; border-radius: 14px; }
+body.al-demo #tour .tbtn.big[href^="https://wa.me"]{ background: #1FA855; color: #fff; box-shadow: 0 10px 24px -12px rgba(31,168,85,0.9); }
+body.al-demo #tour .tbtn.big[href^="tel:"]{ background: rgba(247,242,232,0.08); border: 1px solid rgba(247,242,232,0.22); color: #fff; }
+body.al-demo #tour .tbtn.big.gold:not([href^="https://wa.me"]){ background: var(--al-gold-grad); color: #1A140C; }
+/* StopZkor + ShiftSync final: actions stack as big buttons, the small row goes */
+body.al-demo #tour.tour:has(.t-actions a[href*="stopzkor.co.il"]) .t-actions,
+body.al-demo #demoTour:has(.dt-step):not(:has(.dt-contact)) .dt-actions{ flex-direction: column; }
+body.al-demo #tour.tour:has(.t-actions a[href*="stopzkor.co.il"]) .t-btn,
+body.al-demo #demoTour:has(.dt-step):not(:has(.dt-contact)) .dt-btn{ display: block; width: 100%; text-align: center; padding: 13px; font-size: 15px; border-radius: 14px; }
+body.al-demo #tour.tour:has(.t-actions a[href*="stopzkor.co.il"]) .t-contact{ display: none; }
+body.al-demo :is(#tour.tour .t-btn, #demoTour .dt-btn)[href^="https://wa.me"]{ background: #1FA855; color: #fff; border: 0; }
+body.al-demo :is(#tour.tour .t-btn, #demoTour .dt-btn)[href^="tel:"]{ background: rgba(247,242,232,0.08); border: 1px solid rgba(247,242,232,0.22); color: #fff; }
+
+/* ---------- "click here" bubble: midnight + gold, gentler bob ---------- */
+body.al-demo :is(#hint, #demoHint){
+  background: var(--al-mid);
+  color: var(--al-gold-hi);
+  border: 1px solid rgba(221,176,95,0.65);
+  font-family: 'Heebo', 'Segoe UI', Arial, sans-serif;
+  font-weight: 700;
+  border-radius: 12px;
+  box-shadow: 0 12px 28px -10px rgba(0,0,0,0.55), 0 0 0 4px rgba(221,176,95,0.12);
+  animation: alBob 2.4s ease-in-out infinite;
+}
+body.al-demo :is(#hint, #demoHint).above::after{ border-top-color: var(--al-mid); }
+body.al-demo :is(#hint, #demoHint).below::after{ border-bottom-color: var(--al-mid); }
+@keyframes alBob{ 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(-2px); } }
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce){
+  body.al-demo :is(#tour, #demoTour, #tour .tb, #tour .t-body, #demoTour .dt-body, #hint, #demoHint),
+  body.al-demo :is(#tour .dots i, #tour .t-prog span, #demoTour .dt-progress span){ animation: none !important; }
+}
+
+/* hint bubbles always above the dimmed intro and the panel */
+body.al-demo :is(#hint, #demoHint){ z-index: 100003 !important; }
+/* back link: shorter on phones */
+@media (max-width: 600px){ body.al-demo .al-back-l{ display: none; } }
+/* while the intro card is up, an in-app "click here" bubble would float over it:
+   hide it until the visitor presses Start (ShiftSync's bubble points at the
+   Start button itself, so it stays) */
+/* (:has cannot nest, so demo-analytics.js sets body.al-intro-a / .al-intro-b) */
+body.al-demo.al-intro-a #hint{ display: none !important; }
+@media (min-width: 1180px){ body.al-demo.al-intro-b #hint{ display: none !important; } }
+/* header must fit a 320px guide: single line, the label gives way first */
+body.al-demo :is(#tour .tt, #tour .t-head, #demoTour .dt-head){ flex-wrap: nowrap; }
+body.al-demo :is(#tour .tt b, #tour .t-badge, #demoTour .dt-badge){ min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body.al-demo :is(#tour .tt > span, #demoTour .dt-icons, #tour .t-head){ flex: none; }
+body.al-demo :is(#tour .tt button, #tour .t-restart, #demoTour .dt-icon, .al-back){ white-space: nowrap; font-size: 11px; padding: 3px 8px; line-height: 1.5; }
+body.al-demo .al-back-l{ display: none; }
+/* narrow (320px) guides: drop the live dot so the product name fits */
+@media (min-width: 901px){ body.al-demo #tour:not(.tour) .tt b::before{ display: none; } }
+/* phones: Heebo runs taller than the system font, so tighten the copy and keep
+   the docked guide no taller than before (the demos' own scroll logic keeps the
+   highlighted control above it) */
+@media (max-width: 900px){
+  body.al-demo :is(#tour p, #demoTour p){ line-height: 1.5; }
+  body.al-demo :is(#tour h4, #tour.tour h2, #demoTour h3){ line-height: 1.2; }
+  body.al-demo :is(#tour .t-prog, #demoTour .dt-progress){ margin-bottom: 8px; }
+}

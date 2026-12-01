@@ -32,7 +32,9 @@
 <meta name="twitter:image" content="https://al-systems.co.il/assets/og/index.png">
 <link rel="icon" href="assets/logo-mark-transparent.png">
 <link rel="preload" href="assets/fonts/frank-ruhl-libre-hebrew.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/assistant-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/heebo-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css?v=13">
+<link rel="stylesheet" href="css/bold.css?v=14">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -58,12 +60,12 @@
   "aggregateRating": {
     "@type": "AggregateRating",
     "ratingValue": "5.0",
-    "reviewCount": "44"
+    "reviewCount": "49"
   }
 }
 </script>
 </head>
-<body>
+<body class="v2 home">
 
 <header class="site-header">
   <div class="container nav" id="siteNav">
@@ -104,6 +106,7 @@
     <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
     <div class="container hero-grid">
       <div class="reveal is-visible">
+        <a class="v2-rating" href="#reviewsSection"><span class="v2-stars" aria-hidden="true">★★★★★</span><b>5.0</b><span>49 ביקורות בגוגל</span></a>
         <p class="eyebrow">מערכות AI לעסקים</p>
         <h1>המערכות שהעסק שלכם<br><em>כבר צריך</em> — בנויות בשבילכם</h1>
         <p class="hero-lede">אני בונה מערכות עבודה חכמות שמחליפות אקסלים מפוזרים, תהליכים ידניים וניירת — CRM, דשבורדים, ניהול ידע ועוד, מותאמות בול לאופן שבו העסק שלכם עובד.</p>
@@ -119,8 +122,29 @@
         </div>
       </div>
 
-      <div class="hero-visual reveal is-visible">
-          <svg class="ledger-graph" viewBox="0 0 560 480" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="תרשים המחשה של מערכות מחוברות סביב ליבת A.L">
+      <div class="hero-visual v2-collage reveal is-visible">
+        <a class="v2-shot-link" href="demo/callio/" aria-label="נסו את Callio בעצמכם"><figure data-preview="assets/previews/callio" class="v2-shot v2-shot-a"><img src="assets/systems/callio-dashboard-640.webp" srcset="assets/systems/callio-dashboard-640.webp 640w, assets/systems/callio-dashboard.webp 1200w" sizes="(max-width: 900px) 80vw, 520px" width="640" height="286" alt="לוח בקרה של מערכת ניתוח השיחות Callio" fetchpriority="high"><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><figcaption>Callio · ניתוח שיחות מוקד</figcaption><span class="v2-try" aria-hidden="true">נסו את Callio בעצמכם ←</span></figure></a>
+        <a class="v2-shot-link" href="demo/crm/" aria-label="נסו את Controller בעצמכם"><figure data-preview="assets/previews/controller" class="v2-shot v2-shot-b"><img src="assets/systems/crm-login-full-640.webp" width="640" height="300" alt="מסך הכניסה של מערכת Controller CRM לניהול פניות לקוחות" loading="lazy"><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><figcaption>Controller · CRM לניהול פניות</figcaption><span class="v2-try" aria-hidden="true">נסו את Controller בעצמכם ←</span></figure></a>
+        <a class="v2-shot-link" href="demo/stopzkor/" aria-label="נסו את StopZkor בעצמכם"><figure data-preview="assets/previews/stopzkor" class="v2-shot v2-shot-c v2-phone"><img src="assets/systems/stopzkor-app-summary-400.webp" width="400" height="832" alt="סיכום שיחה מתוך אפליקציית StopZkor: תקציר, פרטים לרישום ותזכורת" loading="lazy"><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><figcaption>StopZkor</figcaption><span class="v2-try" aria-hidden="true">נסו בעצמכם ←</span></figure></a>
+        <span class="v2-live"><span class="dot"></span>8 מערכות רצות עכשיו בעסקים</span>
+      </div>
+    </div>
+    <div class="hero-scrollcue">
+      <span>גללו לגלות עוד</span>
+      <span class="cue-shell"></span>
+    </div>
+  </section>
+
+  <!-- SYSTEMS PREVIEW -->
+  <section class="section-alt" id="stage-solution">
+    <div class="container">
+      <div class="v2-syshead">
+      <div class="section-head reveal">
+        <p class="eyebrow">מה אני בונה</p>
+        <h2>מערכת לכל צוואר בקבוק בעסק</h2>
+        <p>כל מערכת נבנית סביב תהליך אמיתי בעסק שלכם — לא תבנית גנרית, אלא כלי עבודה שמתאים למה שבאמת קורה אצלכם כל יום.</p>
+      </div>
+      <div class="v2-map reveal"><svg class="ledger-graph" viewBox="0 0 560 480" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="תרשים המחשה של מערכות מחוברות סביב ליבת A.L">
             <!-- ledger rules -->
             <g class="lg-rule">
               <line x1="20" y1="60" x2="540" y2="60"/>
@@ -217,105 +241,12 @@
                 <text class="lg-label" x="163.3" y="90.3" text-anchor="middle">Callio</text>
               </a>
             </g>
-          </svg>
-      </div>
-    </div>
-    <div class="hero-scrollcue">
-      <span>גללו לגלות עוד</span>
-      <span class="cue-shell"></span>
-    </div>
-  </section>
-
-  <!-- SYSTEMS PREVIEW -->
-  <section class="section-alt" id="stage-solution">
-    <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow">מה אני בונה</p>
-        <h2>מערכת לכל צוואר בקבוק בעסק</h2>
-        <p>כל מערכת נבנית סביב תהליך אמיתי בעסק שלכם — לא תבנית גנרית, אלא כלי עבודה שמתאים למה שבאמת קורה אצלכם כל יום.</p>
+          </svg></div>
       </div>
 
       <div class="systems-grid">
 
-        <div class="sys-card reveal">
-          <div class="sys-card-top">
-            <div class="sys-card-meta">
-              <span class="tag-pill">01 · ניהול לקוחות</span>
-              <div class="sys-icon"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-            </div>
-            <div class="sys-card-thumb" style="aspect-ratio:2.137"><img src="assets/systems/crm-login-full-640.webp" srcset="assets/systems/crm-login-full-400.webp 400w, assets/systems/crm-login-full-640.webp 640w" sizes="(max-width: 720px) 92vw, 360px" alt="מסך הכניסה של מערכת ה-CRM" loading="lazy"></div>
-          </div>
-          <h3>מערכת CRM</h3>
-          <p>ניהול לקוחות ופניות במקום אחד — היסטוריה, סטטוסים ותזכורות, בלי לאבד אף ליד בדרך.</p>
-          <div class="sys-links"><a class="sys-link sys-link-demo" href="demo/crm/">נסו בעצמכם ←</a><a class="sys-link sys-link-ext" href="systems.html#crm">לפרטים</a></div>
-        </div>
-
-        <div class="sys-card reveal">
-          <div class="sys-card-top">
-            <div class="sys-card-meta">
-              <span class="tag-pill">02 · ידע ארגוני</span>
-              <div class="sys-icon"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></div>
-            </div>
-            <div class="sys-card-thumb" style="aspect-ratio:2.028"><img src="assets/systems/knowledge-dashboard-anon-640.webp" srcset="assets/systems/knowledge-dashboard-anon-400.webp 400w, assets/systems/knowledge-dashboard-anon-640.webp 640w" sizes="(max-width: 720px) 92vw, 360px" alt="דשבורד מעקב במערכת ניהול הידע" loading="lazy"></div>
-          </div>
-          <h3>LearnIx</h3>
-          <p>כל הנהלים, המסמכים והידע הארגוני מסודרים וניתנים לחיפוש — כדי שאף תשובה לא תישאר רק בראש של מישהו אחד.</p>
-          <div class="sys-links"><a class="sys-link sys-link-demo" href="demo/learnix/">נסו בעצמכם ←</a><a class="sys-link sys-link-ext" href="systems.html#knowledge">לפרטים</a></div>
-        </div>
-
-        <div class="sys-card reveal">
-          <div class="sys-card-top">
-            <div class="sys-card-meta">
-              <span class="tag-pill">03 · תמונת מצב</span>
-              <div class="sys-icon"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18.7 8l-5.1 5.1-3-3-4.6 4.6"/></svg></div>
-            </div>
-            <div class="sys-card-thumb" style="aspect-ratio:1.957"><img src="assets/systems/dashboard-leaderboard-anon-640.webp" srcset="assets/systems/dashboard-leaderboard-anon-400.webp 400w, assets/systems/dashboard-leaderboard-anon-640.webp 640w" sizes="(max-width: 720px) 92vw, 360px" alt="טבלת דירוג נציגי מכירות בדשבורד" loading="lazy"></div>
-          </div>
-          <h3>דשבורד מכירות</h3>
-          <p>תמונת מצב חיה של המכירות והביצועים — יעדים, מגמות ומספרים אמיתיים במקום אחד, בזמן אמת.</p>
-          <a class="sys-link" href="systems.html#dashboard">לפרטים ←</a>
-        </div>
-
-        <div class="sys-card reveal">
-          <div class="sys-card-top">
-            <div class="sys-card-meta">
-              <span class="tag-pill">04 · פניות וזמני טיפול</span>
-              <div class="sys-icon"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 2v7h7"/><circle cx="17" cy="17" r="1"/></svg></div>
-            </div>
-            <div class="sys-card-thumb" style="aspect-ratio:1.973"><img src="assets/systems/files-orgs-anon-640.webp" srcset="assets/systems/files-orgs-anon-400.webp 400w, assets/systems/files-orgs-anon-640.webp 640w" sizes="(max-width: 720px) 92vw, 360px" alt="מסך בחירת ארגון במערכת ניהול הפניות" loading="lazy"></div>
-          </div>
-          <h3>FileManager</h3>
-          <p>ניהול פניות לקוחות לכל צוות בעסק: טופס לכל סוג פנייה, זמני טיפול (SLA), התראות על חריגות בוואטסאפ ודוח שבועי למנהלים.</p>
-          <div class="sys-links"><a class="sys-link sys-link-demo" href="demo/filemanager/">נסו בעצמכם ←</a><a class="sys-link sys-link-ext" href="systems.html#files">לפרטים</a></div>
-        </div>
-
-        <div class="sys-card reveal">
-          <div class="sys-card-top">
-            <div class="sys-card-meta">
-              <span class="tag-pill">05 · כוח אדם</span>
-              <div class="sys-icon"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h5"/><circle cx="16" cy="16" r="6"/><path d="M16 14v2l1 1"/></svg></div>
-            </div>
-            <div class="sys-card-thumb" style="aspect-ratio:1.840"><img src="assets/systems/shifts-roster-anon-640.webp" srcset="assets/systems/shifts-roster-anon-400.webp 400w, assets/systems/shifts-roster-anon-640.webp 640w" sizes="(max-width: 720px) 92vw, 360px" alt="רשימת נציגים במערכת סידור העבודה" loading="lazy"></div>
-          </div>
-          <h3>ShiftSync</h3>
-          <p>סידור משמרות לפי מחלקה וסניף, עם ממשק נפרד למנהל ולנציג — בלי טבלת אקסל שמתעדכנת ידנית כל שבוע.</p>
-          <div class="sys-links"><a class="sys-link sys-link-demo" href="demo/shiftsync/">נסו בעצמכם ←</a><a class="sys-link sys-link-ext" href="systems.html#shifts">לפרטים</a></div>
-        </div>
-
-        <div class="sys-card reveal">
-          <div class="sys-card-top">
-            <div class="sys-card-meta">
-              <span class="tag-pill">06 · אוטומציה ותקשורת</span>
-              <div class="sys-icon"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
-            </div>
-            <div class="sys-card-thumb" style="aspect-ratio:2.211"><img src="assets/systems/whatsapp-bot-stats-640.webp" srcset="assets/systems/whatsapp-bot-stats-400.webp 400w, assets/systems/whatsapp-bot-stats-640.webp 640w" sizes="(max-width: 720px) 92vw, 360px" alt="מסך הסטטיסטיקות של בוט הוואטסאפ" loading="lazy"></div>
-          </div>
-          <h3>בוט וואטסאפ אישי</h3>
-          <p>תזכורות מתוזמנות, מענה אוטומטי ומעקב לידים בוואטסאפ — תקשורת שוטפת עם לקוחות בלי לשלוח כל הודעה ידנית.</p>
-          <a class="sys-link" href="systems.html#whatsapp-bot">לפרטים ←</a>
-        </div>
-
-        <div class="sys-card reveal">
+        <div style="--i:0" class="sys-card featured reveal">
           <div class="sys-card-top">
             <div class="sys-card-meta">
               <span class="tag-pill">07 · הקלטת שיחות</span>
@@ -328,7 +259,7 @@
           <div class="sys-links"><a class="sys-link sys-link-demo" href="demo/stopzkor/">נסו בעצמכם ←</a><a class="sys-link sys-link-ext" href="systems.html#call-recorder">לפרטים</a><a class="sys-link sys-link-ext" href="https://stopzkor.co.il/" target="_blank" rel="noopener">לאתר StopZkor ↗</a></div>
         </div>
 
-        <div class="sys-card reveal">
+        <div style="--i:1" class="sys-card featured reveal">
           <div class="sys-card-top">
             <div class="sys-card-meta">
               <span class="tag-pill">08 · מוקד שירות ומכירות</span>
@@ -340,6 +271,85 @@
           <p>ניתוח שיחות מוקד מבוסס AI — ציון איכות, סנטימנט ומשך שיחה לכל שיחה, בדשבורד מוקד אחד בזמן אמת.</p>
           <div class="sys-links"><a class="sys-link sys-link-demo" href="demo/callio/">נסו בעצמכם ←</a><a class="sys-link sys-link-ext" href="systems.html#callio">לפרטים</a><a class="sys-link sys-link-ext" href="https://callio-ai.com/landing" target="_blank" rel="noopener">לאתר Callio ↗</a></div>
         </div>
+
+        <div style="--i:2" class="sys-card reveal">
+          <div class="sys-card-top">
+            <div class="sys-card-meta">
+              <span class="tag-pill">01 · ניהול לקוחות</span>
+              <div class="sys-icon"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            </div>
+            <div class="sys-card-thumb" style="aspect-ratio:2.137"><img src="assets/systems/crm-login-full-640.webp" srcset="assets/systems/crm-login-full-400.webp 400w, assets/systems/crm-login-full-640.webp 640w" sizes="(max-width: 720px) 92vw, 360px" alt="מסך הכניסה של מערכת ה-CRM" loading="lazy"></div>
+          </div>
+          <h3>מערכת CRM</h3>
+          <p>ניהול לקוחות ופניות במקום אחד — היסטוריה, סטטוסים ותזכורות, בלי לאבד אף ליד בדרך.</p>
+          <div class="sys-links"><a class="sys-link sys-link-demo" href="demo/crm/">נסו בעצמכם ←</a><a class="sys-link sys-link-ext" href="systems.html#crm">לפרטים</a></div>
+        </div>
+
+        <div style="--i:3" class="sys-card reveal">
+          <div class="sys-card-top">
+            <div class="sys-card-meta">
+              <span class="tag-pill">02 · ידע ארגוני</span>
+              <div class="sys-icon"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></div>
+            </div>
+            <div class="sys-card-thumb" style="aspect-ratio:2.028"><img src="assets/systems/knowledge-dashboard-anon-640.webp" srcset="assets/systems/knowledge-dashboard-anon-400.webp 400w, assets/systems/knowledge-dashboard-anon-640.webp 640w" sizes="(max-width: 720px) 92vw, 360px" alt="דשבורד מעקב במערכת ניהול הידע" loading="lazy"></div>
+          </div>
+          <h3>LearnIx</h3>
+          <p>כל הנהלים, המסמכים והידע הארגוני מסודרים וניתנים לחיפוש — כדי שאף תשובה לא תישאר רק בראש של מישהו אחד.</p>
+          <div class="sys-links"><a class="sys-link sys-link-demo" href="demo/learnix/">נסו בעצמכם ←</a><a class="sys-link sys-link-ext" href="systems.html#knowledge">לפרטים</a></div>
+        </div>
+
+        <div style="--i:4" class="sys-card reveal">
+          <div class="sys-card-top">
+            <div class="sys-card-meta">
+              <span class="tag-pill">03 · תמונת מצב</span>
+              <div class="sys-icon"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18.7 8l-5.1 5.1-3-3-4.6 4.6"/></svg></div>
+            </div>
+            <div class="sys-card-thumb" style="aspect-ratio:1.957"><img src="assets/systems/dashboard-leaderboard-anon-640.webp" srcset="assets/systems/dashboard-leaderboard-anon-400.webp 400w, assets/systems/dashboard-leaderboard-anon-640.webp 640w" sizes="(max-width: 720px) 92vw, 360px" alt="טבלת דירוג נציגי מכירות בדשבורד" loading="lazy"></div>
+          </div>
+          <h3>דשבורד מכירות</h3>
+          <p>תמונת מצב חיה של המכירות והביצועים — יעדים, מגמות ומספרים אמיתיים במקום אחד, בזמן אמת.</p>
+          <a class="sys-link" href="systems.html#dashboard">לפרטים ←</a>
+        </div>
+
+        <div style="--i:5" class="sys-card reveal">
+          <div class="sys-card-top">
+            <div class="sys-card-meta">
+              <span class="tag-pill">04 · פניות וזמני טיפול</span>
+              <div class="sys-icon"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 2v7h7"/><circle cx="17" cy="17" r="1"/></svg></div>
+            </div>
+            <div class="sys-card-thumb" style="aspect-ratio:1.973"><img src="assets/systems/files-orgs-anon-640.webp" srcset="assets/systems/files-orgs-anon-400.webp 400w, assets/systems/files-orgs-anon-640.webp 640w" sizes="(max-width: 720px) 92vw, 360px" alt="מסך בחירת ארגון במערכת ניהול הפניות" loading="lazy"></div>
+          </div>
+          <h3>FileManager</h3>
+          <p>ניהול פניות לקוחות לכל צוות בעסק: טופס לכל סוג פנייה, זמני טיפול (SLA), התראות על חריגות בוואטסאפ ודוח שבועי למנהלים.</p>
+          <div class="sys-links"><a class="sys-link sys-link-demo" href="demo/filemanager/">נסו בעצמכם ←</a><a class="sys-link sys-link-ext" href="systems.html#files">לפרטים</a></div>
+        </div>
+
+        <div style="--i:6" class="sys-card reveal">
+          <div class="sys-card-top">
+            <div class="sys-card-meta">
+              <span class="tag-pill">05 · כוח אדם</span>
+              <div class="sys-icon"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h5"/><circle cx="16" cy="16" r="6"/><path d="M16 14v2l1 1"/></svg></div>
+            </div>
+            <div class="sys-card-thumb" style="aspect-ratio:1.840"><img src="assets/systems/shifts-roster-anon-640.webp" srcset="assets/systems/shifts-roster-anon-400.webp 400w, assets/systems/shifts-roster-anon-640.webp 640w" sizes="(max-width: 720px) 92vw, 360px" alt="רשימת נציגים במערכת סידור העבודה" loading="lazy"></div>
+          </div>
+          <h3>ShiftSync</h3>
+          <p>סידור משמרות לפי מחלקה וסניף, עם ממשק נפרד למנהל ולנציג — בלי טבלת אקסל שמתעדכנת ידנית כל שבוע.</p>
+          <div class="sys-links"><a class="sys-link sys-link-demo" href="demo/shiftsync/">נסו בעצמכם ←</a><a class="sys-link sys-link-ext" href="systems.html#shifts">לפרטים</a></div>
+        </div>
+
+        <div style="--i:7" class="sys-card reveal">
+          <div class="sys-card-top">
+            <div class="sys-card-meta">
+              <span class="tag-pill">06 · אוטומציה ותקשורת</span>
+              <div class="sys-icon"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+            </div>
+            <div class="sys-card-thumb" style="aspect-ratio:2.211"><img src="assets/systems/whatsapp-bot-stats-640.webp" srcset="assets/systems/whatsapp-bot-stats-400.webp 400w, assets/systems/whatsapp-bot-stats-640.webp 640w" sizes="(max-width: 720px) 92vw, 360px" alt="מסך הסטטיסטיקות של בוט הוואטסאפ" loading="lazy"></div>
+          </div>
+          <h3>בוט וואטסאפ אישי</h3>
+          <p>תזכורות מתוזמנות, מענה אוטומטי ומעקב לידים בוואטסאפ — תקשורת שוטפת עם לקוחות בלי לשלוח כל הודעה ידנית.</p>
+          <a class="sys-link" href="systems.html#whatsapp-bot">לפרטים ←</a>
+        </div>
+
 
       </div>
     </div>
@@ -432,7 +442,7 @@
   </section>
 
   <!-- GUIDES -->
-  <section class="section-alt">
+  <section class="section-alt home-guides">
     <div class="container">
       <div class="section-head reveal">
         <p class="eyebrow">מדריכים</p>
@@ -525,6 +535,11 @@
 
 </main>
 
+<div class="v2-sticky" aria-label="יצירת קשר מהירה">
+  <a class="v2-sticky-call" href="tel:0509143496">050-9143496</a>
+  <a class="btn btn-gold" href="contact.html">שיחת ייעוץ חינם</a>
+</div>
+
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
@@ -574,6 +589,7 @@
 
 <script src="js/main.js"></script>
 <script src="js/cookie-consent.js" defer></script>
-<script src="js/reviews.js"></script>
+<script src="js/reviews.js?v=2"></script>
+<script src="js/hero-preview.js" defer></script>
 </body>
 </html>
