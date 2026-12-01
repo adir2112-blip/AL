@@ -54,7 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.15 });
+    }, { threshold: 0, rootMargin: "0px 0px -12% 0px" }); // threshold 0: tall blocks (long articles) never reached 15%
     revealEls.forEach(el => io.observe(el));
   } else {
     revealEls.forEach(el => el.classList.add('is-visible'));
@@ -416,3 +416,15 @@ document.addEventListener('click', (e) => {
   const dm = href.match(/(?:^|\/)demo\/([a-z0-9-]+)\/?$/i);
   if (dm) { try { if (typeof gtag === 'function') gtag('event', 'demo_click', { demo_name: dm[1], page_path: location.pathname, link_text: (a.textContent || '').trim().slice(0, 60) }); } catch (err) {} }
 }, { capture: true });
+
+// v2 sticky mobile CTA: only after the first screen (which has its own CTA) scrolls away;
+// not on the contact page, where it would point at the page you are already on.
+(() => {
+  const bar = document.querySelector('.v2-sticky');
+  if (!bar) return;
+  if (/contact\.html$/.test(location.pathname)) { bar.remove(); return; }
+  const first = document.querySelector('.hero, .page-hero');
+  if (!first || !('IntersectionObserver' in window)) return;
+  bar.classList.add('js-ctl', 'is-hidden');
+  new IntersectionObserver(([e]) => bar.classList.toggle('is-hidden', e.isIntersecting), { threshold: 0 }).observe(first);
+})();

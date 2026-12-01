@@ -13,21 +13,20 @@
   const PLACE_ID = 'ChIJb_HuNpSHAhURnQ7sLDRkMwU';
   const PLACE = {
     rating: 5.0,
-    user_ratings_total: 49, // as of 2026-10-31
+    user_ratings_total: 49, // as of 2026-12-01
     url: 'https://www.google.com/maps/place/?q=place_id:' + PLACE_ID,
     writeReviewUrl: 'https://search.google.com/local/writereview?placeid=' + PLACE_ID
   };
 
   const STAR_PATH = 'M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.27 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z';
 
-  // Curated selection of real Google reviews (hand-picked — the Places API doesn't
+  // Only reviews about our systems (not the older mortgage-advice reviews). Curated selection of real Google reviews (hand-picked — the Places API doesn't
   // support choosing specific reviews, so this list is maintained manually here).
   const CURATED_REVIEWS = [
-    { author_name: 'Yana Yana', relative_time_description: 'לפני 11 חודשים', rating: 5, text: 'השירות היה מהיר ואיכותי, ירד לפרטים הקטנים ביותר בעסקה.' },
-    { author_name: 'איילה מור', relative_time_description: 'לפני 3 שנים', rating: 5, text: 'לאחר שיחת ייעוץ ראשוני הבנתי שזה האדם שאני רוצה שילווה אותי לאורך כל התהליך ובהחלט לא טעיתי :-)' },
-    { author_name: 'החזר פלוס', relative_time_description: 'לפני 10 חודשים', rating: 5, text: 'לאורך כל התהליך הרגשנו שאנחנו בידיים טובות. אדיר היהה זמין לכל שאלה, ענה בסבלנות רבה והסביר לנו כל שלב בצורה ברורה ומובנת.' },
-    { author_name: 'Gad Tzarfati', relative_time_description: 'לפני 3 שנים', rating: 5, text: 'נתן לי שירות מעולה עם ליווי אישי לאורך כל התהליך ממליץ בחום' },
-    { author_name: 'roey treister', relative_time_description: 'לפני שנתיים', rating: 5, text: 'כבר בפגישה הראשונה הבנתי שאדיר הוא האדם שאני רוצה שילווה אותי בתהליך הארוך והמתיש הזה. הוא הפך הכל לקליל מאוד ודאג לעדכן אותי שלב אחר שלב במתרחש והכי חשוב חסך לי המון כסף.' }
+    { author_name: 'lin sapir', relative_time_description: 'לפני 3 חודשים', rating: 5, text: 'לפני שפנינו לאדיר ניהלנו הכול באקסלים ובוואטסאפ בלי סדר. הוא בנה לנו מערכת CRM שמרכזת את כל הלקוחות במקום אחד, וההטמעה הייתה מהירה וללא כאבי ראש. ממליצים בחום' },
+    { author_name: 'Daniel Izikovitz', relative_time_description: 'לפני 3 חודשים', rating: 5, text: 'פניתי לשירות לאחר שסיימתי את ה 10 דקות ענה לי אדם חביב וסיפק לי תשובות לכל השאלות שהיו לי. הכי אהבתי את הדשבורד קל מאוד לשימוש' },
+    { author_name: 'גלשן ממליץ', relative_time_description: 'לפני 3 חודשים', rating: 5, text: 'בקשתי מהשירות להוסיף מקצוע נוסף לתחום תמלול ענו לי מהר והוסיפו תוך מספר רגעים' },
+    { author_name: 'שוהם א', relative_time_description: 'לפני 3 חודשים', rating: 5, text: 'ההתחברות הייתה קלה ופושטה לתפעול נחמד מאוד שנותנים 10 דקות חינם כדי להתנסות' },
   ];
 
   function starsSvg(count, size) {
