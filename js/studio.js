@@ -26,7 +26,8 @@
     analyze: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11h6M11 8v6"/>',
     kb: '<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 21a2 2 0 0 1 2-2h12M8 7h6M8 11h6"/>',
     research: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
-    free: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'
+    free: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+    pdf_edit: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 17c1.5-2 2.5-2 3 0s1.5 2 3-1"/>'
   };
   var TASKS = [
     { k: 'deck_upgrade', t: 'שדרוג מצגת', d: 'מצגת קיימת ← עיצוב מקצועי', accept: '.pptx,.pdf,.xlsx,.xls,.csv,image/*', ph: 'העלה את המצגת. מה לשפר? (למשל: להוסיף גרפים, לקצר את הטקסט, להוסיף שקף סיכום)', needFile: true },
@@ -36,6 +37,7 @@
     { k: 'analyze', t: 'ניתוח קובץ', d: 'סיכום ותובנות מקובץ', accept: '.xlsx,.xls,.csv,.pptx,.docx,.pdf,.txt,image/*', ph: 'העלה קובץ. על מה לשים דגש? (לא חובה)', needFile: true },
     { k: 'kb', t: 'תוכן למאגר ידע', d: 'מצגת / PDF ← טקסט תמציתי ומסודר', accept: '.pptx,.pdf,.docx,.txt,image/*', ph: 'העלה מצגת או PDF. למי התוכן מיועד או על מה לשים דגש? (לא חובה)\nבסוף לוחצים "העתק טקסט" ומדביקים במערכת ניהול הידע.', needFile: true },
     { k: 'research', t: 'מחקר על נושא', d: 'איסוף מידע מהאינטרנט', accept: '.xlsx,.xls,.csv,.pptx,.docx,.pdf,.txt,image/*', ph: 'מה לחקור? למשל: מתחרים של Callio בישראל, מחירים ויכולות' },
+    { k: 'pdf_edit', t: 'עריכת PDF', d: 'מילוי טקסט, תאריך וחתימה ביד', accept: '.pdf', ph: '' },
     { k: 'free', t: 'משימה חופשית', d: 'כל דבר אחר', accept: '.xlsx,.xls,.csv,.pptx,.docx,.pdf,.txt,image/*', ph: 'מה צריך?' }
   ];
   var KIND_LABEL = {}; TASKS.forEach(function (t) { KIND_LABEL[t.k] = t.t; });
@@ -126,6 +128,7 @@
             '<button type="button" class="btn btn-ghost st-hide" id="stStop">■ עצור</button>' +
             '<span class="st-err" id="stErr"></span></div>' +
         '</form>' +
+        '<div id="stPdf" class="st-hide"></div>' +
         '<div id="stRun" class="st-run st-hide"></div>' +
         '<div id="stResult" class="st-result st-hide"></div>' +
       '</div>' +
@@ -174,7 +177,14 @@
 
   $('stTiles').addEventListener('click', function (e) {
     var b = e.target.closest('.st-tile'); if (!b) return;
-    state.kind = b.dataset.k; paint(); $('stPrompt').focus();
+    state.kind = b.dataset.k; paint();
+    // the PDF editor works on its own, in the browser: no prompt, no Claude job
+    var pdf = state.kind === 'pdf_edit';
+    $('stForm').classList.toggle('st-hide', pdf);
+    $('stPdf').classList.toggle('st-hide', !pdf);
+    if (pdf) {
+      if (!$('stPdf').dataset.ready && window.ALStudioPdf) { window.ALStudioPdf.mount($('stPdf')); $('stPdf').dataset.ready = '1'; }
+    } else $('stPrompt').focus();
   });
   $('stModel').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { state.model = b.dataset.v; paint(); } });
   $('stWeb').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { state.web = b.dataset.v === '1'; paint(); } });
