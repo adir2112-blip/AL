@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T18:38:32.973Z",
+  "generatedAt": "2026-12-02T23:52:59.786Z",
   "windowDays": 90,
   "queries": [
     {
@@ -41,26 +41,26 @@
     {
       "query": "crm לארגונים",
       "clicks": 0,
-      "impressions": 1,
-      "position": 64
+      "impressions": 2,
+      "position": 81.5
     },
     {
       "query": "crm לעסקים",
       "clicks": 0,
-      "impressions": 7,
-      "position": 86.7
+      "impressions": 11,
+      "position": 90.2
     },
     {
       "query": "crm לעסקים קטנים",
       "clicks": 0,
-      "impressions": 110,
-      "position": 87.7
+      "impressions": 120,
+      "position": 88
     },
     {
       "query": "crm מומלץ",
       "clicks": 0,
-      "impressions": 4,
-      "position": 78.8
+      "impressions": 5,
+      "position": 75.6
     },
     {
       "query": "crm מותאם אישית לחברות וארגונים",
@@ -101,8 +101,8 @@
     {
       "query": "איך בוחרים מערכת ניהול מסמכים",
       "clicks": 0,
-      "impressions": 40,
-      "position": 49.9
+      "impressions": 43,
+      "position": 47
     },
     {
       "query": "איך לבנות מערכת ai מותאמת אישית לעסק במקום לקנות כלי מדף",
@@ -157,8 +157,8 @@
     {
       "page": "https://al-systems.co.il/blog/crm-recommended-small-business-comparison.html",
       "clicks": 0,
-      "impressions": 436,
-      "position": 67.8,
+      "impressions": 473,
+      "position": 69.3,
       "topQueries": [
         {
           "query": "crm ישראלי",
@@ -169,40 +169,40 @@
         {
           "query": "crm לארגונים",
           "clicks": 0,
-          "impressions": 1,
-          "position": 64
+          "impressions": 2,
+          "position": 81.5
         },
         {
           "query": "crm לעסקים",
           "clicks": 0,
-          "impressions": 7,
-          "position": 86.7
+          "impressions": 11,
+          "position": 90.2
         },
         {
           "query": "crm לעסקים קטנים",
           "clicks": 0,
-          "impressions": 110,
-          "position": 87.7
+          "impressions": 120,
+          "position": 88
         },
         {
           "query": "crm מומלץ",
           "clicks": 0,
-          "impressions": 4,
-          "position": 78.8
+          "impressions": 5,
+          "position": 75.6
         }
       ]
     },
     {
       "page": "https://al-systems.co.il/blog/business-document-management-system-crm.html",
       "clicks": 1,
-      "impressions": 295,
-      "position": 67.1,
+      "impressions": 308,
+      "position": 66.8,
       "topQueries": [
         {
           "query": "איך בוחרים מערכת ניהול מסמכים",
           "clicks": 0,
-          "impressions": 27,
-          "position": 43.2
+          "impressions": 29,
+          "position": 40.9
         },
         {
           "query": "מערכות ניהול מסמכים",
@@ -219,8 +219,8 @@
         {
           "query": "מערכת ניהול מסמכים",
           "clicks": 0,
-          "impressions": 36,
-          "position": 71.2
+          "impressions": 40,
+          "position": 69.8
         },
         {
           "query": "מערכת ניהול מסמכים אלקטרונית",
@@ -233,8 +233,8 @@
     {
       "page": "https://al-systems.co.il/",
       "clicks": 17,
-      "impressions": 237,
-      "position": 7,
+      "impressions": 239,
+      "position": 7.1,
       "topQueries": [
         {
           "query": "a systems",
@@ -271,8 +271,8 @@
     {
       "page": "https://al-systems.co.il/blog/document-management-alerts.html",
       "clicks": 0,
-      "impressions": 217,
-      "position": 65,
+      "impressions": 218,
+      "position": 65.1,
       "topQueries": [
         {
           "query": "איך בוחרים מערכת ניהול מסמכים",
@@ -335,8 +335,8 @@
     {
       "page": "https://al-systems.co.il/blog/hidden-cost-of-no-automation.html",
       "clicks": 0,
-      "impressions": 47,
-      "position": 83.1,
+      "impressions": 48,
+      "position": 82.6,
       "topQueries": [
         {
           "query": "אוטומציה עסקית מחיר",
@@ -349,14 +349,20 @@
           "clicks": 0,
           "impressions": 45,
           "position": 83.7
+        },
+        {
+          "query": "כמה עולה אוטומציה לעסק",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 59
         }
       ]
     },
     {
       "page": "https://al-systems.co.il/ai-agent-for-business.html",
       "clicks": 0,
-      "impressions": 32,
-      "position": 10,
+      "impressions": 33,
+      "position": 12.3,
       "topQueries": [
         {
           "query": "al systems",
@@ -367,16 +373,16 @@
         {
           "query": "סוכן ai לעסק",
           "clicks": 0,
-          "impressions": 1,
-          "position": 96
+          "impressions": 2,
+          "position": 91.5
         }
       ]
     },
     {
       "page": "https://al-systems.co.il/blog/entrepreneur-dashboards-business-control.html",
       "clicks": 0,
-      "impressions": 27,
-      "position": 18.4,
+      "impressions": 28,
+      "position": 17.8,
       "topQueries": [
         {
           "query": "דשבורד אנליטי",
@@ -399,42 +405,22 @@
         {
           "query": "דשבורדים ליזמים",
           "clicks": 0,
-          "impressions": 20,
+          "impressions": 21,
           "position": 1.1
-        }
-      ]
-    },
-    {
-      "page": "https://al-systems.co.il/blog/whatsapp-bot-for-business.html",
-      "clicks": 0,
-      "impressions": 21,
-      "position": 73.1,
-      "topQueries": [
-        {
-          "query": "בוט וואטסאפ לעסק",
-          "clicks": 0,
-          "impressions": 1,
-          "position": 83
-        },
-        {
-          "query": "בוט ווטסאפ לעסק",
-          "clicks": 0,
-          "impressions": 11,
-          "position": 66.8
         }
       ]
     },
     {
       "page": "https://al-systems.co.il/blog/electronic-document-management.html",
       "clicks": 0,
-      "impressions": 20,
-      "position": 41.3,
+      "impressions": 22,
+      "position": 38.3,
       "topQueries": [
         {
           "query": "איך בוחרים מערכת ניהול מסמכים",
           "clicks": 0,
-          "impressions": 4,
-          "position": 16
+          "impressions": 6,
+          "position": 13.5
         },
         {
           "query": "מערכת ניהול מסמכים אלקטרונית",
@@ -461,14 +447,34 @@
           "position": 60.3
         }
       ]
+    },
+    {
+      "page": "https://al-systems.co.il/blog/whatsapp-bot-for-business.html",
+      "clicks": 0,
+      "impressions": 21,
+      "position": 73.1,
+      "topQueries": [
+        {
+          "query": "בוט וואטסאפ לעסק",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 83
+        },
+        {
+          "query": "בוט ווטסאפ לעסק",
+          "clicks": 0,
+          "impressions": 11,
+          "position": 66.8
+        }
+      ]
     }
   ],
   "totals": {
     "clicks": 20,
-    "impressions": 1542
+    "impressions": 1603
   },
   "indexedPagesWithTraffic": 27,
-  "avgPosition": 69,
+  "avgPosition": 69.8,
   "dailyBreakdown": [
     {
       "date": "2026-10-15",
@@ -2061,7 +2067,7 @@
       "clicks": 0,
       "impressions": 62,
       "position": 71.7,
-      "provisional": true,
+      "provisional": false,
       "queries": 19,
       "top10": 2,
       "topQueries": [
@@ -2096,26 +2102,67 @@
           "position": 63.8
         }
       ]
+    },
+    {
+      "date": "2026-11-30",
+      "clicks": 0,
+      "impressions": 59,
+      "position": 74.9,
+      "provisional": true,
+      "queries": 20,
+      "top10": 2,
+      "topQueries": [
+        {
+          "query": "crm לעסקים קטנים",
+          "clicks": 0,
+          "impressions": 10,
+          "position": 90.3
+        },
+        {
+          "query": "מערכת crm לעסקים קטנים",
+          "clicks": 0,
+          "impressions": 9,
+          "position": 85.6
+        },
+        {
+          "query": "crm לעסקים",
+          "clicks": 0,
+          "impressions": 4,
+          "position": 96.3
+        },
+        {
+          "query": "מערכת crm מומלצת",
+          "clicks": 0,
+          "impressions": 4,
+          "position": 92.5
+        },
+        {
+          "query": "מערכת ניהול מסמכים",
+          "clicks": 0,
+          "impressions": 4,
+          "position": 56.5
+        }
+      ]
     }
   ],
   "weekly": {
     "current": {
-      "from": "2026-11-22",
-      "to": "2026-11-28",
+      "from": "2026-11-23",
+      "to": "2026-11-29",
       "clicks": 0,
-      "impressions": 510,
-      "queries": 74,
-      "top10": 13,
-      "top20": 19
+      "impressions": 480,
+      "queries": 67,
+      "top10": 10,
+      "top20": 17
     },
     "previous": {
-      "from": "2026-11-15",
-      "to": "2026-11-21",
+      "from": "2026-11-16",
+      "to": "2026-11-22",
       "clicks": 0,
-      "impressions": 180,
-      "queries": 50,
-      "top10": 10,
-      "top20": 15
+      "impressions": 256,
+      "queries": 69,
+      "top10": 11,
+      "top20": 16
     }
   },
   "tracked": [
@@ -2127,9 +2174,9 @@
         "position": 20.6
       },
       "previous": {
-        "impressions": 3,
+        "impressions": 2,
         "clicks": 0,
-        "position": 9
+        "position": 11
       }
     },
     {
@@ -2160,14 +2207,14 @@
     {
       "query": "מערכת ניהול מסמכים עסקיים",
       "current": {
-        "impressions": 25,
+        "impressions": 23,
         "clicks": 0,
-        "position": 47.4
+        "position": 50.4
       },
       "previous": {
-        "impressions": 4,
+        "impressions": 5,
         "clicks": 0,
-        "position": 17.8
+        "position": 16.4
       }
     },
     {
@@ -2187,27 +2234,18 @@
     {
       "query": "כמה עולה אוטומציה",
       "current": {
-        "impressions": 5,
+        "impressions": 3,
         "clicks": 0,
-        "position": 91
+        "position": 92
       },
       "previous": {
-        "impressions": 11,
+        "impressions": 12,
         "clicks": 0,
-        "position": 71.2
+        "position": 72.8
       }
     }
   ],
   "opportunities": [
-    {
-      "kind": "strengthen",
-      "page": "https://al-systems.co.il/blog/crm-recommended-small-business-comparison.html",
-      "query": "מערכת crm",
-      "position": 16.1,
-      "impressions": 46,
-      "clicks": 0,
-      "score": 224
-    },
     {
       "kind": "strengthen",
       "page": "https://al-systems.co.il/",
@@ -2216,6 +2254,15 @@
       "impressions": 16,
       "clicks": 0,
       "score": 183
+    },
+    {
+      "kind": "strengthen",
+      "page": "https://al-systems.co.il/blog/crm-recommended-small-business-comparison.html",
+      "query": "מערכת crm",
+      "position": 17.2,
+      "impressions": 47,
+      "clicks": 0,
+      "score": 178
     },
     {
       "kind": "strengthen",
@@ -2236,6 +2283,15 @@
       "score": 67
     },
     {
+      "kind": "ctr",
+      "page": "https://al-systems.co.il/blog/entrepreneur-dashboards-business-control.html",
+      "query": "דשבורדים ליזמים",
+      "position": 12,
+      "impressions": 24,
+      "clicks": 0,
+      "score": 36
+    },
+    {
       "kind": "strengthen",
       "page": "https://al-systems.co.il/blog/crm-recommended-small-business-comparison.html",
       "query": "crm מערכת",
@@ -2248,10 +2304,10 @@
       "kind": "strengthen",
       "page": "https://al-systems.co.il/blog/electronic-document-management.html",
       "query": "איך בוחרים מערכת ניהול מסמכים",
-      "position": 17,
-      "impressions": 3,
+      "position": 16,
+      "impressions": 4,
       "clicks": 0,
-      "score": 12
+      "score": 20
     }
   ],
   "longTail": [
@@ -2260,20 +2316,20 @@
       "page": "https://al-systems.co.il/blog/business-document-management-system-crm.html",
       "query": "מערכת ניהול מסמכים עסקיים",
       "words": 4,
-      "position": 43.7,
-      "impressions": 60,
+      "position": 42.9,
+      "impressions": 59,
       "clicks": 0,
-      "score": 73.7
+      "score": 72.7
     },
     {
       "kind": "longtail",
       "page": "https://al-systems.co.il/blog/business-document-management-system-crm.html",
       "query": "איך בוחרים מערכת ניהול מסמכים",
       "words": 5,
-      "position": 48.5,
-      "impressions": 42,
+      "position": 46.4,
+      "impressions": 45,
       "clicks": 0,
-      "score": 50.7
+      "score": 54.7
     },
     {
       "kind": "longtail",
@@ -2281,9 +2337,9 @@
       "query": "מערכת crm לעסקים קטנים",
       "words": 4,
       "position": 90.5,
-      "impressions": 40,
+      "impressions": 43,
       "clicks": 0,
-      "score": 44.4
+      "score": 47.8
     },
     {
       "kind": "longtail",
@@ -2310,10 +2366,10 @@
       "page": "https://al-systems.co.il/blog/crm-recommended-small-business-comparison.html",
       "query": "תוכנת crm לעסק קטן",
       "words": 4,
-      "position": 91.7,
-      "impressions": 25,
+      "position": 92.4,
+      "impressions": 28,
       "clicks": 0,
-      "score": 27.7
+      "score": 31
     },
     {
       "kind": "longtail",
@@ -2334,16 +2390,6 @@
       "impressions": 8,
       "clicks": 0,
       "score": 9.7
-    },
-    {
-      "kind": "longtail",
-      "page": "https://al-systems.co.il/blog/business-document-management-system-crm.html",
-      "query": "ניהול מרכזי של מסמכים",
-      "words": 4,
-      "position": 76.8,
-      "impressions": 8,
-      "clicks": 0,
-      "score": 9
     },
     {
       "kind": "longtail",
@@ -2384,6 +2430,16 @@
       "impressions": 5,
       "clicks": 0,
       "score": 5.9
+    },
+    {
+      "kind": "longtail",
+      "page": "https://al-systems.co.il/blog/business-document-management-system-crm.html",
+      "query": "ניהול מרכזי של מסמכים",
+      "words": 4,
+      "position": 90.2,
+      "impressions": 5,
+      "clicks": 0,
+      "score": 5.6
     }
   ]
 }
