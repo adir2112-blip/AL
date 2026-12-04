@@ -10,6 +10,8 @@
   };
   window.alToolEvent = function (name, params) {
     try { gtag('event', name, Object.assign({ tool_name: tool, page_path: location.pathname }, params || {})); } catch (e) {}
+    // the tool did its job: offer one of our products (promo.js decides if/what to show)
+    if ((name === 'tool_download' || name === 'tool_copy') && window.alPromo) window.alPromo.offer();
   };
   // copy text to clipboard, flash a "copied" note next to the button
   window.alCopy = function (text, btn) {
