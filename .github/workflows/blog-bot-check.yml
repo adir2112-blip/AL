@@ -1,0 +1,32 @@
+name: Blog bot can read the site
+
+# Runs on every PR that changes the site or the bot. Reads the site the same
+# way the Sun/Tue/Thu blog bot does (no AI calls, no secrets). If a site change
+# would make the bot crash, this check fails before merge instead of the bot
+# failing days later.
+on:
+  pull_request:
+    paths:
+      - "**/*.html"
+      - "sitemap.xml"
+      - "scripts/weekly-content/**"
+      - ".github/workflows/blog-bot-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install bot dependencies
+        working-directory: scripts/weekly-content
+        run: npm install --no-save
+      - name: Read the site like the blog bot does
+        run: node scripts/weekly-content/check.mjs
