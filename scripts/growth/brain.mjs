@@ -192,10 +192,14 @@ ${PLAYBOOK}
 החזר JSON בלבד, בלי טקסט לפני או אחרי, במבנה הזה:
 ${JSON.stringify(PLAN_TOOL.input_schema.properties.actions.items.properties)}
 כלומר: {"summary": "...", "actions": [{"type": "...", "product": "...", "page": "...", "what": "...", "why": "...", "owner_task": false}]}`;
-  const msg = await anthropic.messages.create({ model: "claude-opus-5-5", max_tokens: 3000, messages: [{ role: "user", content: prompt }] });
+  const msg = await anthropic.messages.create({ model: "claude-opus-5-5", max_tokens: 8000, messages: [{ role: "user", content: prompt + "\nבתוך טקסט בעברית כתוב גרשיים כ-״ (למשל מע״מ), לא כ-\"." }] });
   const text = msg.content.filter((b) => b.type === "text").map((b) => b.text).join("");
   let out = null;
-  try { out = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)); } catch (e) { console.warn("plan: bad JSON", text.slice(0, 800)); return null; }
+  const raw = text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1);
+  for (const candidate of [raw, raw.replace(/([א-ת])"([א-ת])/g, "$1״$2")]) {
+    try { out = JSON.parse(candidate); break; } catch { /* try the repaired text */ }
+  }
+  if (!out) { console.warn("plan: bad JSON (stop=" + msg.stop_reason + ")", text.slice(-600)); return null; }
   const types = PLAN_TOOL.input_schema.properties.actions.items.properties.type.enum;
   out.actions = (Array.isArray(out.actions) ? out.actions : [])
     .filter((a) => a && types.includes(a.type) && PRODUCTS[a.product] && a.what)
