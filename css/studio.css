@@ -226,3 +226,21 @@
 .pe-pad canvas{ width:100%; height:220px; border:1px solid var(--line); border-radius:12px; background:repeating-linear-gradient(transparent 0 169px, var(--line) 169px 170px, transparent 170px 220px), #fff; touch-action:none; cursor:crosshair; display:block; }
 .pe-pad-row{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
 @media (max-width:640px){ .pe-bar{ top:0; } .pe-name{ max-width:100%; flex-basis:100%; } }
+/* saved signatures strip */
+.pe-sigs{ flex-basis:100%; display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding-top:8px; border-top:1px solid var(--line); }
+.pe-sg-lbl{ font-size:.84rem; color:var(--ink-faint); }
+.pe-sg{ position:relative; display:inline-flex; align-items:center; justify-content:center; width:120px; height:52px; padding:4px 8px; background:#fff; border:1px solid var(--line); border-radius:10px; cursor:pointer; }
+.pe-sg img{ max-width:100%; max-height:100%; object-fit:contain; pointer-events:none; }
+.pe-sg.on{ border:2px solid var(--gold); background:var(--gold-wash); }
+.pe-sg:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+.pe-sg-del{ position:absolute; top:-9px; left:-9px; width:24px; height:24px; border-radius:50%; border:1px solid var(--line); background:#fff; font-size:12px; line-height:22px; padding:0; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,.15); }
+.pe-sg-del:hover{ background:#fde8e7; border-color:#d92d20; }
+.pe-sg-new{ font:inherit; font-size:.84rem; padding:8px 12px; border-radius:10px; border:1px dashed var(--line); background:transparent; color:var(--ink); cursor:pointer; }
+@media (hover:none){ .pe-x, .pe-grip{ opacity:1; } }
+/* corner resize handle on every placed item */
+.pe-hd{ position:absolute; width:14px; height:14px; background:#fff; border:2px solid var(--gold); border-radius:4px; cursor:nwse-resize; opacity:0; touch-action:none; z-index:2; }
+.pe-item.text .pe-hd{ left:-8px; bottom:-8px; cursor:nesw-resize; }
+.pe-item.image .pe-hd{ right:-8px; bottom:-8px; }
+.pe-item:hover .pe-hd, .pe-item.sel .pe-hd{ opacity:1; }
+.pe-rs{ display:none !important; }
+@media (hover:none){ .pe-hd{ opacity:1; width:20px; height:20px; } .pe-item.text .pe-hd{ left:-11px; bottom:-11px; } .pe-item.image .pe-hd{ right:-11px; bottom:-11px; } }

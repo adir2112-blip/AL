@@ -7,7 +7,9 @@
   var PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
   var PDFJS_WORKER = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
   var PDFLIB = 'https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js';
-  var SIG_KEY = 'al.studio.signature';
+  var SIG_KEY = 'al.studio.signature';      // old single signature (read once, migrated)
+  var SIGS_KEY = 'al.studio.signatures';    // saved signatures, newest first
+  var SIGS_MAX = 4;
 
   function loadScript(src) {
     return new Promise(function (ok, bad) {
@@ -19,13 +21,22 @@
   }
   function uid() { return Math.random().toString(36).slice(2, 9); }
   function today() { return new Date().toLocaleDateString('he-IL'); }
-  function getSig() { try { return localStorage.getItem(SIG_KEY) || ''; } catch (e) { return ''; } }
-  function setSig(v) { try { localStorage.setItem(SIG_KEY, v); } catch (e) { /* convenience only */ } }
+  function getSigs() {
+    try {
+      var list = JSON.parse(localStorage.getItem(SIGS_KEY) || '[]');
+      if (!Array.isArray(list)) list = [];
+      var old = localStorage.getItem(SIG_KEY);
+      if (old) { if (list.indexOf(old) < 0) list.unshift(old); localStorage.removeItem(SIG_KEY); localStorage.setItem(SIGS_KEY, JSON.stringify(list.slice(0, SIGS_MAX))); }
+      return list.filter(function (v) { return typeof v === 'string' && v.indexOf('data:image/') === 0; }).slice(0, SIGS_MAX);
+    } catch (e) { return []; }
+  }
+  function setSigs(list) { try { localStorage.setItem(SIGS_KEY, JSON.stringify(list)); } catch (e) { /* convenience only */ } }
 
   function mount(root, opts) {
     opts = opts || {};
     var emit = function (n, d) { try { opts.onEvent && opts.onEvent(n, d || {}); } catch (e) { /* analytics only */ } };
-    var st = { name: '', bytes: null, pages: [], items: [], tool: 'none', sel: null, size: 12, color: '#1c2033', sig: getSig(), busy: '' };
+    var st = { name: '', bytes: null, pages: [], items: [], tool: 'none', sel: null, size: 12, color: '#1c2033', sigs: getSigs(), sig: '', busy: '' };
+    st.sig = st.sigs[0] || '';
 
     root.innerHTML =
       '<div class="pe">' +
@@ -45,6 +56,7 @@
           '<span class="pe-sp"></span>' +
           '<button type="button" class="btn btn-ghost pe-small" id="peOther">קובץ אחר</button>' +
           '<button type="button" class="btn btn-gold pe-small" id="peSave">⬇ הורדת PDF</button>' +
+          '<div class="pe-sigs pe-hide" id="peSigs"></div>' +
         '</div>' +
         '<p class="pe-hint pe-hide" id="peHint"></p>' +
         '<p class="pe-err" id="peErr"></p>' +
@@ -69,15 +81,34 @@
       $('peBar').classList.toggle('pe-hide', !has);
       $('peHint').classList.toggle('pe-hide', !has);
       $('peName').textContent = '📄 ' + st.name;
-      $('peSigEdit').textContent = st.sig ? 'שינוי חתימה' : 'יצירת חתימה';
+      $('peSigEdit').textContent = st.sigs.length ? '+ חתימה חדשה' : 'יצירת חתימה';
+      $('peSigEdit').classList.toggle('pe-hide', st.tool === 'sign' && st.sigs.length > 0);
+      paintSigs();
       root.querySelectorAll('#peTools [data-t]').forEach(function (b) { b.classList.toggle('on', b.dataset.t === st.tool); });
       var s = selItem();
       $('peSize').value = s && s.kind === 'text' ? s.size : st.size;
       $('peColor').value = s && s.kind === 'text' ? s.color : st.color;
       $('peHint').textContent = st.tool === 'none' ? 'בוחרים כלי ולוחצים על המקום בדף. אפשר לגרור כל פריט ולמחוק עם ✕.'
-        : (st.tool === 'sign' && !st.sig) ? 'קודם יוצרים חתימה: לחצו "יצירת חתימה".' : 'לחצו על המקום בדף שבו להוסיף.';
+        : (st.tool === 'sign' && !st.sig) ? 'קודם יוצרים חתימה: לחצו "יצירת חתימה".'
+        : st.tool === 'sign' ? 'בוחרים חתימה מהרשימה ולוחצים על המקום בדף. 🗑 מוחק חתימה שמורה.' : 'לחצו על המקום בדף שבו להוסיף.';
       $('peSave').disabled = !!st.busy;
       $('peSave').textContent = st.busy || '⬇ הורדת PDF';
+    }
+
+    // ---------- saved signatures ----------
+    function paintSigs() {
+      var box = $('peSigs');
+      box.classList.toggle('pe-hide', !(st.pages.length && st.tool === 'sign' && st.sigs.length));
+      box.innerHTML = '<span class="pe-sg-lbl">החתימות שלי:</span>' + st.sigs.map(function (v, i) {
+        return '<span class="pe-sg' + (v === st.sig ? ' on' : '') + '" data-i="' + i + '" role="button" tabindex="0" title="שימוש בחתימה הזו">' +
+          '<img src="' + v + '" alt="חתימה ' + (i + 1) + '"><button type="button" class="pe-sg-del" data-del="' + i + '" title="מחיקת החתימה השמורה" aria-label="מחיקת החתימה השמורה">🗑</button></span>';
+      }).join('') + '<button type="button" class="pe-sg-new" id="peSigNew">+ חתימה חדשה</button>';
+    }
+    function useSig(i) { st.sig = st.sigs[i] || ''; paintBar(); }
+    function delSig(i) {
+      var v = st.sigs[i]; st.sigs.splice(i, 1); setSigs(st.sigs);
+      if (st.sig === v) st.sig = st.sigs[0] || '';
+      paintBar();
     }
 
     // ---------- pages ----------
@@ -103,8 +134,8 @@
             n = document.createElement('div');
             n.className = 'pe-item ' + it.kind; n.dataset.id = it.id;
             n.innerHTML = it.kind === 'text'
-              ? '<span class="pe-grip">⠿</span><input dir="auto" placeholder="הקלידו..."><button type="button" class="pe-x" title="מחיקה">✕</button>'
-              : '<img alt="חתימה" draggable="false"><button type="button" class="pe-x" title="מחיקה">✕</button><input class="pe-rs" type="range" min="0.08" max="0.6" step="0.01" title="גודל החתימה">';
+              ? '<span class="pe-grip">⠿</span><input dir="auto" placeholder="הקלידו..."><button type="button" class="pe-x" title="מחיקה">✕</button><span class="pe-hd" title="גוררים כדי להגדיל או להקטין"></span>'
+              : '<img alt="חתימה" draggable="false"><button type="button" class="pe-x" title="מחיקה">✕</button><span class="pe-hd" title="גוררים כדי להגדיל או להקטין"></span>';
             el.appendChild(n);
             if (it.kind === 'text') { n.querySelector('input').value = it.text; if (!it.text) setTimeout(function () { n.querySelector('input').focus(); }, 0); }
             else n.querySelector('img').src = it.src;
@@ -117,7 +148,6 @@
             inp.size = Math.max(4, it.text.length + 1);
           } else {
             n.style.left = (it.x * 100) + '%'; n.style.top = (it.y * 100) + '%'; n.style.width = (it.w * 100) + '%';
-            n.querySelector('.pe-rs').value = it.w;
           }
         });
       });
@@ -176,6 +206,27 @@
       var pg = e.target.closest('.pe-page'); if (!pg) return;
       var p = Number(pg.dataset.p);
       var itemEl = e.target.closest('.pe-item');
+      if (itemEl && e.target.closest('.pe-hd')) {
+        // corner handle: drag to resize (text and V by font size, signature by width)
+        e.preventDefault();
+        var rit = st.items.filter(function (i) { return i.id === itemEl.dataset.id; })[0]; if (!rit) return;
+        st.sel = rit.id; paintItems(); paintBar();
+        var r0 = frac(pg, e), s0 = rit.size, w0 = rit.w, P = st.pages[p];
+        var rmove = function (ev) {
+          var q = frac(pg, ev);
+          if (rit.kind === 'text') {
+            // text is anchored on its right edge, handle sits bottom-left: left/down = bigger
+            var d = ((r0.x - q.x) * P.width + (q.y - r0.y) * P.height) / 2;
+            rit.size = Math.round(Math.min(120, Math.max(6, s0 + d * 0.5)));
+          } else {
+            rit.w = Math.min(0.95, Math.max(0.05, w0 + (q.x - r0.x)));
+          }
+          paintItems(); paintBar();
+        };
+        var rup = function () { window.removeEventListener('pointermove', rmove); window.removeEventListener('pointerup', rup); };
+        window.addEventListener('pointermove', rmove); window.addEventListener('pointerup', rup);
+        return;
+      }
       if (itemEl) {
         if (e.target.closest('input,button')) { st.sel = itemEl.dataset.id; paintBar(); return; }
         e.preventDefault();
@@ -219,6 +270,14 @@
       st.tool = st.tool === b.dataset.t ? 'none' : b.dataset.t; paintItems(); paintBar();
     });
     $('peSigEdit').addEventListener('click', openPad);
+    $('peSigs').addEventListener('click', function (e) {
+      var d = e.target.closest('[data-del]'); if (d) { e.stopPropagation(); delSig(Number(d.dataset.del)); return; }
+      if (e.target.closest('#peSigNew')) { openPad(); return; }
+      var g = e.target.closest('.pe-sg'); if (g) useSig(Number(g.dataset.i));
+    });
+    $('peSigs').addEventListener('keydown', function (e) {
+      var g = e.target.closest('.pe-sg'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); useSig(Number(g.dataset.i)); }
+    });
     $('peSize').addEventListener('input', function () {
       var v = Math.max(6, Math.min(48, Number(this.value) || 12)); var s = selItem();
       if (s && s.kind === 'text') s.size = v; else st.size = v; paintItems();
@@ -264,7 +323,8 @@
       var pad = 6, out = document.createElement('canvas');
       out.width = x1 - x0 + pad * 2; out.height = y1 - y0 + pad * 2;
       out.getContext('2d').drawImage(cv, x0 - pad, y0 - pad, out.width, out.height, 0, 0, out.width, out.height);
-      st.sig = out.toDataURL('image/png'); setSig(st.sig);
+      st.sig = out.toDataURL('image/png');
+      st.sigs = [st.sig].concat(st.sigs.filter(function (v) { return v !== st.sig; })).slice(0, SIGS_MAX); setSigs(st.sigs);
       closePad(); st.tool = 'sign'; paintItems(); paintBar();
     });
 
