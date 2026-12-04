@@ -30,7 +30,7 @@ function readSitemapEntries() {
     const lastmod = block.match(/<lastmod>(.*?)<\/lastmod>/)?.[1];
     if (!loc) continue;
     const rel = loc.replace(SITE_URL, "") || "index.html";
-    const filePath = rel === "" || rel === "/" ? "index.html" : rel;
+    const filePath = rel === "" || rel === "/" ? "index.html" : rel.endsWith("/") ? rel + "index.html" : rel;
     entries.push({ url: loc, lastmod, filePath });
   }
   return entries;

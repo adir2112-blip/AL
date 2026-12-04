@@ -227,7 +227,7 @@ function readTakenTopics() {
     const loc = block.match(/<loc>(.*?)<\/loc>/)?.[1];
     if (!loc) continue;
     const rel = loc.replace(SITE_URL, "");
-    const filePath = rel === "" ? "index.html" : rel;
+    const filePath = rel === "" ? "index.html" : rel.endsWith("/") ? rel + "index.html" : rel;
     if (filePath.startsWith("blog/")) continue; // already covered by headlines above
     const fp = path.join(ROOT, filePath);
     if (!fs.existsSync(fp)) continue;

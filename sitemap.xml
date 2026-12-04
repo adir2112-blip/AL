@@ -188,4 +188,34 @@
     <priority>0.3</priority>
   </url>
   <url><loc>https://al-systems.co.il/accessibility.html</loc><lastmod>2026-11-20</lastmod></url>
+  <url>
+    <loc>https://al-systems.co.il/tools/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://al-systems.co.il/tools/quote-generator.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://al-systems.co.il/tools/work-hours-calculator.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://al-systems.co.il/tools/vat-calculator.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://al-systems.co.il/tools/whatsapp-link-generator.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>
