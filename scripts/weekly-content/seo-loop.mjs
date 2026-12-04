@@ -229,8 +229,20 @@ ${historyText(state.history)}
   }
   if (updated === html) return null;
   fs.writeFileSync(file, updated);
+  const files = [rel || "index.html", "sitemap.xml"];
+  // Free tool pages are generated from scripts/tools/pages/<slug>.mjs (node scripts/tools/build.mjs).
+  // Write the new title/description there too, or the next build would bring the old ones back.
+  const toolSlug = rel.match(/^tools\/([a-z0-9-]+)\.html$/)?.[1];
+  const toolSrc = toolSlug && path.join(ROOT, "scripts", "tools", "pages", toolSlug + ".mjs");
+  if (toolSrc && fs.existsSync(toolSrc)) {
+    const src = fs.readFileSync(toolSrc, "utf8");
+    const next = src
+      .replace(/^(  title: ).*,$/m, (_, k) => k + JSON.stringify(newTitle + suffix) + ",")
+      .replace(/^(  desc: ).*,$/m, (_, k) => k + JSON.stringify(out.description.trim().slice(0, 160)) + ",");
+    if (next !== src) { fs.writeFileSync(toolSrc, next); files.push(path.relative(ROOT, toolSrc).split(path.sep).join("/")); }
+  }
   try { G.touchSitemapLastmod(rel || ""); } catch (e) { console.log("sitemap touch skipped:", e.message); }
-  return { files: [rel || "index.html", "sitemap.xml"], title: newTitle, reason: out.reason, change: { oldTitle: title, newTitle: newTitle + suffix, oldDescription: oldDescEsc, newDescription: out.description.trim() } };
+  return { files, title: newTitle, reason: out.reason, change: { oldTitle: title, newTitle: newTitle + suffix, oldDescription: oldDescEsc, newDescription: out.description.trim() } };
 }
 
 async function actStrengthen(opp, state, takenTopics) {
