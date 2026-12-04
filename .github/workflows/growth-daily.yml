@@ -3,8 +3,6 @@ name: Growth engine (daily)
 # Scoreboard for AL + Callio + StopZkor, evaluation of past actions at +14/+28 days,
 # the 18.12.2026 checkpoint, and today's plan, sent to WhatsApp. See scripts/growth/.
 on:
-  push:
-    branches: [growth-engine] # TEMP: test runs before merge, removed before merging
   schedule:
     # 07:30 Israel time (04:30 UTC, ignoring DST drift)
     - cron: "30 4 * * *"

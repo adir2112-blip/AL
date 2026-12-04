@@ -274,7 +274,7 @@ async function main() {
   L.push(`• לידים באתר AL: ${week.leads} (היו ${prev.leads}) · כלים: ${week.tool_use} שימושים, ${week.tool_download} הורדות`);
   if (p) {
     L.push("", p.summary, "", "היום:");
-    p.actions.forEach((a, i) => L.push(`${i + 1}. ${a.owner_task ? "👤 " : "🤖 "}${a.what}`));
+    p.actions.forEach((a, i) => L.push(`${i + 1}. ${a.owner_task ? "👤 שלך: " : "🤖 שלי: "}${a.what}`));
   }
   if (evaluated.length) {
     L.push("", "בדיקת פעולות קודמות:");
