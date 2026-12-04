@@ -696,7 +696,7 @@ function renderPostHtml(post) {
 <meta name="twitter:image" content="${SITE_URL}assets/systems/${prod.image}">
 <link rel="icon" href="../assets/logo-mark-transparent.png">
 <link rel="preload" href="../assets/fonts/frank-ruhl-libre-hebrew.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/assistant-hebrew.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/style.css?v=10">
+<link rel="stylesheet" href="../css/style.css?v=14">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -726,6 +726,7 @@ ${faqJsonLd}
 </script>
 </head>
 <body>
+<a class="skip-link" href="#main">דלג לתוכן הראשי</a>
 
 <header class="site-header">
   <div class="container nav">
@@ -756,7 +757,7 @@ ${faqJsonLd}
   </div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
 
   <section class="page-hero">
     <canvas class="hero-canvas" aria-hidden="true"></canvas>
