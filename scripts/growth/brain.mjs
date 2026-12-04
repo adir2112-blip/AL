@@ -188,7 +188,7 @@ ${PLAYBOOK}
 - לכל היותר משימה אחת לאדיר ביום, וקצרה.
 - StopZkor: בלי שום אזכור של וואטסאפ.
 קרא ל-daily_plan.`;
-  const msg = await anthropic.messages.create({ model: "claude-opus-5-5", max_tokens: 2000, tools: [PLAN_TOOL], tool_choice: { type: "tool", name: "daily_plan" }, messages: [{ role: "user", content: prompt }] });
+  const msg = await anthropic.messages.create({ model: "claude-opus-5-5", max_tokens: 2000, tools: [PLAN_TOOL], tool_choice: { type: "auto" }, messages: [{ role: "user", content: prompt }] });
   return msg.content.find((b) => b.type === "tool_use")?.input || null;
 }
 
