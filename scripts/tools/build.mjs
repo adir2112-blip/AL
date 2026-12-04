@@ -136,7 +136,7 @@ ${faq.length ? `<script type="application/ld+json">\n${faqJson(faq)}\n</script>\
     </div>
   </section>
 
-  <section class="tl-tool-section">
+  <section class="tl-tool-section"${p.slug === "index" ? "" : ' data-clarity-mask="True"'}>
     <div class="container">
 ${p.tool}
     </div>
