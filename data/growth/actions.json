@@ -1,6 +1,42 @@
 [
- {"id": "2026-12-04-tools", "date": "2026-12-04", "type": "new_free_tool", "product": "al", "metric": "site", "pr": "https://github.com/adir2112-blip/AL/pull/197", "what": "8 כלים חינמיים באתר AL (הצעת מחיר, שעות, מע\"מ, וואטסאפ, איחוד/פיצול/עריכת PDF, תמונה ל-PDF) + בקשת אינדוקס", "rollback": "PR #195 + #197"},
- {"id": "2026-12-04-menu-promo", "date": "2026-12-04", "type": "cross_link", "product": "al", "metric": "tools", "pr": "https://github.com/adir2112-blip/AL/pull/200", "what": "כלים חינמיים בתפריט העליון + הצעת StopZkor אחרי הורדה", "rollback": "PR #200"},
- {"id": "2026-12-04-blog-tools", "date": "2026-12-04", "type": "weekly_post", "product": "al", "metric": "site", "pr": "https://github.com/adir2112-blip/AL/pull/203", "what": "בוט הבלוג כותב גם על הכלים + שיפור כותרות לעמודי הכלים", "rollback": "PR #203"},
- {"id": "2026-12-04-weekly-demand", "date": "2026-12-04", "type": "weekly_post", "product": "al", "metric": "site", "pr": "https://github.com/adir2112-blip/AL/pull/204", "what": "בוט הבלוג בוחר נושא לפי החיפושים של השבוע", "rollback": "PR #204"}
+ {
+  "id": "2026-12-04-tools",
+  "date": "2026-12-04",
+  "type": "new_free_tool",
+  "product": "al",
+  "metric": "site",
+  "pr": "https://github.com/adir2112-blip/AL/pull/197",
+  "what": "8 כלים חינמיים באתר AL (הצעת מחיר, שעות, מע\"מ, וואטסאפ, איחוד/פיצול/עריכת PDF, תמונה ל-PDF) + בקשת אינדוקס",
+  "rollback": "PR #195 + #197"
+ },
+ {
+  "id": "2026-12-04-menu-promo",
+  "date": "2026-12-04",
+  "type": "cross_link",
+  "product": "al",
+  "metric": "tools",
+  "pr": "https://github.com/adir2112-blip/AL/pull/200",
+  "what": "כלים חינמיים בתפריט העליון + הצעת StopZkor אחרי הורדה",
+  "rollback": "PR #200"
+ },
+ {
+  "id": "2026-12-04-blog-tools",
+  "date": "2026-12-04",
+  "type": "weekly_post",
+  "product": "al",
+  "metric": "site",
+  "pr": "https://github.com/adir2112-blip/AL/pull/203",
+  "what": "בוט הבלוג כותב גם על הכלים + שיפור כותרות לעמודי הכלים",
+  "rollback": "PR #203"
+ },
+ {
+  "id": "2026-12-04-weekly-demand",
+  "date": "2026-12-04",
+  "type": "weekly_post",
+  "product": "al",
+  "metric": "site",
+  "pr": "https://github.com/adir2112-blip/AL/pull/204",
+  "what": "בוט הבלוג בוחר נושא לפי החיפושים של השבוע",
+  "rollback": "PR #204"
+ }
 ]

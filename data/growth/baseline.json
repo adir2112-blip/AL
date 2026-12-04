@@ -1,0 +1,48 @@
+{
+ "date": "2026-12-04",
+ "window14": [
+  "2026-11-18",
+  "2026-12-01"
+ ],
+ "per14": {
+  "al": {
+   "clicks": 5,
+   "impressions": 889,
+   "days": 14,
+   "position": 63.5
+  },
+  "callio": {
+   "clicks": 1,
+   "impressions": 317,
+   "days": 14,
+   "position": 44.8
+  },
+  "stopzkor": {
+   "clicks": 0,
+   "impressions": 0,
+   "days": 0,
+   "position": null
+  }
+ },
+ "per28": {
+  "al": {
+   "clicks": 10,
+   "impressions": 1227,
+   "days": 28,
+   "position": 60.7
+  },
+  "callio": {
+   "clicks": 5,
+   "impressions": 573,
+   "days": 28,
+   "position": 47.2
+  },
+  "stopzkor": {
+   "clicks": 0,
+   "impressions": 0,
+   "days": 0,
+   "position": null
+  }
+ },
+ "leads14": 0
+}

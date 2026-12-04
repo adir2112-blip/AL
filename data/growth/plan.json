@@ -1,0 +1,387 @@
+{
+ "date": "2026-12-04",
+ "score": {
+  "window": [
+   "2026-11-25",
+   "2026-12-01"
+  ],
+  "products": {
+   "al": {
+    "clicks": 2,
+    "clicks_prev": 3,
+    "impressions": 447,
+    "impressions_prev": 442,
+    "impressions_change_pct": 1,
+    "position": 65.8,
+    "baseline_weekly_impressions": 445,
+    "baseline_weekly_clicks": 2.5
+   },
+   "callio": {
+    "clicks": 1,
+    "clicks_prev": 0,
+    "impressions": 132,
+    "impressions_prev": 185,
+    "impressions_change_pct": -29,
+    "position": 41.5,
+    "baseline_weekly_impressions": 159,
+    "baseline_weekly_clicks": 0.5
+   },
+   "stopzkor": {
+    "clicks": 0,
+    "clicks_prev": 0,
+    "impressions": 0,
+    "impressions_prev": 0,
+    "impressions_change_pct": 0,
+    "position": null,
+    "baseline_weekly_impressions": 0,
+    "baseline_weekly_clicks": 0
+   }
+  },
+  "leads": {
+   "week": 0,
+   "prev": 0
+  },
+  "tools": {
+   "use": 0,
+   "downloads": 0,
+   "stopzkor_clicks": 0
+  },
+  "social_views": {},
+  "notes": {
+   "al": "ok",
+   "callio": "ok",
+   "stopzkor": "no access: User does not have sufficient permission for site 'https://stopzkor.co.il/'. See also: https://support.google.com/webmas",
+   "db": "GROWTH_KEY not set"
+  }
+ },
+ "opportunities": [
+  {
+   "product": "al",
+   "page": "/blog/crm-recommended-small-business-comparison.html",
+   "impressions": 500,
+   "clicks": 0,
+   "best": [
+    {
+     "q": "crm לעסקים קטנים",
+     "i": 126,
+     "pos": 88.1
+    },
+    {
+     "q": "מערכת crm לעסקים קטנים",
+     "i": 59,
+     "pos": 88.7
+    },
+    {
+     "q": "מערכת crm מומלצת",
+     "i": 57,
+     "pos": 89
+    },
+    {
+     "q": "מערכת crm",
+     "i": 50,
+     "pos": 20.7
+    }
+   ]
+  },
+  {
+   "product": "al",
+   "page": "/blog/business-document-management-system-crm.html",
+   "impressions": 324,
+   "clicks": 0,
+   "best": [
+    {
+     "q": "ניהול מסמכים",
+     "i": 57,
+     "pos": 74.9
+    },
+    {
+     "q": "מערכת ניהול מסמכים",
+     "i": 44,
+     "pos": 69.6
+    },
+    {
+     "q": "מערכת ניהול מסמכים עסקיים",
+     "i": 36,
+     "pos": 44.1
+    },
+    {
+     "q": "איך בוחרים מערכת ניהול מסמכים",
+     "i": 34,
+     "pos": 39.4
+    }
+   ]
+  },
+  {
+   "product": "callio",
+   "page": "/tamlul-hakladot-bechinam",
+   "impressions": 201,
+   "clicks": 0,
+   "best": [
+    {
+     "q": "תמלול הקלטות",
+     "i": 53,
+     "pos": 78.1
+    },
+    {
+     "q": "תמלול הקלטה",
+     "i": 15,
+     "pos": 79.6
+    },
+    {
+     "q": "תמלול שיחות",
+     "i": 15,
+     "pos": 68.6
+    },
+    {
+     "q": "תוכנה לתמלול חינם",
+     "i": 12,
+     "pos": 79.5
+    }
+   ]
+  },
+  {
+   "product": "al",
+   "page": "/blog/document-management-alerts.html",
+   "impressions": 124,
+   "clicks": 0,
+   "best": [
+    {
+     "q": "איך בוחרים מערכת ניהול מסמכים",
+     "i": 17,
+     "pos": 66.8
+    },
+    {
+     "q": "ניהול מסמכים",
+     "i": 17,
+     "pos": 91.1
+    },
+    {
+     "q": "מערכת ניהול מסמכים עסקיים",
+     "i": 15,
+     "pos": 35.2
+    },
+    {
+     "q": "מערכת ניהול מסמכים דיגיטליים",
+     "i": 14,
+     "pos": 59.6
+    }
+   ]
+  },
+  {
+   "product": "callio",
+   "page": "/tamlul-sichot-telefon",
+   "impressions": 52,
+   "clicks": 0,
+   "best": [
+    {
+     "q": "שירותי תמלול",
+     "i": 9,
+     "pos": 88.1
+    },
+    {
+     "q": "שירותי תמלול מקצועיים",
+     "i": 5,
+     "pos": 77.4
+    },
+    {
+     "q": "תמלול שיחות",
+     "i": 5,
+     "pos": 87.6
+    },
+    {
+     "q": "תמלול שיחה",
+     "i": 4,
+     "pos": 96.5
+    }
+   ]
+  },
+  {
+   "product": "al",
+   "page": "/blog/hidden-cost-of-no-automation.html",
+   "impressions": 38,
+   "clicks": 0,
+   "best": [
+    {
+     "q": "כמה עולה אוטומציה",
+     "i": 36,
+     "pos": 84.5
+    },
+    {
+     "q": "אוטומציה עסקית מחיר",
+     "i": 1,
+     "pos": 56
+    },
+    {
+     "q": "כמה עולה אוטומציה לעסק",
+     "i": 1,
+     "pos": 59
+    }
+   ]
+  },
+  {
+   "product": "callio",
+   "page": "/blog/manual-transcription-time-cost",
+   "impressions": 37,
+   "clicks": 0,
+   "best": [
+    {
+     "q": "עלות תמלול הקלטות",
+     "i": 13,
+     "pos": 70.5
+    },
+    {
+     "q": "תמלול הקלטות לבית משפט מחיר",
+     "i": 5,
+     "pos": 54.8
+    },
+    {
+     "q": "כמה עולה תמלול הקלטות",
+     "i": 4,
+     "pos": 71.3
+    },
+    {
+     "q": "מחיר תמלול הקלטות לבית משפט",
+     "i": 3,
+     "pos": 33.3
+    }
+   ]
+  },
+  {
+   "product": "callio",
+   "page": "/blog/new-agent-onboarding-real-calls",
+   "impressions": 37,
+   "clicks": 0,
+   "best": [
+    {
+     "q": "הכשרת לקוחות",
+     "i": 13,
+     "pos": 29.8
+    },
+    {
+     "q": "תהליך שיפור מוקד",
+     "i": 13,
+     "pos": 17.9
+    },
+    {
+     "q": "איך לנהל מוקד",
+     "i": 6,
+     "pos": 15
+    },
+    {
+     "q": "פיתוח מוקד",
+     "i": 5,
+     "pos": 3.4
+    }
+   ]
+  },
+  {
+   "product": "al",
+   "page": "/",
+   "impressions": 32,
+   "clicks": 1,
+   "best": [
+    {
+     "q": "סוכן ai לעסק",
+     "i": 16,
+     "pos": 9.6
+    },
+    {
+     "q": "al system",
+     "i": 3,
+     "pos": 31
+    },
+    {
+     "q": "al systems",
+     "i": 2,
+     "pos": 2
+    },
+    {
+     "q": "ייעוץ עסקי",
+     "i": 2,
+     "pos": 4
+    }
+   ]
+  },
+  {
+   "product": "al",
+   "page": "/blog/electronic-document-management.html",
+   "impressions": 28,
+   "clicks": 0,
+   "best": [
+    {
+     "q": "איך בוחרים מערכת ניהול מסמכים",
+     "i": 12,
+     "pos": 10.9
+    },
+    {
+     "q": "ניהול מסמכים אלקטרוניים",
+     "i": 5,
+     "pos": 30.6
+    },
+    {
+     "q": "מערכת ניהול מסמכים אלקטרונית",
+     "i": 3,
+     "pos": 68
+    },
+    {
+     "q": "ניהול מסמכים אלקטרוני",
+     "i": 3,
+     "pos": 34
+    }
+   ]
+  },
+  {
+   "product": "callio",
+   "page": "/blog/accountants-tax-advisors-call-analytics",
+   "impressions": 27,
+   "clicks": 0,
+   "best": [
+    {
+     "q": "ניהול מסמכים לרואי חשבון",
+     "i": 25,
+     "pos": 65
+    },
+    {
+     "q": "מערכת ניהול מסמכים לרואי חשבון",
+     "i": 1,
+     "pos": 6
+    },
+    {
+     "q": "תיעוד שיחות עם לקוחות במשרד רואה חשבון",
+     "i": 1,
+     "pos": 47
+    }
+   ]
+  },
+  {
+   "product": "al",
+   "page": "/blog/entrepreneur-dashboards-business-control.html",
+   "impressions": 25,
+   "clicks": 0,
+   "best": [
+    {
+     "q": "דשבורדים ליזמים",
+     "i": 21,
+     "pos": 1.1
+    },
+    {
+     "q": "דשבורד אנליטי",
+     "i": 2,
+     "pos": 68
+    },
+    {
+     "q": "דשבורד מכירות",
+     "i": 1,
+     "pos": 63
+    },
+    {
+     "q": "דשבורד מנכל",
+     "i": 1,
+     "pos": 67
+    }
+   ]
+  }
+ ],
+ "plan": null,
+ "evaluated": []
+}

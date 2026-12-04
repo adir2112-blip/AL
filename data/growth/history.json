@@ -1,0 +1,893 @@
+{
+ "days": {
+  "2026-09-03": {
+   "callio": {
+    "clicks": 0,
+    "impressions": 13,
+    "position": 61.7
+   }
+  },
+  "2026-09-04": {
+   "callio": {
+    "clicks": 0,
+    "impressions": 26,
+    "position": 68.2
+   }
+  },
+  "2026-09-05": {
+   "callio": {
+    "clicks": 0,
+    "impressions": 27,
+    "position": 76.3
+   }
+  },
+  "2026-09-06": {
+   "callio": {
+    "clicks": 1,
+    "impressions": 22,
+    "position": 63.6
+   }
+  },
+  "2026-09-07": {
+   "callio": {
+    "clicks": 0,
+    "impressions": 16,
+    "position": 72.1
+   }
+  },
+  "2026-09-08": {
+   "callio": {
+    "clicks": 0,
+    "impressions": 65,
+    "position": 65.9
+   }
+  },
+  "2026-09-09": {
+   "callio": {
+    "clicks": 0,
+    "impressions": 18,
+    "position": 66.9
+   }
+  },
+  "2026-09-10": {
+   "callio": {
+    "clicks": 1,
+    "impressions": 10,
+    "position": 72.5
+   }
+  },
+  "2026-09-11": {
+   "callio": {
+    "clicks": 2,
+    "impressions": 28,
+    "position": 66.2
+   }
+  },
+  "2026-09-12": {
+   "callio": {
+    "clicks": 0,
+    "impressions": 17,
+    "position": 76.5
+   }
+  },
+  "2026-09-13": {
+   "callio": {
+    "clicks": 0,
+    "impressions": 33,
+    "position": 82.2
+   }
+  },
+  "2026-09-14": {
+   "callio": {
+    "clicks": 0,
+    "impressions": 18,
+    "position": 71.2
+   }
+  },
+  "2026-09-15": {
+   "callio": {
+    "clicks": 0,
+    "impressions": 46,
+    "position": 58.9
+   }
+  },
+  "2026-09-16": {
+   "callio": {
+    "clicks": 0,
+    "impressions": 25,
+    "position": 70.6
+   }
+  },
+  "2026-09-17": {
+   "callio": {
+    "clicks": 0,
+    "impressions": 9,
+    "position": 62.6
+   }
+  },
+  "2026-09-18": {
+   "callio": {
+    "clicks": 0,
+    "impressions": 19,
+    "position": 73.9
+   }
+  },
+  "2026-09-19": {
+   "callio": {
+    "clicks": 0,
+    "impressions": 11,
+    "position": 80.8
+   }
+  },
+  "2026-09-20": {
+   "callio": {
+    "clicks": 0,
+    "impressions": 2,
+    "position": 59.5
+   }
+  },
+  "2026-09-21": {
+   "callio": {
+    "clicks": 0,
+    "impressions": 0,
+    "position": 0
+   }
+  },
+  "2026-09-22": {
+   "callio": {
+    "clicks": 0,
+    "impressions": 18,
+    "position": 62
+   }
+  },
+  "2026-09-23": {
+   "callio": {
+    "clicks": 0,
+    "impressions": 18,
+    "position": 65.1
+   }
+  },
+  "2026-09-24": {
+   "callio": {
+    "clicks": 0,
+    "impressions": 15,
+    "position": 61.3
+   }
+  },
+  "2026-09-25": {
+   "callio": {
+    "clicks": 0,
+    "impressions": 6,
+    "position": 52
+   }
+  },
+  "2026-09-26": {
+   "callio": {
+    "clicks": 0,
+    "impressions": 7,
+    "position": 55.1
+   }
+  },
+  "2026-09-27": {
+   "callio": {
+    "clicks": 0,
+    "impressions": 6,
+    "position": 41.7
+   }
+  },
+  "2026-09-28": {
+   "callio": {
+    "clicks": 0,
+    "impressions": 1,
+    "position": 72
+   }
+  },
+  "2026-09-29": {
+   "callio": {
+    "clicks": 0,
+    "impressions": 7,
+    "position": 64.3
+   }
+  },
+  "2026-09-30": {
+   "callio": {
+    "clicks": 0,
+    "impressions": 10,
+    "position": 52.7
+   }
+  },
+  "2026-10-01": {
+   "callio": {
+    "clicks": 0,
+    "impressions": 7,
+    "position": 73.6
+   }
+  },
+  "2026-10-02": {
+   "callio": {
+    "clicks": 0,
+    "impressions": 14,
+    "position": 72.2
+   }
+  },
+  "2026-10-03": {
+   "callio": {
+    "clicks": 1,
+    "impressions": 10,
+    "position": 26.3
+   }
+  },
+  "2026-10-04": {
+   "callio": {
+    "clicks": 0,
+    "impressions": 10,
+    "position": 62.3
+   }
+  },
+  "2026-10-05": {
+   "callio": {
+    "clicks": 0,
+    "impressions": 19,
+    "position": 46.5
+   }
+  },
+  "2026-10-06": {
+   "callio": {
+    "clicks": 0,
+    "impressions": 15,
+    "position": 44.5
+   }
+  },
+  "2026-10-07": {
+   "callio": {
+    "clicks": 0,
+    "impressions": 17,
+    "position": 77.8
+   }
+  },
+  "2026-10-08": {
+   "callio": {
+    "clicks": 0,
+    "impressions": 8,
+    "position": 25.5
+   }
+  },
+  "2026-10-09": {
+   "callio": {
+    "clicks": 0,
+    "impressions": 6,
+    "position": 81.5
+   }
+  },
+  "2026-10-10": {
+   "callio": {
+    "clicks": 0,
+    "impressions": 11,
+    "position": 58.7
+   }
+  },
+  "2026-10-11": {
+   "callio": {
+    "clicks": 0,
+    "impressions": 6,
+    "position": 64.2
+   }
+  },
+  "2026-10-12": {
+   "callio": {
+    "clicks": 0,
+    "impressions": 12,
+    "position": 30
+   }
+  },
+  "2026-10-13": {
+   "callio": {
+    "clicks": 0,
+    "impressions": 8,
+    "position": 58
+   }
+  },
+  "2026-10-14": {
+   "callio": {
+    "clicks": 0,
+    "impressions": 9,
+    "position": 65.8
+   }
+  },
+  "2026-10-15": {
+   "al": {
+    "clicks": 0,
+    "impressions": 0,
+    "position": 0
+   },
+   "callio": {
+    "clicks": 0,
+    "impressions": 9,
+    "position": 40.8
+   }
+  },
+  "2026-10-16": {
+   "al": {
+    "clicks": 4,
+    "impressions": 7,
+    "position": 4.7
+   },
+   "callio": {
+    "clicks": 0,
+    "impressions": 11,
+    "position": 69.8
+   }
+  },
+  "2026-10-17": {
+   "al": {
+    "clicks": 1,
+    "impressions": 13,
+    "position": 7.5
+   },
+   "callio": {
+    "clicks": 0,
+    "impressions": 6,
+    "position": 44
+   }
+  },
+  "2026-10-18": {
+   "al": {
+    "clicks": 2,
+    "impressions": 9,
+    "position": 5.9
+   },
+   "callio": {
+    "clicks": 0,
+    "impressions": 5,
+    "position": 50
+   }
+  },
+  "2026-10-19": {
+   "al": {
+    "clicks": 0,
+    "impressions": 5,
+    "position": 6.6
+   },
+   "callio": {
+    "clicks": 1,
+    "impressions": 8,
+    "position": 24.8
+   }
+  },
+  "2026-10-20": {
+   "al": {
+    "clicks": 0,
+    "impressions": 10,
+    "position": 5
+   },
+   "callio": {
+    "clicks": 0,
+    "impressions": 13,
+    "position": 66.8
+   }
+  },
+  "2026-10-21": {
+   "al": {
+    "clicks": 1,
+    "impressions": 10,
+    "position": 6.8
+   },
+   "callio": {
+    "clicks": 0,
+    "impressions": 9,
+    "position": 63.6
+   }
+  },
+  "2026-10-22": {
+   "al": {
+    "clicks": 0,
+    "impressions": 9,
+    "position": 6.3
+   },
+   "callio": {
+    "clicks": 0,
+    "impressions": 13,
+    "position": 48.9
+   }
+  },
+  "2026-10-23": {
+   "al": {
+    "clicks": 0,
+    "impressions": 14,
+    "position": 7
+   },
+   "callio": {
+    "clicks": 0,
+    "impressions": 9,
+    "position": 67.1
+   }
+  },
+  "2026-10-24": {
+   "al": {
+    "clicks": 0,
+    "impressions": 7,
+    "position": 6.4
+   },
+   "callio": {
+    "clicks": 0,
+    "impressions": 17,
+    "position": 49
+   }
+  },
+  "2026-10-25": {
+   "al": {
+    "clicks": 1,
+    "impressions": 15,
+    "position": 4.4
+   },
+   "callio": {
+    "clicks": 0,
+    "impressions": 13,
+    "position": 42
+   }
+  },
+  "2026-10-26": {
+   "al": {
+    "clicks": 0,
+    "impressions": 9,
+    "position": 10.2
+   },
+   "callio": {
+    "clicks": 0,
+    "impressions": 11,
+    "position": 50.5
+   }
+  },
+  "2026-10-27": {
+   "al": {
+    "clicks": 0,
+    "impressions": 12,
+    "position": 40.2
+   },
+   "callio": {
+    "clicks": 0,
+    "impressions": 10,
+    "position": 49.6
+   }
+  },
+  "2026-10-28": {
+   "al": {
+    "clicks": 0,
+    "impressions": 43,
+    "position": 49.3
+   },
+   "callio": {
+    "clicks": 0,
+    "impressions": 15,
+    "position": 52.9
+   }
+  },
+  "2026-10-29": {
+   "al": {
+    "clicks": 0,
+    "impressions": 28,
+    "position": 54.7
+   },
+   "callio": {
+    "clicks": 0,
+    "impressions": 15,
+    "position": 50.9
+   }
+  },
+  "2026-10-30": {
+   "al": {
+    "clicks": 0,
+    "impressions": 36,
+    "position": 59.3
+   },
+   "callio": {
+    "clicks": 0,
+    "impressions": 9,
+    "position": 59.1
+   }
+  },
+  "2026-10-31": {
+   "al": {
+    "clicks": 1,
+    "impressions": 23,
+    "position": 53.9
+   },
+   "callio": {
+    "clicks": 0,
+    "impressions": 18,
+    "position": 59.1
+   }
+  },
+  "2026-11-01": {
+   "al": {
+    "clicks": 1,
+    "impressions": 38,
+    "position": 40.3
+   },
+   "callio": {
+    "clicks": 0,
+    "impressions": 4,
+    "position": 42.5
+   }
+  },
+  "2026-11-02": {
+   "al": {
+    "clicks": 0,
+    "impressions": 30,
+    "position": 60
+   },
+   "callio": {
+    "clicks": 2,
+    "impressions": 8,
+    "position": 21.3
+   }
+  },
+  "2026-11-03": {
+   "al": {
+    "clicks": 0,
+    "impressions": 25,
+    "position": 30.6
+   },
+   "callio": {
+    "clicks": 0,
+    "impressions": 21,
+    "position": 57.7
+   }
+  },
+  "2026-11-04": {
+   "al": {
+    "clicks": 0,
+    "impressions": 21,
+    "position": 40.8
+   },
+   "callio": {
+    "clicks": 1,
+    "impressions": 21,
+    "position": 67.8
+   }
+  },
+  "2026-11-05": {
+   "al": {
+    "clicks": 1,
+    "impressions": 15,
+    "position": 30.6
+   },
+   "callio": {
+    "clicks": 0,
+    "impressions": 12,
+    "position": 49.2
+   }
+  },
+  "2026-11-06": {
+   "al": {
+    "clicks": 1,
+    "impressions": 20,
+    "position": 55.1
+   },
+   "callio": {
+    "clicks": 0,
+    "impressions": 8,
+    "position": 67.4
+   }
+  },
+  "2026-11-07": {
+   "al": {
+    "clicks": 0,
+    "impressions": 18,
+    "position": 67.1
+   },
+   "callio": {
+    "clicks": 2,
+    "impressions": 18,
+    "position": 58.8
+   }
+  },
+  "2026-11-08": {
+   "al": {
+    "clicks": 0,
+    "impressions": 31,
+    "position": 56.2
+   },
+   "callio": {
+    "clicks": 0,
+    "impressions": 9,
+    "position": 38.8
+   }
+  },
+  "2026-11-09": {
+   "al": {
+    "clicks": 0,
+    "impressions": 23,
+    "position": 60.7
+   },
+   "callio": {
+    "clicks": 0,
+    "impressions": 9,
+    "position": 44.6
+   }
+  },
+  "2026-11-10": {
+   "al": {
+    "clicks": 0,
+    "impressions": 34,
+    "position": 58.2
+   },
+   "callio": {
+    "clicks": 0,
+    "impressions": 18,
+    "position": 64.6
+   }
+  },
+  "2026-11-11": {
+   "al": {
+    "clicks": 0,
+    "impressions": 32,
+    "position": 56.5
+   },
+   "callio": {
+    "clicks": 0,
+    "impressions": 22,
+    "position": 41.4
+   }
+  },
+  "2026-11-12": {
+   "al": {
+    "clicks": 0,
+    "impressions": 36,
+    "position": 67.9
+   },
+   "callio": {
+    "clicks": 0,
+    "impressions": 12,
+    "position": 49.1
+   }
+  },
+  "2026-11-13": {
+   "al": {
+    "clicks": 3,
+    "impressions": 30,
+    "position": 46.3
+   },
+   "callio": {
+    "clicks": 0,
+    "impressions": 17,
+    "position": 47.1
+   }
+  },
+  "2026-11-14": {
+   "al": {
+    "clicks": 0,
+    "impressions": 19,
+    "position": 65.3
+   },
+   "callio": {
+    "clicks": 0,
+    "impressions": 25,
+    "position": 50.6
+   }
+  },
+  "2026-11-15": {
+   "al": {
+    "clicks": 0,
+    "impressions": 10,
+    "position": 51.4
+   },
+   "callio": {
+    "clicks": 1,
+    "impressions": 25,
+    "position": 39.1
+   }
+  },
+  "2026-11-16": {
+   "al": {
+    "clicks": 0,
+    "impressions": 15,
+    "position": 16.6
+   },
+   "callio": {
+    "clicks": 0,
+    "impressions": 8,
+    "position": 24.8
+   }
+  },
+  "2026-11-17": {
+   "al": {
+    "clicks": 0,
+    "impressions": 34,
+    "position": 48.3
+   },
+   "callio": {
+    "clicks": 0,
+    "impressions": 52,
+    "position": 50.1
+   }
+  },
+  "2026-11-18": {
+   "al": {
+    "clicks": 2,
+    "impressions": 58,
+    "position": 47.5
+   },
+   "callio": {
+    "clicks": 0,
+    "impressions": 32,
+    "position": 36.3
+   }
+  },
+  "2026-11-19": {
+   "al": {
+    "clicks": 0,
+    "impressions": 26,
+    "position": 57.2
+   },
+   "callio": {
+    "clicks": 0,
+    "impressions": 16,
+    "position": 21.5
+   }
+  },
+  "2026-11-20": {
+   "al": {
+    "clicks": 0,
+    "impressions": 33,
+    "position": 61.4
+   },
+   "callio": {
+    "clicks": 0,
+    "impressions": 30,
+    "position": 63.6
+   }
+  },
+  "2026-11-21": {
+   "al": {
+    "clicks": 0,
+    "impressions": 28,
+    "position": 61.8
+   },
+   "callio": {
+    "clicks": 0,
+    "impressions": 33,
+    "position": 59.4
+   }
+  },
+  "2026-11-22": {
+   "al": {
+    "clicks": 0,
+    "impressions": 89,
+    "position": 56.3
+   },
+   "callio": {
+    "clicks": 0,
+    "impressions": 20,
+    "position": 30.3
+   }
+  },
+  "2026-11-23": {
+   "al": {
+    "clicks": 1,
+    "impressions": 117,
+    "position": 67.2
+   },
+   "callio": {
+    "clicks": 0,
+    "impressions": 16,
+    "position": 54.9
+   }
+  },
+  "2026-11-24": {
+   "al": {
+    "clicks": 0,
+    "impressions": 91,
+    "position": 68.1
+   },
+   "callio": {
+    "clicks": 0,
+    "impressions": 38,
+    "position": 48.8
+   }
+  },
+  "2026-11-25": {
+   "al": {
+    "clicks": 0,
+    "impressions": 62,
+    "position": 69.8
+   },
+   "callio": {
+    "clicks": 0,
+    "impressions": 22,
+    "position": 64.1
+   }
+  },
+  "2026-11-26": {
+   "al": {
+    "clicks": 0,
+    "impressions": 67,
+    "position": 63.3
+   },
+   "callio": {
+    "clicks": 1,
+    "impressions": 20,
+    "position": 31.1
+   }
+  },
+  "2026-11-27": {
+   "al": {
+    "clicks": 0,
+    "impressions": 71,
+    "position": 60
+   },
+   "callio": {
+    "clicks": 0,
+    "impressions": 20,
+    "position": 44.5
+   }
+  },
+  "2026-11-28": {
+   "al": {
+    "clicks": 0,
+    "impressions": 35,
+    "position": 62
+   },
+   "callio": {
+    "clicks": 0,
+    "impressions": 18,
+    "position": 52.8
+   }
+  },
+  "2026-11-29": {
+   "al": {
+    "clicks": 0,
+    "impressions": 62,
+    "position": 71.7
+   },
+   "callio": {
+    "clicks": 0,
+    "impressions": 13,
+    "position": 23
+   }
+  },
+  "2026-11-30": {
+   "al": {
+    "clicks": 0,
+    "impressions": 59,
+    "position": 74.9
+   },
+   "callio": {
+    "clicks": 0,
+    "impressions": 14,
+    "position": 35.1
+   }
+  },
+  "2026-12-01": {
+   "al": {
+    "clicks": 2,
+    "impressions": 91,
+    "position": 60.9
+   },
+   "callio": {
+    "clicks": 0,
+    "impressions": 25,
+    "position": 32.7
+   }
+  },
+  "2026-12-02": {
+   "al": {
+    "clicks": 1,
+    "impressions": 50,
+    "position": 63.8
+   },
+   "callio": {
+    "clicks": 0,
+    "impressions": 14,
+    "position": 42
+   }
+  }
+ },
+ "notes": {
+  "al": "ok",
+  "callio": "ok",
+  "stopzkor": "no access: User does not have sufficient permission for site 'https://stopzkor.co.il/'. See also: https://support.google.com/webmas",
+  "db": "GROWTH_KEY not set"
+ },
+ "updated": "2026-12-04T09:25:56.827Z"
+}
