@@ -495,6 +495,21 @@
       img.src = url;
     });
   }
+  // a smaller copy of an attached picture, saved with a document so it can be shown inside it
+  function showImage(file) {
+    return new Promise(function (ok, bad) {
+      var img = new Image(), url = URL.createObjectURL(file);
+      img.onload = function () {
+        var sc = Math.min(1, 1400 / Math.max(img.width, img.height));
+        var c = document.createElement('canvas'); c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
+        var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        ok({ src: c.toDataURL('image/jpeg', 0.82), w: c.width, h: c.height });
+      };
+      img.onerror = function () { bad(new Error('לא הצלחתי לקרוא את התמונה ' + file.name)); };
+      img.src = url;
+    });
+  }
   async function prepFiles() {
     var out = [], total = 0;
     for (var i = 0; i < state.files.length; i++) {
@@ -503,10 +518,10 @@
       else if (/\.docx$/.test(n)) out.push({ name: f.name, type: 'text', text: await docxText(f) });
       else if (/\.(xlsx|xls|xlsm)$/.test(n)) out.push({ name: f.name, type: 'text', text: await xlsxText(f) });
       else if (/\.(txt|csv|md)$/.test(n)) out.push({ name: f.name, type: 'text', text: await f.text() });
-      else if (/^image\//.test(f.type)) out.push({ name: f.name, type: 'image/jpeg', data: await shrinkImage(f) });
+      else if (/^image\//.test(f.type)) out.push({ name: f.name, type: 'image/jpeg', data: await shrinkImage(f), show: /^deck_/.test(state.kind) ? undefined : await showImage(f) });
       else if (f.type === 'application/pdf' || /\.pdf$/.test(n)) out.push({ name: f.name, type: 'application/pdf', data: b64(await f.arrayBuffer()) });
       else throw new Error('סוג קובץ לא נתמך: ' + f.name);
-      total += (out[out.length - 1].data || out[out.length - 1].text || '').length;
+      var o = out[out.length - 1]; total += (o.data || o.text || '').length + (o.show ? o.show.src.length : 0);
     }
     if (total > MAX_BYTES * 1.37) throw new Error('הקבצים גדולים מדי (עד 18MB ביחד)');
     return out;
