@@ -50,6 +50,27 @@
 .tl-tag{ align-self: flex-start; font-family: var(--font-label); font-size: .74rem; font-weight: 700; color: var(--gold-deep); background: var(--gold-wash, #f8efdc); border-radius: 999px; padding: 3px 10px; }
 .tl-card-link.soon{ opacity: .6; pointer-events: none; }
 
+/* card icons: one colored tile per tool */
+.tl-card-link{ --c: #c8962f; --c2: #e7bd6a; position: relative; overflow: hidden; }
+.tl-card-link::before{ content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, var(--c2), var(--c)); opacity: .9; }
+.tl-card-link::after{ content: ""; position: absolute; width: 180px; height: 180px; inset-inline-start: -60px; top: -70px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--c) 14%, transparent), transparent 70%); pointer-events: none; }
+.tl-ic{ position: relative; z-index: 1; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; margin-bottom: 8px; color: #fff; background: linear-gradient(140deg, var(--c2), var(--c)); box-shadow: 0 10px 22px -12px var(--c), inset 0 1px 0 rgba(255,255,255,.35); transition: transform .2s ease; }
+.tl-ic svg{ width: 32px; height: 32px; }
+.tl-ic-badge{ position: absolute; bottom: -6px; inset-inline-end: -8px; font: 800 .62rem/1 var(--font-label, sans-serif); letter-spacing: .04em; color: #fff; background: #1c2333; border: 2px solid var(--paper, #fff); border-radius: 6px; padding: 3px 5px; }
+.tl-card-link:hover{ border-color: var(--c); box-shadow: 0 18px 34px -22px var(--c); }
+.tl-card-link:hover .tl-ic{ transform: translateY(-2px) rotate(-4deg) scale(1.05); }
+.tl-card-link .tl-tag{ color: var(--c); background: color-mix(in srgb, var(--c) 12%, #fff); }
+.tl-card-link .blog-read{ color: var(--c); font-weight: 700; }
+.tl-c-quote{ --c: #b7862c; --c2: #e2b45c; }
+.tl-c-merge{ --c: #d63a3a; --c2: #f0715f; }
+.tl-c-edit { --c: #c2255c; --c2: #ec5f8e; }
+.tl-c-split{ --c: #e8590c; --c2: #fd9a4a; }
+.tl-c-image{ --c: #6741d9; --c2: #9775fa; }
+.tl-c-vat  { --c: #1c6fd1; --c2: #4dabf7; }
+.tl-c-hours{ --c: #0b8f6e; --c2: #38d9a9; }
+.tl-c-wa   { --c: #1da851; --c2: #3ee07a; }
+@media (prefers-reduced-motion: reduce){ .tl-ic, .tl-card-link{ transition: none; } .tl-card-link:hover .tl-ic{ transform: none; } }
+
 .tl-cta-section{ padding-top: 0; }
 .tl-cta{ margin: 0; }
 .tl-article h2{ margin-top: 1.4em; }
