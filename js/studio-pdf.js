@@ -22,7 +22,9 @@
   function getSig() { try { return localStorage.getItem(SIG_KEY) || ''; } catch (e) { return ''; } }
   function setSig(v) { try { localStorage.setItem(SIG_KEY, v); } catch (e) { /* convenience only */ } }
 
-  function mount(root) {
+  function mount(root, opts) {
+    opts = opts || {};
+    var emit = function (n, d) { try { opts.onEvent && opts.onEvent(n, d || {}); } catch (e) { /* analytics only */ } };
     var st = { name: '', bytes: null, pages: [], items: [], tool: 'none', sel: null, size: 12, color: '#1c2033', sig: getSig(), busy: '' };
 
     root.innerHTML =
@@ -142,7 +144,7 @@
         }
         st.bytes = buf; st.pages = out; st.items = []; st.sel = null; st.tool = 'none';
         st.name = file.name.replace(/\.pdf$/i, '');
-        renderPages(); paintBar();
+        renderPages(); paintBar(); emit('open', { pages: out.length });
       }).catch(function (e) {
         console.error(e);
         err('לא הצלחתי לפתוח את הקובץ. ייתכן שהוא מוגן בסיסמה או פגום.');
@@ -297,7 +299,8 @@
         var bytes = await doc.save();
         var a = document.createElement('a');
         a.href = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
-        a.download = (st.name || 'מסמך') + ' - חתום.pdf';
+        a.download = (st.name || 'מסמך') + (opts.suffix == null ? ' - חתום' : opts.suffix) + '.pdf';
+        emit('save', { items: st.items.length, pages: st.pages.length });
         document.body.appendChild(a); a.click(); a.remove();
         setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
       } catch (e) {
