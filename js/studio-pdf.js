@@ -35,7 +35,7 @@
   function mount(root, opts) {
     opts = opts || {};
     var emit = function (n, d) { try { opts.onEvent && opts.onEvent(n, d || {}); } catch (e) { /* analytics only */ } };
-    var st = { name: '', bytes: null, pages: [], items: [], tool: 'none', sel: null, size: 12, color: '#1c2033', sigs: getSigs(), sig: '', busy: '' };
+    var st = { name: '', bytes: null, pages: [], items: [], tool: 'none', sel: null, size: 25, color: '#1c2033', sigs: getSigs(), sig: '', busy: '' };
     st.sig = st.sigs[0] || '';
 
     root.innerHTML =
@@ -51,7 +51,7 @@
             '<button type="button" data-t="sign">🖊 חתימה</button>' +
             '<button type="button" class="pe-ghost" id="peSigEdit"></button>' +
           '</div>' +
-          '<label class="pe-lbl">גודל <input type="number" id="peSize" min="6" max="48" value="12"></label>' +
+          '<label class="pe-lbl">גודל <input type="number" id="peSize" min="6" max="120" value="25"></label>' +
           '<label class="pe-lbl">צבע <input type="color" id="peColor" value="#1c2033"></label>' +
           '<span class="pe-sp"></span>' +
           '<button type="button" class="btn btn-ghost pe-small" id="peOther">קובץ אחר</button>' +
@@ -279,7 +279,7 @@
       var g = e.target.closest('.pe-sg'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); useSig(Number(g.dataset.i)); }
     });
     $('peSize').addEventListener('input', function () {
-      var v = Math.max(6, Math.min(48, Number(this.value) || 12)); var s = selItem();
+      var v = Math.max(6, Math.min(120, Number(this.value) || 25)); var s = selItem();
       if (s && s.kind === 'text') s.size = v; else st.size = v; paintItems();
     });
     $('peColor').addEventListener('input', function () {
