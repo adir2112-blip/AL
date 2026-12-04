@@ -189,7 +189,13 @@ ${PLAYBOOK}
 - StopZkor: בלי שום אזכור של וואטסאפ.
 קרא ל-daily_plan.`;
   const msg = await anthropic.messages.create({ model: "claude-opus-5-5", max_tokens: 2000, tools: [PLAN_TOOL], tool_choice: { type: "auto" }, messages: [{ role: "user", content: prompt }] });
-  return msg.content.find((b) => b.type === "tool_use")?.input || null;
+  const out = msg.content.find((b) => b.type === "tool_use")?.input;
+  if (!out) { console.warn("plan: no tool call", JSON.stringify(msg.content).slice(0, 500)); return null; }
+  // the model sometimes sends the array as a JSON string
+  if (typeof out.actions === "string") { try { out.actions = JSON.parse(out.actions); } catch { out.actions = []; } }
+  if (!Array.isArray(out.actions)) out.actions = [];
+  out.actions = out.actions.slice(0, 3);
+  return out;
 }
 
 // ---------- checkpoint report (owner rule) ----------
