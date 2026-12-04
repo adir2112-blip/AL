@@ -102,7 +102,7 @@ export default {
     var svg = qrSvg(cur).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ');
     var url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
     download('whatsapp-qr.svg', url); setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
-    alToolEvent('tool_download', { format: 'svg' });
+    alToolEvent('tool_download', { format: 'svg', detail: 'qr-svg' });
   });
   $('wPng').addEventListener('click', function(){
     if (!cur) return;
@@ -112,7 +112,7 @@ export default {
     var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, size, size); x.fillStyle = '#000';
     for (var r = 0; r < n; r++) for (var k = 0; k < n; k++) if (qr.isDark(r, k)) x.fillRect((k + m) * cell, (r + m) * cell, cell, cell);
     download('whatsapp-qr.png', c.toDataURL('image/png'));
-    alToolEvent('tool_download', { format: 'png' });
+    alToolEvent('tool_download', { format: 'png', detail: 'qr-png' });
   });
   window.addEventListener('load', build);
 })();`,

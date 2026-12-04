@@ -27,7 +27,10 @@
     try { var t = +localStorage.getItem(KEY); return t && Date.now() - t < DAYS * 864e5; } catch (e) { return false; }
   }
   function markSeen() { try { localStorage.setItem(KEY, String(Date.now())); } catch (e) { /* show anyway */ } }
-  function ev(name, p) { try { gtag('event', name, Object.assign({ promo: 'stopzkor', tool_name: tool(), device: device() }, p || {})); } catch (e) { /* analytics only */ } }
+  function ev(name, p) {
+    try { gtag('event', name, Object.assign({ promo: 'stopzkor', tool_name: tool(), device: device() }, p || {})); } catch (e) { /* analytics only */ }
+    if (window.alToolLog) window.alToolLog(name, p && p.target);
+  }
 
   function body(dev) {
     if (dev === 'android') return {
