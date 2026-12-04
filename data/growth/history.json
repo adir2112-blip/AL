@@ -926,13 +926,26 @@
     "impressions": 10,
     "position": 4.2
    }
+  },
+  "2026-12-04": {
+   "tools": {
+    "use": 4,
+    "copy": 1,
+    "download": 3,
+    "promo_view": 3,
+    "promo_click": 1
+   },
+   "social_total": {
+    "callio": 4049,
+    "stopzkor": 6429
+   }
   }
  },
  "notes": {
   "al": "ok",
   "callio": "ok",
   "stopzkor": "ok",
-  "db": "error: growth_db_metrics 400 {\"code\":\"P0001\",\"details\":null,\"hint\":null,\"message\":\"not allowed\"}"
+  "db": "ok"
  },
- "updated": "2026-12-04T10:11:06.284Z"
+ "updated": "2026-12-04T10:12:15.410Z"
 }
