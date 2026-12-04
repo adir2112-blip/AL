@@ -187,14 +187,19 @@ ${PLAYBOOK}
 - כל פעולה חייבת להיות מבוססת על מספר מהנתונים למעלה. בלי להמציא.
 - לכל היותר משימה אחת לאדיר ביום, וקצרה.
 - StopZkor: בלי שום אזכור של וואטסאפ.
-קרא ל-daily_plan.`;
-  const msg = await anthropic.messages.create({ model: "claude-opus-5-5", max_tokens: 2000, tools: [PLAN_TOOL], tool_choice: { type: "auto" }, messages: [{ role: "user", content: prompt }] });
-  const out = msg.content.find((b) => b.type === "tool_use")?.input;
-  if (!out) { console.warn("plan: no tool call", JSON.stringify(msg.content).slice(0, 500)); return null; }
-  // the model sometimes sends the array as a JSON string
-  if (typeof out.actions === "string") { try { out.actions = JSON.parse(out.actions); } catch { out.actions = []; } }
-  if (!Array.isArray(out.actions)) out.actions = [];
-  out.actions = out.actions.slice(0, 3);
+- גם כשחסרים נתונים, תמיד יש 1-3 פעולות לפי מה שכן ידוע (למשל העמודים עם הכי הרבה הופעות).
+
+החזר JSON בלבד, בלי טקסט לפני או אחרי, במבנה הזה:
+${JSON.stringify(PLAN_TOOL.input_schema.properties.actions.items.properties)}
+כלומר: {"summary": "...", "actions": [{"type": "...", "product": "...", "page": "...", "what": "...", "why": "...", "owner_task": false}]}`;
+  const msg = await anthropic.messages.create({ model: "claude-opus-5-5", max_tokens: 3000, messages: [{ role: "user", content: prompt }] });
+  const text = msg.content.filter((b) => b.type === "text").map((b) => b.text).join("");
+  let out = null;
+  try { out = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)); } catch (e) { console.warn("plan: bad JSON", text.slice(0, 800)); return null; }
+  const types = PLAN_TOOL.input_schema.properties.actions.items.properties.type.enum;
+  out.actions = (Array.isArray(out.actions) ? out.actions : [])
+    .filter((a) => a && types.includes(a.type) && PRODUCTS[a.product] && a.what)
+    .slice(0, 3);
   return out;
 }
 
