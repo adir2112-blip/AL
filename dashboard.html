@@ -120,6 +120,22 @@
   .lead-filters button{ font-family:var(--font-label); font-size:0.82rem; border:1px solid var(--line); background:var(--paper); color:var(--ink-soft); border-radius:20px; padding:5px 13px; cursor:pointer; }
   .lead-filters button.on{ background:var(--gold-deep); color:#fff; border-color:var(--gold-deep); }
   .lead-filters input{ font-size:0.86rem; padding:6px 12px; border:1px solid var(--line); border-radius:20px; background:var(--paper); min-width:180px; }
+  .gr-cards{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:16px; }
+  .gr-card{ background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-sm); padding:14px 16px; }
+  .gr-card h4{ margin:0 0 8px; font-size:1rem; color:var(--ink); }
+  .gr-row{ display:flex; justify-content:space-between; gap:8px; font-family:var(--font-label); font-size:0.84rem; color:var(--ink-soft); padding:3px 0; }
+  .gr-row b{ color:var(--ink); font-variant-numeric:tabular-nums; }
+  .gr-up{ color:#2f7a45; } .gr-down{ color:#b3453a; }
+  .gr-plan{ margin-top:18px; background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-sm); padding:16px 18px; }
+  .gr-plan p{ margin:0 0 10px; color:var(--ink-soft); line-height:1.6; }
+  .gr-plan ol{ margin:0; padding-inline-start:20px; }
+  .gr-plan li{ margin:8px 0; line-height:1.55; }
+  .gr-plan li small{ display:block; color:var(--ink-faint); font-family:var(--font-label); font-size:0.78rem; }
+  .gr-tag{ display:inline-block; font-family:var(--font-label); font-size:0.72rem; border-radius:20px; padding:1px 8px; margin-left:6px; background:#eef4ee; color:#2f6b3a; }
+  .gr-tag.me{ background:#fbf1dd; color:#8a5a12; }
+  .gr-check{ margin-top:14px; padding:12px 16px; border-radius:var(--radius-sm); background:#fbf1dd; color:#6b4a10; font-family:var(--font-label); font-size:0.86rem; }
+  #grActions td{ font-size:0.84rem; vertical-align:top; }
+  @media (max-width:760px){ .gr-cards{ grid-template-columns:1fr; } }
   .tu-stats{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; margin-top:16px; }
   .tu-stats div{ background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-sm); padding:12px 14px; }
   .tu-stats b{ display:block; font-family:var(--font-display); font-size:1.5rem; color:var(--ink); }
@@ -559,6 +575,10 @@
               <span class="side-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>
               <span class="side-txt"><b>מוקד מכירות</b><small>נציגים, שיחות ופגישות</small></span>
             </a>
+            <a href="#growth" class="side-link" data-panel="growth">
+              <span class="side-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span>
+              <span class="side-txt"><b>צמיחה</b><small>כל המוצרים, תוכנית יומית</small></span>
+            </a>
             <a href="#tools" class="side-link" data-panel="tools">
               <span class="side-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9l-3.8 3.8z"/></svg></span>
               <span class="side-txt"><b>כלים חינמיים</b><small>שימושים, הורדות ו-StopZkor</small></span>
@@ -910,6 +930,25 @@
           <p id="setMsg" class="set-msg"></p>
         </div>
 
+        <!-- PANEL: GROWTH ENGINE (data/growth/, workflow growth-daily.yml) -->
+        <div id="growth" class="dash-panel" data-panel="growth">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">מנוע הצמיחה</p>
+              <h2>כל המוצרים במקום אחד</h2>
+              <p>כל בוקר: מה זז השבוע מול השבוע הקודם ומול המצב לפני 4.12, מה עזר ומה הזיק מהפעולות הקודמות, ומה עושים היום.</p>
+            </div>
+            <button id="grRefresh" class="btn btn-ghost" type="button" style="padding:7px 16px; font-size:0.85rem;">↻ רענון</button>
+          </div>
+          <div class="gr-check" id="grCheck"></div>
+          <div class="gr-cards" id="grCards"></div>
+          <div class="gr-plan" id="grPlan"></div>
+          <h3 style="margin:22px 0 6px; font-size:1.05rem;">יומן הפעולות</h3>
+          <p class="tu-detail" style="margin:0 0 6px">כל שינוי נמדד 14 ו-28 יום אחרי, מול אותה תקופה לפניו. מה שהזיק חוזר אחורה.</p>
+          <div style="overflow-x:auto"><table class="dash-table" id="grActions"></table></div>
+          <p class="tu-detail" id="grNote" style="margin-top:10px"></p>
+        </div>
+
         <!-- PANEL: FREE TOOLS usage -->
         <div id="tools" class="dash-panel" data-panel="tools">
           <div class="panel-head">
@@ -1058,7 +1097,8 @@
   const logoutBtn = document.getElementById('logoutBtn');
 
   function showPanel(name){
-    if (!['seo', 'settings', 'social', 'consult', 'opps', 'studio', 'sales', 'tools'].includes(name)) name = 'leads';
+    if (!['seo', 'settings', 'social', 'consult', 'opps', 'studio', 'sales', 'tools', 'growth'].includes(name)) name = 'leads';
+    if (name === 'growth') loadGrowth();
     if (name === 'tools') loadTools();
     document.querySelectorAll('.side-link').forEach(a => a.classList.toggle('on', a.dataset.panel === name));
     document.querySelectorAll('.dash-panel').forEach(p => p.classList.toggle('on', p.dataset.panel === name));
@@ -2432,6 +2472,43 @@
     return bits.length ? '<div class="lead-trail">' + bits.join(' · ') + '</div>' : '';
   }
   function sourceLabel(l){ return l.source === 'demo' ? 'דמו ' + (DEMO_LABEL[l.demo_name] || l.demo_name || '') : 'טופס צור קשר'; }
+
+  // ---------- growth engine (data/growth/*.json, written daily by growth-daily.yml) ----------
+  const GR_NAMES = { al: 'A.L Systems', callio: 'Callio', stopzkor: 'StopZkor' };
+  const GR_VERDICT = { better: '<span class="gr-up">עזר</span>', worse: '<span class="gr-down">הזיק</span>', flat: 'בלי שינוי' };
+  const grDate = d => d ? d.split('-').reverse().join('.') : '';
+  const grArrow = (a, b) => a > b ? '<span class="gr-up">↑</span>' : a < b ? '<span class="gr-down">↓</span>' : '';
+  document.getElementById('grRefresh').addEventListener('click', () => loadGrowth());
+  async function loadGrowth(){
+    const get = f => fetch('data/growth/' + f + '?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null);
+    const [plan, actions, base] = await Promise.all([get('plan.json'), get('actions.json'), get('baseline.json')]);
+    if (!plan) { document.getElementById('grNote').textContent = 'עוד אין נתונים. המנוע רץ כל בוקר ב-07:30.'; return; }
+    const sc = plan.score;
+    document.getElementById('grCards').innerHTML = Object.keys(GR_NAMES).map(k => {
+      const x = sc.products[k] || {};
+      const noData = (sc.notes || {})[k] && sc.notes[k] !== 'ok';
+      return '<div class="gr-card"><h4>' + GR_NAMES[k] + '</h4>' + (noData ? '<p class="tu-detail">אין גישה לנתוני גוגל של האתר הזה עדיין.</p>' :
+        '<div class="gr-row"><span>קליקים מגוגל</span><b>' + x.clicks + ' ' + grArrow(x.clicks, x.clicks_prev) + ' <small>(היו ' + x.clicks_prev + ')</small></b></div>' +
+        '<div class="gr-row"><span>הופעות</span><b>' + x.impressions + ' ' + grArrow(x.impressions, x.impressions_prev) + ' <small>(היו ' + x.impressions_prev + ')</small></b></div>' +
+        '<div class="gr-row"><span>מיקום ממוצע</span><b>' + (x.position ?? '—') + '</b></div>' +
+        (x.baseline_weekly_impressions != null ? '<div class="gr-row"><span>לפני 4.12, בשבוע</span><b>' + x.baseline_weekly_impressions + ' הופעות, ' + x.baseline_weekly_clicks + ' קליקים</b></div>' : '')) +
+        (k === 'al' ? '<div class="gr-row"><span>לידים / שימוש בכלים</span><b>' + sc.leads.week + ' / ' + sc.tools.use + '</b></div>' : '') + '</div>';
+    }).join('');
+    const pl = plan.plan;
+    document.getElementById('grPlan').innerHTML = '<p><b>' + grDate(plan.date) + ':</b> ' + esc(pl ? pl.summary : 'לא נבנתה תוכנית היום.') + '</p>' +
+      (pl && pl.actions.length ? '<ol>' + pl.actions.map(a => '<li><span class="gr-tag' + (a.owner_task ? ' me">משימה שלך' : '">לביצוע שלי (Claude)') + '</span>' + esc(GR_NAMES[a.product] || '') + (a.page ? ' · ' + esc(a.page) : '') + '<br>' + esc(a.what) + '<small>' + esc(a.why || '') + '</small></li>').join('') + '</ol>' : '');
+    const cpDue = '2026-12-18';
+    document.getElementById('grCheck').textContent = (plan.date >= cpDue ? 'בדיקת השבועיים בוצעה ב-' + grDate(cpDue) + '. הסיכום נשלח בוואטסאפ.' : 'בדיקת השבועיים מול המצב לפני השינויים: ' + grDate(cpDue) + '. מה שהידרדר יחזור אחורה.') + (base ? ' (מצב הבסיס: ' + grDate(base.window14[0]) + '–' + grDate(base.window14[1]) + ')' : '');
+    const list = (actions || []).slice().reverse();
+    document.getElementById('grActions').innerHTML = '<thead><tr><th>תאריך</th><th>מוצר</th><th>מה נעשה</th><th>אחרי 14 יום</th><th>אחרי 28 יום</th></tr></thead><tbody>' +
+      (list.length ? list.map(a => '<tr><td>' + grDate(a.date) + '</td><td>' + esc(GR_NAMES[a.product] || a.product) + '</td><td>' + esc(a.what) + (a.pr ? ' <a href="' + esc(a.pr) + '" target="_blank" rel="noopener">PR</a>' : '') + '</td><td>' + (a.check14 ? GR_VERDICT[a.check14.verdict] : 'ב-' + grDate(addDaysStr(a.date, 14))) + '</td><td>' + (a.check28 ? GR_VERDICT[a.check28.verdict] : 'ב-' + grDate(addDaysStr(a.date, 28))) + '</td></tr>').join('') : '<tr><td colspan="5">אין עדיין פעולות.</td></tr>') + '</tbody>';
+    const notes = sc.notes || {};
+    const miss = [];
+    if (notes.stopzkor && notes.stopzkor !== 'ok') miss.push('גישה של המנוע ל-StopZkor ב-Search Console');
+    if (notes.db && notes.db !== 'ok') miss.push('המפתח GROWTH_KEY (לידים, כלים, צפיות)');
+    document.getElementById('grNote').textContent = 'עודכן: ' + grDate(plan.date) + '. שבוע הנתונים: ' + grDate(sc.window[0]) + '–' + grDate(sc.window[1]) + ' (גוגל מתעדכן באיחור של 3 ימים).' + (miss.length ? ' חסר: ' + miss.join(', ') + '.' : '');
+  }
+  function addDaysStr(s, n){ const d = new Date(s + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
 
   // ---------- free tools usage (table tool_events, migration 20261204120000) ----------
   const TU_NAMES = { 'merge-pdf': 'איחוד PDF', 'pdf-editor': 'עריכה וחתימה על PDF', 'split-pdf': 'פיצול PDF', 'image-to-pdf': 'תמונה ל-PDF', 'quote-generator': 'הצעת מחיר', 'work-hours-calculator': 'שעות עבודה', 'vat-calculator': 'מחשבון מע"מ', 'whatsapp-link-generator': 'קישור לוואטסאפ' };
