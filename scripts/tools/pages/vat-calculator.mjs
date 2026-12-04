@@ -69,7 +69,7 @@ export default {
   amt.addEventListener('input', calc); rate.addEventListener('input', calc);
   $('vCopy').addEventListener('click', function(){
     var c = calc();
-    alCopy('לפני מע"מ: ' + alMoney(c.net) + ' ₪\\nמע"מ (' + c.r + '%): ' + alMoney(c.vat) + ' ₪\\nכולל מע"מ: ' + alMoney(c.gross) + ' ₪', this);
+    alToolEvent('tool_copy'); alCopy('לפני מע"מ: ' + alMoney(c.net) + ' ₪\\nמע"מ (' + c.r + '%): ' + alMoney(c.vat) + ' ₪\\nכולל מע"מ: ' + alMoney(c.gross) + ' ₪', this);
   });
   calc();
 })();`,

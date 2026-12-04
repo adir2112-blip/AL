@@ -140,7 +140,7 @@ export default {
   $('whCopy').addEventListener('click', function(){
     var c = calc();
     var t = 'סה"כ שעות: ' + hm(c.total) + '\\nרגילות: ' + hm(c.reg) + '\\n125%: ' + hm(c.o125) + '\\n150%: ' + hm(c.o150) + (c.wage > 0 ? '\\nשכר משוער לשבוע: ' + alMoney(c.weighted * c.wage) + ' ₪' : '');
-    alCopy(t, this);
+    alToolEvent('tool_copy'); alCopy(t, this);
   });
   defaults(); calc();
 })();`,

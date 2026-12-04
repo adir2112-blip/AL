@@ -7,7 +7,7 @@ export default {
   h1: "עריכת PDF: כתיבה, מילוי טפסים וחתימה",
   intro: "פותחים קובץ PDF, לוחצים על המקום בדף ומקלידים. אפשר להוסיף טקסט בעברית, תאריך, סימון V וחתימה שמציירים עם העכבר או עם האצבע, ולהוריד PDF מוכן לשליחה. הקובץ נשאר אצלכם ולא נשלח לשום מקום.",
   head: `<link rel="stylesheet" href="../css/studio.css?v=6">\n`,
-  scripts: ["../js/studio-pdf.js?v=2"],
+  scripts: ["../js/studio-pdf.js?v=3"],
   style: `
 .pe-bar{ top:78px; }
 @media (max-width:640px){ .pe-bar{ top:64px; } }`,
@@ -19,7 +19,7 @@ export default {
     suffix: ' - ערוך',
     onEvent: function(name, d){
       if (name === 'open') alToolUsed('open');
-      if (name === 'save') alToolEvent('tool_download', { format: 'pdf', items: d.items, pages: d.pages });
+      if (name === 'save') alToolEvent('tool_download', { format: 'pdf', items: d.items, pages: d.pages, signs: d.signs || 0, detail: d.signs ? 'signed' : 'text' });
     }
   });
 })();`,

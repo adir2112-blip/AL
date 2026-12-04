@@ -67,7 +67,7 @@ export default {
       var name = ($('iName').value.trim() || 'תמונות').replace(/[\\\\/:*?"<>|]+/g, '-');
       alPdf.download(bytes, name + '.pdf');
       msg('קובץ ה-PDF ירד: ' + items.length + ' עמודים, ' + alPdf.kb(bytes.length) + '.', 'ok');
-      alToolEvent('tool_download', { format: 'pdf', files: items.length, page_mode: mode });
+      alToolEvent('tool_download', { format: 'pdf', files: items.length, page_mode: mode, detail: mode });
     } catch (e) { console.error(e); msg('יצירת הקובץ נכשלה. נסו שוב עם פחות תמונות או תמונות קטנות יותר.', 'err'); }
     btn.disabled = false; btn.textContent = 'יצירת PDF והורדה';
   });

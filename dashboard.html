@@ -120,6 +120,22 @@
   .lead-filters button{ font-family:var(--font-label); font-size:0.82rem; border:1px solid var(--line); background:var(--paper); color:var(--ink-soft); border-radius:20px; padding:5px 13px; cursor:pointer; }
   .lead-filters button.on{ background:var(--gold-deep); color:#fff; border-color:var(--gold-deep); }
   .lead-filters input{ font-size:0.86rem; padding:6px 12px; border:1px solid var(--line); border-radius:20px; background:var(--paper); min-width:180px; }
+  .tu-stats{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; margin-top:16px; }
+  .tu-stats div{ background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-sm); padding:12px 14px; }
+  .tu-stats b{ display:block; font-family:var(--font-display); font-size:1.5rem; color:var(--ink); }
+  .tu-stats span{ font-family:var(--font-label); font-size:0.78rem; color:var(--ink-faint); }
+  .tu-stats small{ display:block; font-family:var(--font-label); font-size:0.74rem; color:var(--ink-faint); margin-top:2px; }
+  .tu-chart{ display:flex; align-items:flex-end; gap:3px; height:120px; margin:18px 0 6px; padding:10px 12px 0; background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-sm); }
+  .tu-chart .d{ flex:1; min-width:3px; display:flex; flex-direction:column; justify-content:flex-end; height:100%; }
+  .tu-chart .u{ background:#d9c39a; border-radius:3px 3px 0 0; }
+  .tu-chart .dl{ background:var(--gold-deep); }
+  .tu-legend{ font-family:var(--font-label); font-size:0.76rem; color:var(--ink-faint); display:flex; gap:14px; justify-content:space-between; flex-wrap:wrap; }
+  .tu-legend i{ display:inline-block; width:10px; height:10px; border-radius:2px; margin-left:5px; vertical-align:-1px; }
+  .tu-dev{ font-family:var(--font-label); font-size:0.8rem; color:var(--ink-soft); margin:14px 0 4px; display:flex; gap:8px; flex-wrap:wrap; }
+  .tu-dev span{ background:var(--paper); border:1px solid var(--line); border-radius:20px; padding:3px 11px; }
+  .tu-detail{ font-family:var(--font-label); font-size:0.78rem; color:var(--ink-faint); }
+  #tuTable td:nth-child(n+2):nth-child(-n+4){ font-variant-numeric:tabular-nums; }
+  @media (max-width:760px){ .tu-stats{ grid-template-columns:repeat(2,minmax(0,1fr)); } #tuTable .tu-detail{ display:none; } }
   .lead-stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:16px; }
   .lead-stats div{ background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-sm); padding:12px 14px; }
   .lead-stats b{ display:block; font-family:var(--font-display); font-size:1.5rem; color:var(--ink); }
@@ -461,6 +477,7 @@
     <ul class="nav-links">
       <li><a href="index.html">בית</a></li>
       <li><a href="systems.html">מערכות</a></li>
+      <li><a href="tools/">כלים חינמיים</a></li>
       <li><a href="blog.html">בלוג</a></li>
       <li><a href="about.html">אודות</a></li>
       <li><a href="contact.html">צור קשר</a></li>
@@ -541,6 +558,10 @@
             <a href="#sales" class="side-link" data-panel="sales">
               <span class="side-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>
               <span class="side-txt"><b>מוקד מכירות</b><small>נציגים, שיחות ופגישות</small></span>
+            </a>
+            <a href="#tools" class="side-link" data-panel="tools">
+              <span class="side-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9l-3.8 3.8z"/></svg></span>
+              <span class="side-txt"><b>כלים חינמיים</b><small>שימושים, הורדות ו-StopZkor</small></span>
             </a>
             <a href="#seo" class="side-link" data-panel="seo">
               <span class="side-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>
@@ -889,6 +910,37 @@
           <p id="setMsg" class="set-msg"></p>
         </div>
 
+        <!-- PANEL: FREE TOOLS usage -->
+        <div id="tools" class="dash-panel" data-panel="tools">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">כלים חינמיים באתר</p>
+              <h2>מי משתמש בכלים</h2>
+              <p>כמה פעמים השתמשו בכל כלי, כמה קבצים ירדו, כמה מסמכים נחתמו ומה יצא מההצעה של StopZkor. נספרים רק הכלי והפעולה, בלי קבצים ובלי פרטים של הגולש.</p>
+            </div>
+            <button id="tuRefresh" class="btn btn-ghost" type="button" style="padding:7px 16px; font-size:0.85rem;">↻ רענון</button>
+          </div>
+          <div class="lead-filters" id="tuRange">
+            <button data-d="1">היום</button>
+            <button data-d="7">7 ימים</button>
+            <button data-d="30" class="on">30 ימים</button>
+            <button data-d="90">90 ימים</button>
+            <button data-d="365">שנה</button>
+          </div>
+          <div class="tu-stats">
+            <div><b id="tuUse">—</b><span>שימושים בכלים</span><small>כניסה לעמוד והתחלת עבודה</small></div>
+            <div><b id="tuDl">—</b><span>הורדות והעתקות</span><small id="tuDlRate"></small></div>
+            <div><b id="tuSigned">—</b><span>מסמכים שנחתמו</span><small id="tuEdited"></small></div>
+            <div><b id="tuMerged">—</b><span>קבצי PDF שאוחדו</span><small id="tuSplit"></small></div>
+            <div><b id="tuPromo">—</b><span>לחיצות על StopZkor</span><small id="tuPromoRate"></small></div>
+          </div>
+          <div class="tu-chart" id="tuChart" aria-label="שימושים והורדות לפי יום"></div>
+          <div class="tu-legend"><span><i style="background:#d9c39a"></i>שימושים <i style="background:var(--gold-deep); margin-right:10px"></i>הורדות והעתקות</span><span id="tuChartRange"></span></div>
+          <div class="tu-dev" id="tuDev"></div>
+          <div style="overflow-x:auto"><table class="dash-table" id="tuTable"></table></div>
+          <p class="tu-detail" id="tuNote" style="margin-top:10px"></p>
+        </div>
+
         <!-- PANEL: SEO -->
         <div id="seo" class="dash-panel" data-panel="seo">
           <div class="panel-head">
@@ -1006,7 +1058,8 @@
   const logoutBtn = document.getElementById('logoutBtn');
 
   function showPanel(name){
-    if (!['seo', 'settings', 'social', 'consult', 'opps', 'studio', 'sales'].includes(name)) name = 'leads';
+    if (!['seo', 'settings', 'social', 'consult', 'opps', 'studio', 'sales', 'tools'].includes(name)) name = 'leads';
+    if (name === 'tools') loadTools();
     document.querySelectorAll('.side-link').forEach(a => a.classList.toggle('on', a.dataset.panel === name));
     document.querySelectorAll('.dash-panel').forEach(p => p.classList.toggle('on', p.dataset.panel === name));
     if (name === 'consult') csShowMap();
@@ -2379,6 +2432,74 @@
     return bits.length ? '<div class="lead-trail">' + bits.join(' · ') + '</div>' : '';
   }
   function sourceLabel(l){ return l.source === 'demo' ? 'דמו ' + (DEMO_LABEL[l.demo_name] || l.demo_name || '') : 'טופס צור קשר'; }
+
+  // ---------- free tools usage (table tool_events, migration 20261204120000) ----------
+  const TU_NAMES = { 'merge-pdf': 'איחוד PDF', 'pdf-editor': 'עריכה וחתימה על PDF', 'split-pdf': 'פיצול PDF', 'image-to-pdf': 'תמונה ל-PDF', 'quote-generator': 'הצעת מחיר', 'work-hours-calculator': 'שעות עבודה', 'vat-calculator': 'מחשבון מע"מ', 'whatsapp-link-generator': 'קישור לוואטסאפ' };
+  const TU_DETAIL = { signed: 'עם חתימה', text: 'טקסט בלבד', extract: 'הוצאת עמודים', delete: 'מחיקת עמודים', each: 'עמוד לכל קובץ', a4: 'A4', fit: 'בגודל התמונה', 'qr-svg': 'QR', 'qr-png': 'QR', pdf: 'PDF' };
+  let tuDays = 30, tuBusy = false;
+  const tuNum = n => Number(n || 0).toLocaleString('he-IL');
+  const tuPct = (a, b) => b ? Math.round(a / b * 100) + '%' : '—';
+  document.getElementById('tuRange').addEventListener('click', e => {
+    const b = e.target.closest('button[data-d]'); if (!b) return;
+    tuDays = Number(b.dataset.d);
+    document.querySelectorAll('#tuRange button').forEach(x => x.classList.toggle('on', x === b));
+    loadTools();
+  });
+  document.getElementById('tuRefresh').addEventListener('click', () => loadTools());
+  async function loadTools(){
+    if (tuBusy) return; tuBusy = true;
+    try {
+      const from = new Date(); from.setHours(0, 0, 0, 0); from.setDate(from.getDate() - (tuDays - 1));
+      const [st, dy] = await Promise.all([
+        sb.rpc('tool_stats', { p_from: from.toISOString() }),
+        sb.rpc('tool_daily', { p_from: from.toISOString() }),
+      ]);
+      if (st.error || dy.error) throw (st.error || dy.error);
+      const rows = st.data || [];
+      const sum = f => rows.filter(f).reduce((a, r) => a + Number(r.n), 0);
+      const isDl = r => r.action === 'download' || r.action === 'copy';
+      const use = sum(r => r.action === 'use'), dl = sum(isDl);
+      const signed = sum(r => r.tool === 'pdf-editor' && r.action === 'download' && r.detail === 'signed');
+      const edited = sum(r => r.tool === 'pdf-editor' && r.action === 'download');
+      const merged = sum(r => r.tool === 'merge-pdf' && r.action === 'download');
+      const split = sum(r => r.tool === 'split-pdf' && r.action === 'download');
+      const pv = sum(r => r.action === 'promo_view'), pc = sum(r => r.action === 'promo_click' && r.detail !== 'site');
+      const set = (id, v) => { document.getElementById(id).textContent = v; };
+      set('tuUse', tuNum(use)); set('tuDl', tuNum(dl)); set('tuDlRate', use ? tuPct(dl, use) + ' מהשימושים' : '');
+      set('tuSigned', tuNum(signed)); set('tuEdited', edited ? 'מתוך ' + tuNum(edited) + ' מסמכים שנערכו' : '');
+      set('tuMerged', tuNum(merged)); set('tuSplit', split ? 'ועוד ' + tuNum(split) + ' פיצולים' : '');
+      set('tuPromo', tuNum(pc)); set('tuPromoRate', pv ? 'מתוך ' + tuNum(pv) + ' הצגות (' + tuPct(pc, pv) + ')' : 'עוד לא הוצגה');
+      // devices (by uses)
+      const dev = k => sum(r => r.action === 'use' && r.device === k);
+      document.getElementById('tuDev').innerHTML = use ? ['android', 'ios', 'desktop'].map(k => '<span>' + { android: 'אנדרואיד', ios: 'אייפון', desktop: 'מחשב' }[k] + ' ' + tuPct(dev(k), use) + '</span>').join('') : '';
+      // per tool
+      const tools = Object.keys(TU_NAMES).map(t => {
+        const mine = rows.filter(r => r.tool === t);
+        const u = mine.filter(r => r.action === 'use').reduce((a, r) => a + Number(r.n), 0);
+        const d = mine.filter(isDl).reduce((a, r) => a + Number(r.n), 0);
+        const det = {};
+        mine.filter(r => r.action === 'download' && r.detail && TU_DETAIL[r.detail] && r.detail !== 'pdf').forEach(r => { const k = TU_DETAIL[r.detail]; det[k] = (det[k] || 0) + Number(r.n); });
+        const p = mine.filter(r => r.action === 'promo_click' && r.detail !== 'site').reduce((a, r) => a + Number(r.n), 0);
+        return { t, u, d, p, det: Object.entries(det).map(([k, v]) => k + ' ' + tuNum(v)).join(' · ') };
+      }).sort((a, b) => (b.u + b.d) - (a.u + a.d));
+      document.getElementById('tuTable').innerHTML = '<thead><tr><th>כלי</th><th>שימושים</th><th>הורדות / העתקות</th><th>StopZkor</th><th>פירוט</th></tr></thead><tbody>' +
+        tools.map(x => '<tr><td><a href="tools/' + esc(x.t) + '.html" target="_blank" rel="noopener">' + esc(TU_NAMES[x.t]) + '</a></td><td>' + tuNum(x.u) + '</td><td>' + tuNum(x.d) + '</td><td>' + (x.p ? tuNum(x.p) : '—') + '</td><td class="tu-detail">' + esc(x.det || '') + '</td></tr>').join('') + '</tbody>';
+      // daily chart: every day in the range, even empty ones
+      const byDay = {}; (dy.data || []).forEach(r => { byDay[r.day] = r; });
+      const days = [], c = new Date(from);
+      const key = dt => dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+      for (let i = 0; i < tuDays; i++) { days.push(key(c)); c.setDate(c.getDate() + 1); }
+      const max = Math.max(1, ...days.map(k => byDay[k] ? Number(byDay[k].uses) + Number(byDay[k].downloads) : 0));
+      document.getElementById('tuChart').innerHTML = days.map(k => {
+        const r = byDay[k] || { uses: 0, downloads: 0 }, u = Number(r.uses), d = Number(r.downloads);
+        return '<div class="d" title="' + k.split('-').reverse().join('.') + ': ' + u + ' שימושים, ' + d + ' הורדות"><div class="u" style="height:' + (u / max * 100) + '%"></div><div class="dl" style="height:' + (d / max * 100) + '%"></div></div>';
+      }).join('');
+      set('tuChartRange', days[0].split('-').reverse().join('.') + ' – ' + days[days.length - 1].split('-').reverse().join('.'));
+      set('tuNote', use + dl ? '"שימושים" נספרים פעם אחת בכל כניסה לכלי. הורדות נספרות על כל קובץ שירד.' : 'עוד אין נתונים בתקופה הזו. הספירה התחילה ב-4.12.2026.');
+    } catch (e) {
+      document.getElementById('tuNote').textContent = 'לא הצלחתי לטעון את הנתונים: ' + (e.message || e);
+    } finally { tuBusy = false; }
+  }
 
   async function loadLeads(){
     const list = document.getElementById('leadList');

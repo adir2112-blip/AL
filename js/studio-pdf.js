@@ -300,7 +300,7 @@
         var a = document.createElement('a');
         a.href = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
         a.download = (st.name || 'מסמך') + (opts.suffix == null ? ' - חתום' : opts.suffix) + '.pdf';
-        emit('save', { items: st.items.length, pages: st.pages.length });
+        emit('save', { items: st.items.length, pages: st.pages.length, signs: st.items.filter(function (x) { return x.kind === 'image'; }).length });
         document.body.appendChild(a); a.click(); a.remove();
         setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
       } catch (e) {

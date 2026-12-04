@@ -681,3 +681,15 @@
 .v2-phone .v2-try{ white-space: nowrap; max-width: calc(100% - 16px); }
 
 .v2.home .quote-band .quote-mark{ display: block !important; visibility: visible; }
+
+/* header with 6 nav items: keep labels on one line on mid-size screens */
+.v2 .nav-links a, .v2 .nav-phone{ white-space: nowrap; }
+@media (min-width: 721px) and (max-width: 1180px){
+  .v2 .nav-links{ gap: 22px; }
+  .v2 .nav-cta .nav-phone{ display: none; }
+}
+@media (min-width: 721px) and (max-width: 900px){
+  .v2 .nav-links{ gap: 14px; }
+  .v2 .nav-links a{ font-size: 0.86rem; }
+  .v2 .brand-text span{ display: none; }
+}
