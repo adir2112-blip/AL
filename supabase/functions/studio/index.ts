@@ -58,7 +58,7 @@ ${AL_FACTS}
 - date_label: החודש והשנה של המצגת, או ריק.
 
 מסמך (doc):
-- sections לפי הסדר, kind לכל אחד: text (פסקאות), bullets, table, pricing (שורות מחיר וסה"כ), terms (paragraphs[0]=כותרת הקופסה, bullets=התנאים, paragraphs[1]=הערה קטנה), signature (paragraphs[0]=סוג תשלום), callout (הדגשה).
+- sections לפי הסדר, kind לכל אחד: text (פסקאות), bullets, table, pricing (שורות מחיר וסה"כ), terms (paragraphs[0]=כותרת הקופסה, bullets=התנאים, paragraphs[1]=הערה קטנה), signature (paragraphs[0]=סוג תשלום), callout (הדגשה), gallery (צילומי מסך שצורפו: gallery=[{image, title, caption}], רק כשהבקשה מציינת שיש תמונות לגלריה).
 - הצעת מחיר: על ההצעה (text), פירוט העבודה (table עם numbered=true, עמודות סעיף ותיאור), תמחור (pricing), תנאי השירות וזמינות (terms), אישור וחתימה (signature). footer_note: "הצעה תקפה ל-30 יום • תשלום בהעברה בנקאית בלבד" אם לא נאמר אחרת.
 - pricing: כל שורה עם quantity (מספר), unit ("שעות", "יח'", "חודשים" וכו'), unit_price (מספר, לפני מע"מ). את הסכומים, המע"מ והסה"כ המערכת מחשבת לבד, אל תכתוב אותם. vat_mode: plus_vat (המחירים לפני מע"מ, ברירת המחדל), included (המחירים כוללים מע"מ), none (פטור).
 - דוח, ניתוח או מחקר: תקציר מנהלים (callout) בהתחלה, אחר כך חלקים עם כותרות, טבלאות כשיש נתונים, ובסוף "המלצות" (bullets). מחקר: כל כתובת שהשתמשת בה ב-sources.
@@ -133,11 +133,18 @@ const DOC_SCHEMA = {
       type: 'array',
       items: {
         type: 'object', additionalProperties: false,
-        required: ['heading', 'kind', 'paragraphs', 'bullets', 'table', 'pricing'],
+        required: ['heading', 'kind', 'paragraphs', 'bullets', 'table', 'pricing', 'gallery'],
         properties: {
           heading: STR,
-          kind: { type: 'string', enum: ['text', 'bullets', 'table', 'pricing', 'terms', 'signature', 'callout'] },
+          kind: { type: 'string', enum: ['text', 'bullets', 'table', 'pricing', 'terms', 'signature', 'callout', 'gallery'] },
           paragraphs: STRS, bullets: STRS,
+          gallery: {
+            type: 'array',
+            items: {
+              type: 'object', additionalProperties: false, required: ['image', 'title', 'caption'],
+              properties: { image: { type: 'integer' }, title: STR, caption: STR },
+            },
+          },
           table: {
             type: 'object', additionalProperties: false, required: ['numbered', 'headers', 'rows'],
             properties: { numbered: { type: 'boolean' }, headers: STRS, rows: { type: 'array', items: STRS } },
@@ -163,7 +170,13 @@ const DOC_SCHEMA = {
 }
 
 // ---------- input ----------
-type InFile = { name: string; type: string; data?: string; text?: string }
+type Shot = { src: string; w: number; h: number; name?: string }
+type InFile = { name: string; type: string; data?: string; text?: string; show?: Shot; shot?: number }
+const MAX_SHOTS = 8
+// a picture the browser prepared for showing inside the document (small JPEG data URL)
+function okShot(x: any): x is Shot {
+  return !!x && typeof x.src === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(x.src) && x.src.length < 1_500_000
+}
 const IMG = ['image/png', 'image/jpeg', 'image/webp', 'image/gif']
 const clip = (s: unknown, n: number) => String(s ?? '').trim().slice(0, n)
 
@@ -174,7 +187,7 @@ function fileBlocks(files: InFile[]): any[] {
     if (f.text != null) {
       out.push({ type: 'text', text: `<file name="${name}">\n${clip(f.text, 120000)}\n</file>` })
     } else if (f.data && IMG.includes(f.type)) {
-      out.push({ type: 'text', text: `קובץ: ${name}` })
+      out.push({ type: 'text', text: `קובץ: ${name}` + (f.shot != null ? ` (תמונה ${f.shot} לגלריה)` : '') })
       out.push({ type: 'image', source: { type: 'base64', media_type: f.type, data: f.data } })
     } else if (f.data && f.type === 'application/pdf') {
       out.push({ type: 'document', title: name, source: { type: 'base64', media_type: 'application/pdf', data: f.data } })
@@ -254,10 +267,19 @@ async function runJob(job: any, files: InFile[], parent: any, extra: Extra = {})
   const run: Run = { cost: 0 }
   try {
     const kind = job.kind as Kind
+    const deckJob = isDeck(parent?.kind || kind)
+    // pictures kept with a document: the parent's, then the new ones; the model points at them by number
+    const images: Shot[] = deckJob ? [] : (Array.isArray(parent?.result?.images) ? parent.result.images.filter(okShot) : []).slice(0, MAX_SHOTS)
+    if (!deckJob) for (const f of files) {
+      if (images.length >= MAX_SHOTS || !okShot(f.show)) continue
+      f.shot = images.length
+      images.push({ src: f.show.src, w: Math.round(Number(f.show.w)) || 0, h: Math.round(Number(f.show.h)) || 0, name: clip(f.name, 120) })
+    }
     const content: any[] = [...fileBlocks(files)]
+    const lean = (r: any) => { const c = { ...r }; delete c.images; return c }
     let ask = `היום: ${today()}\nהמשימה: ${TASK[kind]}\n\nהבקשה של אדיר:\n${job.prompt || '(בלי הוראות נוספות)'}`
     if (parent?.result) {
-      ask = `היום: ${today()}\nזו תוצאה שהכנת קודם (JSON):\n${JSON.stringify(parent.result).slice(0, 150000)}\n\n` +
+      ask = `היום: ${today()}\nזו תוצאה שהכנת קודם (JSON):\n${JSON.stringify(lean(parent.result)).slice(0, 150000)}\n\n` +
         `אדיר מבקש לשפר אותה כך:\n${job.prompt}\n\nהחזר את כל התוצר המעודכן (לא רק את השינויים), באותו מבנה.`
     }
     if (extra.template && !parent) {
@@ -273,6 +295,12 @@ async function runJob(job: any, files: InFile[], parent: any, extra: Extra = {})
       ask += `\n\nזו הצעת מחיר מספר ${q.no}. התעריף לשעה: ${q.rate} ₪ לפני מע"מ (אלא אם אדיר כתב אחרת). מע"מ: ${q.vat}%.` +
         (q.client ? `\nהלקוח: ${c.name}${c.company_no ? `, ח.פ ${c.company_no}` : ''}${c.contact ? `, איש קשר: ${c.contact}` : ''}${c.address ? `, ${c.address}` : ''}${c.notes ? `\nהערות על הלקוח: ${c.notes}` : ''}. to = שם הלקוח.` : '')
     }
+    if (images.length) {
+      const fresh = files.filter((f) => f.shot != null).length
+      ask += `\n\nלמסמך שמורות ${images.length} תמונות שאפשר להציג בו (מספרים 0 עד ${images.length - 1}${fresh ? ', כל תמונה חדשה מסומנת ליד הקובץ שלה' : ', כבר מופיעות בתוצאה הקודמת'}). ` +
+        `אם הן צילומי מסך של מערכת, מוצר או עבודה שרלוונטיים לקורא, הוסף section מסוג gallery: heading קצר (למשל "כך תיראה המערכת"), paragraphs ריק או משפט אחד, ו-gallery עם {image: מספר, title: כותרת קצרה, caption: משפט אחד שמסביר מה רואים ומה זה נותן ללקוח} לכל תמונה רלוונטית. ` +
+        `בהצעת מחיר: מיד אחרי "על ההצעה". תמונה כפולה (אותו מסך פעמיים) או לא רלוונטית: לא לכלול. אל תמציא תמונות שאין.`
+    }
     content.push({ type: 'text', text: ask })
     if (job.web || kind === 'research') {
       const notes = await research(run, job.model, content)
@@ -281,6 +309,7 @@ async function runJob(job: any, files: InFile[], parent: any, extra: Extra = {})
     const deck = isDeck(parent?.kind || kind)
     const result = await structured(run, job.model, content, deck ? DECK_SCHEMA : DOC_SCHEMA, deck ? 32000 : 24000)
     result.type = deck ? 'deck' : 'doc'
+    if (!deck && images.length) result.images = images
     if (extra.quote) {
       result.quote_no = extra.quote.no
       result.vat_pct = extra.quote.vat

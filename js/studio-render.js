@@ -508,17 +508,40 @@
     '.sign-table tr:first-child td{background:#f4f6f8}',
     '.foot{margin-top:26px;padding-top:14px;border-top:2px solid #c99a3a;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;color:#8992a0}',
     '.sources{font-size:12px;color:#8992a0;word-break:break-all}',
+    '.shot{margin:22px 0 0;page-break-inside:avoid;break-inside:avoid}',
+    '.shot .frame{border:1px solid #d5dbe3;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 14px 30px -18px rgba(20,42,69,.35)}',
+    '.shot .bar{height:22px;background:#f1f4f7;border-bottom:1px solid #e3e8ee;direction:ltr;padding:0 10px;line-height:22px;font-size:0}',
+    '.shot .bar i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#cfd6df;margin-right:5px;vertical-align:middle}',
+    '.shot img{display:block;width:100%;height:auto}',
+    '.shot .cap{margin:0 0 10px;padding-right:32px;position:relative}',
+    '.shot .no{position:absolute;right:0;top:1px;width:22px;height:22px;border-radius:50%;background:#c99a3a;color:#fff;font-size:12px;font-weight:800;text-align:center;line-height:22px}',
+    '.shot .cap b{display:block;font-size:14px;color:#1c3d5e;font-weight:700;line-height:1.4}',
+    '.shot .cap small{display:block;font-size:13px;color:#4b5563;line-height:1.55;margin-top:2px}',
     '[contenteditable]{outline:1px dashed rgba(201,154,58,.55);outline-offset:2px;border-radius:2px;cursor:text}',
     '[contenteditable]:hover{background:#fffaf0}[contenteditable]:focus{outline:2px solid #c99a3a;background:#fffdf7}',
-    '@media print{body{background:#fff}.sheet{box-shadow:none;border:none;margin:0;max-width:none;padding:0}}',
+    '@media print{body{background:#fff}.sheet{box-shadow:none;border:none;margin:0;max-width:none;padding:0}.gallery .keep{break-inside:avoid;page-break-inside:avoid}.shot{width:60%;margin-left:auto;margin-right:auto}.shot .frame{box-shadow:none}.shot .cap small{font-size:12px}}',
     '@media (max-width:560px){.sheet{padding:20px 18px}h1{font-size:21px}table{font-size:12px}thead th,tbody td{padding:7px}}'
   ].join('\n');
 
   // Word reads the same HTML but knows only simple CSS
   var WORD_CSS = '\nbody{background:#fff;font-family:Arial,sans-serif}.sheet{border:none;box-shadow:none;margin:0;padding:0;max-width:none}' +
-    'h2{display:inline-block}.meta-row div{display:block}';
+    'h2{display:inline-block}.meta-row div{display:block}.shot .bar{display:none}.shot .cap{padding-right:0}.shot .no{position:static;display:inline-block;margin-left:6px}';
 
-  function docSection(sec, i, edit, vatPct) {
+  // doc.images: the pictures the owner attached ({src: data URL, w, h}); a gallery section points at them by index
+  function imgSrc(im) { return typeof im === 'string' ? im : (im && im.src) || ''; }
+  function gallery(sec, P, edit, images) {
+    return arr(sec.gallery).map(function (g, j) {
+      var src = imgSrc(arr(images)[Number(g.image)]);
+      if (!src) return '';
+      var G = P + 'gallery.' + j + '.';
+      return '<figure class="shot">' +
+        (g.title || g.caption || edit ? '<figcaption class="cap"><span class="no">' + (j + 1) + '</span>' + E(G + 'title', g.title, edit, 'b') +
+          (g.caption || edit ? E(G + 'caption', g.caption, edit, 'small') : '') + '</figcaption>' : '') +
+        '<div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="' + esc(src) + '" alt="' + esc(g.title || '') + '"></div></figure>';
+    }).join('');
+  }
+
+  function docSection(sec, i, edit, vatPct, images) {
     var P = 'sections.' + i + '.', k = sec.kind;
     var h = sec.heading || edit ? E(P + 'heading', sec.heading, edit, 'h2') : '', b = '';
     var paras = arr(sec.paragraphs).map(function (x, j) { return E(P + 'paragraphs.' + j, x, edit, 'p'); }).join('');
@@ -557,6 +580,12 @@
       b = '<table class="sign-table"><tr><td colspan="2">' + E(P + 'paragraphs.0', arr(sec.paragraphs)[0] || 'סוג תשלום: העברה בנקאית', edit) + '</td></tr><tr><td>שם חברה</td><td>ח.פ</td></tr><tr><td>תאריך חתימה</td><td>חתימה</td></tr></table>';
     } else if (k === 'callout') {
       b = '<div class="callout">' + paras + '</div>';
+    } else if (k === 'gallery') {
+      var g = gallery(sec, P, edit, images);
+      if (!g) return ''; // no pictures saved with this doc
+      // the heading travels with the first picture, so a page never ends on a lone heading
+      var cut = g.indexOf('</figure>') + 9;
+      return '<div class="section gallery" style="page-break-inside:auto"><div class="keep">' + h + paras + g.slice(0, cut) + '</div>' + g.slice(cut) + '</div>';
     } else b = paras + (arr(sec.bullets).length ? buls('bul') : '');
     return '<div class="section">' + h + b + '</div>';
   }
@@ -578,7 +607,7 @@
     var src = nonEmpty(doc.sources);
     var body = '<div class="sheet">' + (markUrl ? letterhead(markUrl) : '') +
       E('title', doc.title, edit, 'h1') + (doc.subtitle || edit ? E('subtitle', doc.subtitle, edit, 'p', 'subtitle') : '') + meta +
-      arr(doc.sections).map(function (sec, i) { return docSection(sec, i, edit, doc.vat_pct); }).join('') +
+      arr(doc.sections).map(function (sec, i) { return docSection(sec, i, edit, doc.vat_pct, doc.images); }).join('') +
       (src.length ? '<div class="section"><h2>מקורות</h2><ol class="sources">' + src.map(function (u) { return '<li>' + esc(u) + '</li>'; }).join('') + '</ol></div>' : '') +
       '<div class="foot"><div>' + E('footer_note', doc.footer_note || '', edit) + '</div><div>A.L Systems · al-systems.co.il</div></div></div>';
     return '<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>' + esc(doc.title) + '</title>' +
@@ -595,6 +624,7 @@
       if (sec.heading) out.push(s(sec.heading));
       nonEmpty(sec.paragraphs).forEach(function (p) { out.push(p); });
       nonEmpty(sec.bullets).forEach(function (b) { out.push('• ' + b); });
+      if (sec.kind === 'gallery') arr(sec.gallery).forEach(function (g, j) { out.push('[תמונה ' + (j + 1) + '] ' + s(g.title) + (g.caption ? ': ' + g.caption : '')); });
       if (sec.kind === 'table' && sec.table) {
         if (nonEmpty(sec.table.headers).length) out.push(arr(sec.table.headers).join(' | '));
         arr(sec.table.rows).forEach(function (r) { out.push(arr(r).join(' | ')); });
@@ -690,6 +720,23 @@
             new X.TableRow({ height: { value: 600, rule: 'atLeast' }, children: [cell('שם חברה', { bold: true, color: NAVY, borders: all }), cell('ח.פ', { bold: true, color: NAVY, borders: all })] }),
             new X.TableRow({ height: { value: 600, rule: 'atLeast' }, children: [cell('תאריך חתימה', { bold: true, color: NAVY, borders: all }), cell('חתימה', { bold: true, color: NAVY, borders: all })] })
           ] }));
+        return;
+      }
+      if (sec.kind === 'gallery') {
+        paras.forEach(function (p) { kids.push(para(p, { color: SOFT, size: 22 })); });
+        arr(sec.gallery).forEach(function (g, j) {
+          var im = arr(doc.images)[Number(g.image)], src = imgSrc(im), b64 = src.split(',')[1];
+          if (!b64) return;
+          var bin = atob(b64), bytes = new Uint8Array(bin.length);
+          for (var q = 0; q < bin.length; q++) bytes[q] = bin.charCodeAt(q);
+          var w = 600, h = im && im.w && im.h ? Math.round(600 * im.h / im.w) : 375;
+          if (h > 780) { w = Math.round(w * 780 / h); h = 780; } // keep tall shots on one page
+          if (g.title) kids.push(para([run((j + 1) + '. ', { bold: true, color: GOLD, size: 22 }), run(g.title, { bold: true, color: NAVY, size: 22 })], { before: 240, after: 20 }));
+          if (g.caption) kids.push(para(g.caption, { color: SOFT, size: 20, after: 80 }));
+          kids.push(new X.Paragraph({ alignment: X.AlignmentType.CENTER, spacing: { before: 80, after: 160 },
+            border: { top: { style: X.BorderStyle.SINGLE, size: 4, color: LINE, space: 2 }, bottom: { style: X.BorderStyle.SINGLE, size: 4, color: LINE, space: 2 }, left: { style: X.BorderStyle.SINGLE, size: 4, color: LINE, space: 2 }, right: { style: X.BorderStyle.SINGLE, size: 4, color: LINE, space: 2 } },
+            children: [new X.ImageRun({ data: bytes, transformation: { width: w, height: h } })] }));
+        });
         return;
       }
       paras.forEach(function (p) { kids.push(para(p, { color: SOFT, size: 22 })); });
