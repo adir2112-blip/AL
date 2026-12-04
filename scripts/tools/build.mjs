@@ -88,7 +88,7 @@ function page(p) {
 <link rel="stylesheet" href="../css/style.css?v=13">
 <link rel="preload" href="../assets/fonts/heebo-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/bold.css?v=14">
-<link rel="stylesheet" href="tools.css?v=1">
+<link rel="stylesheet" href="tools.css?v=2">
 ${p.slug === "index" ? "" : `<script type="application/ld+json">\n${appJson(p, url)}\n</script>\n`}<script type="application/ld+json">
 ${breadcrumbJson(p, url)}
 </script>
@@ -247,7 +247,8 @@ ${TOOL_CARDS.filter((c) => c.slug !== p.slug).map(card).join("\n")}
 </a>
 
 <script src="tools.js?v=1"></script>
-${p.script ? `<script>\n${p.script.trim()}\n</script>\n` : ""}<script src="../js/main.js"></script>
+${(p.scripts || []).map((src) => `<script src="${src}"></script>
+`).join("")}${p.script ? `<script>\n${p.script.trim()}\n</script>\n` : ""}<script src="../js/main.js"></script>
 <script src="../js/cookie-consent.js" defer></script>
 </body>
 </html>
@@ -256,9 +257,13 @@ ${p.script ? `<script>\n${p.script.trim()}\n</script>\n` : ""}<script src="../js
 
 // Cards for the hub page and the "more tools" strip. Keep in sync with pages/.
 export const TOOL_CARDS = [
-  { slug: "quote-generator", name: "מחולל הצעת מחיר", text: "ממלאים פרטים ופריטים, ומקבלים הצעת מחיר מעוצבת ב-PDF עם הלוגו שלכם.", tag: "PDF" },
+  { slug: "quote-generator", name: "מחולל הצעת מחיר", text: "ממלאים פרטים ופריטים, ומקבלים הצעת מחיר מעוצבת ב-PDF עם הלוגו שלכם.", tag: "הצעת מחיר" },
+  { slug: "merge-pdf", name: "איחוד קבצי PDF", text: "כמה קבצי PDF ותמונות לקובץ אחד, בסדר שתבחרו ועם בחירת עמודים.", tag: "PDF" },
+  { slug: "pdf-editor", name: "עריכת PDF וחתימה", text: "כותבים על PDF, ממלאים טפסים ומוסיפים תאריך, סימון וחתימה ביד.", tag: "PDF" },
   { slug: "work-hours-calculator", name: "מחשבון שעות עבודה", text: "שעות כניסה ויציאה לכל יום, הפסקות, שעות נוספות 125% ו-150% ושכר משוער.", tag: "שכר" },
   { slug: "vat-calculator", name: "מחשבון מע\"מ", text: "הוספה והורדה של מע\"מ 18% בשנייה, כולל פירוט הסכום לפני ואחרי.", tag: "מע\"מ" },
+  { slug: "split-pdf", name: "פיצול PDF", text: "הוצאת עמודים לקובץ חדש, מחיקת עמודים או קובץ נפרד לכל עמוד.", tag: "PDF" },
+  { slug: "image-to-pdf", name: "המרת תמונה ל-PDF", text: "צילומים ותמונות JPG או PNG לקובץ PDF אחד, עמוד לכל תמונה.", tag: "PDF" },
   { slug: "whatsapp-link-generator", name: "מחולל קישור לוואטסאפ + QR", text: "קישור שפותח צ'אט עם העסק, עם הודעה מוכנה, וקוד QR להדפסה.", tag: "וואטסאפ" },
 ];
 
