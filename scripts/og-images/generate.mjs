@@ -24,7 +24,7 @@ function readSitemapEntries() {
     const loc = block.match(/<loc>(.*?)<\/loc>/)?.[1];
     if (!loc) continue;
     const rel = loc.replace(SITE_URL, "");
-    const filePath = rel === "" ? "index.html" : rel;
+    const filePath = rel === "" ? "index.html" : rel.endsWith("/") ? rel + "index.html" : rel;
     entries.push(filePath);
   }
   return entries;

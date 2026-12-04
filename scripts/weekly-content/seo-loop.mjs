@@ -179,6 +179,7 @@ function readMeta(html) {
 
 async function actCtr(opp, state) {
   const rel = relOf(opp.page);
+  if (rel.endsWith("/")) return null; // folder index pages (e.g. tools/) are hand-written; skip
   const file = path.join(ROOT, rel || "index.html");
   if (!fs.existsSync(file)) return null;
   const html = fs.readFileSync(file, "utf8");
