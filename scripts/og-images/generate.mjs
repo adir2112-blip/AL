@@ -31,7 +31,7 @@ function readSitemapEntries() {
 }
 
 function extractTitle(html, filePath) {
-  const raw = html.match(/<title>(.*?)<\/title>/)?.[1] || "";
+  const raw = (html.match(/<title>(.*?)<\/title>/)?.[1] || "").replace(/&quot;/g, "\"").replace(/&#39;/g, "'").replace(/&amp;/g, "&");
   const parts = raw.split(" | ").map((s) => s.trim());
   // index.html is "A.L Systems | <subtitle>" — every other page is "<title> | A.L Systems"
   const title = filePath === "index.html" ? parts[1] || parts[0] : parts[0];

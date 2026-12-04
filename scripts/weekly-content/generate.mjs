@@ -69,6 +69,15 @@ const AUTOCOMPLETE_SEEDS = [
   "מערכת CRM למוסך",
   "CRM לעסק קטן",
   "ניהול לקוחות לקליניקה",
+  // Free tools (/tools/) — practical how-to searches of small business owners.
+  // The tool pages own the head keywords (e.g. "איחוד קבצי pdf"); posts only
+  // take adjacent questions and link to the tool.
+  "איך לחתום על מסמך בטלפון",
+  "איך לשלוח הצעת מחיר ללקוח",
+  "חישוב שעות נוספות לעובד",
+  "איך מחשבים מע\"מ",
+  "קישור לוואטסאפ עסקי",
+  "איך להקטין קובץ pdf",
 ];
 
 const PRODUCTS = {
@@ -112,6 +121,19 @@ const PRODUCTS = {
     ctaExtra: "",
     demo: { path: "learnix", name: "LearnIx", text: "בהדגמה תכתבו תדריך לצוות, ה-AI ינסח אותו ויבנה ממנו מבחן, ואז תיכנסו כעובד, תיבחנו ותשאלו את ה-AI שאלה מתוך בסיס הידע." },
   },
+  Tools: {
+    label: "כלים חינמיים",
+    image: "free-tools.jpg",
+    aspect: "1.905",
+    linkHtml: `<a href="../tools/">הכלים החינמיים של A.L Systems</a>`,
+    ctaExtra: "",
+    demo: {
+      href: "../tools/", name: "הכלים החינמיים", eyebrow: "כלי חינמי",
+      title: "רוצים לעשות את זה עכשיו, בחינם?",
+      button: "לכלים החינמיים",
+      text: "באתר יש כלים חינמיים לעסקים: איחוד, פיצול ועריכת PDF עם חתימה, המרת תמונה ל-PDF, מחולל הצעת מחיר, מחשבון שעות עבודה, מחשבון מע\"מ וקישור לוואטסאפ. הכל רץ בדפדפן, בלי הרשמה, והקבצים לא עולים לשום שרת.",
+    },
+  },
   FileManager: {
     label: "ניהול פניות",
     image: "files-orgs-anon.jpg",
@@ -128,6 +150,14 @@ function demoCtaHtml(prod) {
   if (!prod || !prod.demo) return "";
   const d = prod.demo;
   const wa = "https://wa.me/972509143496?text=" + encodeURIComponent(`היי, קראתי באתר על ${d.name} ואשמח לשמוע עוד`);
+  if (d.href) return `
+        <div class="demo-cta">
+          <p class="eyebrow">${d.eyebrow}</p>
+          <h3>${d.title}</h3>
+          <p>${d.text}</p>
+          <div class="demo-cta-actions"><a href="${d.href}" class="btn btn-gold">${d.button}</a> <a href="${wa}" target="_blank" rel="noopener" class="btn btn-ghost">שאלות? בוואטסאפ</a></div>
+        </div>
+`;
   return `
         <div class="demo-cta">
           <p class="eyebrow">הדגמה חיה</p>
@@ -219,6 +249,16 @@ function readTakenTopics() {
     if (!/http-equiv="refresh"/.test(html)) continue;
     const t = html.match(/<title>([^<|]+)/)?.[1]?.trim();
     if (t) headlines.push(t);
+  }
+
+  // Free tool pages answer their own FAQ and how-to sections; a post must not repeat them.
+  const toolsDir = path.join(ROOT, "tools");
+  if (fs.existsSync(toolsDir)) for (const f of fs.readdirSync(toolsDir)) {
+    if (!f.endsWith(".html") || f === "index.html") continue;
+    const html = fs.readFileSync(path.join(toolsDir, f), "utf8");
+    const name = (html.match(/<title>([^<|]+)/)?.[1] || f).trim();
+    for (const m of html.matchAll(/"@type":\s*"Question",\s*"name":\s*"((?:[^"\\]|\\.)*)"/g)) headlines.push(`${m[1].replace(/\\"/g, '"')} (נענה כבר בעמוד הכלי "${name}")`);
+    for (const m of html.matchAll(/<h2>([^<]+)<\/h2>/g)) headlines.push(`${m[1]} (סעיף קיים בעמוד הכלי "${name}")`);
   }
 
   const sitemapXml = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
@@ -386,12 +426,13 @@ async function selectTopic(lowRankQueries, autocompleteSuggestions, bingKeywords
     : "(none returned)";
   const bingBlock = bingKeywords.length ? bingKeywords.map((s) => `- "${s}"`).join("\n") : "(not configured / none returned)";
 
-  const prompt = `אתה בוחר נושא אחד לפוסט בלוג חדש עבור A.L Systems (אדיר לוי, שדרות) — סטודיו שבונה מערכות AI לעסקים. המוצרים הרלוונטיים (לכל אחד יש הדגמה חיה באתר): StopZkor (הקלטת שיחות לעסק, באנדרואיד), Callio (ניתוח שיחות מוקד), ShiftSync (סידור עבודה), CRM (ניהול לקוחות ופניות), LearnIx (מאגר ידע, תדריכים ומבחנים לעובדים), FileManager (ניהול פניות לקוחות במוקד עם זמני טיפול SLA).
+  const prompt = `אתה בוחר נושא אחד לפוסט בלוג חדש עבור A.L Systems (אדיר לוי, שדרות) — סטודיו שבונה מערכות AI לעסקים. המוצרים הרלוונטיים (לכל אחד יש הדגמה חיה באתר): StopZkor (הקלטת שיחות לעסק, באנדרואיד), Callio (ניתוח שיחות מוקד), ShiftSync (סידור עבודה), CRM (ניהול לקוחות ופניות), LearnIx (מאגר ידע, תדריכים ומבחנים לעובדים), FileManager (ניהול פניות לקוחות במוקד עם זמני טיפול SLA), Tools (כלים חינמיים באתר: איחוד/פיצול/עריכה וחתימה על PDF, תמונה ל-PDF, הצעת מחיר, שעות עבודה ושעות נוספות, מע"מ, קישור לוואטסאפ).
 
 ## כללים מחייבים
 - רק חיפושים של לקוחות פוטנציאליים אמיתיים. בלי שאלות משפטיות כלליות, בלי חיפושים של אנשים פרטיים (למשל "האם מותר להקליט שיחה" בלי הקשר עסקי), בלי נושאים לא קשורים — גם אם יש הרבה הופעות.
 - עדיף להחזיר decision=none מאשר לכתוב על נושא חלש או לא רלוונטי.
 - אסור לבחור נושא שכבר מכוסה (ברשימת "נושאים תפוסים" למטה) — גם לא זווית קרובה אליו.
+- product=Tools: רק שאלה מעשית של בעל עסק שהכלי עוזר לפתור (למשל חתימה על מסמך בטלפון, חישוב שעות נוספות לפי החוק, מה חייב להופיע בהצעת מחיר). אסור לבחור את הביטוי הראשי של עמוד כלי עצמו (כמו "איחוד קבצי pdf", "מחשבון מע\"מ", "תמונה ל pdf"): העמוד של הכלי כבר מתחרה עליו.
 
 ## מקור 1: שאילתות שכבר מופיעות ב-Search Console אבל במיקום נמוך (הזדמנות לשפר דירוג)
 ${lowRankBlock}
@@ -741,6 +782,7 @@ ${faqJsonLd}
     <ul class="nav-links">
       <li><a href="../index.html">בית</a></li>
       <li><a href="../systems.html">מערכות</a></li>
+      <li><a href="../tools/">כלים חינמיים</a></li>
       <li><a href="../blog.html" class="active">בלוג</a></li>
       <li><a href="../about.html">אודות</a></li>
       <li><a href="../contact.html">צור קשר</a></li>
