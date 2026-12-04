@@ -358,6 +358,45 @@ async function fetchLowRankQueries() {
 }
 
 // ---------------------------------------------------------------------
+// Source 0 (first priority): what people searched THIS WEEK.
+// Search Console data lags ~2 days, so "this week" = the 7 days ending 2 days
+// ago, compared with the 7 days before that. Only searches where the site
+// appeared are visible here; autocomplete (source 2) covers the wider market.
+// ---------------------------------------------------------------------
+
+async function fetchWeeklyDemand() {
+  const keyJson = process.env.GOOGLE_SERVICE_ACCOUNT_KEY;
+  if (!keyJson) return [];
+  const searchconsole = searchConsoleClient(keyJson);
+  const fmt = (d) => d.toISOString().slice(0, 10);
+  const day = (n) => { const d = new Date(); d.setDate(d.getDate() - n); return fmt(d); };
+  const get = async (startDate, endDate) => {
+    const res = await searchconsole.searchanalytics.query({
+      siteUrl: GSC_SITE_URL,
+      requestBody: { startDate, endDate, dimensions: ["query"], rowLimit: 500 },
+    });
+    return res.data.rows || [];
+  };
+  try {
+    const [thisWeek, lastWeek] = await Promise.all([get(day(8), day(2)), get(day(15), day(9))]);
+    const prev = new Map(lastWeek.map((r) => [r.keys[0], r.impressions]));
+    return thisWeek
+      .map((r) => ({
+        query: r.keys[0],
+        impressions: r.impressions,
+        clicks: r.clicks,
+        position: Math.round(r.position * 10) / 10,
+        lastWeek: prev.get(r.keys[0]) || 0,
+      }))
+      .sort((a, b) => b.impressions - a.impressions)
+      .slice(0, 30);
+  } catch (err) {
+    console.warn("Weekly demand fetch failed (non-fatal):", err.message);
+    return [];
+  }
+}
+
+// ---------------------------------------------------------------------
 // Source 2: Google autocomplete for our product categories.
 // ---------------------------------------------------------------------
 
@@ -415,9 +454,15 @@ const TOPIC_TOOL = {
   },
 };
 
-async function selectTopic(lowRankQueries, autocompleteSuggestions, bingKeywords, takenTopics) {
+async function selectTopic(lowRankQueries, autocompleteSuggestions, bingKeywords, takenTopics, weeklyDemand = []) {
   const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
+  const weeklyBlock = weeklyDemand.length
+    ? weeklyDemand.map((q) => {
+        const trend = q.lastWeek === 0 ? "חדש השבוע" : q.impressions > q.lastWeek ? `עלה מ-${q.lastWeek}` : q.impressions < q.lastWeek ? `ירד מ-${q.lastWeek}` : "יציב";
+        return `- "${q.query}" — ${q.impressions} הופעות השבוע (${trend}), מיקום ${q.position}, ${q.clicks} קליקים`;
+      }).join("\n")
+    : "(אין עדיין נתונים לשבוע הזה)";
   const lowRankBlock = lowRankQueries.length
     ? lowRankQueries.map((q) => `- "${q.query}" — ${q.impressions} impressions, position ${q.position} (90 days)`).join("\n")
     : "(none — either no data yet, or nothing ranks outside the top 10)";
@@ -433,6 +478,14 @@ async function selectTopic(lowRankQueries, autocompleteSuggestions, bingKeywords
 - עדיף להחזיר decision=none מאשר לכתוב על נושא חלש או לא רלוונטי.
 - אסור לבחור נושא שכבר מכוסה (ברשימת "נושאים תפוסים" למטה) — גם לא זווית קרובה אליו.
 - product=Tools: רק שאלה מעשית של בעל עסק שהכלי עוזר לפתור (למשל חתימה על מסמך בטלפון, חישוב שעות נוספות לפי החוק, מה חייב להופיע בהצעת מחיר). אסור לבחור את הביטוי הראשי של עמוד כלי עצמו (כמו "איחוד קבצי pdf", "מחשבון מע\"מ", "תמונה ל pdf"): העמוד של הכלי כבר מתחרה עליו.
+
+## סדר עדיפויות
+1. קודם כל מקור 0: מה חיפשו הכי הרבה השבוע. בחר את החיפוש עם הכי הרבה הופעות השבוע (או שעלה הכי חזק לעומת השבוע הקודם) שעומד בכללים ולא תפוס. אם האתר כבר במקום 1-3 עם עמוד שעונה בדיוק על החיפוש, אין צורך בפוסט חדש עליו.
+2. רק אם אין שם שום חיפוש מתאים, עבור למקורות 1-3.
+ב-reason כתוב מאיזה מקור בחרת, ואם ממקור 0 גם כמה הופעות היו לו השבוע.
+
+## מקור 0: מה חיפשו השבוע (Search Console, 7 הימים האחרונים לעומת השבוע שלפניהם)
+${weeklyBlock}
 
 ## מקור 1: שאילתות שכבר מופיעות ב-Search Console אבל במיקום נמוך (הזדמנות לשפר דירוג)
 ${lowRankBlock}
@@ -1321,13 +1374,15 @@ async function main() {
   }
 
   const takenTopics = readTakenTopics();
-  const [lowRankQueries, autocompleteSuggestions, bingKeywords] = await Promise.all([
+  const [lowRankQueries, autocompleteSuggestions, bingKeywords, weeklyDemand] = await Promise.all([
     fetchLowRankQueries(),
     fetchAutocompleteSuggestions(),
     fetchBingRelatedKeywords(),
+    fetchWeeklyDemand(),
   ]);
+  console.log(`Weekly demand: ${weeklyDemand.length} queries; top: ${weeklyDemand.slice(0, 5).map((q) => `${q.query} (${q.impressions})`).join(", ")}`);
 
-  const topic = await selectTopic(lowRankQueries, autocompleteSuggestions, bingKeywords, takenTopics);
+  const topic = await selectTopic(lowRankQueries, autocompleteSuggestions, bingKeywords, takenTopics, weeklyDemand);
   console.log("Topic decision:", JSON.stringify(topic));
 
   // Deterministic backstop: the model twice picked a query an existing page
@@ -1417,4 +1472,4 @@ if (process.env.SKIP_MAIN !== "1") {
 
 export { renderPostHtml, countMainWords, sanitizePost, applyRefresh, pickRefreshCandidate, hasRefreshAnchors,
   draftRefresh, readTakenTopics, touchSitemapLastmod, sitemapLastmod, searchConsoleClient, escAttr, plainText,
-  fetchPendingAutoPRHeads, SITE_URL, GSC_SITE_URL, TODAY };
+  fetchPendingAutoPRHeads, fetchWeeklyDemand, SITE_URL, GSC_SITE_URL, TODAY };

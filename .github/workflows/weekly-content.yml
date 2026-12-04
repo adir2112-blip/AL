@@ -4,7 +4,12 @@ on:
   schedule:
     # Sunday, Tuesday, Thursday ~10:00 Israel time (07:00 UTC, ignoring DST drift)
     - cron: "0 7 * * 0,2,4"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      weekly_preview:
+        description: "Only print this week's top searches (no post, no PR)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -30,7 +35,20 @@ jobs:
         working-directory: scripts/og-images
         run: npm install --no-save
 
+      - name: Preview this week's searches (no post)
+        if: ${{ inputs.weekly_preview }}
+        env:
+          GOOGLE_SERVICE_ACCOUNT_KEY: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_KEY }}
+          SKIP_MAIN: "1"
+        run: |
+          node --input-type=module -e '
+          const g = await import("./scripts/weekly-content/generate.mjs");
+          const rows = await g.fetchWeeklyDemand();
+          for (const q of rows) console.log(`${q.impressions}	(last week ${q.lastWeek})	pos ${q.position}	${q.query}`);
+          '
+
       - name: Generate draft post
+        if: ${{ !inputs.weekly_preview }}
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GOOGLE_SERVICE_ACCOUNT_KEY: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_KEY }}
