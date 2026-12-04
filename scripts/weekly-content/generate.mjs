@@ -233,7 +233,8 @@ function readTakenTopics() {
     if (!fs.existsSync(fp)) continue;
     const html = fs.readFileSync(fp, "utf8");
     const raw = html.match(/<title>(.*?)<\/title>/)?.[1] || "";
-    const title = (filePath === "index.html" ? raw.split(" | ")[1] : raw.split(" | ")[0] || "").trim();
+    const parts = raw.split(/ [|—] /);
+    const title = ((filePath === "index.html" ? parts[1] : parts[0]) ?? raw).trim();
     if (title) titles.push(title);
   }
 
