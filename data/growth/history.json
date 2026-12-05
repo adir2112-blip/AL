@@ -927,9 +927,26 @@
     "position": 4.2
    }
   },
+  "2026-12-03": {
+   "al": {
+    "clicks": 0,
+    "impressions": 52,
+    "position": 64
+   },
+   "callio": {
+    "clicks": 0,
+    "impressions": 18,
+    "position": 20.4
+   },
+   "stopzkor": {
+    "clicks": 1,
+    "impressions": 21,
+    "position": 29.5
+   }
+  },
   "2026-12-04": {
    "tools": {
-    "use": 4,
+    "use": 7,
     "copy": 1,
     "download": 3,
     "promo_view": 3,
@@ -939,6 +956,18 @@
     "callio": 4049,
     "stopzkor": 6429
    }
+  },
+  "2026-12-05": {
+   "tools": {
+    "use": 1,
+    "download": 1,
+    "promo_view": 1,
+    "promo_click": 1
+   },
+   "social_total": {
+    "callio": 4258,
+    "stopzkor": 7030
+   }
   }
  },
  "notes": {
@@ -947,5 +976,5 @@
   "stopzkor": "ok",
   "db": "ok"
  },
- "updated": "2026-12-04T10:12:15.410Z"
+ "updated": "2026-12-05T07:12:50.843Z"
 }
