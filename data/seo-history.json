@@ -1707,5 +1707,87 @@
         "position": 85.4
       }
     ]
+  },
+  {
+    "date": "2026-12-02",
+    "avgPosition": 63.8,
+    "clicks": 1,
+    "impressions": 50,
+    "provisional": false,
+    "queries": 16,
+    "top10": 2,
+    "topQueries": [
+      {
+        "query": "crm לעסקים קטנים",
+        "clicks": 0,
+        "impressions": 9,
+        "position": 90.3
+      },
+      {
+        "query": "ניהול מסמכים",
+        "clicks": 0,
+        "impressions": 5,
+        "position": 84.6
+      },
+      {
+        "query": "מערכת crm מומלצת",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 90.5
+      },
+      {
+        "query": "איך בוחרים מערכת ניהול מסמכים",
+        "clicks": 0,
+        "impressions": 3,
+        "position": 7.7
+      },
+      {
+        "query": "מערכת crm לעסקים קטנים",
+        "clicks": 0,
+        "impressions": 3,
+        "position": 88.7
+      }
+    ]
+  },
+  {
+    "date": "2026-12-03",
+    "avgPosition": 64,
+    "clicks": 0,
+    "impressions": 52,
+    "provisional": true,
+    "queries": 19,
+    "top10": 0,
+    "topQueries": [
+      {
+        "query": "crm לעסקים קטנים",
+        "clicks": 0,
+        "impressions": 10,
+        "position": 84.1
+      },
+      {
+        "query": "מערכת crm מומלצת לעסקים קטנים",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 74.3
+      },
+      {
+        "query": "ניהול מסמכים",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 84.8
+      },
+      {
+        "query": "איך בוחרים מערכת ניהול מסמכים",
+        "clicks": 0,
+        "impressions": 3,
+        "position": 11.3
+      },
+      {
+        "query": "מערכת crm לעסקים קטנים",
+        "clicks": 0,
+        "impressions": 3,
+        "position": 91
+      }
+    ]
   }
 ]
