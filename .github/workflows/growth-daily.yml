@@ -4,8 +4,12 @@ name: Growth engine (daily)
 # the 18.12.2026 checkpoint, and today's plan, sent to WhatsApp. See scripts/growth/.
 on:
   schedule:
-    # 07:30 Israel time (04:30 UTC, ignoring DST drift)
-    - cron: "30 4 * * *"
+    # GitHub often starts scheduled runs hours late or skips them, so there are
+    # three tries (about 06:07, 07:37, 09:17 Israel time). The first one that
+    # runs does the work; the later ones see today's plan and stop.
+    - cron: "7 4 * * *"
+    - cron: "37 5 * * *"
+    - cron: "17 7 * * *"
   workflow_dispatch:
     inputs:
       quiet:
@@ -26,27 +30,40 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Already done today?
+        id: guard
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -f data/growth/plan.json ] && [ "$(jq -r .date data/growth/plan.json)" = "$(date -u +%F)" ]; then
+            echo "Today's run already happened; skipping."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/setup-node@v4
+        if: steps.guard.outputs.skip != 'true'
         with:
           node-version: "20"
 
       - name: Install dependencies
+        if: steps.guard.outputs.skip != 'true'
         working-directory: scripts/growth
         run: npm install --no-save
 
       - name: Collect today's numbers
+        if: steps.guard.outputs.skip != 'true'
         env:
           GOOGLE_SERVICE_ACCOUNT_KEY: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_KEY }}
           GROWTH_KEY: ${{ secrets.GROWTH_KEY }}
         run: node scripts/growth/snapshot.mjs
 
       - name: Evaluate past actions and plan today
+        if: steps.guard.outputs.skip != 'true'
         env:
           GOOGLE_SERVICE_ACCOUNT_KEY: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: node scripts/growth/brain.mjs
 
       - name: Commit the data
+        if: steps.guard.outputs.skip != 'true'
         run: |
           git config user.name "al-growth-engine"
           git config user.email "actions@users.noreply.github.com"
@@ -56,7 +73,7 @@ jobs:
           git push origin "HEAD:${GITHUB_REF_NAME}"
 
       - name: Send to WhatsApp
-        if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.quiet) }}
+        if: ${{ steps.guard.outputs.skip != 'true' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.quiet)) }}
         env:
           EXTERNAL_SEND_SECRET: ${{ secrets.EXTERNAL_SEND_SECRET }}
           NOTIFY_PHONE: ${{ vars.NOTIFY_PHONE }}
