@@ -1754,7 +1754,7 @@
     "avgPosition": 64,
     "clicks": 0,
     "impressions": 52,
-    "provisional": true,
+    "provisional": false,
     "queries": 19,
     "top10": 0,
     "topQueries": [
@@ -1787,6 +1787,47 @@
         "clicks": 0,
         "impressions": 3,
         "position": 91
+      }
+    ]
+  },
+  {
+    "date": "2026-12-04",
+    "avgPosition": 70,
+    "clicks": 1,
+    "impressions": 43,
+    "provisional": true,
+    "queries": 21,
+    "top10": 1,
+    "topQueries": [
+      {
+        "query": "crm לעסקים קטנים",
+        "clicks": 0,
+        "impressions": 5,
+        "position": 89
+      },
+      {
+        "query": "סוכן ai לעסק",
+        "clicks": 0,
+        "impressions": 5,
+        "position": 82
+      },
+      {
+        "query": "מערכת crm לעסקים קטנים",
+        "clicks": 0,
+        "impressions": 3,
+        "position": 90
+      },
+      {
+        "query": "מערכת crm מומלצת",
+        "clicks": 0,
+        "impressions": 3,
+        "position": 87.3
+      },
+      {
+        "query": "תוכנה לניהול מסמכים",
+        "clicks": 0,
+        "impressions": 3,
+        "position": 82.3
       }
     ]
   }
