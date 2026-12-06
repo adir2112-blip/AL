@@ -1,38 +1,38 @@
 {
- "date": "2026-12-05",
+ "date": "2026-12-06",
  "score": {
   "window": [
-   "2026-11-26",
-   "2026-12-02"
+   "2026-11-27",
+   "2026-12-03"
   ],
   "products": {
    "al": {
     "clicks": 3,
     "clicks_prev": 1,
-    "impressions": 435,
-    "impressions_prev": 446,
-    "impressions_change_pct": -2,
-    "position": 65,
+    "impressions": 420,
+    "impressions_prev": 487,
+    "impressions_change_pct": -14,
+    "position": 65.1,
     "baseline_weekly_impressions": 445,
     "baseline_weekly_clicks": 2.5
    },
    "callio": {
-    "clicks": 1,
-    "clicks_prev": 0,
-    "impressions": 124,
-    "impressions_prev": 175,
-    "impressions_change_pct": -29,
-    "position": 37.6,
+    "clicks": 0,
+    "clicks_prev": 1,
+    "impressions": 122,
+    "impressions_prev": 179,
+    "impressions_change_pct": -32,
+    "position": 36.1,
     "baseline_weekly_impressions": 159,
     "baseline_weekly_clicks": 0.5
    },
    "stopzkor": {
-    "clicks": 3,
+    "clicks": 4,
     "clicks_prev": 0,
-    "impressions": 19,
-    "impressions_prev": 5,
-    "impressions_change_pct": 280,
-    "position": 5.9,
+    "impressions": 39,
+    "impressions_prev": 6,
+    "impressions_change_pct": 550,
+    "position": 18.6,
     "baseline_weekly_impressions": 0,
     "baseline_weekly_clicks": 0
    }
@@ -58,46 +58,46 @@
   {
    "product": "al",
    "page": "/blog/crm-recommended-small-business-comparison.html",
-   "impressions": 525,
+   "impressions": 553,
    "clicks": 0,
    "best": [
     {
      "q": "crm לעסקים קטנים",
-     "i": 135,
-     "pos": 88.2
+     "i": 145,
+     "pos": 87.9
     },
     {
      "q": "מערכת crm לעסקים קטנים",
-     "i": 62,
-     "pos": 88.7
+     "i": 65,
+     "pos": 88.8
     },
     {
      "q": "מערכת crm מומלצת",
-     "i": 61,
+     "i": 62,
      "pos": 89.1
     },
     {
      "q": "מערכת crm",
-     "i": 50,
-     "pos": 20.7
+     "i": 52,
+     "pos": 23
     }
    ]
   },
   {
    "product": "al",
    "page": "/blog/business-document-management-system-crm.html",
-   "impressions": 334,
+   "impressions": 339,
    "clicks": 0,
    "best": [
     {
      "q": "ניהול מסמכים",
-     "i": 60,
-     "pos": 75
+     "i": 62,
+     "pos": 74.9
     },
     {
      "q": "מערכת ניהול מסמכים",
-     "i": 47,
-     "pos": 69.3
+     "i": 49,
+     "pos": 69.2
     },
     {
      "q": "איך בוחרים מערכת ניהול מסמכים",
@@ -114,18 +114,13 @@
   {
    "product": "callio",
    "page": "/tamlul-hakladot-bechinam",
-   "impressions": 200,
+   "impressions": 198,
    "clicks": 0,
    "best": [
     {
      "q": "תמלול הקלטות",
-     "i": 53,
-     "pos": 76.4
-    },
-    {
-     "q": "תמלול הקלטה",
-     "i": 14,
-     "pos": 76.1
+     "i": 51,
+     "pos": 75.3
     },
     {
      "q": "תמלול שיחות",
@@ -136,19 +131,24 @@
      "q": "תוכנה לתמלול חינם",
      "i": 12,
      "pos": 79.5
+    },
+    {
+     "q": "תמלול הקלטה",
+     "i": 12,
+     "pos": 75.4
     }
    ]
   },
   {
    "product": "al",
    "page": "/blog/document-management-alerts.html",
-   "impressions": 121,
+   "impressions": 119,
    "clicks": 0,
    "best": [
     {
      "q": "ניהול מסמכים",
-     "i": 18,
-     "pos": 92
+     "i": 19,
+     "pos": 92.7
     },
     {
      "q": "איך בוחרים מערכת ניהול מסמכים",
@@ -157,20 +157,20 @@
     },
     {
      "q": "מערכת ניהול מסמכים עסקיים",
-     "i": 15,
-     "pos": 35.2
+     "i": 13,
+     "pos": 37.5
     },
     {
      "q": "מערכת ניהול מסמכים דיגיטליים",
-     "i": 13,
-     "pos": 58.8
+     "i": 12,
+     "pos": 57.6
     }
    ]
   },
   {
    "product": "callio",
    "page": "/tamlul-sichot-telefon",
-   "impressions": 53,
+   "impressions": 52,
    "clicks": 0,
    "best": [
     {
@@ -226,7 +226,7 @@
   {
    "product": "al",
    "page": "/blog/hidden-cost-of-no-automation.html",
-   "impressions": 35,
+   "impressions": 36,
    "clicks": 0,
    "best": [
     {
@@ -236,8 +236,8 @@
     },
     {
      "q": "אוטומציה עסקית מחיר",
-     "i": 1,
-     "pos": 56
+     "i": 2,
+     "pos": 58.5
     },
     {
      "q": "כמה עולה אוטומציה לעסק",
@@ -249,7 +249,7 @@
   {
    "product": "callio",
    "page": "/blog/new-agent-onboarding-real-calls",
-   "impressions": 35,
+   "impressions": 34,
    "clicks": 0,
    "best": [
     {
@@ -259,8 +259,8 @@
     },
     {
      "q": "תהליך שיפור מוקד",
-     "i": 12,
-     "pos": 17.9
+     "i": 11,
+     "pos": 18
     },
     {
      "q": "איך לנהל מוקד",
@@ -277,13 +277,13 @@
   {
    "product": "al",
    "page": "/blog/electronic-document-management.html",
-   "impressions": 31,
+   "impressions": 32,
    "clicks": 0,
    "best": [
     {
      "q": "איך בוחרים מערכת ניהול מסמכים",
-     "i": 14,
-     "pos": 10.6
+     "i": 15,
+     "pos": 10.5
     },
     {
      "q": "ניהול מסמכים אלקטרוניים",
@@ -314,14 +314,14 @@
      "pos": 9.4
     },
     {
+     "q": "al system",
+     "i": 3,
+     "pos": 62.7
+    },
+    {
      "q": "al systems",
      "i": 2,
      "pos": 2
-    },
-    {
-     "q": "al system",
-     "i": 2,
-     "pos": 46
     },
     {
      "q": "ייעוץ עסקי",
@@ -339,7 +339,7 @@
     {
      "q": "דשבורדים ליזמים",
      "i": 22,
-     "pos": 1.1
+     "pos": 1
     },
     {
      "q": "דשבורד אנליטי",
@@ -361,13 +361,13 @@
   {
    "product": "callio",
    "page": "/blog/accountants-tax-advisors-call-analytics",
-   "impressions": 23,
+   "impressions": 22,
    "clicks": 0,
    "best": [
     {
      "q": "ניהול מסמכים לרואי חשבון",
-     "i": 21,
-     "pos": 64.2
+     "i": 20,
+     "pos": 64.1
     },
     {
      "q": "מערכת ניהול מסמכים לרואי חשבון",
@@ -383,31 +383,31 @@
   }
  ],
  "plan": {
-  "summary": "אין עדיין לידים (0 מול 0), ולכן היום מתמקדים בעמודים שכבר קרובים לעמוד הראשון. ב-AL מחזקים את עמוד ה-CRM, שקיבל 525 הופעות ב-28 יום. בנוסף מתקנים CTR בעמוד הדשבורדים, שנמצא במקום 1.1 ועדיין בלי קליקים. ב-Callio, שההופעות שלו ירדו ב-29%, מאחדים כוח סביב ״תהליך שיפור מוקד״, ששני עמודים מתחרים עליו.",
+  "summary": "אין עדיין לידים, הורדות או שימוש בכלים, לכן היום מתמקדים בשאילתות שכבר קרובות לעמוד הראשון. StopZkor צומח (39 הופעות מול 6, ארבעה קליקים, מקום 18.6) וצריך סמכות. ב-AL השאילתה ״איך בוחרים מערכת ניהול מסמכים״ מפוצלת בין ארבעה עמודים. ב-Callio עמוד שכבר במקום 6.2 לא מקבל קליקים בזמן שההופעות ירדו ב-32%.",
   "actions": [
    {
     "type": "strengthen_page",
     "product": "al",
-    "page": "/blog/crm-recommended-small-business-comparison.html",
-    "what": "להרחיב את העמוד בעזרת סעיף ״מהי מערכת CRM ואיך בוחרים אחת לעסק קטן״ עם טבלת השוואה, FAQ וקריאה לפעולה לפגישת אפיון ב-AL. במקביל להוסיף קישורים פנימיים אליו עם עוגן ״מערכת CRM״ מעמודי ניהול המסמכים, הדשבורדים והאוטומציה.",
-    "why": "זה העמוד עם הכי הרבה הופעות באתר: 525 ב-28 יום ו-0 קליקים. השאילתה ״מערכת crm״ כבר במקום 20.7 עם 50 הופעות, כלומר קרובה לעמוד הראשון. לעומתה ״crm לעסקים קטנים״ (135 הופעות) ו-״מערכת crm מומלצת״ (61 הופעות) תקועות סביב מקום 88.",
+    "page": "/blog/electronic-document-management.html",
+    "what": "להרחיב את העמוד כך שיהיה המדריך המרכזי ל״איך בוחרים מערכת ניהול מסמכים״ (צ׳קליסט בחירה, השוואת קריטריונים, קריאה לפעולה להשארת פרטים), ולהוסיף אליו קישור עם עוגן זה משלושת עמודי ניהול המסמכים האחרים.",
+    "why": "העמוד במקום 10.5 על ״איך בוחרים מערכת ניהול מסמכים״ (15 הופעות). אותה שאילתה מופיעה גם ב-business-document-management-system-crm (36 הופעות, מקום 37.9), ב-document-management-alerts (17 הופעות, מקום 66.8) וב-how-to-choose-knowledge-management-system (13 הופעות, מקום 25.2). זו קניבליזציה של כ-81 הופעות, ואיחוד הסמכות לעמוד אחד יכול להעלות אותו לעמוד הראשון.",
     "owner_task": false
    },
    {
     "type": "ctr_fix",
-    "product": "al",
-    "page": "/blog/entrepreneur-dashboards-business-control.html",
-    "what": "לכתוב כותרת ותיאור חדשים שמבטיחים תועלת ממשית, למשל ״דשבורדים ליזמים: 5 מדדים שכל בעל עסק צריך לראות כל בוקר (+דוגמאות)״. בעמוד עצמו להוסיף קריאה לפעולה לבניית דשבורד מותאם.",
-    "why": "השאילתה ״דשבורדים ליזמים״ במקום 1.1 עם 22 הופעות, ובכל זאת יש 0 קליקים. הדירוג כבר קיים, וכנראה שהבעיה היא בכותרת ובתיאור שמוצגים בגוגל.",
+    "product": "callio",
+    "page": "/blog/call-center-improvement-process-90-days",
+    "what": "לכתוב כותרת ותיאור חדשים שמבטיחים תוכנית מעשית של 90 יום לשיפור מוקד עם תוצאה מדידה, להוסיף בראש העמוד קריאה לפעולה לניסיון Callio, ולקשר אליו מ-new-agent-onboarding-real-calls בעוגן ״תהליך שיפור מוקד״.",
+    "why": "העמוד במקום 6.2 על ״תהליך שיפור מוקד״ עם 15 הופעות ו-0 קליקים. עמוד ה-onboarding מתחרה על אותה שאילתה (11 הופעות, מקום 18). הופעות Callio ירדו ב-32% (122 מול 179) ואין קליקים השבוע. זה קהל של מנהלי מוקדים, לקוחות ישירים של Callio.",
     "owner_task": false
    },
    {
-    "type": "strengthen_page",
-    "product": "callio",
-    "page": "/blog/call-center-improvement-process-90-days",
-    "what": "להפוך את העמוד לעמוד המרכזי של ״תהליך שיפור מוקד״ ולהוסיף לו סעיף ״איך לנהל מוקד״ עם קריאה לפעולה לניסיון ב-Callio. בעמוד new-agent-onboarding-real-calls להוסיף קישור אליו עם העוגן ״תהליך שיפור מוקד״, כדי שהשניים יפסיקו להתחרות.",
-    "why": "שני עמודים מתחרים על ״תהליך שיפור מוקד״: עמוד ה-90 יום במקום 6.2 עם 15 הופעות, ועמוד הקליטה במקום 17.9 עם 12 הופעות. גם ״איך לנהל מוקד״ נמצאת במקום 15. ההופעות של Callio ירדו ב-29% (124 מול 175), ומדובר בחיפושים של מנהלי מוקדים, שהם בדיוק קהל היעד.",
-    "owner_task": false
+    "type": "outreach",
+    "product": "stopzkor",
+    "page": "/",
+    "what": "לשלוח את הטיוטה המוכנה לאתר או קהילה ישראלית של אנדרואיד ואפליקציות, עם הצעה לסקור את StopZkor כאפליקציה ישראלית להקלטת ותמלול שיחות וקישור ל-stopzkor.co.il.",
+    "why": "ההופעות של StopZkor עלו מ-6 ל-39 (+550%) עם ארבעה קליקים, אבל המיקום הממוצע הוא 18.6. האתר חדש ובלי סמכות, וקישור חיצוני אחד מאתר ישראלי רלוונטי הוא המנוף העיקרי לעלות לעמוד הראשון. דף הפליי כבר שופר ב-4.12, ולכן הצעד הבא הוא סמכות ולא עוד שינוי בדף.",
+    "owner_task": true
    }
   ]
  },
