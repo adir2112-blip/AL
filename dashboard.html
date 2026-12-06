@@ -477,6 +477,51 @@
   @media (max-width: 900px){ .soc-compose{ grid-template-columns:1fr; } .soc-side{ position:static; order:-1; } .soc-phone{ max-width:170px; } }
   @media (max-width: 560px){ .soc-sec{ padding:16px; } .soc-kpis b{ font-size:1.2rem; } .soc-step{ grid-template-columns:1fr; } .soc-num{ display:none; } }
   .trend-toggle{ background: none; border: none; color: var(--gold-deep, #9C7530); font-family: var(--font-label); font-size: 0.8rem; cursor: pointer; padding: 0; margin-top: 10px; text-decoration: underline; }
+
+  /* ---- partners (js/partners.js) ---- */
+  .pt-grid{ display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:16px; margin-top:16px; align-items:start; }
+  .pt-card{ background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-sm); padding:16px 18px; margin-top:16px; }
+  .pt-grid .pt-card{ margin-top:0; }
+  .pt-card h3{ margin:0 0 12px; font-size:1.05rem; }
+  .pt-card h4{ margin:0 0 8px; font-size:0.92rem; }
+  .pt-card label{ display:flex; flex-direction:column; gap:4px; font-size:0.82rem; color:var(--ink-faint); }
+  .pt-card input[type=text], .pt-card input[type=date]{ font-size:0.92rem; padding:7px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); min-width:0; }
+  .pt-row3{ display:grid; grid-template-columns:1fr 1.6fr 1fr; gap:10px; }
+  .pt-exp-cols{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; }
+  .pt-exp{ border:1px dashed var(--line); border-radius:10px; padding:10px; }
+  .pt-exp-row{ display:grid; grid-template-columns:1fr 90px 28px; gap:6px; margin-bottom:6px; }
+  .pt-del, .pt-add, .pt-row-act button{ background:none; border:1px solid var(--line); border-radius:8px; cursor:pointer; color:var(--ink-faint); font-size:0.8rem; padding:4px 8px; }
+  .pt-del:hover, .pt-row-act button:hover{ color:#b42318; border-color:#b42318; }
+  .pt-sub{ margin:8px 0 0; font-size:0.85rem; }
+  .pt-notes{ margin-top:12px; }
+  .pt-paid{ display:flex; gap:14px; align-items:end; flex-wrap:wrap; margin-top:12px; padding:10px 12px; background:#f6f8f4; border-radius:10px; }
+  .pt-card label.pt-check{ flex-direction:row; align-items:center; gap:8px; font-size:0.92rem; color:var(--ink); font-weight:600; cursor:pointer; }
+  .pt-check input{ width:18px; height:18px; }
+  .pt-actions{ display:flex; gap:8px; margin-top:14px; }
+  .pt-calc{ width:100%; border-collapse:collapse; font-size:0.9rem; }
+  .pt-calc td{ padding:5px 0; border-bottom:1px solid var(--line); }
+  .pt-calc td:last-child{ text-align:left; }
+  .pt-calc .pt-tot td{ font-weight:700; color:var(--ink); }
+  .pt-who{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
+  .pt-who div{ border:1px solid var(--line); border-radius:10px; padding:10px; text-align:center; }
+  .pt-who span{ display:block; font-size:0.8rem; color:var(--ink-faint); }
+  .pt-who b{ display:block; font-family:var(--font-display); font-size:1.35rem; color:var(--ink); }
+  .pt-who small{ font-size:0.72rem; color:var(--ink-faint); }
+  .pt-transfer{ margin:12px 0 0; padding:10px; border-radius:10px; background:#fff7e0; text-align:center; font-size:1rem; }
+  .pt-warn{ color:#b42318; font-size:0.82rem; margin:8px 0 0; }
+  .pt-hist-head{ display:flex; justify-content:space-between; align-items:center; gap:10px; }
+  .pt-hist-head select{ font-size:0.86rem; padding:6px 12px; border:1px solid var(--line); border-radius:20px; background:var(--paper); }
+  .pt-table-wrap{ overflow-x:auto; margin-top:14px; }
+  .pt-table{ width:100%; border-collapse:collapse; font-size:0.86rem; min-width:780px; }
+  .pt-table th{ text-align:right; font-weight:600; color:var(--ink-faint); padding:6px 8px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  .pt-table td{ padding:8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  .pt-table td small{ display:block; color:var(--ink-faint); }
+  .pt-paid-cell label{ display:flex; flex-direction:row; align-items:center; gap:6px; white-space:nowrap; cursor:pointer; }
+  .pt-ok{ color:#067647; font-weight:600; }
+  .pt-open{ color:#b54708; }
+  .pt-row-act{ white-space:nowrap; }
+  .pt-row-act button{ margin-inline-start:4px; }
+  @media (max-width:900px){ .pt-grid, .pt-exp-cols, .pt-row3{ grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -582,6 +627,10 @@
             <a href="#tools" class="side-link" data-panel="tools">
               <span class="side-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9l-3.8 3.8z"/></svg></span>
               <span class="side-txt"><b>כלים חינמיים</b><small>שימושים, הורדות ו-StopZkor</small></span>
+            </a>
+            <a href="#partners" class="side-link" data-panel="partners">
+              <span class="side-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+              <span class="side-txt"><b>חלוקת רווחים</b><small>אדיר ואורי, 50/50</small></span>
             </a>
             <a href="#seo" class="side-link" data-panel="seo">
               <span class="side-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>
@@ -893,6 +942,18 @@
           <div id="salesApp"></div>
         </div>
 
+        <!-- PANEL: PARTNERS (js/partners.js) -->
+        <div id="partners" class="dash-panel" data-panel="partners">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">חלוקת רווחים</p>
+              <h2>אדיר ואורי, 50/50</h2>
+              <p>מזינים כמה הלקוח/ה שילמ/ה ומה כל אחד הוציא מהכיס. מהתשלום מורידים את כל ההוצאות, הרווח מתחלק חצי-חצי, וכל אחד מקבל בחזרה את מה שהוציא. התשלום נכנס לאדיר, ולכן רואים כמה להעביר לאורי ומסמנים כשההעברה הבנקאית בוצעה.</p>
+            </div>
+          </div>
+          <div id="partnersApp"></div>
+        </div>
+
         <!-- PANEL: STUDIO (js/studio.js, js/studio-render.js) -->
         <div id="studio" class="dash-panel" data-panel="studio">
           <div class="panel-head">
@@ -1097,7 +1158,7 @@
   const logoutBtn = document.getElementById('logoutBtn');
 
   function showPanel(name){
-    if (!['seo', 'settings', 'social', 'consult', 'opps', 'studio', 'sales', 'tools', 'growth'].includes(name)) name = 'leads';
+    if (!['seo', 'settings', 'social', 'consult', 'opps', 'studio', 'sales', 'tools', 'growth', 'partners'].includes(name)) name = 'leads';
     if (name === 'growth') loadGrowth();
     if (name === 'tools') loadTools();
     document.querySelectorAll('.side-link').forEach(a => a.classList.toggle('on', a.dataset.panel === name));
@@ -1169,7 +1230,7 @@
   });
 
   async function loadData(){
-    await Promise.all([loadLeads(), loadConsult(), loadSnapshot(), loadPRs(), loadHistory(), loadWeekBars(), loadSettings(), loadLoop(), loadSocial(), loadOpps(), window.ALStudio ? window.ALStudio.load() : null, window.ALSales ? window.ALSales.load() : null]);
+    await Promise.all([loadLeads(), loadConsult(), loadSnapshot(), loadPRs(), loadHistory(), loadWeekBars(), loadSettings(), loadLoop(), loadSocial(), loadOpps(), window.ALStudio ? window.ALStudio.load() : null, window.ALSales ? window.ALSales.load() : null, window.ALPartners ? window.ALPartners.load() : null]);
   }
 
   // ---------------- OPPORTUNITIES (posts worth a reply) ----------------
@@ -3010,5 +3071,6 @@
 <script src="js/studio-pdf.js?v=3"></script>
 <script src="js/studio.js?v=8"></script>
 <script src="js/sales-admin.js?v=5"></script>
+<script src="js/partners.js?v=1"></script>
 </body>
 </html>
