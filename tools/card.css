@@ -1,0 +1,34 @@
+/* Digital business card (tools/card.html + the preview in digital-business-card.html) */
+.dc-card{ --dc: #b7862c; position: relative; direction: rtl; max-width: 420px; margin: 0 auto; background: #fff; border-radius: 26px; overflow: hidden;
+  box-shadow: 0 24px 60px -28px rgba(0,0,0,.45); color: #1d1d22; font-family: 'Heebo', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; text-align: center; line-height: 1.45; }
+.dc-band{ height: 112px; background: var(--dc); background: linear-gradient(140deg, color-mix(in srgb, var(--dc) 62%, #fff), var(--dc) 70%); }
+.dc-av{ width: 96px; height: 96px; margin: -52px auto 0; position: relative; border-radius: 50%; border: 5px solid #fff; background: var(--dc); color: #fff;
+  display: grid; place-items: center; font-weight: 800; font-size: 2.1rem; letter-spacing: .02em; box-shadow: 0 10px 24px -12px rgba(0,0,0,.5); }
+.dc-card .dc-name{ margin: 12px 16px 0; padding: 0; font-size: 1.55rem; font-weight: 800; line-height: 1.2; letter-spacing: 0; color: #16161a; font-family: inherit; text-transform: none; }
+.dc-card p{ max-width: none; }
+.dc-role{ margin: 4px 16px 0; color: #5c5c66; font-size: 1rem; }
+.dc-biz{ margin: 2px 16px 0; color: var(--dc); font-weight: 700; font-size: 1.02rem; }
+.dc-about{ margin: 12px 22px 0; color: #44444c; font-size: .95rem; }
+.dc-rows{ display: grid; gap: 9px; margin: 18px 16px 0; text-align: right; }
+.dc-row{ display: flex; align-items: center; gap: 12px; padding: 11px 12px; border: 1px solid #ebebf0; border-radius: 16px; background: #fafafc; color: inherit; text-decoration: none; transition: border-color .15s, transform .15s; }
+.dc-row:hover{ border-color: var(--dc); transform: translateY(-1px); }
+.dc-ic{ flex: none; width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; color: #fff; background: var(--dc); }
+.dc-ic svg{ width: 22px; height: 22px; }
+.dc-ic-wa{ background: #1fa855; }
+.dc-ic-nav{ background: #2e9fe0; }
+.dc-ic-ig{ background: linear-gradient(135deg, #f9a03f, #d62976 55%, #7a3dd8); }
+.dc-ic-fb{ background: #1877f2; }
+.dc-ic-li{ background: #0a66c2; }
+.dc-ic-tt{ background: #111; }
+.dc-tx{ display: grid; min-width: 0; }
+.dc-tx b{ font-size: .98rem; font-weight: 700; }
+.dc-tx small{ color: #6b6b75; font-size: .86rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right; }
+.dc-btns{ display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px; }
+.dc-btn{ display: inline-flex; align-items: center; justify-content: center; gap: 7px; border: 2px solid var(--dc); border-radius: 15px; padding: 12px 10px; font: inherit; font-weight: 700; font-size: .95rem; cursor: pointer; background: var(--dc); color: #fff; }
+.dc-btn svg{ width: 20px; height: 20px; flex: none; }
+.dc-btn.alt{ background: #fff; color: var(--dc); }
+.dc-foot{ margin: 0; padding: 2px 16px 18px; font-size: .78rem; color: #8a8a94; }
+.dc-foot a{ color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.dc-card.dc-sample{ opacity: .6; }
+@media (max-width: 360px){ .dc-btns{ grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce){ .dc-row{ transition: none; } .dc-row:hover{ transform: none; } }

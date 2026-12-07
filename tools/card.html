@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, follow">
+<title>כרטיס ביקור דיגיטלי</title>
+<meta name="description" content="כרטיס ביקור דיגיטלי: התקשרות, וואטסאפ, ניווט ושמירה באנשי הקשר בלחיצה.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="כרטיס ביקור דיגיטלי">
+<meta property="og:description" content="לחצו כדי לפתוח את הכרטיס: התקשרות, וואטסאפ, ניווט ושמירה באנשי הקשר.">
+<meta property="og:image" content="https://al-systems.co.il/assets/og/tools-digital-business-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4f1ea">
+<link rel="icon" href="../assets/logo-mark-transparent.png">
+<link rel="preload" href="../assets/fonts/heebo-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{ font-family: 'Heebo'; src: url('../assets/fonts/heebo-hebrew.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+@font-face{ font-family: 'Heebo'; src: url('../assets/fonts/heebo-latin.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+html, body{ margin: 0; }
+body{ min-height: 100vh; background: #f4f1ea; padding: 24px 14px calc(30px + env(safe-area-inset-bottom)); box-sizing: border-box; font-family: 'Heebo', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; }
+.dc-miss{ max-width: 420px; margin: 40px auto; background: #fff; border-radius: 22px; padding: 30px 22px; text-align: center; color: #333; box-shadow: 0 24px 60px -28px rgba(0,0,0,.35); }
+.dc-miss h1{ font-size: 1.3rem; margin: 0 0 8px; }
+.dc-miss a{ color: #9c7530; font-weight: 700; }
+</style>
+<link rel="stylesheet" href="card.css?v=1">
+</head>
+<body>
+<main id="card"></main>
+<script src="tools.js?v=3"></script>
+<script src="card-kit.js?v=1"></script>
+<script>
+(function () {
+  var host = document.getElementById('card');
+  function show() {
+    var d = window.alCard.decode(location.hash);
+    if (!d) {
+      host.className = ''; host.removeAttribute('style');
+      host.innerHTML = '<div class="dc-miss"><h1>הכרטיס לא נפתח</h1><p>ייתכן שהקישור נקטע בזמן ההעתקה. בקשו מבעל הכרטיס לשלוח אותו שוב.</p><p><a href="digital-business-card.html">ליצירת כרטיס ביקור דיגיטלי בחינם</a></p></div>';
+      document.title = 'כרטיס ביקור דיגיטלי';
+      return;
+    }
+    document.title = d.n + (d.b ? ' · ' + d.b : '') + ' | כרטיס ביקור';
+    window.alCard.render(host, d, { heading: 'h1', footer: true });
+  }
+  window.addEventListener('hashchange', show);
+  show();
+})();
+</script>
+</body>
+</html>

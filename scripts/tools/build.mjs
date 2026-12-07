@@ -267,6 +267,7 @@ export const TOOL_CARDS = [
   { slug: "split-pdf", name: "פיצול PDF", text: "הוצאת עמודים לקובץ חדש, מחיקת עמודים או קובץ נפרד לכל עמוד.", tag: "PDF" },
   { slug: "image-to-pdf", name: "המרת תמונה ל-PDF", text: "צילומים ותמונות JPG או PNG לקובץ PDF אחד, עמוד לכל תמונה.", tag: "PDF" },
   { slug: "pdf-to-image", name: "המרת PDF לתמונה", text: "כל עמוד ב-PDF הופך לתמונת JPG או PNG, אחת או כולן ב-ZIP.", tag: "PDF" },
+  { slug: "digital-business-card", name: "כרטיס ביקור דיגיטלי", text: "כרטיס עם חיוג, וואטסאפ, ניווט ושמירה באנשי הקשר, בקישור ובקוד QR.", tag: "כרטיס ביקור" },
   { slug: "whatsapp-link-generator", name: "מחולל קישור לוואטסאפ + QR", text: "קישור שפותח צ'אט עם העסק, עם הודעה מוכנה, וקוד QR להדפסה.", tag: "וואטסאפ" },
 ];
 
