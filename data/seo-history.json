@@ -1795,7 +1795,7 @@
     "avgPosition": 70,
     "clicks": 1,
     "impressions": 43,
-    "provisional": true,
+    "provisional": false,
     "queries": 21,
     "top10": 1,
     "topQueries": [
@@ -1828,6 +1828,47 @@
         "clicks": 0,
         "impressions": 3,
         "position": 82.3
+      }
+    ]
+  },
+  {
+    "date": "2026-12-05",
+    "avgPosition": 60.8,
+    "clicks": 0,
+    "impressions": 98,
+    "provisional": true,
+    "queries": 48,
+    "top10": 5,
+    "topQueries": [
+      {
+        "query": "איך בוחרים מערכת ניהול מסמכים",
+        "clicks": 0,
+        "impressions": 10,
+        "position": 17
+      },
+      {
+        "query": "crm לעסקים קטנים",
+        "clicks": 0,
+        "impressions": 5,
+        "position": 87.2
+      },
+      {
+        "query": "מיזוג pdf",
+        "clicks": 0,
+        "impressions": 5,
+        "position": 57.4
+      },
+      {
+        "query": "הורדת מעמ",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 40
+      },
+      {
+        "query": "מערכת crm לעסקים קטנים",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 90
       }
     ]
   }
