@@ -81,5 +81,16 @@
   "baseline_manual": "עמוד חדש, 0 הופעות. הכרטיסים עצמם (tools/card.html) מסומנים noindex",
   "pr": "",
   "rollback": "למחוק tools/digital-business-card.html, card.html, card-kit.js, card.css, להסיר את הכרטיס מעמודי הכלים ואת השורה מ-sitemap.xml"
+ },
+ {
+  "id": "2026-12-07-tool-barcode-generator",
+  "date": "2026-12-07",
+  "product": "al",
+  "page": "/tools/barcode-generator.html",
+  "metric": "tools",
+  "what": "כלי חינמי חדש: מחולל ברקודים (EAN-13, CODE128, UPC, CODE39, QR, דף מדבקות). נבחר לפי Keyword Planner: 'יצירת ברקוד' 1K-10K חיפושים בחודש",
+  "baseline_manual": "עמוד חדש, 0 הופעות",
+  "pr": "",
+  "rollback": "למחוק tools/barcode-generator.html, להסיר את הכרטיס מעמודי הכלים ואת השורה מ-sitemap.xml"
  }
 ]
