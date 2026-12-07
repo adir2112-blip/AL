@@ -519,6 +519,16 @@
   .pt-paid-cell label{ display:flex; flex-direction:row; align-items:center; gap:6px; white-space:nowrap; cursor:pointer; }
   .pt-ok{ color:#067647; font-weight:600; }
   .pt-open{ color:#b54708; }
+  .pt-exp-btn{ background:none; border:1px solid var(--line); border-radius:8px; padding:3px 8px; cursor:pointer; font:inherit; color:var(--ink); white-space:nowrap; }
+  .pt-exp-btn:hover, .pt-exp-btn.on{ border-color:#b8892f; background:#fff7e0; }
+  .pt-exp-btn span{ font-size:0.7rem; color:var(--ink-faint); }
+  .pt-detail td{ background:#fbfaf6; }
+  .pt-det{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .pt-det h5{ margin:0 0 6px; font-size:0.85rem; }
+  .pt-det ul{ list-style:none; margin:0; padding:0; }
+  .pt-det li{ display:flex; justify-content:space-between; gap:10px; padding:3px 0; border-bottom:1px dotted var(--line); }
+  .pt-det p{ margin:6px 0 0; font-size:0.82rem; }
+  .pt-none{ color:var(--ink-faint); }
   .pt-row-act{ white-space:nowrap; }
   .pt-row-act button{ margin-inline-start:4px; }
   @media (max-width:900px){ .pt-grid, .pt-exp-cols, .pt-row3{ grid-template-columns:1fr; } }
@@ -3071,6 +3081,6 @@
 <script src="js/studio-pdf.js?v=3"></script>
 <script src="js/studio.js?v=8"></script>
 <script src="js/sales-admin.js?v=5"></script>
-<script src="js/partners.js?v=1"></script>
+<script src="js/partners.js?v=2"></script>
 </body>
 </html>

@@ -10,7 +10,7 @@
   var D = window.ALDash, app = document.getElementById('partnersApp');
   if (!D || !app) return;
   var sb = D.sb;
-  var S = { rows: [], month: 'all', editId: null };
+  var S = { rows: [], month: 'all', editId: null, open: {} };
   var START_ROWS = 3;
 
   function $(id) { return document.getElementById(id); }
@@ -170,6 +170,8 @@
       if (d.error) return alertList('המחיקה נכשלה: ' + d.error.message);
       if (S.editId === id) resetForm();
       load();
+    } else if (what === 'exp') {
+      S.open[id] = !S.open[id]; renderList();
     } else if (what === 'paid') {
       var patch = { paid_to_ori: btn.checked, paid_at: btn.checked ? today() : null };
       var u = await sb.from('partner_settlements').update(patch).eq('id', id);
@@ -198,19 +200,29 @@
     $('ptList').innerHTML = '<div class="pt-table-wrap"><table class="pt-table"><thead><tr><th>תאריך</th><th>לקוח/ה</th><th>שולם</th><th>הוצאות אדיר</th><th>הוצאות אורי</th><th>רווח נקי</th><th>לאורי</th><th>העברה בנקאית לאורי</th><th></th></tr></thead><tbody>' +
       rows.map(function (r) {
         var c = split(+r.amount, r.adir_expenses, r.ori_expenses);
-        var tip = function (l) { return esc((l || []).map(function (e) { return (e.desc || 'ללא תיאור') + ': ' + money(e.amount); }).join('\n')); };
+        var open = !!S.open[r.id];
+        var expCell = function (l, total) {
+          if (!(l || []).length) return '<td>' + money(total) + '</td>';
+          return '<td><button type="button" class="pt-exp-btn' + (open ? ' on' : '') + '" data-act="exp" data-id="' + r.id + '" aria-expanded="' + open + '" title="פירוט ההוצאות">' + money(total) + ' <span>' + (open ? '▴' : '▾') + '</span></button></td>';
+        };
+        var items = function (title, l, total) {
+          return '<div class="pt-det-col"><h5>' + title + '</h5>' + ((l || []).length
+            ? '<ul>' + l.map(function (e) { return '<li><span>' + esc(e.desc || 'ללא תיאור') + '</span><b>' + money(e.amount) + '</b></li>'; }).join('') + '</ul><p>סה"כ: <b>' + money(total) + '</b></p>'
+            : '<p class="pt-none">אין הוצאות</p>') + '</div>';
+        };
         return '<tr>' +
           '<td>' + new Date(r.deal_date + 'T12:00:00').toLocaleDateString('he-IL') + '</td>' +
           '<td><b>' + esc(r.client) + '</b>' + (r.notes ? '<small>' + esc(r.notes) + '</small>' : '') + '</td>' +
           '<td>' + money(+r.amount) + '</td>' +
-          '<td title="' + tip(r.adir_expenses) + '">' + money(c.adirExp) + '</td>' +
-          '<td title="' + tip(r.ori_expenses) + '">' + money(c.oriExp) + '</td>' +
+          expCell(r.adir_expenses, c.adirExp) +
+          expCell(r.ori_expenses, c.oriExp) +
           '<td>' + money(c.profit) + '</td>' +
           '<td><b>' + money(c.toOri) + '</b></td>' +
           '<td class="pt-paid-cell"><label><input type="checkbox" data-act="paid" data-id="' + r.id + '"' + (r.paid_to_ori ? ' checked' : '') + ' aria-label="בוצעה העברה בנקאית לאורי"> ' +
             (r.paid_to_ori ? '<span class="pt-ok">הועבר' + (r.paid_at ? ' ' + new Date(r.paid_at + 'T12:00:00').toLocaleDateString('he-IL') : '') + '</span>' : '<span class="pt-open">ממתין</span>') + '</label></td>' +
           '<td class="pt-row-act"><button type="button" data-act="edit" data-id="' + r.id + '">עריכה</button><button type="button" data-act="del" data-id="' + r.id + '">מחיקה</button></td>' +
-          '</tr>';
+          '</tr>' +
+          (open ? '<tr class="pt-detail"><td colspan="9"><div class="pt-det">' + items('הוצאות אדיר', r.adir_expenses, c.adirExp) + items('הוצאות אורי', r.ori_expenses, c.oriExp) + '</div></td></tr>' : '');
       }).join('') + '</tbody></table></div>';
   }
 
@@ -222,4 +234,7 @@
 
   resetForm();
   window.ALPartners = { load: load, split: split };
+  // the dashboard may call load() before this file has run: load once logged in
+  sb.auth.getSession().then(function (r) { if (r.data && r.data.session) load(); });
+  sb.auth.onAuthStateChange(function (ev) { if (ev === 'SIGNED_IN') setTimeout(load, 0); });
 })();
