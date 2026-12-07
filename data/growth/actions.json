@@ -70,5 +70,16 @@
   "baseline_manual": "עמוד חדש, 0 הופעות. שימוש בכלים 28 יום: 0 (לפי tool_events)",
   "pr": "",
   "rollback": "למחוק tools/pdf-to-image.html, להסיר את הכרטיס מעמודי הכלים ואת השורה מ-sitemap.xml"
+ },
+ {
+  "id": "2026-12-07-tool-digital-business-card",
+  "date": "2026-12-07",
+  "product": "al",
+  "page": "/tools/digital-business-card.html",
+  "metric": "tools",
+  "what": "כלי חינמי חדש: כרטיס ביקור דיגיטלי (קישור, QR, vCard). נבחר לפי Keyword Planner: 'כרטיס ביקור דיגיטלי' 1K-10K חיפושים בחודש",
+  "baseline_manual": "עמוד חדש, 0 הופעות. הכרטיסים עצמם (tools/card.html) מסומנים noindex",
+  "pr": "",
+  "rollback": "למחוק tools/digital-business-card.html, card.html, card-kit.js, card.css, להסיר את הכרטיס מעמודי הכלים ואת השורה מ-sitemap.xml"
  }
 ]
