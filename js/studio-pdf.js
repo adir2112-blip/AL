@@ -41,7 +41,7 @@
     root.innerHTML =
       '<div class="pe">' +
         '<label class="pe-drop" id="peDrop"><input type="file" id="peFile" accept="application/pdf,.pdf" hidden>' +
-          '<b>📄 בחירת קובץ PDF</b><span>או גוררים את הקובץ לכאן. הקובץ נשאר במחשב ולא נשלח לשום מקום.</span></label>' +
+          '<b>בחירת קובץ PDF</b><span>או גוררים את הקובץ לכאן. הקובץ נשאר במחשב ולא נשלח לשום מקום.</span><span class="btn btn-gold">בחירת קובץ</span></label>' +
         '<div class="pe-bar pe-hide" id="peBar">' +
           '<strong class="pe-name" id="peName"></strong>' +
           '<div class="pe-tools" id="peTools">' +

@@ -149,3 +149,48 @@
   .pr-card{ left:0; right:0; bottom:0; width:auto; border-radius:20px 20px 0 0; padding-bottom:calc(18px + env(safe-area-inset-bottom)); }
   .pr-img{ width:74px; height:120px; }
 }
+
+/* Upload zone, redesigned 7.12.2026: a big, inviting target.
+   Shared by the PDF tools (.pk-drop) and the PDF editor (label.pe-drop,
+   whose base style lives in css/studio.css; "label." wins over it). */
+.pk-drop, label.pe-drop{
+  position:relative; gap:10px; padding:46px 24px 42px;
+  border:2px dashed #D9BE87; border-radius:22px;
+  background:radial-gradient(120% 95% at 50% 0%, #FFFBF2 0%, var(--gold-wash) 55%, #F6EBD3 100%);
+  box-shadow:inset 0 0 0 6px rgba(255,255,255,.6), 0 22px 44px -32px rgba(140,104,40,.6);
+  transition:border-color .2s, box-shadow .2s, transform .2s, background .2s;
+}
+.pk-drop::before, label.pe-drop::before{
+  content:""; width:76px; height:76px; border-radius:50%; margin-bottom:6px; flex:none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16V4'/%3E%3Cpath d='M7 9l5-5 5 5'/%3E%3Cpath d='M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3'/%3E%3C/svg%3E") center/34px no-repeat,
+    linear-gradient(145deg, var(--gold-bright), #B8863A);
+  box-shadow:0 14px 28px -12px rgba(140,104,40,.85), 0 0 0 9px rgba(221,176,95,.18);
+  transition:transform .2s, box-shadow .2s;
+}
+.pk-drop b, label.pe-drop b{ font-size:1.32rem; font-weight:800; color:var(--ink); }
+.pk-drop span, label.pe-drop span{ font-size:.93rem; color:var(--ink-soft); max-width:470px; line-height:1.55; }
+.pk-drop .btn, label.pe-drop .btn{
+  margin-top:12px; font-size:1.06rem; font-weight:700; padding:14px 40px; color:#1C2530;
+  box-shadow:0 16px 30px -14px rgba(140,104,40,.95);
+  transition:transform .2s, box-shadow .2s, filter .2s;
+}
+.pk-drop:hover, .pk-drop.over, label.pe-drop:hover, label.pe-drop.over{
+  border-color:var(--gold); transform:translateY(-2px);
+  box-shadow:inset 0 0 0 6px rgba(255,255,255,.6), 0 28px 50px -30px rgba(140,104,40,.75);
+}
+.pk-drop:hover::before, .pk-drop.over::before, label.pe-drop:hover::before, label.pe-drop.over::before{ transform:scale(1.07) translateY(-2px); }
+.pk-drop:hover .btn, label.pe-drop:hover .btn{ transform:translateY(-1px); filter:brightness(1.05); box-shadow:0 20px 34px -14px rgba(140,104,40,1); }
+.pk-drop.over, label.pe-drop.over{ border-style:solid; background:#F8EBCF; }
+@media (prefers-reduced-motion:no-preference){
+  .pk-drop::before, label.pe-drop::before{ animation:pkPulse 2.6s ease-in-out infinite; }
+}
+@keyframes pkPulse{
+  0%,100%{ box-shadow:0 14px 28px -12px rgba(140,104,40,.85), 0 0 0 9px rgba(221,176,95,.18); }
+  50%{ box-shadow:0 14px 28px -12px rgba(140,104,40,.85), 0 0 0 15px rgba(221,176,95,.06); }
+}
+@media (max-width:600px){
+  .pk-drop, label.pe-drop{ padding:34px 16px 30px; }
+  .pk-drop b, label.pe-drop b{ font-size:1.15rem; }
+  .pk-drop .btn, label.pe-drop .btn{ width:100%; justify-content:center; }
+}
