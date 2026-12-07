@@ -59,5 +59,16 @@
   "baseline_manual": "28 יום עד 5.12: 573 הופעות, 0 קליקים; crm לעסקים קטנים מקום 88, מערכת crm מומלצת מקום 89, מערכת crm מקום 23",
   "pr": "",
   "rollback": "להסיר את הסעיף 'השוואה: מערכות CRM מוכרות לעסק קטן' (git revert של ה-PR)"
+ },
+ {
+  "id": "2026-12-07-tool-pdf-to-image",
+  "date": "2026-12-07",
+  "product": "al",
+  "page": "/tools/pdf-to-image.html",
+  "metric": "tools",
+  "what": "כלי חינמי חדש: המרת PDF לתמונה (JPG/PNG, ZIP). נבחר לפי Keyword Planner: 'המרת pdf לתמונה' 1K-10K חיפושים בחודש, תחרות נמוכה",
+  "baseline_manual": "עמוד חדש, 0 הופעות. שימוש בכלים 28 יום: 0 (לפי tool_events)",
+  "pr": "",
+  "rollback": "למחוק tools/pdf-to-image.html, להסיר את הכרטיס מעמודי הכלים ואת השורה מ-sitemap.xml"
  }
 ]
