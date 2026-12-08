@@ -257,3 +257,13 @@
 .sp-withpic.sp-big .sp-pic{ flex:1; width:auto; max-height:none; height:7.5em; }
 .st-imp-pics{ font-size:.8rem; color:#4b5563; cursor:pointer; white-space:nowrap; }
 .st-imp-pics input{ display:none; }
+/* pictures from the client site, picked for an improvement */
+button.st-imp-pics{ background:none; border:0; padding:0; font:inherit; font-size:.8rem; }
+#stSitePick{ margin-top:10px; }
+.st-site-url{ display:flex; gap:6px; margin-bottom:8px; }
+.st-site-url input{ flex:1; min-width:0; border:1px solid var(--line); border-radius:8px; padding:6px 10px; font:inherit; font-size:.85rem; }
+.st-site-pic{ position:relative; cursor:pointer; }
+.st-site-pic img{ display:block; height:80px; max-width:150px; object-fit:cover; border-radius:8px; border:2px solid transparent; opacity:.8; background:#f3f4f6; }
+.st-site-pic.on img{ border-color:#16a34a; opacity:1; }
+.st-site-pic b{ position:absolute; top:4px; right:4px; background:#16a34a; color:#fff; border-radius:50%%; width:20px; height:20px; font-size:.75rem; display:flex; align-items:center; justify-content:center; }
+.st-site-empty{ font-weight:400 !important; color:#6b7280 !important; }
