@@ -188,6 +188,16 @@
       pi: imgs.length > 1 ? 1 : 0 // next photo to use (the cover opens with the first)
     };
   }
+  // a picture the owner attached, placed on a slide by number (slide.image)
+  function ownPic(T, sl) {
+    var i = sl && typeof sl.image === 'number' ? sl.image : -1, im = i >= 0 ? T.own[i] : null;
+    return im && s(im.src).indexOf('data:image/') === 0 ? im.src : null;
+  }
+  // the whole picture inside the box (a screenshot is never cropped), on a white card
+  function fitPic(pres, slide, src, x, y, w, h) {
+    card(pres, slide, x, y, w, h);
+    logo(slide, src, x + 0.12, y + 0.12, w - 0.24, h - 0.24, 'c');
+  }
   function nextPhoto(T) { if (!T.images.length) return null; var im = T.images[T.pi % T.images.length]; T.pi++; return im; }
   var BG = 'F4F5F7', CARD = 'FFFFFF', CARD_LINE = 'E5E7EB', PREV = 'C3C8D0', GREEN = '16A34A', RED = 'DC2626', INK = '111827', GREY = '6B7280';
 
@@ -443,6 +453,7 @@
     var slide = newSlide(pres);
     slide.background = { color: 'FFFFFF' };
     var imgs = T.images.length ? T.images.slice(closing ? 1 : 0).concat(closing ? T.images.slice(0, 1) : []) : [];
+    if (ownPic(T, sl)) imgs = [ownPic(T, sl)];
     var px = 0, pw = 6.4; // the picture side
     if (imgs.length >= 3) {
       photo(slide, imgs[0], 0, 0, 4.3, H);
@@ -493,8 +504,11 @@
   function slideSection(pres, sl, n, T, part) {
     var slide = newSlide(pres);
     slide.background = { color: 'FFFFFF' };
-    var pw = 4.9, im = nextPhoto(T);
-    if (im) photo(slide, im, 0, 0, pw, H);
+    var pw = 4.9, own = ownPic(T, sl), im = own ? null : nextPhoto(T);
+    if (own) {
+      slide.addShape(pres.shapes.RECTANGLE, { x: 0, y: 0, w: pw, h: H, fill: { color: tint(T.head, 0.92) } });
+      logo(slide, own, 0.35, 0.5, pw - 0.7, H - 1.0, 'c');
+    } else if (im) photo(slide, im, 0, 0, pw, H);
     else {
       slide.addShape(pres.shapes.RECTANGLE, { x: 0, y: 0, w: pw, h: H, fill: { color: tint(T.head, 0.92) } });
       slide.addShape(pres.shapes.OVAL, { x: 0.9, y: 2.0, w: 3.1, h: 3.1, fill: { color: tint(T.head, 0.84) } });
@@ -615,16 +629,18 @@
     var slide = newSlide(pres), top = frame(pres, slide, n, T, sl.title, sl.subtitle);
     var st = arr(sl.stats).slice(0, 4), gap = 0.25, items = nonEmpty(sl.bullets);
     var w = (W - 1.1 - gap * (st.length - 1)) / Math.max(1, st.length);
-    var band = !items.length && T.images.length ? Math.min(3, T.images.length) : 0;
+    var own = ownPic(T, sl), band = !own && !items.length && T.images.length ? Math.min(3, T.images.length) : 0;
     var kh = items.length || band ? 1.9 : Math.min(2.6, BOTTOM - top), ky = items.length || band ? top : top + (BOTTOM - top - kh) / 2.6;
+    if (own && !items.length) { kh = 1.9; ky = top; }
     st.forEach(function (k, i) { kpi(pres, slide, T, k, W - 0.55 - w - i * (w + gap), ky, w, kh); });
+    if (own && !items.length) fitPic(pres, slide, own, 0.55, top + kh + 0.25, W - 1.1, BOTTOM - top - kh - 0.25);
     if (band) { // a strip of brand photos under the numbers
       var py = top + kh + 0.25, pw = (W - 1.1 - gap * (band - 1)) / band;
       for (var b = 0; b < band; b++) photo(slide, nextPhoto(T), W - 0.55 - pw - b * (pw + gap), py, pw, BOTTOM - py);
     }
     if (items.length) {
-      var by = top + kh + 0.25, im = items.length <= 4 ? nextPhoto(T) : null, iw = im ? 3.6 : 0;
-      if (im) photo(slide, im, 0.55, by, iw, BOTTOM - by);
+      var by = top + kh + 0.25, im = own || (items.length <= 4 ? nextPhoto(T) : null), iw = im ? (own ? 4.6 : 3.6) : 0;
+      if (own) fitPic(pres, slide, own, 0.55, by, iw, BOTTOM - by); else if (im) photo(slide, im, 0.55, by, iw, BOTTOM - by);
       bulletsBlock(pres, slide, items, 0.55 + (iw ? iw + 0.22 : 0), by, W - 1.1 - (iw ? iw + 0.22 : 0), BOTTOM - by, 17);
     }
     if (sl.notes) slide.addNotes(s(sl.notes));
@@ -641,8 +657,8 @@
   function slideColumns(pres, sl, n, T) {
     var slide = newSlide(pres), top = frame(pres, slide, n, T, sl.title, sl.subtitle);
     var cols = arr(sl.columns).slice(0, 3), gap = 0.25, h = BOTTOM - top;
-    var im = cols.length <= 2 ? nextPhoto(T) : null, iw = im ? 3.3 : 0;
-    if (im) photo(slide, im, 0.55, top, iw, h);
+    var own = ownPic(T, sl), im = own || (cols.length <= 2 ? nextPhoto(T) : null), iw = im ? (own ? (cols.length > 2 ? 3.0 : 4.2) : 3.3) : 0;
+    if (own) fitPic(pres, slide, own, 0.55, top, iw, h); else if (im) photo(slide, im, 0.55, top, iw, h);
     var area = W - 1.1 - (iw ? iw + gap : 0);
     var w = (area - gap * (cols.length - 1)) / Math.max(1, cols.length);
     cols.forEach(function (c, i) {
@@ -659,13 +675,24 @@
 
   function slideBullets(pres, sl, n, T) {
     var slide = newSlide(pres), top = frame(pres, slide, n, T, sl.title, sl.subtitle);
-    var items = nonEmpty(sl.bullets), im = nextPhoto(T), iw = im ? 4.3 : 0;
-    if (im) photo(slide, im, 0.55, top, iw, BOTTOM - top);
+    var items = nonEmpty(sl.bullets), own = ownPic(T, sl), im = own || nextPhoto(T), iw = im ? (own ? 6.2 : 4.3) : 0;
+    if (own) fitPic(pres, slide, own, 0.55, top, iw, BOTTOM - top); else if (im) photo(slide, im, 0.55, top, iw, BOTTOM - top);
     bulletsBlock(pres, slide, items, 0.55 + (iw ? iw + 0.25 : 0), top, W - 1.1 - (iw ? iw + 0.25 : 0), BOTTOM - top, items.length <= 4 ? 28 : 22);
     if (sl.notes) slide.addNotes(s(sl.notes));
   }
 
-  // deck: {title, subtitle, date_label, photos?, slides:[{layout,...}]}
+  // one big attached picture, up to 3 short points beside it
+  function slideImage(pres, sl, n, T) {
+    var own = ownPic(T, sl);
+    if (!own) return slideBullets(pres, sl, n, T);
+    var slide = newSlide(pres), top = frame(pres, slide, n, T, sl.title, sl.subtitle);
+    var items = nonEmpty(sl.bullets).slice(0, 3), side = items.length ? 3.6 : 0;
+    fitPic(pres, slide, own, 0.55, top, W - 1.1 - (side ? side + 0.25 : 0), BOTTOM - top);
+    if (side) bulletsBlock(pres, slide, items, W - 0.55 - side, top, side, BOTTOM - top, 18);
+    if (sl.notes) slide.addNotes(s(sl.notes));
+  }
+
+  // deck: {title, subtitle, date_label, photos?, images?:[{src,w,h,name}], slides:[{layout, image?,...}]}
   // assets: {mark: A.L mark (data URL), brand: {name, color, dark, logo, logo_dark, images, site} or null,
   //          photos: false to leave the brand photos out}
   function buildDeck(PptxGenJS, deck, assets) {
@@ -673,6 +700,7 @@
     var T = theme(Object.assign({}, assets.brand || {}, { mark: assets.mark }), assets.photos === false || deck.photos === false ? false : true);
     var pres = new PptxGenJS();
     T.pres = pres;
+    T.own = arr(deck.images);
     pres.layout = 'LAYOUT_WIDE';
     pres.rtlMode = true;
     pres.author = 'A.L Systems';
@@ -691,6 +719,7 @@
         case 'stats': slideStats(pres, sl, n, T); n++; break;
         case 'two_columns': slideColumns(pres, sl, n, T); n++; break;
         case 'chart': slideChart(pres, sl, n, T); n++; break;
+        case 'image': slideImage(pres, sl, n, T); n++; break;
         default: slideBullets(pres, sl, n, T); n++;
       }
     });
@@ -732,6 +761,7 @@
   // brand: the client brand or null; the colours come in as CSS variables
   function deckPreview(deck, markUrl, edit, brand) {
     var T = theme(brand, deck.photos !== false), logo = T.logo || markUrl, ph = 0;
+    T.own = arr(deck.images);
     var tileCss = T.tile && T.logo ? ' style="background:#' + T.tile + ';padding:2px 4px;border-radius:3px"' : '';
     var slides = arr(deck.slides), auto = !slides.length || slides[0].layout !== 'cover';
     if (auto) slides = [{ layout: 'cover', title: deck.title, subtitle: deck.subtitle }].concat(slides);
@@ -761,7 +791,7 @@
           '<div>' + vals.map(function (v, j) { return '<i style="' + (ch.type === 'hbar' ? 'width' : 'height') + ':' + Math.max(4, Math.round(v / mx * 100)) + '%" title="' + esc(labels[j]) + ': ' + v + '"></i>'; }).join('') + '</div></div>';
       };
       if (L === 'cover' || L === 'closing' || L === 'section') {
-        var im = T.images.length ? T.images[(ph++) % T.images.length] : null;
+        var im = ownPic(T, sl) || (T.images.length ? T.images[(ph++) % T.images.length] : null);
         inner = '<div class="sp-dark">' + (im ? '<i class="sp-ph" style="background-image:url(' + esc(im) + ')"></i>' : '') + (L !== 'section' && logo ? '<img src="' + esc(logo) + '" alt=""' + tileCss + '>' : '') +
           '<div>' + E(pth('title'), sl.title || (L === 'closing' ? 'תודה' : deck.title), edit, 'b') + E(pth('subtitle'), sl.subtitle || (L === 'cover' ? deck.subtitle : ''), edit, 'span') + '</div></div>';
       } else {
@@ -775,6 +805,8 @@
           }).join('') + '</div>';
         } else if (L === 'chart' && sl.chart) body = chart() + (arr(sl.bullets).length ? lis(sl.bullets, 'bullets') : '');
         else body = lis(sl.bullets, 'bullets');
+        var pic = L !== 'dashboard' && L !== 'table' && L !== 'chart' ? ownPic(T, sl) : null;
+        if (pic) body = '<div class="sp-withpic' + (L === 'image' ? ' sp-big' : '') + '"><div>' + body + '</div><img class="sp-pic" src="' + esc(pic) + '" alt=""></div>';
         inner = '<div class="sp-light">' + (T.logo || markUrl ? '<img class="sp-logo" src="' + esc(T.logo || markUrl) + '" alt=""' + (T.logo ? tileCss : '') + '>' : '') +
           E(pth('title'), sl.title, edit, 'h5') + (sl.subtitle || edit ? E(pth('subtitle'), sl.subtitle, edit, 'p', 'sp-sub') : '') + body + '<em>' + (i + 1) + '</em></div>';
       }

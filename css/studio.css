@@ -248,3 +248,12 @@
 .pe-item:hover .pe-hd, .pe-item.sel .pe-hd{ opacity:1; }
 .pe-rs{ display:none !important; }
 @media (hover:none){ .pe-hd{ opacity:1; width:20px; height:20px; } .pe-item.text .pe-hd{ left:-11px; bottom:-11px; } .pe-item.image .pe-hd{ right:-11px; bottom:-11px; } }
+/* pictures the owner attached to a deck, shown inside the slides */
+.sp-withpic{ display:flex; gap:6px; align-items:flex-start; }
+.sp-withpic > div{ flex:1; min-width:0; }
+.sp-pic{ width:42%%; max-height:62%%; aspect-ratio:auto; object-fit:contain; background:#fff; border:1px solid #e5e7eb; border-radius:4px; }
+.sp-withpic.sp-big > div{ flex:0 0 34%%; }
+.sp-withpic.sp-big > div:empty, .sp-withpic.sp-big > div:has(ul:empty){ display:none; }
+.sp-withpic.sp-big .sp-pic{ flex:1; width:auto; max-height:none; height:7.5em; }
+.st-imp-pics{ font-size:.8rem; color:#4b5563; cursor:pointer; white-space:nowrap; }
+.st-imp-pics input{ display:none; }
