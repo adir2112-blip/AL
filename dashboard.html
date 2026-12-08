@@ -128,6 +128,10 @@
   .gr-row{ display:flex; justify-content:space-between; gap:8px; font-family:var(--font-label); font-size:0.84rem; color:var(--ink-soft); padding:3px 0; }
   .gr-row b{ color:var(--ink); font-variant-numeric:tabular-nums; }
   .gr-up{ color:#2f7a45; } .gr-down{ color:#b3453a; }
+  .gr-pages td{ vertical-align:top; }
+  .gr-pages .q{ display:block; font-family:var(--font-label); font-size:0.78rem; color:var(--ink-soft); white-space:nowrap; }
+  .gr-pages .bad{ color:#b3261e; font-weight:700; }
+  .gr-pages small{ display:block; color:var(--ink-faint); font-family:var(--font-label); font-size:0.76rem; line-height:1.45; }
   .gr-plan{ margin-top:18px; background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-sm); padding:16px 18px; }
   .gr-plan p{ margin:0 0 10px; color:var(--ink-soft); line-height:1.6; }
   .gr-plan ol{ margin:0; padding-inline-start:20px; }
@@ -1022,6 +1026,9 @@
           <div class="gr-check" id="grCheck"></div>
           <div class="gr-cards" id="grCards"></div>
           <div class="gr-plan" id="grPlan"></div>
+          <h3 style="margin:22px 0 6px; font-size:1.05rem;">ניתוח העמודים</h3>
+          <p class="tu-detail" style="margin:0 0 6px">העמודים עם הכי הרבה הופעות בגוגל ב-28 יום, מה מחפשים כדי להגיע אליהם, ומה כתוב בהם היום באתר. זה מה שהמנוע קורא לפני שהוא מחליט.</p>
+          <div style="overflow-x:auto"><table class="dash-table gr-pages" id="grPages"></table></div>
           <h3 style="margin:22px 0 6px; font-size:1.05rem;">יומן הפעולות</h3>
           <p class="tu-detail" style="margin:0 0 6px">כל שינוי נמדד 14 ו-28 יום אחרי, מול אותה תקופה לפניו. מה שהזיק חוזר אחורה.</p>
           <div style="overflow-x:auto"><table class="dash-table" id="grActions"></table></div>
@@ -2579,6 +2586,17 @@
       (pl && pl.actions.length ? '<ol>' + pl.actions.map(a => '<li><span class="gr-tag' + (a.owner_task ? ' me">משימה שלך' : '">לביצוע שלי (Claude)') + '</span>' + esc(GR_NAMES[a.product] || '') + (a.page ? ' · ' + esc(a.page) : '') + '<br>' + esc(a.what) + '<small>' + esc(a.why || '') + '</small></li>').join('') + '</ol>' : '');
     const cpDue = '2026-12-18';
     document.getElementById('grCheck').textContent = (plan.date >= cpDue ? 'בדיקת השבועיים בוצעה ב-' + grDate(cpDue) + '. הסיכום נשלח בוואטסאפ.' : 'בדיקת השבועיים מול המצב לפני השינויים: ' + grDate(cpDue) + '. מה שהידרדר יחזור אחורה.') + (base ? ' (מצב הבסיס: ' + grDate(base.window14[0]) + '–' + grDate(base.window14[1]) + ')' : '');
+    const pages = plan.opportunities || [];
+    const gn = n => Number(n || 0).toLocaleString('he-IL');
+    document.getElementById('grPages').innerHTML = '<thead><tr><th>עמוד</th><th>הופעות / קליקים</th><th>מה מחפשים (מקום בגוגל)</th><th>מה כתוב בו היום</th></tr></thead><tbody>' +
+      (pages.length ? pages.map(o => {
+        const n = o.now || {}, site = { al: 'https://al-systems.co.il', callio: 'https://callio-ai.com', stopzkor: 'https://stopzkor.co.il' }[o.product] || '';
+        const state = n.status ? '<span class="bad">לא נטען (' + esc(String(n.status)) + ')</span>' : n.error ? '<span class="bad">לא נטען</span>' :
+          (n.noindex ? '<span class="bad">מוסתר מגוגל (noindex)</span><br>' : '') + '<b>' + esc(n.title || '') + '</b>' +
+          '<small>' + esc(n.description || 'אין תיאור') + '</small><small>' + gn(n.words) + ' מילים' + (n.h2 && n.h2.length ? ' · פרקים: ' + esc(n.h2.slice(0, 6).join(' | ')) : '') + '</small>';
+        return '<tr><td><a href="' + esc(site + o.page) + '" target="_blank" rel="noopener">' + esc(GR_NAMES[o.product] || o.product) + '<br>' + esc(o.page) + '</a></td><td>' + gn(o.impressions) + ' / ' + gn(o.clicks) + '</td><td>' +
+          (o.best || []).map(b => '<span class="q">' + esc(b.q) + ' · ' + b.pos + '</span>').join('') + '</td><td>' + (o.now ? state : '—') + '</td></tr>';
+      }).join('') : '<tr><td colspan="4">אין נתונים</td></tr>') + '</tbody>';
     const list = (actions || []).slice().reverse();
     document.getElementById('grActions').innerHTML = '<thead><tr><th>תאריך</th><th>מוצר</th><th>מה נעשה</th><th>אחרי 14 יום</th><th>אחרי 28 יום</th></tr></thead><tbody>' +
       (list.length ? list.map(a => '<tr><td>' + grDate(a.date) + '</td><td>' + esc(GR_NAMES[a.product] || a.product) + '</td><td>' + esc(a.what) + (a.pr ? ' <a href="' + esc(a.pr) + '" target="_blank" rel="noopener">PR</a>' : '') + '</td><td>' + (a.check14 ? GR_VERDICT[a.check14.verdict] : 'ב-' + grDate(addDaysStr(a.date, 14))) + '</td><td>' + (a.check28 ? GR_VERDICT[a.check28.verdict] : 'ב-' + grDate(addDaysStr(a.date, 28))) + '</td></tr>').join('') : '<tr><td colspan="5">אין עדיין פעולות.</td></tr>') + '</tbody>';
