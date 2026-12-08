@@ -3,13 +3,14 @@
 // gzipped JSON attachment (Resend). Secrets are left out: social_accounts.token
 // is blanked and social_oauth_states is skipped. A failure is sent to the
 // owner's WhatsApp, so it can't fail silently.
-// Triggers:
-//   - pg_cron, Sundays 05:00-09:00 UTC hourly (migration 20261120210000): sends
+// Triggers (anything else gets 401):
+//   - pg_cron (header x-cron-secret), Sundays 05:00-09:00 UTC hourly (migration 20261120210000): sends
 //     once per Sunday, from 08:00 Israel time;
 //   - the owner (dashboard session) with {"force": true}: sends now;
 //   - {"first_run": true}: once, only while no backup was ever made.
 // Deploy with: supabase functions deploy al-backup --no-verify-jwt
 import { CORS, json, rest, isOwner, sendWhatsApp, SUPABASE_URL, SERVICE_KEY, OWNER_EMAIL } from '../_shared/social.ts'
+import { cronOk } from '../_shared/cron.ts'
 
 const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY') || ''
 const SKIP = new Set(['social_oauth_states'])
@@ -86,6 +87,7 @@ Deno.serve(async (req) => {
   const now = israelNow()
   const owner = body.force ? await isOwner(req) : false
   if (body.force && !owner) return json({ ok: false, error: 'owner only' }, 401)
+  if (!owner && !cronOk(req) && !(await isOwner(req))) return json({ ok: false, error: 'unauthorized' }, 401)
   if (!owner) {
     const last = (await rest('site_settings?key=eq.backup_last&select=value'))?.[0]?.value
     // {"first_run": true}: one immediate run while no backup was ever made (setup check)
@@ -102,6 +104,6 @@ Deno.serve(async (req) => {
     const msg = (e as Error).message.slice(0, 300)
     console.error('al-backup', msg)
     await sendWhatsApp(`🛑 הגיבוי השבועי של אתר A.L נכשל\n${msg}\nאפשר להריץ שוב מהדשבורד או לבקש ממני לבדוק.`).catch(() => {})
-    return json({ ok: false, error: msg }, 500)
+    return json({ ok: false, error: 'backup_failed' }, 500)
   }
 })

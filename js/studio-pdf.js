@@ -162,7 +162,7 @@
         window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
         return file.arrayBuffer();
       }).then(async function (buf) {
-        var doc = await window.pdfjsLib.getDocument({ data: buf.slice(0) }).promise;
+        var doc = await window.pdfjsLib.getDocument({ data: buf.slice(0), isEvalSupported: false }).promise; // CVE-2024-4367
         var out = [];
         for (var i = 1; i <= doc.numPages; i++) {
           var page = await doc.getPage(i);

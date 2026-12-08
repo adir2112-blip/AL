@@ -3,3 +3,4 @@ open-claude.bat
 supabase/.temp/
 node_modules/
 .growth-message.txt
+.env*

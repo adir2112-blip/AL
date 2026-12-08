@@ -1,0 +1,17 @@
+# GitHub Pages builds this repo with Jekyll (legacy build, no .nojekyll).
+# Keep the non-site folders off al-systems.co.il (security audit 26, point 5).
+# data/ stays: the dashboard and al-weekly-report read data/*.json.
+# Dot-folders (.claude, .github) are already skipped by Jekyll.
+exclude:
+  - supabase/
+  - scripts/
+  - docs/
+  - README.md
+  # Jekyll defaults (a custom exclude list replaces them in Jekyll 3)
+  - Gemfile
+  - Gemfile.lock
+  - node_modules/
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/

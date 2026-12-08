@@ -496,7 +496,7 @@
     try {
       var buf = await f.arrayBuffer();
       var js = await alPdf.pdfJs();
-      var doc = await js.getDocument({ data: buf.slice(0) }).promise;
+      var doc = await js.getDocument({ data: buf.slice(0), isEvalSupported: false }).promise; // CVE-2024-4367
       st.bytes = buf; st.doc = doc; st.n = doc.numPages; st.name = alPdf.baseName(f.name); st.last = null;
       st.sel = new Set(); for (var j = 0; j < st.n; j++) st.sel.add(j);
       $('sName').textContent = f.name; $('sRange').value = '';

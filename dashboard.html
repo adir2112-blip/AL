@@ -2,6 +2,8 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="UTF-8">
+<!-- CSP (GitHub Pages cannot send headers). 'unsafe-inline' in script-src is needed: the page has one big inline script. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://unpkg.com https://cdn.sheetjs.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://iwixjlfbifsbxtyppvqb.supabase.co; connect-src 'self' https://iwixjlfbifsbxtyppvqb.supabase.co wss://iwixjlfbifsbxtyppvqb.supabase.co https://nominatim.openstreetmap.org https://api.github.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://unpkg.com blob: data:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ניהול דף | A.L Systems</title>
 <meta name="robots" content="noindex, nofollow">
@@ -1152,7 +1154,7 @@
   </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
 <script src="js/main.js"></script>
 <script>
 (function(){
@@ -1602,7 +1604,7 @@
   const fmtWhen = (iso) => new Date(iso).toLocaleString('he-IL', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' });
   async function authHeader(){ const { data } = await sb.auth.getSession(); return 'Bearer ' + (data.session ? data.session.access_token : ''); }
   window.ALDash = { sb, SUPABASE_URL, authHeader };
-  const kickPublisher = () => fetch(SUPABASE_URL + '/functions/v1/social-publish', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }).catch(() => {});
+  const kickPublisher = async () => fetch(SUPABASE_URL + '/functions/v1/social-publish', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: await authHeader() }, body: '{}' }).catch(() => {});
 
   // result of the Facebook login redirect
   (function(){
@@ -3078,8 +3080,8 @@
 })();
 </script>
 <script src="js/studio-render.js?v=5"></script>
-<script src="js/studio-pdf.js?v=6"></script>
-<script src="js/studio.js?v=8"></script>
+<script src="js/studio-pdf.js?v=7"></script>
+<script src="js/studio.js?v=9"></script>
 <script src="js/sales-admin.js?v=5"></script>
 <script src="js/partners.js?v=2"></script>
 </body>
