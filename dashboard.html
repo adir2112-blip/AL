@@ -2582,7 +2582,7 @@
   function addDaysStr(s, n){ const d = new Date(s + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
 
   // ---------- free tools usage (table tool_events, migration 20261204120000) ----------
-  const TU_NAMES = { 'merge-pdf': 'איחוד PDF', 'pdf-editor': 'עריכה וחתימה על PDF', 'split-pdf': 'פיצול PDF', 'image-to-pdf': 'תמונה ל-PDF', 'pdf-to-image': 'PDF לתמונה', 'quote-generator': 'הצעת מחיר', 'work-hours-calculator': 'שעות עבודה', 'vat-calculator': 'מחשבון מע"מ', 'whatsapp-link-generator': 'קישור לוואטסאפ', 'digital-business-card': 'כרטיס ביקור' };
+  const TU_NAMES = { 'merge-pdf': 'איחוד PDF', 'pdf-editor': 'עריכה וחתימה על PDF', 'split-pdf': 'פיצול PDF', 'image-to-pdf': 'תמונה ל-PDF', 'pdf-to-image': 'PDF לתמונה', 'quote-generator': 'הצעת מחיר', 'work-hours-calculator': 'שעות עבודה', 'vat-calculator': 'מחשבון מע"מ', 'whatsapp-link-generator': 'קישור לוואטסאפ', 'digital-business-card': 'כרטיס ביקור', 'barcode-generator': 'ברקודים' };
   const TU_DETAIL = { signed: 'עם חתימה', text: 'טקסט בלבד', extract: 'הוצאת עמודים', delete: 'מחיקת עמודים', each: 'עמוד לכל קובץ', a4: 'A4', fit: 'בגודל התמונה', 'qr-svg': 'QR', 'qr-png': 'QR', pdf: 'PDF' };
   let tuDays = 30, tuBusy = false;
   const tuNum = n => Number(n || 0).toLocaleString('he-IL');

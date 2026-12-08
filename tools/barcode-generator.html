@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<!-- Google tag (gtag.js) -->
+<script>(function(){var done=false,ev=['scroll','pointerdown','keydown','touchstart','mousemove'];function go(){if(done)return;done=true;ev.forEach(function(e){removeEventListener(e,go,true)});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-KERKL716HL';document.head.appendChild(s);}ev.forEach(function(e){addEventListener(e,go,{capture:true,passive:true,once:true})});addEventListener('load',function(){setTimeout(go,10000)});})();</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    'analytics_storage': (localStorage.getItem('al_cookie_consent') === 'granted') ? 'granted' : 'denied',
+    'ad_storage': 'denied'
+  });
+  gtag('js', new Date());
+  gtag('config', 'G-KERKL716HL');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>יצירת ברקוד חינם - מחולל ברקודים EAN-13, CODE128 ו-QR | A.L Systems</title>
+<meta name="description" content="מחולל ברקודים חינמי: יוצרים ברקוד EAN-13, CODE128, UPC או QR, ומורידים כתמונה או להדפסה. אפשר גם להדביק רשימה ולהדפיס דף מדבקות. בלי הרשמה.">
+<link rel="canonical" href="https://al-systems.co.il/tools/barcode-generator.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="A.L Systems">
+<meta property="og:title" content="יצירת ברקוד חינם - מחולל ברקודים EAN-13, CODE128 ו-QR | A.L Systems">
+<meta property="og:description" content="מחולל ברקודים חינמי: יוצרים ברקוד EAN-13, CODE128, UPC או QR, ומורידים כתמונה או להדפסה. אפשר גם להדביק רשימה ולהדפיס דף מדבקות. בלי הרשמה.">
+<meta property="og:url" content="https://al-systems.co.il/tools/barcode-generator.html">
+<meta property="og:image" content="https://al-systems.co.il/assets/og/tools-barcode-generator.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="יצירת ברקוד חינם - מחולל ברקודים EAN-13, CODE128 ו-QR | A.L Systems">
+<meta name="twitter:description" content="מחולל ברקודים חינמי: יוצרים ברקוד EAN-13, CODE128, UPC או QR, ומורידים כתמונה או להדפסה. אפשר גם להדביק רשימה ולהדפיס דף מדבקות. בלי הרשמה.">
+<meta name="twitter:image" content="https://al-systems.co.il/assets/og/tools-barcode-generator.png">
+<link rel="icon" href="../assets/logo-mark-transparent.png">
+<link rel="preload" href="../assets/fonts/frank-ruhl-libre-hebrew.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/assistant-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/style.css?v=13">
+<link rel="preload" href="../assets/fonts/heebo-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/bold.css?v=15">
+<link rel="stylesheet" href="tools.css?v=8">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "מחולל ברקודים",
+  "url": "https://al-systems.co.il/tools/barcode-generator.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "he",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "ILS"
+  },
+  "provider": {
+    "@type": "Organization",
+    "name": "A.L Systems",
+    "url": "https://al-systems.co.il/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "A.L Systems",
+      "item": "https://al-systems.co.il/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "כלים חינמיים לעסקים",
+      "item": "https://al-systems.co.il/tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "מחולל ברקודים",
+      "item": "https://al-systems.co.il/tools/barcode-generator.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "איך יוצרים ברקוד למוצר?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "בוחרים סוג ברקוד, מקלידים את המספר ומורידים את הברקוד כתמונה (PNG) או לדפוס (SVG). למוצר שנמכר בחנויות משתמשים ב-EAN-13, ולשימוש פנימי כמו מק\"ט או מלאי ב-CODE128."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "צריך לרשום ברקוד כדי למכור ברשתות?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "כן. רשתות השיווק דורשות ברקוד EAN-13 עם מספר שהוקצה לעסק על ידי GS1 ישראל (מתחיל ב-729). את הברקוד עצמו אפשר להפיק כאן, אבל את המספר מקבלים מ-GS1. לשימוש פנימי בעסק לא צריך שום רישום."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "מה ההבדל בין EAN-13 ל-CODE128?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "EAN-13 הוא ברקוד של 13 ספרות למוצרים בחנויות, והקופה מזהה אותו לפי מספר רשום. CODE128 גמיש יותר: אותיות באנגלית, מספרים וסימנים, ולכן מתאים למק\"טים, למלאי, לתיקים ולמשלוחים."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "אפשר ליצור ברקוד בעברית?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "בברקוד רגיל (קווים) לא, כי התקנים תומכים רק באנגלית ובמספרים. לטקסט בעברית בחרו QR, שתומך בעברית ובקישורים."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "איך מדפיסים מדבקות ברקוד?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "עוברים ל\"רשימה\", מדביקים ערך אחד בכל שורה ולוחצים על הדפסה. אפשר לבחור כמה ברקודים יהיו בכל שורה בדף, או להוריד את כולם כתמונות בקובץ ZIP."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "הברקודים נשמרים אצלכם?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "לא. הברקודים נוצרים בדפדפן שלכם, ושום ערך לא נשלח אלינו."
+      }
+    }
+  ]
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.6/JsBarcode.all.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
+<style>
+.bc-fmt{ display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 14px; }
+.bc-fmt button{ border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 8px 12px; font: inherit; font-size: .9rem; cursor: pointer; color: var(--ink); display: grid; text-align: center; line-height: 1.25; }
+.bc-fmt button small{ color: var(--ink-faint); font-size: .74rem; }
+.bc-fmt button.on{ border-color: var(--gold); background: var(--gold-wash, #f8efdc); box-shadow: 0 0 0 2px rgba(198,154,78,.25); font-weight: 700; }
+.bc-err{ color: #b3261e; font-size: .86rem; margin: -6px 0 10px; }
+.bc-err:empty{ display: none; }
+.bc-range{ display: flex; align-items: center; gap: 10px; }
+.bc-range input{ flex: 1; accent-color: var(--gold); }
+.bc-range output{ min-width: 2.5em; font-variant-numeric: tabular-nums; color: var(--ink-soft); font-size: .88rem; }
+.bc-check{ display: flex; align-items: center; gap: 8px; font-size: .92rem; color: var(--ink-soft); margin: 4px 0 14px; cursor: pointer; }
+.bc-check input{ width: 18px; height: 18px; accent-color: var(--gold); }
+.bc-mode{ margin-bottom: 16px; }
+.bc-prev{ background: #fff; border-radius: 14px; padding: 18px; min-height: 200px; display: flex; align-items: center; justify-content: center; margin: 10px 0 14px; overflow: auto; }
+.bc-prev > svg{ max-width: 100%; height: auto; }
+.bc-prev .ph{ color: var(--ink-faint); font-size: .9rem; text-align: center; }
+.bc-grid{ display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; width: 100%; max-height: 420px; overflow: auto; }
+.bc-cell{ border: 1px dashed #ddd; border-radius: 8px; padding: 6px; display: flex; align-items: center; justify-content: center; }
+.bc-cell svg{ max-width: 100%; height: auto; }
+.bc-count{ font-size: .85rem; color: var(--gold-bright); margin: 0 0 8px; }
+.bc-count:empty{ display: none; }
+.tl-res select{ width: auto; padding: 6px 10px; border-radius: 10px; border: 1px solid rgba(251,248,242,.3); background: transparent; color: #fff; font: inherit; font-size: .88rem; }
+.tl-res select option{ color: #000; }
+[data-show][hidden]{ display: none !important; }
+#bPrintWrap{ display: none; }
+@media print{
+  body.b-printing > *:not(#bPrintWrap){ display: none !important; }
+  body.b-printing{ background: #fff !important; }
+  body.b-printing #bPrintWrap{ display: grid; grid-template-columns: repeat(var(--cols, 3), 1fr); gap: 6mm 4mm; }
+  .bp-cell{ break-inside: avoid; text-align: center; }
+  .bp-cell svg{ max-width: 100%; height: auto; }
+  @page{ margin: 10mm; }
+}
+</style>
+</head>
+<body class="v2 tl-page" data-tool="barcode-generator">
+<div id="bPrintWrap" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="container nav">
+    <a href="../index.html" class="brand">
+      <img src="../assets/logo-mark-transparent.png" alt="A.L Systems">
+      <span class="brand-text">
+        <strong>A.L Systems</strong>
+        <span>מערכות AI לעסקים</span>
+      </span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="../index.html">בית</a></li>
+      <li><a href="../systems.html">מערכות</a></li>
+      <li><a href="./">כלים חינמיים</a></li>
+      <li><a href="../blog.html">בלוג</a></li>
+      <li><a href="../about.html">אודות</a></li>
+      <li><a href="../contact.html">צור קשר</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a class="nav-phone" href="tel:0509143496">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        050-9143496
+      </a>
+      <a href="../contact.html" class="btn btn-gold">שיחת ייעוץ חינם</a>
+    </div>
+    <button class="nav-toggle" aria-label="תפריט" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <section class="page-hero tl-hero">
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
+    <div class="container">
+      <nav class="tl-crumbs" aria-label="פירורי לחם"><a href="../index.html">A.L Systems</a> › <a href="./">כלים חינמיים</a> › <span>מחולל ברקודים</span></nav>
+      <p class="eyebrow">כלי חינמי · ברקוד</p>
+      <h1>מחולל ברקודים חינם</h1>
+      <p>יוצרים ברקוד למוצר, למק"ט או למלאי: EAN-13, CODE128, UPC, CODE39 או QR. מורידים כתמונה או לדפוס, או מדביקים רשימה שלמה ומדפיסים דף מדבקות. הכל נעשה בדפדפן, בלי הרשמה.</p>
+    </div>
+  </section>
+
+  <section class="tl-tool-section" data-clarity-mask="True">
+    <div class="container">
+
+      <div class="tl-panel tl-split reveal" id="bForm">
+        <div>
+          <div class="tl-seg bc-mode" id="bMode" role="group" aria-label="ברקוד אחד או רשימה">
+            <button type="button" class="on" data-m="one" aria-pressed="true">ברקוד אחד</button>
+            <button type="button" data-m="list" aria-pressed="false">רשימה (מדבקות)</button>
+          </div>
+          <span class="tl-lbl">סוג הברקוד</span>
+          <div class="bc-fmt" id="bFmt" role="group" aria-label="סוג הברקוד"><button type="button" data-f="CODE128" class="on" aria-pressed="true">CODE128<small>כללי ומלאי</small></button><button type="button" data-f="EAN13" aria-pressed="false">EAN-13<small>מוצרים בחנויות</small></button><button type="button" data-f="EAN8" aria-pressed="false">EAN-8<small>מוצר קטן</small></button><button type="button" data-f="UPC" aria-pressed="false">UPC-A<small>ארה"ב</small></button><button type="button" data-f="CODE39" aria-pressed="false">CODE39<small>תעשייה</small></button><button type="button" data-f="QR" aria-pressed="false">QR<small>קישור או עברית</small></button></div>
+          <label class="tl-field" data-show="one"><span>הערך בברקוד</span><input type="text" id="bVal" dir="ltr" style="text-align:right" autocomplete="off" spellcheck="false"></label>
+          <label class="tl-field" data-show="list" hidden><span>ערך אחד בכל שורה (עד 120)</span><textarea id="bList" dir="ltr" style="text-align:right;min-height:150px" spellcheck="false" placeholder="SKU-1001&#10;SKU-1002&#10;SKU-1003"></textarea></label>
+          <p class="bc-err" id="bErr" role="alert"></p>
+          <p class="tl-field" style="margin-top:-6px"><small id="bHint"></small></p>
+          <div class="tl-field" id="bHrow"><span>גובה הקווים</span><div class="bc-range"><input type="range" id="bH" min="30" max="160" value="80" oninput="this.nextElementSibling.value=this.value"><output>80</output></div></div>
+          <div class="tl-field"><span>עובי (גודל)</span><div class="bc-range"><input type="range" id="bW" min="1" max="4" step="1" value="2" oninput="this.nextElementSibling.value=this.value"><output>2</output></div></div>
+          <label class="bc-check"><input type="checkbox" id="bTxt" checked> להציג את המספר מתחת לברקוד</label>
+        </div>
+        <div class="tl-res">
+          <span class="lbl">הברקוד שלכם</span>
+          <div class="bc-prev" id="bPrev"><span class="ph">הברקוד יופיע כאן אחרי שתקלידו ערך</span></div>
+          <div class="tl-btns" data-show="one">
+            <button type="button" class="tl-small-btn" id="bPng" disabled>הורדה כתמונה (PNG)</button>
+            <button type="button" class="tl-small-btn" id="bSvg" disabled>הורדה להדפסה (SVG)</button>
+          </div>
+          <div data-show="list" hidden>
+            <p class="bc-count" id="bCount"></p>
+            <div class="tl-btns">
+              <label class="tl-small-btn" style="display:inline-flex;align-items:center;gap:6px">בכל שורה בדף: <select id="bCols"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+              <button type="button" class="tl-small-btn" id="bPrint" disabled>הדפסת דף מדבקות</button>
+              <button type="button" class="tl-small-btn" id="bZip" disabled>הורדת כולם (ZIP)</button>
+            </div>
+          </div>
+          <p class="note">הברקודים נוצרים בדפדפן שלכם, ושום ערך לא נשלח אלינו. לפני הדפסה גדולה כדאי לסרוק ברקוד אחד בטלפון ולוודא שהוא נקרא.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tl-cta-section">
+    <div class="container">
+      <div class="demo-cta tl-cta">
+        <p class="eyebrow">אחרי שהברקוד על המוצר</p>
+        <h3>מנהלים מלאי והזמנות באקסל?</h3>
+        <p>ברקוד הוא ההתחלה. אנחנו בונים לעסקים מערכת שבה סורקים מוצר בטלפון ורואים מיד כמה יש במלאי, מה צריך להזמין ומה נמכר החודש, בלי לעדכן גיליונות ידנית.</p>
+        <div class="demo-cta-actions"><a href="../systems.html" class="btn btn-gold" data-cta="מערכות שבנינו לעסקים">מערכות שבנינו לעסקים</a> <a href="../contact.html" class="btn btn-ghost" data-cta="שיחת ייעוץ חינם">שיחת ייעוץ חינם</a> <a href="https://wa.me/972509143496?text=%D7%94%D7%99%D7%99%2C%20%D7%99%D7%A6%D7%A8%D7%AA%D7%99%20%D7%91%D7%A8%D7%A7%D7%95%D7%93%D7%99%D7%9D%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%9E%D7%A2%D7%A8%D7%9B%D7%AA%20%D7%9C%D7%A0%D7%99%D7%94%D7%95%D7%9C%20%D7%9E%D7%9C%D7%90%D7%99%20%D7%95%D7%94%D7%96%D7%9E%D7%A0%D7%95%D7%AA" target="_blank" rel="noopener" class="btn btn-ghost" data-cta="whatsapp">שאלות? בוואטסאפ</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="container">
+      <div class="article-body tl-article reveal">
+
+        <h2>איזה סוג ברקוד לבחור?</h2>
+        <ul>
+          <li><strong>EAN-13:</strong> הברקוד שעל רוב המוצרים בסופר ובחנויות. 13 ספרות, האחרונה היא ספרת ביקורת שהמחולל מחשב לבד.</li>
+          <li><strong>CODE128:</strong> הכי שימושי לעסק: מק"טים, מדפים במחסן, תיקי לקוחות, חבילות ומשלוחים. תומך באותיות באנגלית, מספרים וסימנים.</li>
+          <li><strong>EAN-8:</strong> גרסה קצרה של EAN למוצרים קטנים שאין עליהם מקום.</li>
+          <li><strong>UPC-A:</strong> התקן של ארה"ב וקנדה. רלוונטי כשמוכרים לשם או באמזון.</li>
+          <li><strong>CODE39:</strong> ברקוד ותיק שעדיין נפוץ בתעשייה, ברפואה ובציוד ישן.</li>
+          <li><strong>QR:</strong> ריבוע שנסרק במצלמת הטלפון. מתאים לקישור, לטקסט ולעברית.</li>
+        </ul>
+
+        <h2>ברקוד למוצר שנמכר ברשתות</h2>
+        <p>כדי שמוצר ייכנס לרשתות השיווק, הברקוד שלו צריך להיות מספר EAN-13 שהוקצה לעסק על ידי GS1 ישראל. ברקודים ישראליים מתחילים ב-729. את המספר מקבלים מ-GS1, ואת הברקוד עצמו להדפסה על האריזה אפשר להפיק כאן.</p>
+        <p>לשימוש פנימי בעסק, כמו מלאי, מק"טים או סימון ציוד, לא צריך שום רישום. כל מספר או קוד שתבחרו יעבוד עם כל סורק.</p>
+
+        <h2>טיפים להדפסה שנסרקת בפעם הראשונה</h2>
+        <ul>
+          <li>שחור על לבן. ברקוד צבעוני או על רקע צבעוני נסרק פחות טוב.</li>
+          <li>השאירו שוליים לבנים משני הצדדים. הסורק צריך אותם כדי לזהות איפה הברקוד מתחיל.</li>
+          <li>לדפוס הורידו SVG: הוא נשאר חד בכל גודל, גם על שלט גדול.</li>
+          <li>לפני הדפסה של מאות מדבקות, הדפיסו אחת וסרקו אותה עם הסורק שלכם או עם הטלפון.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">שאלות נפוצות</p>
+        <h2>שאלות על יצירת ברקוד</h2>
+      </div>
+      <div class="faq-list reveal">
+        <details class="faq-item" open>
+          <summary>איך יוצרים ברקוד למוצר?
+            <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>
+          </summary>
+          <p class="faq-answer">בוחרים סוג ברקוד, מקלידים את המספר ומורידים את הברקוד כתמונה (PNG) או לדפוס (SVG). למוצר שנמכר בחנויות משתמשים ב-EAN-13, ולשימוש פנימי כמו מק"ט או מלאי ב-CODE128.</p>
+        </details>
+        <details class="faq-item">
+          <summary>צריך לרשום ברקוד כדי למכור ברשתות?
+            <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>
+          </summary>
+          <p class="faq-answer">כן. רשתות השיווק דורשות ברקוד EAN-13 עם מספר שהוקצה לעסק על ידי GS1 ישראל (מתחיל ב-729). את הברקוד עצמו אפשר להפיק כאן, אבל את המספר מקבלים מ-GS1. לשימוש פנימי בעסק לא צריך שום רישום.</p>
+        </details>
+        <details class="faq-item">
+          <summary>מה ההבדל בין EAN-13 ל-CODE128?
+            <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>
+          </summary>
+          <p class="faq-answer">EAN-13 הוא ברקוד של 13 ספרות למוצרים בחנויות, והקופה מזהה אותו לפי מספר רשום. CODE128 גמיש יותר: אותיות באנגלית, מספרים וסימנים, ולכן מתאים למק"טים, למלאי, לתיקים ולמשלוחים.</p>
+        </details>
+        <details class="faq-item">
+          <summary>אפשר ליצור ברקוד בעברית?
+            <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>
+          </summary>
+          <p class="faq-answer">בברקוד רגיל (קווים) לא, כי התקנים תומכים רק באנגלית ובמספרים. לטקסט בעברית בחרו QR, שתומך בעברית ובקישורים.</p>
+        </details>
+        <details class="faq-item">
+          <summary>איך מדפיסים מדבקות ברקוד?
+            <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>
+          </summary>
+          <p class="faq-answer">עוברים ל"רשימה", מדביקים ערך אחד בכל שורה ולוחצים על הדפסה. אפשר לבחור כמה ברקודים יהיו בכל שורה בדף, או להוריד את כולם כתמונות בקובץ ZIP.</p>
+        </details>
+        <details class="faq-item">
+          <summary>הברקודים נשמרים אצלכם?
+            <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>
+          </summary>
+          <p class="faq-answer">לא. הברקודים נוצרים בדפדפן שלכם, ושום ערך לא נשלח אלינו.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">עוד כלים</p>
+        <h2>כלים חינמיים נוספים לעסק</h2>
+      </div>
+      <div class="tl-grid tl-grid-sm reveal">
+        <a class="tl-card-link tl-c-quote" href="quote-generator.html">
+          <span class="tl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><text x="12" y="18.2" text-anchor="middle" font-size="10" font-weight="800" fill="currentColor" stroke="none" font-family="Arial, sans-serif">&#8362;</text></svg></span>
+          <span class="tl-tag">הצעת מחיר</span>
+          <h3>מחולל הצעת מחיר</h3>
+          <p>ממלאים פרטים ופריטים, ומקבלים הצעת מחיר מעוצבת ב-PDF עם הלוגו שלכם.</p>
+          <span class="blog-read">לכלי ←</span>
+        </a>
+        <a class="tl-card-link tl-c-merge" href="merge-pdf.html">
+          <span class="tl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h9a2 2 0 0 1 2 2v11"/><rect x="4" y="7" width="12" height="14" rx="2"/><path d="M10 11v6M7 14h6"/></svg><b class="tl-ic-badge">PDF</b></span>
+          <span class="tl-tag">PDF</span>
+          <h3>איחוד קבצי PDF</h3>
+          <p>כמה קבצי PDF ותמונות לקובץ אחד, בסדר שתבחרו ועם בחירת עמודים.</p>
+          <span class="blog-read">לכלי ←</span>
+        </a>
+        <a class="tl-card-link tl-c-edit" href="pdf-editor.html">
+          <span class="tl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/><path d="M14.5 5.5l3 3"/><path d="M13 20c1.5-1.2 2.6-1.2 3.3 0 .6 1 1.6 1 3.2-.6"/></svg><b class="tl-ic-badge">PDF</b></span>
+          <span class="tl-tag">PDF</span>
+          <h3>עריכת PDF וחתימה</h3>
+          <p>כותבים על PDF, ממלאים טפסים ומוסיפים תאריך, סימון וחתימה ביד.</p>
+          <span class="blog-read">לכלי ←</span>
+        </a>
+        <a class="tl-card-link tl-c-hours" href="work-hours-calculator.html">
+          <span class="tl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+          <span class="tl-tag">שכר</span>
+          <h3>מחשבון שעות עבודה</h3>
+          <p>שעות כניסה ויציאה לכל יום, הפסקות, שעות נוספות 125% ו-150% ושכר משוער.</p>
+          <span class="blog-read">לכלי ←</span>
+        </a>
+        <a class="tl-card-link tl-c-vat" href="vat-calculator.html">
+          <span class="tl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><rect x="8" y="5.5" width="8" height="3.5" rx="1"/><path d="M9 18l6-6"/><circle cx="9.3" cy="12.8" r=".9"/><circle cx="14.7" cy="17.2" r=".9"/></svg></span>
+          <span class="tl-tag">מע"מ</span>
+          <h3>מחשבון מע"מ</h3>
+          <p>הוספה והורדה של מע"מ 18% בשנייה, כולל פירוט הסכום לפני ואחרי.</p>
+          <span class="blog-read">לכלי ←</span>
+        </a>
+        <a class="tl-card-link tl-c-split" href="split-pdf.html">
+          <span class="tl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><path d="M8.2 7.5L20 16.5M8.2 16.5L20 7.5"/></svg><b class="tl-ic-badge">PDF</b></span>
+          <span class="tl-tag">PDF</span>
+          <h3>פיצול PDF</h3>
+          <p>הוצאת עמודים לקובץ חדש, מחיקת עמודים או קובץ נפרד לכל עמוד.</p>
+          <span class="blog-read">לכלי ←</span>
+        </a>
+        <a class="tl-card-link tl-c-pdfimg" href="pdf-to-image.html">
+          <span class="tl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v6"/><path d="M14 3v5h5v3"/><rect x="5" y="13" width="14" height="8" rx="1.6"/><circle cx="9" cy="16" r="1"/><path d="M19 20l-4-3.5-6 4.5"/></svg><b class="tl-ic-badge">JPG</b></span>
+          <span class="tl-tag">PDF</span>
+          <h3>המרת PDF לתמונה</h3>
+          <p>כל עמוד ב-PDF הופך לתמונת JPG או PNG, אחת או כולן ב-ZIP.</p>
+          <span class="blog-read">לכלי ←</span>
+        </a>
+        <a class="tl-card-link tl-c-image" href="image-to-pdf.html">
+          <span class="tl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5-5-9 9"/></svg><b class="tl-ic-badge">PDF</b></span>
+          <span class="tl-tag">PDF</span>
+          <h3>המרת תמונה ל-PDF</h3>
+          <p>צילומים ותמונות JPG או PNG לקובץ PDF אחד, עמוד לכל תמונה.</p>
+          <span class="blog-read">לכלי ←</span>
+        </a>
+        <a class="tl-card-link tl-c-card" href="digital-business-card.html">
+          <span class="tl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><circle cx="8.5" cy="10.8" r="2.2"/><path d="M5.3 16.2c.6-1.6 1.7-2.4 3.2-2.4s2.6.8 3.2 2.4M14.5 10h4M14.5 13.5h3"/></svg></span>
+          <span class="tl-tag">כרטיס ביקור</span>
+          <h3>כרטיס ביקור דיגיטלי</h3>
+          <p>כרטיס עם חיוג, וואטסאפ, ניווט ושמירה באנשי הקשר, בקישור ובקוד QR.</p>
+          <span class="blog-read">לכלי ←</span>
+        </a>
+        <a class="tl-card-link tl-c-wa" href="whatsapp-link-generator.html">
+          <span class="tl-ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4c-4.38 0-7.94 3.56-7.94 7.94 0 1.4.37 2.76 1.06 3.96L4 20l4.2-1.1a7.9 7.9 0 0 0 3.85 1h.01c4.38 0 7.94-3.56 7.94-7.94 0-2.12-.83-4.11-2.4-5.64zm-5.55 12.2h-.01a6.6 6.6 0 0 1-3.36-.92l-.24-.14-2.5.65.67-2.44-.16-.25a6.55 6.55 0 0 1-1-3.48c0-3.63 2.96-6.59 6.6-6.59 1.76 0 3.42.69 4.66 1.93a6.55 6.55 0 0 1 1.93 4.67c0 3.63-2.96 6.57-6.59 6.57zm3.6-4.93c-.2-.1-1.17-.58-1.35-.64-.18-.07-.31-.1-.44.1-.13.2-.5.64-.62.77-.11.13-.23.14-.42.05a5.4 5.4 0 0 1-1.6-.99 6 6 0 0 1-1.1-1.37c-.12-.2 0-.3.09-.4.09-.1.2-.24.29-.36.1-.12.13-.2.2-.33.06-.13.03-.25-.02-.35-.05-.1-.44-1.06-.6-1.45-.16-.38-.32-.33-.44-.33h-.38c-.13 0-.34.05-.52.25-.18.2-.68.66-.68 1.62 0 .95.7 1.87.8 2 .1.13 1.37 2.1 3.33 2.94.46.2.83.32 1.11.41.47.15.9.13 1.24.08.38-.06 1.17-.48 1.33-.94.16-.46.16-.86.11-.94-.05-.08-.18-.13-.38-.23z"/></svg></span>
+          <span class="tl-tag">וואטסאפ</span>
+          <h3>מחולל קישור לוואטסאפ + QR</h3>
+          <p>קישור שפותח צ'אט עם העסק, עם הודעה מוכנה, וקוד QR להדפסה.</p>
+          <span class="blog-read">לכלי ←</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+
+<div class="v2-sticky" aria-label="יצירת קשר מהירה">
+  <a class="v2-sticky-call" href="tel:0509143496">050-9143496</a>
+  <a class="btn btn-gold" href="../contact.html">שיחת ייעוץ חינם</a>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="../assets/logo-mark-transparent.png" alt="A.L">
+          <strong>A.L Systems</strong>
+        </div>
+        <p style="color:rgba(251,248,242,0.65); font-size:0.92rem; max-width:32ch;">מערכות AI מותאמות אישית לעסקים - בנייה מותאמת אישית של כלי עבודה חכמים לעסקים. פועלים משדרות ומשרתים לקוחות בכל הארץ.</p>
+      </div>
+      <div>
+        <h4>ניווט</h4>
+        <ul class="footer-links">
+          <li><a href="../index.html">בית</a></li>
+          <li><a href="../systems.html">מערכות</a></li>
+          <li><a href="../shift-scheduling-system.html">מערכת סידור עבודה</a></li>
+          <li><a href="../ai-agent-for-business.html">סוכן AI לעסק</a></li>
+          <li><a href="./">כלים חינמיים לעסקים</a></li>
+          <li><a href="../blog.html">בלוג</a></li>
+          <li><a href="../about.html">אודות</a></li>
+          <li><a href="../contact.html">צור קשר</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>המוצרים שלנו</h4>
+        <ul class="footer-links">
+          <li><a href="https://stopzkor.co.il/" target="_blank" rel="noopener">StopZkor ↗</a></li>
+          <li><a href="https://callio-ai.com/landing" target="_blank" rel="noopener">Callio ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>יצירת קשר</h4>
+        <ul class="footer-links">
+          <li><a href="tel:0509143496">050-9143496</a></li>
+          <li><a href="mailto:info@al-systems.co.il">info@al-systems.co.il</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 A.L Systems · כל הזכויות שמורות</span>
+      <div class="footer-legal"><a href="../privacy.html">מדיניות פרטיות</a><a href="../terms.html">תנאי שימוש</a><a href="../accessibility.html">הצהרת נגישות</a></div>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/972509143496?text=%D7%94%D7%99%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%9B%D7%9C%D7%99%D7%9D%20%D7%94%D7%97%D7%99%D7%A0%D7%9E%D7%99%D7%99%D7%9D%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%9E%D7%A2%D7%A8%D7%9B%D7%95%D7%AA%20%D7%9C%D7%A2%D7%A1%D7%A7" target="_blank" rel="noopener" aria-label="שיחה בוואטסאפ">
+  <svg viewBox="0 0 24 24"><path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4c-4.38 0-7.94 3.56-7.94 7.94 0 1.4.37 2.76 1.06 3.96L4 20l4.2-1.1a7.9 7.9 0 0 0 3.85 1h.01c4.38 0 7.94-3.56 7.94-7.94 0-2.12-.83-4.11-2.4-5.64zm-5.55 12.2h-.01a6.6 6.6 0 0 1-3.36-.92l-.24-.14-2.5.65.67-2.44-.16-.25a6.55 6.55 0 0 1-1-3.48c0-3.63 2.96-6.59 6.6-6.59 1.76 0 3.42.69 4.66 1.93a6.55 6.55 0 0 1 1.93 4.67c0 3.63-2.96 6.57-6.59 6.57zm3.6-4.93c-.2-.1-1.17-.58-1.35-.64-.18-.07-.31-.1-.44.1-.13.2-.5.64-.62.77-.11.13-.23.14-.42.05a5.4 5.4 0 0 1-1.6-.99 6 6 0 0 1-1.1-1.37c-.12-.2 0-.3.09-.4.09-.1.2-.24.29-.36.1-.12.13-.2.2-.33.06-.13.03-.25-.02-.35-.05-.1-.44-1.06-.6-1.45-.16-.38-.32-.33-.44-.33h-.38c-.13 0-.34.05-.52.25-.18.2-.68.66-.68 1.62 0 .95.7 1.87.8 2 .1.13 1.37 2.1 3.33 2.94.46.2.83.32 1.11.41.47.15.9.13 1.24.08.38-.06 1.17-.48 1.33-.94.16-.46.16-.86.11-.94-.05-.08-.18-.13-.38-.23z"/></svg>
+</a>
+
+<script src="tools.js?v=3"></script>
+<script src="promo.js?v=1" defer></script>
+
+<script>
+(function(){
+  function $(id){ return document.getElementById(id); }
+  var FMT = {
+    CODE128: { ph: 'ABC-12345', hint: 'הכי נפוץ לשימוש פנימי: מק"ט, מלאי, משלוחים. אותיות באנגלית, מספרים וסימנים.' },
+    EAN13: { ph: '729000000000', hint: '12 ספרות (ספרת הביקורת תתווסף לבד) או 13 ספרות. לברקוד על מוצר שנמכר ברשתות צריך מספר מ-GS1 ישראל.' },
+    EAN8: { ph: '7290000', hint: '7 ספרות (ספרת הביקורת תתווסף לבד) או 8 ספרות. למוצרים קטנים.' },
+    UPC: { ph: '01234567890', hint: '11 ספרות (ספרת הביקורת תתווסף לבד) או 12 ספרות. התקן האמריקאי.' },
+    CODE39: { ph: 'A123', hint: 'אותיות באנגלית (גדולות), מספרים ו- . $ / + % ורווח. נפוץ בתעשייה ובציוד ישן.' },
+    QR: { ph: 'https://example.co.il', hint: 'קישור, טקסט או מספר. תומך גם בעברית.' }
+  };
+  var fmt = 'CODE128', mode = 'one';
+  var opts = function(){ return { height: +$('bH').value, width: +$('bW').value, displayValue: $('bTxt').checked }; };
+
+  function digits(s){ return /^\d+$/.test(s); }
+  function check(s){ // EAN/UPC check digit for the given body digits
+    var sum = 0;
+    for (var i = s.length - 1, w = 3; i >= 0; i--, w = w === 3 ? 1 : 3) sum += +s[i] * w;
+    return (10 - sum % 10) % 10;
+  }
+  // value -> error message or '' when fine
+  function problem(v){
+    if (!v) return 'empty';
+    if (fmt === 'QR') return v.length > 1200 ? 'הטקסט ארוך מדי לקוד QR' : '';
+    var lens = { EAN13: [12, 13], EAN8: [7, 8], UPC: [11, 12] }[fmt];
+    if (lens) {
+      if (!digits(v)) return 'בברקוד ' + fmt.replace('EAN', 'EAN-') + ' יש רק ספרות';
+      if (lens.indexOf(v.length) < 0) return 'צריך ' + lens[0] + ' או ' + lens[1] + ' ספרות (הקלדתם ' + v.length + ')';
+      if (v.length === lens[1]) { var c = check(v.slice(0, -1)); if (+v.slice(-1) !== c) return 'ספרת הביקורת (האחרונה) לא נכונה. הספרה הנכונה היא ' + c; }
+      return '';
+    }
+    if (fmt === 'CODE39') return /^[A-Z0-9 .$\/+%\-]+$/.test(v) ? '' : 'CODE39 תומך באותיות באנגלית, מספרים ו- . $ / + % בלבד';
+    if (/[^\x20-\x7e]/.test(v)) return 'ברקוד CODE128 לא תומך בעברית. לטקסט בעברית בחרו QR';
+    return v.length > 80 ? 'ארוך מדי לברקוד אחד. נסו לקצר' : '';
+  }
+  function clean(v){ v = String(v || '').trim(); return fmt === 'CODE39' ? v.toUpperCase() : fmt === 'QR' ? v : v.replace(/\s+/g, fmt === 'CODE128' ? ' ' : ''); }
+
+  // one barcode -> <svg> element (or null)
+  function draw(v){
+    var o = opts();
+    if (fmt === 'QR') {
+      var q = qrcode(0, 'M'); q.addData(unescape(encodeURIComponent(v))); q.make();
+      var box = document.createElement('div'); box.innerHTML = q.createSvgTag({ cellSize: Math.max(4, o.width * 3), margin: 3 });
+      var s = box.firstChild; s.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      if (o.displayValue && v.length <= 40) { // caption under the QR
+        var n = q.getModuleCount() * Math.max(4, o.width * 3) + Math.max(4, o.width * 3) * 6, fs = Math.max(12, Math.round(n / 14));
+        s.setAttribute('height', n + fs + 8); s.setAttribute('viewBox', '0 0 ' + n + ' ' + (n + fs + 8));
+        var bg = document.createElementNS('http://www.w3.org/2000/svg', 'rect'); bg.setAttribute('x', 0); bg.setAttribute('y', n); bg.setAttribute('width', n); bg.setAttribute('height', fs + 8); bg.setAttribute('fill', '#fff'); s.appendChild(bg);
+        var t = document.createElementNS('http://www.w3.org/2000/svg', 'text'); t.setAttribute('x', n / 2); t.setAttribute('y', n + fs); t.setAttribute('text-anchor', 'middle'); t.setAttribute('font-family', 'Arial, sans-serif'); t.setAttribute('font-size', fs); t.textContent = v; s.appendChild(t);
+      }
+      return s;
+    }
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), ok = true;
+    JsBarcode(svg, v, { format: fmt, height: o.height, width: o.width, displayValue: o.displayValue, margin: 12, font: 'Arial', fontSize: 18, background: '#ffffff', lineColor: '#000000', valid: function(x){ ok = x; } });
+    if (!ok) return null;
+    svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    return svg;
+  }
+  function svgText(svg){ return new XMLSerializer().serializeToString(svg); }
+  function toPng(svg, scale){
+    return new Promise(function(ok, bad){
+      var w = parseFloat(svg.getAttribute('width')), h = parseFloat(svg.getAttribute('height'));
+      var img = new Image(), url = URL.createObjectURL(new Blob([svgText(svg)], { type: 'image/svg+xml' }));
+      img.onload = function(){
+        var c = document.createElement('canvas'); c.width = Math.round(w * scale); c.height = Math.round(h * scale);
+        var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url); c.toBlob(function(b){ b ? ok(b) : bad(new Error('png')); }, 'image/png');
+      };
+      img.onerror = function(){ URL.revokeObjectURL(url); bad(new Error('svg')); };
+      img.src = url;
+    });
+  }
+  function save(blob, name){ var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000); }
+  function fname(v){ return (v.replace(/[^A-Za-z0-9֐-׿._-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'barcode'); }
+  function libsReady(){ return window.JsBarcode && window.qrcode; }
+
+  var cur = null, curVal = '', list = [];
+  function build(byUser){
+    if (!libsReady()) return;
+    $('bVal').placeholder = FMT[fmt].ph; $('bHint').textContent = FMT[fmt].hint;
+    $('bHrow').style.display = fmt === 'QR' ? 'none' : '';
+    var prev = $('bPrev'), err = $('bErr');
+    if (mode === 'one') {
+      var v = clean($('bVal').value), p = problem(v);
+      cur = null; curVal = '';
+      if (p && p !== 'empty') { err.textContent = p; prev.innerHTML = '<span class="ph">תקנו את הערך כדי לראות את הברקוד</span>'; }
+      else if (p === 'empty') { err.textContent = ''; prev.innerHTML = '<span class="ph">הברקוד יופיע כאן אחרי שתקלידו ערך</span>'; }
+      else {
+        err.textContent = '';
+        try { cur = draw(v); } catch (e) { cur = null; }
+        if (cur) { prev.innerHTML = ''; prev.appendChild(cur); curVal = v; if (byUser) alToolUsed('barcode'); }
+        else { err.textContent = 'הערך לא מתאים לסוג הברקוד שבחרתם'; prev.innerHTML = ''; }
+      }
+      ['bPng', 'bSvg'].forEach(function(id){ $(id).disabled = !cur; });
+    } else {
+      var lines = $('bList').value.split(/\r?\n/).map(clean).filter(Boolean).slice(0, 120), bad = [];
+      list = [];
+      lines.forEach(function(v, i){ var p = problem(v), s = null; if (!p) { try { s = draw(v); } catch (e) {} } if (s) list.push({ v: v, svg: s }); else bad.push((i + 1) + ': ' + (p || 'ערך לא תקין')); });
+      prev.innerHTML = '';
+      if (!list.length) prev.innerHTML = '<span class="ph">הברקודים יופיעו כאן. ערך אחד בכל שורה</span>';
+      else { var g = document.createElement('div'); g.className = 'bc-grid'; list.forEach(function(it){ var c = document.createElement('div'); c.className = 'bc-cell'; c.appendChild(it.svg); g.appendChild(c); }); prev.appendChild(g); if (byUser) alToolUsed('barcode-list'); }
+      err.textContent = bad.length ? 'שורות שלא נוצרו (' + bad.length + '): ' + bad.slice(0, 4).join(' · ') + (bad.length > 4 ? ' …' : '') : '';
+      $('bCount').textContent = list.length ? list.length + ' ברקודים מוכנים' : '';
+      ['bPrint', 'bZip'].forEach(function(id){ $(id).disabled = !list.length; });
+    }
+  }
+
+  var tmr; function later(){ clearTimeout(tmr); tmr = setTimeout(function(){ build(true); }, 200); }
+  $('bForm').addEventListener('input', later);
+  $('bFmt').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-f]'); if (!b) return;
+    fmt = b.dataset.f; [].forEach.call(this.querySelectorAll('button'), function(x){ x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+    build(true);
+  });
+  $('bMode').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-m]'); if (!b) return;
+    mode = b.dataset.m; [].forEach.call(this.querySelectorAll('button'), function(x){ x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+    document.querySelectorAll('[data-show]').forEach(function(el){ el.hidden = el.getAttribute('data-show') !== mode; });
+    build(false);
+  });
+  $('bPng').addEventListener('click', function(){
+    if (!cur) return;
+    toPng(cur, 4).then(function(b){ save(b, fname(curVal) + '.png'); });
+    alToolEvent('tool_download', { format: 'png', detail: fmt.toLowerCase() });
+  });
+  $('bSvg').addEventListener('click', function(){
+    if (!cur) return;
+    save(new Blob([svgText(cur)], { type: 'image/svg+xml' }), fname(curVal) + '.svg');
+    alToolEvent('tool_download', { format: 'svg', detail: fmt.toLowerCase() });
+  });
+  $('bZip').addEventListener('click', function(){
+    if (!list.length) return;
+    var btn = this, old = btn.textContent; btn.disabled = true; btn.textContent = 'מכין קובץ…';
+    var s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
+    var go = function(){
+      var z = new JSZip(), used = {};
+      Promise.all(list.map(function(it){ return toPng(it.svg, 3).then(function(b){ var n = fname(it.v); used[n] = (used[n] || 0) + 1; z.file(n + (used[n] > 1 ? '-' + used[n] : '') + '.png', b); }); }))
+        .then(function(){ return z.generateAsync({ type: 'blob' }); })
+        .then(function(b){ save(b, 'barcodes.zip'); alToolEvent('tool_download', { format: 'zip', detail: 'list-zip' }); })
+        .catch(function(e){ console.error(e); $('bErr').textContent = 'לא הצלחתי להכין את הקובץ. נסו שוב.'; })
+        .then(function(){ btn.disabled = false; btn.textContent = old; });
+    };
+    if (window.JSZip) go(); else { s.onload = go; s.onerror = function(){ btn.disabled = false; btn.textContent = old; $('bErr').textContent = 'אין חיבור לאינטרנט להכנת קובץ ZIP'; }; document.head.appendChild(s); }
+  });
+  $('bPrint').addEventListener('click', function(){
+    if (!list.length) return;
+    var wrap = $('bPrintWrap'); wrap.innerHTML = '';
+    wrap.style.setProperty('--cols', $('bCols').value);
+    list.forEach(function(it){ var c = document.createElement('div'); c.className = 'bp-cell'; c.appendChild(it.svg.cloneNode(true)); wrap.appendChild(c); });
+    document.body.classList.add('b-printing');
+    alToolEvent('tool_download', { format: 'print', detail: 'list-print' });
+    setTimeout(function(){ window.print(); }, 50);
+  });
+  window.addEventListener('afterprint', function(){ document.body.classList.remove('b-printing'); });
+  window.addEventListener('load', function(){ build(false); });
+  build(false);
+})();
+</script>
+<script src="../js/main.js"></script>
+<script src="../js/cookie-consent.js" defer></script>
+</body>
+</html>
