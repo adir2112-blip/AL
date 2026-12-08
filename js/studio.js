@@ -725,7 +725,10 @@
     el.innerHTML = head + '<div class="st-actions">' + actions + '</div>' + body +
       '<form class="st-improve" id="stImprove"><textarea id="stImpText" rows="2" placeholder="רוצה לשנות משהו? למשל: להוסיף שקף על יעדים, לקצר את התנאים, לשנות את המחיר ל-1,200 ₪"></textarea>' +
       '<label class="st-imp-pics" title="תמונות שייכנסו לתוצר. כתוב לאן כל תמונה שייכת">📎 <span id="stImpPicsN">צרף תמונות</span><input type="file" id="stImpPics" accept="image/*" multiple></label>' +
-      '<button type="submit" class="btn btn-ghost">המשך שיפור ✨</button></form>';
+      (res.type === 'deck' ? '<button type="button" class="st-imp-pics" id="stSitePicsBtn" title="תמונות מהמיתוג השמור של הלקוח או מהאתר שלו">🌐 <span id="stSitePicsN">תמונות מהאתר של הלקוח</span></button>' : '') +
+      '<button type="submit" class="btn btn-ghost">המשך שיפור ✨</button></form>' +
+      '<div class="st-pick st-hide" id="stSitePick"></div>';
+    sitePics = { list: [], sel: [], url: '' };
     el.classList.remove('st-hide');
     if (res.type !== 'deck') {
       var fr = $('stDocFrame');
@@ -874,6 +877,66 @@
     });
   }
 
+  // ---------- pictures from the client's site, for an improvement ----------
+  var sitePics = { list: [], sel: [], url: '' };
+  function addSitePics(urls) { (urls || []).forEach(function (u) { if (u && sitePics.list.indexOf(u) < 0) sitePics.list.push(u); }); }
+  function paintSitePics() {
+    var el = $('stSitePick'); if (!el) return;
+    el.innerHTML = '<p>בחר תמונות למצגת (עד 8), וכתוב בשיפור לאן כל אחת שייכת</p>' +
+      '<div class="st-site-url"><input id="stSiteUrl" placeholder="כתובת האתר של הלקוח" value="' + esc(sitePics.url) + '" aria-label="כתובת האתר של הלקוח"><button type="button" class="st-mini" id="stSiteLoad">🔍 טען תמונות מהאתר</button></div>' +
+      (sitePics.list.length ? '<div class="st-pick-row">' + sitePics.list.map(function (u, i) {
+        var at = sitePics.sel.indexOf(i);
+        return '<span class="st-site-pic' + (at >= 0 ? ' on' : '') + '" data-sp="' + i + '"><img src="' + esc(u) + '" alt="">' + (at >= 0 ? '<b>' + (at + 1) + '</b>' : '') + '</span>';
+      }).join('') + '</div>' : '<p class="st-site-empty">אין עדיין תמונות. לחץ "טען תמונות מהאתר".</p>');
+    $('stSitePicsN').textContent = sitePics.sel.length ? sitePics.sel.length + ' תמונות מהאתר' : 'תמונות מהאתר של הלקוח';
+  }
+  async function loadSitePics() {
+    var url = ($('stSiteUrl') || {}).value; url = (url || '').trim();
+    if (!url) return err('כתוב את כתובת האתר של הלקוח');
+    var b = $('stSiteLoad'); b.disabled = true; b.textContent = 'סורק את האתר...'; err('');
+    try {
+      var f = await call({ action: 'site_brand', url: url });
+      sitePics.url = f.site || url;
+      var before = sitePics.list.length;
+      addSitePics(await cleanPhotos(f.photos || []));
+      addSitePics(f.logos || []);
+      if (sitePics.list.length === before) err('לא מצאתי באתר תמונות חדשות.');
+    } catch (x) { err(x.message); }
+    paintSitePics();
+  }
+  // a picture (data URL) as an attached file: a copy for Claude and one to show in the slides
+  function picFile(dataUrl, name) {
+    return new Promise(function (ok) {
+      var img = new Image();
+      img.onload = function () {
+        var w = img.naturalWidth || 600, h = img.naturalHeight || 400, sc = Math.min(1, 1400 / Math.max(w, h));
+        var c = document.createElement('canvas'); c.width = Math.round(w * sc); c.height = Math.round(h * sc);
+        var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+        var src = c.toDataURL('image/jpeg', 0.85);
+        ok({ name: name, type: 'image/jpeg', data: src.split(',')[1], show: { src: src, w: c.width, h: c.height } });
+      };
+      img.onerror = function () { ok(null); };
+      img.src = dataUrl;
+    });
+  }
+  $('stResult').addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('#stSitePicsBtn, #stSiteLoad, [data-sp]') : null;
+    if (!t) return;
+    if (t.id === 'stSitePicsBtn') {
+      var el = $('stSitePick'), open = el.classList.contains('st-hide');
+      if (open && !sitePics.list.length) {
+        var br = brandOf(current && current.result);
+        if (br) { addSitePics(br.images || []); addSitePics([br.logo, br.logo_dark]); sitePics.url = br.site || ''; }
+      }
+      el.classList.toggle('st-hide', !open);
+      if (open) paintSitePics();
+    } else if (t.id === 'stSiteLoad') loadSitePics();
+    else {
+      var i = Number(t.dataset.sp), at = sitePics.sel.indexOf(i);
+      if (at >= 0) sitePics.sel.splice(at, 1); else if (sitePics.sel.length < 8) sitePics.sel.push(i); else err('עד 8 תמונות בכל שיפור');
+      paintSitePics();
+    }
+  });
   $('stResult').addEventListener('change', function (e) {
     if (e.target.id !== 'stImpPics') return;
     var n = e.target.files.length;
@@ -883,12 +946,14 @@
     if (e.target.id !== 'stImprove') return;
     e.preventDefault(); err('');
     var text = $('stImpText').value.trim(), pics = Array.prototype.slice.call(($('stImpPics') || {}).files || [], 0, 8);
-    if (!text && !pics.length) return;
+    var site = sitePics.sel.map(function (i) { return sitePics.list[i]; }).slice(0, 8 - pics.length);
+    if (!text && !pics.length && !site.length) return;
     if (!text) text = 'הוסף את התמונות המצורפות במקומות המתאימים';
-    busy(true, pics.length ? 'מכין את התמונות...' : 'משפר...');
+    busy(true, pics.length || site.length ? 'מכין את התמונות...' : 'משפר...');
     try {
       var files = [];
       for (var i = 0; i < pics.length; i++) files.push({ name: pics[i].name, type: 'image/jpeg', data: await shrinkImage(pics[i]), show: await showImage(pics[i]) });
+      for (var k = 0; k < site.length; k++) { var pf = await picFile(site[k], 'תמונה מהאתר של הלקוח ' + (k + 1) + (sitePics.url ? ' (' + sitePics.url + ')' : '')); if (pf) files.push(pf); }
       var j = await call({ action: 'start', parent_id: current.id, prompt: text, model: state.model, web: false, files: files }); watch(j.id);
     }
     catch (x) { busy(false); err(x.message); }
