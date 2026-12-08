@@ -105,6 +105,8 @@ async function pageFacts(product, page) {
       h2,
       words: textOf(body).split(" ").length,
       noindex: /<meta[^>]+name=["']robots["'][^>]+noindex/i.test(html) || undefined,
+      redirect_to: (html.match(/<meta[^>]+http-equiv=["']refresh["'][^>]+content=["']\s*\d+\s*;\s*url=([^"']+)["']/i) || [])[1] || undefined,
+      canonical: (() => { const c = (html.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)["']/i) || [])[1]; return c && !c.endsWith(page) ? c : undefined; })(),
     };
   } catch (e) { return { error: String(e.name || e) }; }
 }
@@ -239,6 +241,7 @@ ${PLAYBOOK}
 - לפני strengthen_page: קרא את כותרות הפרקים (h2) שבשדה now. אל תציע להוסיף פרק שכבר קיים בעמוד.
 - עמוד שעבר שינוי ב-14 הימים האחרונים (ברשימת מה שכבר נעשה): לא לגעת בו שוב עד שהשינוי נמדד, אחרת אי אפשר לדעת מה עזר.
 - עמוד שבשדה now יש לו status או error: אל תציע עליו פעולה בלי לציין שהוא לא נטען.
+- עמוד שבשדה now יש לו redirect_to או canonical לעמוד אחר: הוא כבר מאוחד לעמוד ההוא. לא להציע עליו הפניה או חיזוק; אם צריך, לחזק את עמוד היעד.
 
 החזר JSON בלבד, בלי טקסט לפני או אחרי, במבנה הזה:
 ${JSON.stringify(PLAN_TOOL.input_schema.properties.actions.items.properties)}
