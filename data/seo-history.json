@@ -1836,7 +1836,7 @@
     "avgPosition": 60.8,
     "clicks": 0,
     "impressions": 98,
-    "provisional": true,
+    "provisional": false,
     "queries": 48,
     "top10": 5,
     "topQueries": [
@@ -1869,6 +1869,47 @@
         "clicks": 0,
         "impressions": 4,
         "position": 90
+      }
+    ]
+  },
+  {
+    "date": "2026-12-06",
+    "avgPosition": 67.2,
+    "clicks": 0,
+    "impressions": 99,
+    "provisional": true,
+    "queries": 53,
+    "top10": 5,
+    "topQueries": [
+      {
+        "query": "crm לעסקים קטנים",
+        "clicks": 0,
+        "impressions": 8,
+        "position": 85.3
+      },
+      {
+        "query": "חישוב שעות עבודה",
+        "clicks": 0,
+        "impressions": 7,
+        "position": 80
+      },
+      {
+        "query": "הורדת מעמ",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 72.8
+      },
+      {
+        "query": "מחשבון שעות עבודה",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 77
+      },
+      {
+        "query": "מערכת crm לעסקים קטנים",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 85.3
       }
     ]
   }
