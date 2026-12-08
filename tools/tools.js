@@ -6,7 +6,7 @@
   // Anonymous usage counter for the owner's dashboard: tool + action + a short code only,
   // never file names or anything the visitor typed. Files are never sent anywhere.
   var SB = 'https://iwixjlfbifsbxtyppvqb.supabase.co', SB_KEY = 'sb_publishable_iY-jr6JMmtFmyrS8QVQ5lA_qOKK9UrF';
-  var ACTIONS = { tool_use: 'use', tool_download: 'download', tool_copy: 'copy', promo_view: 'promo_view', promo_click: 'promo_click' };
+  var ACTIONS = { tool_use: 'use', tool_download: 'download', tool_copy: 'copy', promo_view: 'promo_view', promo_click: 'promo_click', tool_cta_click: 'cta' };
   function device() {
     var ua = navigator.userAgent || '';
     if (/Android/i.test(ua)) return 'android';
@@ -62,8 +62,26 @@
     var d = digits == null ? 2 : digits;
     return n.toLocaleString('he-IL', { minimumFractionDigits: d, maximumFractionDigits: d });
   };
+  // A click toward us (contact page, systems, a service page, our WhatsApp) from a tool page.
+  // Only links that lead to OUR site or OUR number count: the tools also make wa.me links
+  // for the visitor's own number, and those are not interest in us.
+  var OUR_WA = '972509143496', NOT_INTENT = /^\/(index\.html)?$|^\/(blog|about|privacy|terms|accessibility)\.html$|^\/(blog|tools)\//;
+  function intentOf(a) {
+    var u;
+    try { u = new URL(a.getAttribute('href'), location.href); } catch (e) { return ''; }
+    if (/(^|\.)wa\.me$/.test(u.hostname) || /whatsapp\.com$/.test(u.hostname)) return u.pathname.indexOf(OUR_WA) >= 0 || u.search.indexOf(OUR_WA) >= 0 ? 'whatsapp' : '';
+    if (u.hostname !== location.hostname || NOT_INTENT.test(u.pathname)) return '';
+    if (u.pathname === '/contact.html') return 'contact';
+    if (u.pathname === '/systems.html') return 'systems';
+    return /\.html$/.test(u.pathname) ? 'service' : '';
+  }
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('[data-cta]');
-    if (a) window.alToolEvent('tool_cta_click', { cta: a.getAttribute('data-cta') });
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var code = intentOf(a);
+    if (a.hasAttribute('data-cta')) {
+      try { gtag('event', 'tool_cta_click', { tool_name: tool, page_path: location.pathname, cta: a.getAttribute('data-cta') }); } catch (e2) {}
+    }
+    if (code) window.alToolLog('tool_cta_click', code);
   });
 })();

@@ -151,6 +151,12 @@
   .tu-legend i{ display:inline-block; width:10px; height:10px; border-radius:2px; margin-left:5px; vertical-align:-1px; }
   .tu-dev{ font-family:var(--font-label); font-size:0.8rem; color:var(--ink-soft); margin:14px 0 4px; display:flex; gap:8px; flex-wrap:wrap; }
   .tu-dev span{ background:var(--paper); border:1px solid var(--line); border-radius:20px; padding:3px 11px; }
+  .tu-funnel{ display:flex; align-items:stretch; gap:8px; margin-top:12px; flex-wrap:wrap; }
+  .tu-funnel .st{ flex:1; min-width:150px; background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-sm); padding:10px 14px; }
+  .tu-funnel .st b{ display:block; font-family:var(--font-display); font-size:1.35rem; color:var(--ink); }
+  .tu-funnel .st span{ font-family:var(--font-label); font-size:0.78rem; color:var(--ink-faint); }
+  .tu-funnel .st small{ display:block; font-family:var(--font-label); font-size:0.74rem; color:var(--ink-faint); margin-top:2px; }
+  .tu-funnel .ar{ align-self:center; color:var(--ink-faint); font-size:1.1rem; }
   .tu-detail{ font-family:var(--font-label); font-size:0.78rem; color:var(--ink-faint); }
   #tuTable td:nth-child(n+2):nth-child(-n+4){ font-variant-numeric:tabular-nums; }
   @media (max-width:760px){ .tu-stats{ grid-template-columns:repeat(2,minmax(0,1fr)); } #tuTable .tu-detail{ display:none; } }
@@ -1046,6 +1052,7 @@
             <div><b id="tuMerged">—</b><span>קבצי PDF שאוחדו</span><small id="tuSplit"></small></div>
             <div><b id="tuPromo">—</b><span>לחיצות על StopZkor</span><small id="tuPromoRate"></small></div>
           </div>
+          <div class="tu-funnel" id="tuFunnel" aria-label="מהכלים ללידים"></div>
           <div class="tu-chart" id="tuChart" aria-label="שימושים והורדות לפי יום"></div>
           <div class="tu-legend"><span><i style="background:#d9c39a"></i>שימושים <i style="background:var(--gold-deep); margin-right:10px"></i>הורדות והעתקות</span><span id="tuChartRange"></span></div>
           <div class="tu-dev" id="tuDev"></div>
@@ -2586,7 +2593,11 @@
   // ---------- free tools usage (table tool_events, migration 20261204120000) ----------
   const TU_NAMES = { 'merge-pdf': 'איחוד PDF', 'pdf-editor': 'עריכה וחתימה על PDF', 'split-pdf': 'פיצול PDF', 'image-to-pdf': 'תמונה ל-PDF', 'pdf-to-image': 'PDF לתמונה', 'quote-generator': 'הצעת מחיר', 'work-hours-calculator': 'שעות עבודה', 'vat-calculator': 'מחשבון מע"מ', 'whatsapp-link-generator': 'קישור לוואטסאפ', 'digital-business-card': 'כרטיס ביקור', 'barcode-generator': 'ברקודים' };
   const TU_DETAIL = { signed: 'עם חתימה', text: 'טקסט בלבד', extract: 'הוצאת עמודים', delete: 'מחיקת עמודים', each: 'עמוד לכל קובץ', a4: 'A4', fit: 'בגודל התמונה', 'qr-svg': 'QR', 'qr-png': 'QR', pdf: 'PDF' };
-  let tuDays = 30, tuBusy = false;
+  let tuDays = 30, tuBusy = false, tuLeads = null;
+  const TU_CTA = { contact: 'צור קשר', systems: 'מערכות', service: 'עמודי שירות', whatsapp: 'וואטסאפ' };
+  // pages a lead saw before leaving details (js/main.js attribution); a tool page = /tools/<name>.html
+  const tuLeadTools = l => { const a = l.attribution || {}; const pg = (a.pages || []).concat(a.landing ? [a.landing] : []);
+    return Object.keys(TU_NAMES).filter(t => pg.includes('/tools/' + t + '.html')); };
   const tuNum = n => Number(n || 0).toLocaleString('he-IL');
   const tuPct = (a, b) => b ? Math.round(a / b * 100) + '%' : '—';
   document.getElementById('tuRange').addEventListener('click', e => {
@@ -2603,7 +2614,8 @@
       const [st, dy] = await Promise.all([
         sb.rpc('tool_stats', { p_from: from.toISOString() }),
         sb.rpc('tool_daily', { p_from: from.toISOString() }),
-      ]);
+        sb.from('leads').select('attribution').gte('created_at', from.toISOString()).limit(2000),
+      ]).then(r => { tuLeads = r[2].error ? null : (r[2].data || []); return r; });
       if (st.error || dy.error) throw (st.error || dy.error);
       const rows = st.data || [];
       const sum = f => rows.filter(f).reduce((a, r) => a + Number(r.n), 0);
@@ -2619,6 +2631,14 @@
       set('tuSigned', tuNum(signed)); set('tuEdited', edited ? 'מתוך ' + tuNum(edited) + ' מסמכים שנערכו' : '');
       set('tuMerged', tuNum(merged)); set('tuSplit', split ? 'ועוד ' + tuNum(split) + ' פיצולים' : '');
       set('tuPromo', tuNum(pc)); set('tuPromoRate', pv ? 'מתוך ' + tuNum(pv) + ' הצגות (' + tuPct(pc, pv) + ')' : 'עוד לא הוצגה');
+      // funnel: tool use -> click toward us -> lead that passed through a tool
+      const cta = sum(r => r.action === 'cta');
+      const ctaBy = Object.keys(TU_CTA).map(k => [k, sum(r => r.action === 'cta' && r.detail === k)]).filter(x => x[1]);
+      const leadT = tuLeads ? tuLeads.filter(l => tuLeadTools(l).length).length : null;
+      document.getElementById('tuFunnel').innerHTML =
+        '<div class="st"><b>' + tuNum(use) + '</b><span>השתמשו בכלי</span></div><div class="ar">←</div>' +
+        '<div class="st"><b>' + tuNum(cta) + '</b><span>לחצו לכיוון שלנו</span><small>' + (ctaBy.length ? ctaBy.map(x => esc(TU_CTA[x[0]]) + ' ' + tuNum(x[1])).join(' · ') : (use ? tuPct(cta, use) + ' מהשימושים' : 'נספר מ-8.12.2026')) + '</small></div><div class="ar">←</div>' +
+        '<div class="st"><b>' + (leadT == null ? '—' : tuNum(leadT)) + '</b><span>לידים שעברו בכלי</span><small>' + (leadT == null ? 'אין גישה ללידים' : (tuLeads.length ? 'מתוך ' + tuNum(tuLeads.length) + ' לידים בתקופה' : 'אין לידים בתקופה')) + '</small></div>';
       // devices (by uses)
       const dev = k => sum(r => r.action === 'use' && r.device === k);
       document.getElementById('tuDev').innerHTML = use ? ['android', 'ios', 'desktop'].map(k => '<span>' + { android: 'אנדרואיד', ios: 'אייפון', desktop: 'מחשב' }[k] + ' ' + tuPct(dev(k), use) + '</span>').join('') : '';
@@ -2630,10 +2650,12 @@
         const det = {};
         mine.filter(r => r.action === 'download' && r.detail && TU_DETAIL[r.detail] && r.detail !== 'pdf').forEach(r => { const k = TU_DETAIL[r.detail]; det[k] = (det[k] || 0) + Number(r.n); });
         const p = mine.filter(r => r.action === 'promo_click' && r.detail !== 'site').reduce((a, r) => a + Number(r.n), 0);
-        return { t, u, d, p, det: Object.entries(det).map(([k, v]) => k + ' ' + tuNum(v)).join(' · ') };
+        const c = mine.filter(r => r.action === 'cta').reduce((a, r) => a + Number(r.n), 0);
+        const l = tuLeads ? tuLeads.filter(x => tuLeadTools(x).includes(t)).length : 0;
+        return { t, u, d, p, c, l, det: Object.entries(det).map(([k, v]) => k + ' ' + tuNum(v)).join(' · ') };
       }).sort((a, b) => (b.u + b.d) - (a.u + a.d));
-      document.getElementById('tuTable').innerHTML = '<thead><tr><th>כלי</th><th>שימושים</th><th>הורדות / העתקות</th><th>StopZkor</th><th>פירוט</th></tr></thead><tbody>' +
-        tools.map(x => '<tr><td><a href="tools/' + esc(x.t) + '.html" target="_blank" rel="noopener">' + esc(TU_NAMES[x.t]) + '</a></td><td>' + tuNum(x.u) + '</td><td>' + tuNum(x.d) + '</td><td>' + (x.p ? tuNum(x.p) : '—') + '</td><td class="tu-detail">' + esc(x.det || '') + '</td></tr>').join('') + '</tbody>';
+      document.getElementById('tuTable').innerHTML = '<thead><tr><th>כלי</th><th>שימושים</th><th>הורדות / העתקות</th><th>לחיצות אלינו</th><th>לידים</th><th>StopZkor</th><th>פירוט</th></tr></thead><tbody>' +
+        tools.map(x => '<tr><td><a href="tools/' + esc(x.t) + '.html" target="_blank" rel="noopener">' + esc(TU_NAMES[x.t]) + '</a></td><td>' + tuNum(x.u) + '</td><td>' + tuNum(x.d) + '</td><td>' + (x.c ? tuNum(x.c) : '—') + '</td><td>' + (x.l ? '<b>' + tuNum(x.l) + '</b>' : '—') + '</td><td>' + (x.p ? tuNum(x.p) : '—') + '</td><td class="tu-detail">' + esc(x.det || '') + '</td></tr>').join('') + '</tbody>';
       // daily chart: every day in the range, even empty ones
       const byDay = {}; (dy.data || []).forEach(r => { byDay[r.day] = r; });
       const days = [], c = new Date(from);
