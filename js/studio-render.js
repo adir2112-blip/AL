@@ -382,7 +382,7 @@
       var pct = lines.length && lines.every(function (q) { return q.values.every(function (v) { return Math.abs(v) <= 1.5; }); });
       var bc = bars.length === 1 ? [T.head] : [PREV, T.head, '8B93A1'].slice(0, bars.length);
       var lineColor = T.al ? T.accent : mix(T.head, '000000', 0.35);
-      var types = [{ type: pres.charts.BAR, data: bars, options: { chartColors: bc, barGrouping: 'clustered', barGapWidthPct: 45, showValue: bars.length < 3 && nl <= 8 && labelsOn, dataLabelPosition: 'outEnd', dataLabelFormatCode: numFmt([].concat.apply([], bars.map(function (q) { return q.values; }))) } }];
+      var types = [{ type: pres.charts.BAR, data: bars, options: { chartColors: bc, barGrouping: 'clustered', barGapWidthPct: 45, showValue: !lines.length && bars.length < 3 && nl <= 8 && labelsOn, dataLabelPosition: 'outEnd', dataLabelFormatCode: numFmt([].concat.apply([], bars.map(function (q) { return q.values; }))) } }];
       if (wantTrend) {
         var main = bars[bars.length - 1];
         types.push({ type: pres.charts.LINE, data: [{ name: 'מגמה', labels: labels, values: trendLine(main.values) }], options: { chartColors: [TREND], lineSize: 1.75, lineDash: 'dash', lineDataSymbol: 'none', showValue: false, dataLabelPosition: 't' } });
@@ -410,10 +410,18 @@
       valAxisLabelFormatCode: fmt, lineSize: 2.5, lineDataSymbol: 'circle', lineDataSymbolSize: 7
     });
     if (labelsOn) { opts.valAxisHidden = true; opts.valGridLine = { style: 'none' }; }
-    if (type === 'hbar') { opts.catAxisOrientation = 'minMax'; opts.valAxisHidden = true; opts.valGridLine = { style: 'none' }; opts.catAxisLabelPos = 'high'; }
+    if (type === 'hbar') { opts.catAxisOrientation = 'minMax'; opts.valAxisHidden = true; opts.valGridLine = { style: 'none' }; opts.catAxisLabelPos = 'high';
+      // room past the longest bar so its value label never runs into the category names
+      if (labelsOn) {
+        var nums = all.filter(function (v) { return isFinite(v); });
+        var hi = Math.max.apply(null, nums.concat([0])), lo = Math.min.apply(null, nums.concat([0])), pad = (hi - lo) * 0.16;
+        if (hi > 0) opts.valAxisMaxVal = hi + pad;
+        if (lo < 0) opts.valAxisMinVal = lo - pad;
+      }
+    }
     if (wantTrend) {
       var mainS = ser[ser.length - 1];
-      var t1 = { type: type === 'line' ? pres.charts.LINE : pres.charts.BAR, data: ser, options: { chartColors: colors, barDir: 'col', barGapWidthPct: 50, barGrouping: 'clustered', showValue: labelsOn, dataLabelPosition: type === 'line' ? 't' : 'outEnd', dataLabelFormatCode: fmt, lineSize: 2.5, lineDataSymbol: 'circle', lineDataSymbolSize: 7 } };
+      var t1 = { type: type === 'line' ? pres.charts.LINE : pres.charts.BAR, data: ser, options: { chartColors: colors, barDir: 'col', barGapWidthPct: 50, barGrouping: 'clustered', showValue: labelsOn, dataLabelPosition: type === 'line' ? 't' : 'inEnd', dataLabelColor: type === 'line' ? '374151' : 'FFFFFF', dataLabelFormatCode: fmt, lineSize: 2.5, lineDataSymbol: 'circle', lineDataSymbolSize: 7 } };
       var t2 = { type: pres.charts.LINE, data: [{ name: 'מגמה', labels: labels, values: trendLine(mainS.values) }], options: { chartColors: [TREND], lineSize: 1.75, lineDash: 'dash', lineDataSymbol: 'none', showValue: false, dataLabelPosition: 't' } };
       opts.showLegend = true;
       delete opts.dataLabelPosition; // each type has its own (a line cannot take outEnd)
@@ -508,8 +516,29 @@
     if (sl.notes) slide.addNotes(s(sl.notes));
   }
 
+  // a plain whole number from 1,000 up gets a thousands separator; ids and
+  // phone numbers (8+ digits, a leading 0) and anything else stay as written.
+  // A column whose numbers are all 1990-2035 is a column of years: left alone.
+  var PLAIN = /^-?[1-9]\d{3,6}$/;
+  function fmtRows(rows) {
+    var years = {};
+    rows.forEach(function (r) {
+      r.forEach(function (c, i) {
+        var t = s(c).trim();
+        if (!PLAIN.test(t)) return;
+        var n = Number(t), y = n >= 1990 && n <= 2035;
+        years[i] = years[i] === undefined ? y : years[i] && y;
+      });
+    });
+    return rows.map(function (r) {
+      return r.map(function (c, i) {
+        var t = s(c).trim();
+        return PLAIN.test(t) && !years[i] ? Number(t).toLocaleString('en-US') : c;
+      });
+    });
+  }
   function tableParts(t) {
-    var rows = arr(t.rows).map(function (r) { return arr(r).map(s); });
+    var rows = fmtRows(arr(t.rows).map(function (r) { return arr(r).map(s); }));
     var total = t.total_row && rows.length ? rows.pop() : null;
     return { rows: rows, total: total };
   }
