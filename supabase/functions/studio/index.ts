@@ -277,10 +277,10 @@ async function deckInParts(run: Run, model: string, input: any[]): Promise<any> 
   const content = input.map((b, i) => (i === input.length - 1 ? { ...b, cache_control: { type: 'ephemeral' } } : b))
   const plan = await structured(run, model, [...content, { type: 'text', text:
     'שלב 1 מתוך 2: עוד לא כותבים את השקפים. החזר את פרטי המצגת (title, subtitle, date_label, summary) ו-outline: רשימת כל השקפים לפי הסדר, ' +
-    'לכל שקף layout, כותרת, ו-brief: 1-3 משפטים על מה ייכנס בו ומאיזה חלק בחומר (מספרי שקפים או נושא), כולל המספרים העיקריים. ' +
-    'ה-outline חייב לכסות את כל המידע שבחומר. השקף הראשון cover והאחרון closing.' }], OUTLINE_SCHEMA, 8000)
+    'לכל שקף layout, כותרת, ו-brief קצר (עד 25 מילים): מה ייכנס בו ומאיזה חלק בחומר (מספרי שקפים או נושא). ' +
+    'ה-outline חייב לכסות את כל המידע שבחומר, בלי להשמיט אף טבלה או מספר. אם יש תוצאה קודמת ובקשת שיפור, ה-outline הוא המצגת אחרי השיפור. השקף הראשון cover והאחרון closing.' }], OUTLINE_SCHEMA, 20000)
   const outline: any[] = Array.isArray(plan.outline) ? plan.outline : []
-  if (!outline.length) throw new Error('לא התקבל מבנה למצגת')
+  if (!outline.length) return await structured(run, model, input, DECK_SCHEMA, 32000)
   const parts: any[][] = []
   for (let i = 0; i < outline.length; i += PART) parts.push(outline.slice(i, i + PART))
   const full = JSON.stringify(outline.map((o, i) => ({ n: i + 1, layout: o.layout, title: o.title })))
@@ -290,7 +290,7 @@ async function deckInParts(run: Run, model: string, input: any[]): Promise<any> 
       `שלב 2: כותבים חלק מהמצגת "${plan.title}". זה המבנה המלא (לידיעה בלבד): ${full}\n` +
       `כתוב עכשיו רק את שקפים ${from} עד ${to}, בדיוק לפי התיאור הזה ובאותו סדר (${part.length} שקפים, לא יותר ולא פחות):\n` +
       JSON.stringify(part.map((o, i) => ({ n: from + i, ...o }))) +
-      '\nכל הכללים למצגת חלים. נתונים ומספרים רק מהחומר, בדיוק כפי שהם.' }], SLIDES_SCHEMA, 16000)
+      '\nכל הכללים למצגת חלים. נתונים ומספרים רק מהחומר, בדיוק כפי שהם.' }], SLIDES_SCHEMA, 24000)
   }))
   const slides = written.flatMap((w) => (Array.isArray(w?.slides) ? w.slides : []))
   if (!slides.length) throw new Error('לא התקבלו שקפים')
