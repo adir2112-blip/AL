@@ -5,6 +5,9 @@
 //    quote?: {client_id?, rate?, vat?} (doc: a numbered quote for a saved client)}
 //     -> {ok, id}. The job runs in the background (EdgeRuntime.waitUntil) and
 //        the dashboard polls studio_jobs until status is done / error.
+//   {action:"start", parent_id, fill:true} (decks): adds the source numbers the
+//     parent deck left out (result.missing) as extra slides. The dashboard starts
+//     it by itself when a deck comes back with missing data.
 //   {action:"cancel", id}
 // Claude writes only the CONTENT, as JSON in one of two shapes:
 //   deck (deck_new / deck_upgrade / deck_editable) and doc (everything else).
@@ -48,14 +51,18 @@ ${AL_FACTS}
 - layouts: cover, dashboard, section (מעבר בין חלקים), bullets, table, stats (2-4 מספרים מרכזיים), two_columns (2-3 קופסאות, למשל "לשימור" מול "לשיפור"), chart, closing.
 - dashboard הוא השקף המרכזי במצגת נתונים, כמו דוח BI: באותו שקף 2-3 כרטיסי stats (המספרים החשובים, ב-note השינוי מהתקופה הקודמת, למשל "+74% משנה שעברה" או "-31% מהחודש הקודם"), גרף (chart עם title קצר) וטבלה (table, עד 12 שורות). כשיש נתונים, רוב השקפים הם dashboard.
 - chart.type: bar (עמודות), hbar (עמודות אופקיות, טוב לדירוג של שמות ארוכים), line (מגמה לאורך זמן), pie, combo (עמודות וקו אחוזים על ציר שני: סדרות הכמויות as="bar" וסדרת האחוז as="line" עם ערכים כשבר עשרוני, 0.71 = 71%).
+- chart.trend=true: קו מגמה (רגרסיה ליניארית, קו מקווקו) על הסדרה האחרונה. רק בגרף bar, line או combo לאורך זמן (labels הם תקופות לפי הסדר מהישנה לחדשה) עם 3 נקודות או יותר. בדירוג, בהשוואה בין קבוצות או ב-pie: false.
+- ערכים בגרף הם מספרים בלבד. זמנים (01:35) כתוב כדקות עשרוניות (1.58) וציין "בדקות" ב-title.
 - השוואה בין תקופות: כמה series באותו chart, הישנה קודם והחדשה אחרונה (החדשה נצבעת בצבע המותג). ב-table: עמודה לכל תקופה.
 - כותרות שקפים של נתונים: מה רואים + התקופה, למשל "ביטולים ושימורים – 11.26". subtitle: משפט קצר שמסביר מה בשקף.
 - שקף = רעיון אחד. כותרת עד 8 מילים. עד 6 נקודות בשקף, עד 14 מילים לנקודה.
 - נתונים בטבלה: table. headers ושורות באותו מספר עמודות, העמודה הראשונה היא שם השורה. שורת סיכום (סה"כ) אחרונה עם total_row=true. טבלה ארוכה מתפצלת לבד, אל תפצל.
 - כשיש מספרים להשוואה לאורך זמן או בין קבוצות, הוסף גם שקף chart או stats. מצגת טובה מערבבת סוגי שקפים ולא רק bullets.
 - notes: מה להגיד בעל פה בשקף (משפט או שניים), או ריק.
-- שדות שלא שייכים ל-layout: ריקים ("", [], false, ו-chart עם type "bar", title ריק ומערכים ריקים).
+- שדות שלא שייכים ל-layout: ריקים ("", [], false, ו-chart עם type "bar", title ריק, מערכים ריקים ו-trend false).
 - date_label: החודש והשנה של המצגת, או ריק.
+- כל הנתונים מהחומר נכנסים למצגת: כל טבלה, כל שורה וכל מספר, גם מטבלאות וגרפים שמופיעים כתמונה (תמונה משקף = העתק את הנתונים שבה לטבלה). מותר לקצר טקסט, אסור להשמיט נתון. [להשלים] רק כשהנתון באמת לא קיים בשום מקום בחומר.
+- עיצוב: המערכת מעצבת לבד ברקע בהיר, עם צבע ולוגו של המותג ותמונות מהאתר שלו בשער, במעברי החלקים ובשקפי bullets ו-two_columns; הגופנים מותאמים אוטומטית כך שטקסט לא עולה על טקסט, וטבלה ארוכה מתפצלת לבד. בקשות עיצוב של אדיר מתורגמות לתוכן: "גרפים עם קו מגמה" = chart עם trend=true בגרפים לאורך זמן; "תמונות" = שקפי section ו-bullets (שם יופיעו התמונות); "לא עמוס" = פחות טקסט בשקף ויותר שקפים; "גרפים לטבלאות" = dashboard עם chart לצד ה-table. אל תכתוב הוראות עיצוב בתוך הטקסט.
 
 מסמך (doc):
 - sections לפי הסדר, kind לכל אחד: text (פסקאות), bullets, table, pricing (שורות מחיר וסה"כ), terms (paragraphs[0]=כותרת הקופסה, bullets=התנאים, paragraphs[1]=הערה קטנה), signature (paragraphs[0]=סוג תשלום), callout (הדגשה), gallery (צילומי מסך שצורפו: gallery=[{image, title, caption}], רק כשהבקשה מציינת שיש תמונות לגלריה).
@@ -67,7 +74,7 @@ ${AL_FACTS}
 
 const TASK: Record<Kind, string> = {
   deck_new: 'בנה מצגת חדשה לפי הבקשה והקבצים.',
-  deck_upgrade: 'זו מצגת קיימת (הטקסט שלה מצורף, שקף אחרי שקף). בנה אותה מחדש כמצגת מקצועית: שמור על כל הנתונים והמספרים בדיוק, סדר את המבנה, חדד ניסוחים, העבר נתונים לטבלאות וגרפים ואחד או פצל שקפים כשצריך. אל תשמיט מידע.',
+  deck_upgrade: 'זו מצגת קיימת (הטקסט שלה מצורף, שקף אחרי שקף, ותמונות שהיו בשקפים מצורפות כקבצים "תמונה משקף N"). בנה אותה מחדש כמצגת מקצועית: שמור על כל הנתונים והמספרים בדיוק, סדר את המבנה, חדד ניסוחים, העבר נתונים לטבלאות וגרפים ואחד או פצל שקפים כשצריך. טבלה או גרף שמופיעים בתמונה: העתק את הנתונים שבהם לטבלה. אל תשמיט מידע: כל מספר מהמקור חייב להופיע במצגת.',
   deck_editable: 'הקבצים הם תמונות או PDF של מצגת או מסמך. העתק את כל התוכן בדיוק (טקסט, טבלאות ומספרים) למצגת שאפשר לערוך, שקף מול שקף ככל האפשר. טבלה בתמונה = שקף table. אל תשנה נתונים.',
   doc: 'כתוב את המסמך לפי הבקשה (הצעת מחיר, דוח, מכתב, הצעה וכו\').',
   analyze: 'נתח את הקבצים: מה יש בהם, ממצאים עיקריים, מספרים חשובים, בעיות ותובנות, והמלצות. כתוב כדוח (doc).',
@@ -105,9 +112,9 @@ const DECK_SCHEMA = {
             items: { type: 'object', additionalProperties: false, required: ['heading', 'bullets'], properties: { heading: STR, bullets: STRS } },
           },
           chart: {
-            type: 'object', additionalProperties: false, required: ['title', 'type', 'labels', 'series'],
+            type: 'object', additionalProperties: false, required: ['title', 'type', 'labels', 'series', 'trend'],
             properties: {
-              title: STR,
+              title: STR, trend: { type: 'boolean' },
               type: { type: 'string', enum: ['bar', 'hbar', 'line', 'pie', 'combo'] },
               labels: STRS,
               series: {
@@ -256,7 +263,7 @@ async function research(run: Run, model: string, content: any[]): Promise<string
   throw new Error('החיפוש לקח יותר מדי זמן')
 }
 
-async function structured(run: Run, model: string, content: any[], schema: unknown, maxTokens: number): Promise<any> {
+async function structured(run: Run, model: string, content: any[], schema: unknown, maxTokens: number, signal?: AbortSignal): Promise<any> {
   const msg = await client.beta.messages.stream({
     model: MODELS[model].id,
     max_tokens: maxTokens,
@@ -265,7 +272,7 @@ async function structured(run: Run, model: string, content: any[], schema: unkno
     output_config: { effort: 'medium', format: { type: 'json_schema', schema } },
     system: SYSTEM,
     messages: [{ role: 'user', content }],
-  } as any).finalMessage()
+  } as any, signal ? { signal } : undefined).finalMessage()
   addCost(run, model, msg.usage)
   if (msg.stop_reason === 'refusal') throw new Error('הבקשה נדחתה')
   if (msg.stop_reason === 'max_tokens') throw new Error('התוצר יצא ארוך מדי. נסה לבקש פחות שקפים או לפצל את המשימה')
@@ -297,6 +304,99 @@ async function deckInParts(run: Run, model: string, input: any[]): Promise<any> 
   return { title: plan.title, subtitle: plan.subtitle, date_label: plan.date_label, summary: plan.summary, slides }
 }
 
+// ---------- data completeness ----------
+// After a deck is written, every meaningful number in the source text
+// (decimals, percentages, times, numbers from 100 up; not dates, years or
+// slide numbers) is looked up in the result. What is missing is written as
+// extra slides: right away when there is time left in this worker, otherwise
+// by a follow-up job (fill) that the dashboard starts by itself.
+type Missing = { slide: number; values: string[]; text: string }
+const NUM_RE = /\d{1,2}:\d{2}(?::\d{2})?|\d{1,3}(?:,\d{3})+(?:\.\d+)?%?|\d+(?:\.\d+)?%?/g
+function numKey(raw: string): string {
+  const t = raw.replace(/,/g, '').replace('%', '')
+  if (/^\d{1,2}:\d{2}(:\d{2})?$/.test(t)) return t.replace(/^0(\d)/, '$1')
+  const n = Number(t)
+  return Number.isFinite(n) ? String(n) : ''
+}
+function meaningful(tok: string): boolean {
+  const t = tok.replace(/,/g, '')
+  if (t.includes(':')) return true
+  if (t.endsWith('%')) { const p = Number(t.slice(0, -1)); return p !== 0 && p !== 100 }
+  if (/^\d{1,2}\.\d{2}$/.test(t)) { const [a, b] = t.split('.').map(Number); if (a >= 1 && a <= 12 && b >= 20 && b <= 35) return false } // 11.26 = a month
+  if (t.includes('.')) return true
+  const n = Number(t)
+  if (n >= 1990 && n <= 2100) return false
+  return n >= 100
+}
+function resultKeys(result: any): Set<string> {
+  const keys = new Set<string>()
+  const addNum = (n: number) => {
+    if (!Number.isFinite(n)) return
+    keys.add(String(n))
+    for (const v of [n, n * 100]) for (const d of [0, 1, 2]) keys.add(String(Number(v.toFixed(d))))
+  }
+  const walk = (v: any) => {
+    if (typeof v === 'string') {
+      for (const m of v.match(NUM_RE) || []) { const k = numKey(m); keys.add(k); if (!k.includes(':')) addNum(Number(k)) }
+    } else if (typeof v === 'number') addNum(v)
+    else if (Array.isArray(v)) v.forEach(walk)
+    else if (v && typeof v === 'object') for (const k of Object.keys(v)) if (k !== 'images' && k !== 'missing') walk(v[k])
+  }
+  walk(result)
+  return keys
+}
+// source: the text files as sent by the browser ("--- שקף N ---" marks a slide)
+function missingData(source: string, result: any): Missing[] {
+  const keys = resultKeys(result), seen = new Set<string>(), out: Missing[] = []
+  const slides: { n: number; text: string }[] = []
+  for (const part of source.split(/^(?=--- שקף \d+ ---$)/m)) {
+    const m = part.match(/^--- שקף (\d+) ---$/m)
+    slides.push({ n: m ? Number(m[1]) : 0, text: part.trim() })
+  }
+  for (const sl of slides) {
+    const values: string[] = []
+    for (const tok of sl.text.replace(/^--- שקף \d+ ---$/m, '').match(NUM_RE) || []) {
+      if (!meaningful(tok)) continue
+      const k = numKey(tok)
+      if (!k || seen.has(k)) continue
+      seen.add(k)
+      const n = Number(k)
+      const found = keys.has(k) || (!k.includes(':') && k.includes('.') && (keys.has(String(Number(n.toFixed(1)))) || keys.has(String(Math.round(n)))))
+      if (!found) values.push(tok)
+    }
+    if (values.length) out.push({ slide: sl.n, values, text: clip(sl.text, 4000) })
+  }
+  return out
+}
+const missingCount = (m: Missing[]) => m.reduce((n, x) => n + x.values.length, 0)
+// below this many missing numbers it is noise (a rounded total, a slide number)
+const FILL_MIN = 3
+
+// one short call: extra slides with the missing data (the source slides go in the prompt)
+async function fillSlides(run: Run, model: string, deck: any, missing: Missing[], signal?: AbortSignal): Promise<any[]> {
+  const titles = (Array.isArray(deck.slides) ? deck.slides : []).map((s: any) => s.title).filter(Boolean).join(' | ')
+  const src = missing.map((m) => `<source_slide n="${m.slide}" missing="${m.values.join(', ')}">\n${m.text}\n</source_slide>`).join('\n').slice(0, 60000)
+  const out = await structured(run, model, [{ type: 'text', text:
+    `המצגת "${deck.title}" כבר כתובה. אלה השקפים הקיימים (כותרות): ${titles}\n\n` +
+    `בבדיקה מול החומר המקורי נמצא שהמספרים האלה לא נכנסו למצגת (ליד כל שקף מקור: אילו מספרים חסרים):\n${src}\n\n` +
+    'כתוב שקפים נוספים (dashboard, table, chart או stats) שמכניסים את כל הנתונים החסרים בדיוק כמו במקור, עם ההקשר שלהם (שם השורה, העמודה והתקופה). ' +
+    'טבלה מהמקור: העתק אותה שלמה. אל תחזור על נתונים שכבר במצגת, ואל תוסיף שקפי cover או closing. כל הכללים למצגת חלים.' }], SLIDES_SCHEMA, 16000, signal)
+  return (Array.isArray(out?.slides) ? out.slides : []).filter((s: any) => s && s.layout !== 'cover' && s.layout !== 'closing')
+}
+// new slides go before the closing slide
+function withSlides(deck: any, extra: any[]): any {
+  const slides = Array.isArray(deck.slides) ? deck.slides.slice() : []
+  const at = slides.length && slides[slides.length - 1]?.layout === 'closing' ? slides.length - 1 : slides.length
+  slides.splice(at, 0, ...extra)
+  return { ...deck, slides }
+}
+function missingNote(m: Missing[]): string {
+  const vals = m.flatMap((x) => x.values.map((v) => `${v} (שקף ${x.slide})`))
+  return `נתונים מהמקור שלא נכנסו: ${vals.slice(0, 12).join(', ')}${vals.length > 12 ? ` ועוד ${vals.length - 12}` : ''}.`
+}
+// A worker stops at ~150s; an inline fill starts only when it can finish in time
+const FILL_START_BY_S = 75, WORKER_S = 140
+
 // Jobs this worker is running. If Supabase stops the worker (time limit),
 // they are marked as failed instead of staying "running" forever.
 const active = new Set<number>()
@@ -306,7 +406,7 @@ addEventListener('beforeunload', () => {
   }
 })
 
-type Extra = { template?: any; quote?: { no: string; client: any; rate: number; vat: number } | null; brandId?: number | null }
+type Extra = { template?: any; quote?: { no: string; client: any; rate: number; vat: number } | null; brandId?: number | null; fill?: boolean }
 
 async function runJob(job: any, files: InFile[], parent: any, extra: Extra = {}) {
   active.add(job.id)
@@ -314,6 +414,20 @@ async function runJob(job: any, files: InFile[], parent: any, extra: Extra = {})
   const run: Run = { cost: 0 }
   try {
     const kind = job.kind as Kind
+    if (extra.fill && parent?.result) {
+      // follow-up: only the slides with the data the parent deck left out
+      const base = parent.result, missing: Missing[] = Array.isArray(base.missing) ? base.missing : []
+      const added = await fillSlides(run, job.model, base, missing)
+      const result = withSlides(base, added)
+      const left = missingData(missing.map((m) => `--- שקף ${m.slide} ---\n${m.text}`).join('\n\n'), result)
+      delete result.missing
+      result.fill_done = true
+      result.summary = `${clip(String(base.summary || '').replace(/ ?נתונים מהמקור שלא נכנסו:.*$/, ''), 1500)} הוספתי ${added.length} שקפים עם נתונים שחסרו במצגת.` + (left.length ? ' ' + missingNote(left) : '')
+      await patch('studio_jobs', `id=eq.${job.id}&status=eq.running`, {
+        status: 'done', result, cost_usd: Math.round(run.cost * 10000) / 10000, duration_s: Math.round((Date.now() - started) / 1000),
+      })
+      return
+    }
     const deckJob = isDeck(parent?.kind || kind)
     // pictures kept with a document: the parent's, then the new ones; the model points at them by number
     const images: Shot[] = deckJob ? [] : (Array.isArray(parent?.result?.images) ? parent.result.images.filter(okShot) : []).slice(0, MAX_SHOTS)
@@ -354,8 +468,29 @@ async function runJob(job: any, files: InFile[], parent: any, extra: Extra = {})
       content.push({ type: 'text', text: `<research_notes>\n${notes}\n</research_notes>\nעכשיו כתוב את התוצר הסופי לפי ההערות האלה.` })
     }
     const deck = isDeck(parent?.kind || kind)
-    const result = deck ? await deckInParts(run, job.model, content) : await structured(run, job.model, content, DOC_SCHEMA, 24000)
+    let result = deck ? await deckInParts(run, job.model, content) : await structured(run, job.model, content, DOC_SCHEMA, 24000)
     result.type = deck ? 'deck' : 'doc'
+    // every number from the source text must be in the deck
+    const source = deck ? files.filter((f) => f.text != null).map((f) => String(f.text)).join('\n\n') : ''
+    if (source) {
+      let missing = missingData(source, result)
+      const elapsed = (Date.now() - started) / 1000
+      if (missingCount(missing) >= FILL_MIN && elapsed < FILL_START_BY_S) {
+        const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), (WORKER_S - elapsed) * 1000)
+        try {
+          const added = await fillSlides(run, job.model, result, missing, ctl.signal)
+          if (added.length) {
+            result = withSlides(result, added)
+            result.summary = `${result.summary || ''} הוספתי ${added.length} שקפים עם נתונים שחסרו בגרסה הראשונה.`
+            missing = missingData(source, result)
+          }
+        } catch (e) { console.error('studio fill', job.id, e) } finally { clearTimeout(timer) }
+      }
+      if (missing.length) {
+        if (missingCount(missing) >= FILL_MIN) result.missing = missing // the dashboard starts a fill job
+        result.summary = `${result.summary || ''} ${missingNote(missing)}`.trim()
+      }
+    }
     if (!deck && images.length) result.images = images
     if (extra.quote) {
       result.quote_no = extra.quote.no
@@ -445,11 +580,13 @@ async function siteBrand(raw: string) {
   const logos: string[] = [], photos: string[] = [], og: string[] = [], colors: string[] = []
   const add = (list: string[], src: string) => { const u = src && publicUrl(src.trim(), base); if (u && !list.includes(u.href)) list.push(u.href) }
   for (const tag of html.match(/<img\b[^>]*>/gi) || []) {
-    const src = attr(tag, 'src') || attr(tag, 'data-src') || attr(tag, 'data-lazy-src') || attr(tag, 'srcset').split(/[\s,]+/)[0]
-    if (!src || src.startsWith('data:')) continue
+    // lazy-loading sites put a placeholder in src and the real picture in data-*
+    const real = attr(tag, 'src')
+    const src = [real, attr(tag, 'data-lazy-src'), attr(tag, 'data-src'), attr(tag, 'srcset').split(/[\s,]+/)[0]].find((u) => u && !u.startsWith('data:')) || ''
+    if (!src) continue
     const hint = `${src} ${attr(tag, 'alt')} ${attr(tag, 'class')} ${attr(tag, 'id')}`
     if (/logo|brand|לוגו/i.test(hint)) add(logos, src)
-    else if (!/icon|sprite|pixel|avatar|badge|flag|arrow|\.svg(\?|$)/i.test(src)) add(photos, src)
+    else if (!/icon|sprite|pixel|avatar|badge|flag|arrow|symbol|placeholder|\.svg(\?|$)/i.test(src)) add(photos, src)
   }
   for (const tag of html.match(/<link\b[^>]*>/gi) || []) {
     if (/apple-touch-icon|icon/.test(attr(tag, 'rel').toLowerCase())) add(logos, attr(tag, 'href'))
@@ -474,7 +611,10 @@ async function siteBrand(raw: string) {
     }
     return out
   }
-  const [logoData, photoData] = await Promise.all([grab(logos, 6, 1_500_000), grab(og.concat(photos.filter((p) => !og.includes(p))), 8, 2_500_000)])
+  // real photos first (JPEG / WebP); PNGs are mostly graphics with a transparent background
+  const isPhoto = (u: string) => /\.(jpe?g|webp)(\?|$)/i.test(u)
+  const ranked = og.concat(photos.filter((p) => !og.includes(p))).sort((a, b) => Number(isPhoto(b)) - Number(isPhoto(a)))
+  const [logoData, photoData] = await Promise.all([grab(logos, 6, 1_500_000), grab(ranked, 10, 2_500_000)])
   if (inlineSvg && inlineSvg.length < 200_000) {
     const svg = /xmlns=/.test(inlineSvg) ? inlineSvg : inlineSvg.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"')
     logoData.unshift('data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svg))))
@@ -514,13 +654,15 @@ Deno.serve(async (req) => {
       const model = MODELS[body.model] ? body.model : 'opus'
       const prompt = clip(body.prompt, 20000)
       const files: InFile[] = (Array.isArray(body.files) ? body.files : []).slice(0, 20)
-      if (!prompt && !files.length) return json({ ok: false, error: 'כתוב מה להכין או צרף קובץ' }, 400)
-      if (parent && !prompt) return json({ ok: false, error: 'כתוב מה לשפר' }, 400)
+      const fill = !!body.fill
+      if (fill && !(parent && isDeck(parent.kind) && Array.isArray(parent.result?.missing) && parent.result.missing.length)) return json({ ok: false, error: 'אין נתונים חסרים להשלים' }, 400)
+      if (!prompt && !files.length && !fill) return json({ ok: false, error: 'כתוב מה להכין או צרף קובץ' }, 400)
+      if (parent && !prompt && !fill) return json({ ok: false, error: 'כתוב מה לשפר' }, 400)
 
       const spent = await spentToday()
       if (spent >= DAILY_USD) return json({ ok: false, error: `הגעת לתקרה היומית של הסטודיו ($${DAILY_USD}). אפשר להמשיך מחר, או להעלות את STUDIO_DAILY_USD.` }, 429)
 
-      const extra: Extra = {}
+      const extra: Extra = { fill }
       if (body.brand_id !== undefined && isDeck(kind)) extra.brandId = body.brand_id ? Number(body.brand_id) : null
       if (body.template_id && isDeck(kind) && !parent) {
         extra.template = (await rest(`studio_templates?id=eq.${Number(body.template_id)}&select=*`))?.[0]
@@ -539,7 +681,7 @@ Deno.serve(async (req) => {
           vat: body.quote.vat !== '' && body.quote.vat != null && Number.isFinite(vat) ? vat : Number(st.vat_pct),
         }
       }
-      const title = clip(prompt.split('\n')[0] || files.map((f) => f.name).join(', '), 120) || 'משימה'
+      const title = fill ? 'השלמת נתונים חסרים' : clip(prompt.split('\n')[0] || files.map((f) => f.name).join(', '), 120) || 'משימה'
       const [job] = await rest('studio_jobs', {
         method: 'POST',
         headers: { Prefer: 'return=representation' },

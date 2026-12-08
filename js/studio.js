@@ -111,7 +111,7 @@
                 '<div class="st-pick st-hide" id="cfPick"></div>' +
                 '<label>לוגו <input type="file" id="cfLogo" accept="image/*"></label>' +
                 '<label>לוגו לרקע כהה <input type="file" id="cfLogoDark" accept="image/*"></label>' +
-                '<label>תמונות לשער (עד 6) <input type="file" id="cfImages" accept="image/*" multiple></label>' +
+                '<label>תמונות למצגת (עד 6) <input type="file" id="cfImages" accept="image/*" multiple></label>' +
                 '<div class="st-thumbs" id="cfThumbs"></div>' +
               '</div>' +
               '<div><button type="button" class="btn btn-gold" id="cfSave">שמור לקוח</button> <button type="button" class="btn btn-ghost" id="cfCancel">ביטול</button></div>' +
@@ -311,13 +311,40 @@
     return new Promise(function (ok) {
       var img = new Image();
       img.onload = function () {
-        var sc = Math.min(1, 900 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+        var sc = Math.min(1, 1200 / Math.max(img.width, img.height)), c = document.createElement('canvas');
         c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
-        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); ok(c.toDataURL('image/jpeg', 0.8));
+        var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+        g.drawImage(img, 0, 0, c.width, c.height); ok(c.toDataURL('image/jpeg', 0.82));
       };
       img.onerror = function () { ok(null); };
       img.src = dataUrl;
     });
+  }
+  // a photo worth showing: not one flat colour (lazy-load placeholders and
+  // transparent logos turned black come back from some sites)
+  var okCache = {};
+  function photoOk(dataUrl) {
+    var key = String(dataUrl).length + ':' + String(dataUrl).slice(-64);
+    if (okCache[key] != null) return Promise.resolve(okCache[key]);
+    return new Promise(function (ok) {
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var c = document.createElement('canvas'); c.width = 24; c.height = 24;
+          var g = c.getContext('2d'); g.drawImage(img, 0, 0, 24, 24);
+          var d = g.getImageData(0, 0, 24, 24).data, n = 0, sum = 0, sq = 0;
+          for (var i = 0; i < d.length; i += 4) { var y = 0.3 * d[i] + 0.59 * d[i + 1] + 0.11 * d[i + 2]; sum += y; sq += y * y; n++; }
+          var mean = sum / n; ok(okCache[key] = Math.sqrt(Math.max(0, sq / n - mean * mean)) > 10);
+        } catch (x) { ok(okCache[key] = true); }
+      };
+      img.onerror = function () { ok(okCache[key] = false); };
+      img.src = dataUrl;
+    });
+  }
+  async function cleanPhotos(list) {
+    var out = [];
+    for (var i = 0; i < (list || []).length; i++) if (await photoOk(list[i])) out.push(list[i]);
+    return out;
   }
   var found = null;
   $('cfFetch').addEventListener('click', async function () {
@@ -343,7 +370,7 @@
       (found.logos.length ? '<p>לוגו: לחץ "לוגו" לרקע בהיר, "כהה" לשער הכהה</p><div class="st-pick-row">' + found.logos.map(function (u, i) {
         return '<div class="st-pick-logo"><img src="' + u + '" alt=""><span><button type="button" class="st-mini" data-pl="' + i + '">לוגו</button><button type="button" class="st-mini" data-pd="' + i + '">כהה</button></span></div>';
       }).join('') + '</div>' : '') +
-      (found.photos.length ? '<p>תמונות לשער (לחץ לבחירה, עד 6)</p><div class="st-pick-row">' + found.photos.map(function (u, i) {
+      (found.photos.length ? '<p>תמונות למצגת: לשער, למעברים ולצד הטקסט (לחץ לבחירה, עד 6. עדיף צילומים של אנשים ופעילות)</p><div class="st-pick-row">' + found.photos.map(function (u, i) {
         return '<img class="st-pick-photo' + (found.sel && found.sel.indexOf(i) >= 0 ? ' on' : '') + '" data-pp="' + i + '" src="' + u + '" alt="">';
       }).join('') + '</div>' : '') +
       (found.allColors.length ? '<p>צבע המותג</p><div class="st-pick-row">' + found.allColors.map(function (c) {
@@ -364,7 +391,8 @@
       if (at >= 0) found.sel.splice(at, 1); else if (found.sel.length < 6) found.sel.push(i);
       t.classList.toggle('on', found.sel.indexOf(i) >= 0);
       var imgs = [];
-      for (var k = 0; k < found.sel.length; k++) { var j = await toJpeg(found.photos[found.sel[k]]); if (j) imgs.push(j); }
+      for (var k = 0; k < found.sel.length; k++) { var j = await toJpeg(found.photos[found.sel[k]]); if (j && await photoOk(j)) imgs.push(j); }
+      if (imgs.length < found.sel.length) err('תמונה אחידה (ריקה או שחורה) לא תיכנס למצגת. בחר תמונה אחרת.');
       br.images = imgs; $('cfUseBrand').checked = true; cfThumbs();
     } else if (t.dataset.pc) {
       $('cfColor').value = '#' + t.dataset.pc.toLowerCase(); $('cfUseBrand').checked = true;
@@ -408,6 +436,31 @@
     if (!r[1].error) state.clients = r[1].data || [];
     if (!r[2].error && r[2].data) state.settings = r[2].data;
     paint();
+    // a white logo (made for dark backgrounds) gets a dark tile on the light slides
+    for (var i = 0; i < state.clients.length; i++) {
+      var c = state.clients[i];
+      if (c.brand && c.brand.logo) c.logoLight = await lightLogo(c.brand.logo);
+    }
+  }
+  function lightLogo(dataUrl) {
+    return new Promise(function (ok) {
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var c = document.createElement('canvas'), w = c.width = 80, h = c.height = Math.max(1, Math.round(80 * img.height / img.width));
+          var g = c.getContext('2d'); g.drawImage(img, 0, 0, w, h);
+          var d = g.getImageData(0, 0, w, h).data, n = 0, light = 0;
+          if (d[3] > 128) return ok(false); // an opaque background: the logo carries its own
+          for (var i = 0; i < d.length; i += 4) {
+            if (d[i + 3] < 128) continue;
+            n++; if (0.3 * d[i] + 0.59 * d[i + 1] + 0.11 * d[i + 2] > 215) light++;
+          }
+          ok(n > 0 && light / n > 0.4); // mostly white ink on a transparent background
+        } catch (x) { ok(false); }
+      };
+      img.onerror = function () { ok(false); };
+      img.src = dataUrl;
+    });
   }
 
   // ---------- files -> what the function accepts ----------
@@ -446,6 +499,36 @@
       out.push('--- שקף ' + (i + 1) + ' ---\n' + lines.join('\n'));
     }
     return out.join('\n\n');
+  }
+  // pictures placed on the slides (often a table or chart pasted as a
+  // screenshot): the bigger ones, not the logo or background repeated on
+  // every slide, at most 10, in slide order
+  async function pptxImages(file) {
+    await loadScript(JSZIP_LIB);
+    var zip = await window.JSZip.loadAsync(file);
+    var rels = Object.keys(zip.files).filter(function (n) { return /^ppt\/slides\/_rels\/slide\d+\.xml\.rels$/.test(n); })
+      .sort(function (a, b) { return Number(a.match(/\d+/)[0]) - Number(b.match(/\d+/)[0]); });
+    var uses = {}, perSlide = [];
+    for (var i = 0; i < rels.length; i++) {
+      var xml = await zip.file(rels[i]).async('string'), media = [];
+      (xml.match(/Target="\.\.\/media\/[^"]+"/g) || []).forEach(function (t) {
+        var m = 'ppt/media/' + t.slice(17, -1);
+        if (/\.(png|jpe?g|gif|bmp|webp)$/i.test(m) && media.indexOf(m) < 0) { media.push(m); uses[m] = (uses[m] || 0) + 1; }
+      });
+      perSlide.push({ slide: Number(rels[i].match(/slide(\d+)\.xml/)[1]), media: media });
+    }
+    var out = [], taken = {};
+    for (var j = 0; j < perSlide.length && out.length < 10; j++) {
+      for (var k = 0; k < perSlide[j].media.length && out.length < 10; k++) {
+        var name = perSlide[j].media[k];
+        if (uses[name] > 2 || taken[name]) continue; // template art, or already sent
+        var blob = await zip.file(name).async('blob');
+        if (blob.size < 15000) continue; // icons and logos
+        taken[name] = true;
+        out.push({ slide: perSlide[j].slide, blob: blob });
+      }
+    }
+    return out;
   }
   async function docxText(file) {
     await loadScript(JSZIP_LIB);
@@ -487,11 +570,12 @@
       img.onload = function () {
         var max = 2000, sc = Math.min(1, max / Math.max(img.width, img.height));
         var c = document.createElement('canvas'); c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
-        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); // transparent screenshots stay readable
+        g.drawImage(img, 0, 0, c.width, c.height);
         URL.revokeObjectURL(url);
         ok(c.toDataURL('image/jpeg', 0.88).split(',')[1]);
       };
-      img.onerror = function () { bad(new Error('לא הצלחתי לקרוא את התמונה ' + file.name)); };
+      img.onerror = function () { bad(new Error('לא הצלחתי לקרוא את התמונה ' + (file.name || ''))); };
       img.src = url;
     });
   }
@@ -514,7 +598,17 @@
     var out = [], total = 0;
     for (var i = 0; i < state.files.length; i++) {
       var f = state.files[i], n = f.name.toLowerCase();
-      if (/\.pptx$/.test(n)) out.push({ name: f.name, type: 'text', text: await pptxText(f) });
+      if (/\.pptx$/.test(n)) {
+        var pics = await pptxImages(f), txt = await pptxText(f);
+        if (pics.length) txt += '\n\n(תמונות מהשקפים ' + pics.map(function (p) { return p.slide; }).join(', ') + ' מצורפות בנפרד, "תמונה משקף N")';
+        out.push({ name: f.name, type: 'text', text: txt });
+        for (var pi = 0; pi < pics.length; pi++) {
+          out.push({ name: f.name + ' – תמונה משקף ' + pics[pi].slide, type: 'image/jpeg', data: await shrinkImage(pics[pi].blob) });
+          total += out[out.length - 1].data.length;
+        }
+        total += txt.length;
+        continue;
+      }
       else if (/\.docx$/.test(n)) out.push({ name: f.name, type: 'text', text: await docxText(f) });
       else if (/\.(xlsx|xls|xlsm)$/.test(n)) out.push({ name: f.name, type: 'text', text: await xlsxText(f) });
       else if (/\.(txt|csv|md)$/.test(n)) out.push({ name: f.name, type: 'text', text: await f.text() });
@@ -565,12 +659,20 @@
   }
   function stopPoll() { clearInterval(state.poll); state.poll = null; state.job = null; }
 
-  function watch(id) {
+  async function fillMissing(row) {
+    var n = row.result.missing.reduce(function (k, m) { return k + (m.values || []).length; }, 0);
+    try {
+      var j = await call({ action: 'start', parent_id: row.id, fill: true, model: row.model || state.model, files: [] });
+      watch(j.id, 'משלים ' + n + ' נתונים מהמקור שחסרו במצגת...');
+    } catch (x) { err(x.message); }
+  }
+  // msg: keep the result on screen while a follow-up runs
+  function watch(id, msg) {
     stopPoll();
     state.job = id;
     var t0 = Date.now();
-    busy(true, state.web || state.kind === 'research' ? 'מחפש באינטרנט וכותב... (מחקר לוקח כמה דקות)' : 'Claude כותב... (משימה גדולה יכולה לקחת כמה דקות)');
-    $('stResult').classList.add('st-hide');
+    busy(true, msg || (state.web || state.kind === 'research' ? 'מחפש באינטרנט וכותב... (מחקר לוקח כמה דקות)' : 'Claude כותב... (משימה גדולה יכולה לקחת כמה דקות)'));
+    if (!msg) $('stResult').classList.add('st-hide');
     loadHist();
     state.poll = setInterval(async function () {
       var s = Math.round((Date.now() - t0) / 1000);
@@ -583,7 +685,11 @@
         return;
       }
       stopPoll(); busy(false); loadHist();
-      if (row.status === 'done') show(row);
+      if (row.status === 'done') {
+        show(row);
+        // numbers from the source that the deck left out: a short follow-up job adds them
+        if (row.result && row.result.type === 'deck' && (row.result.missing || []).length && !row.result.fill_done) fillMissing(row);
+      }
       else if (row.status === 'error') err('המשימה נכשלה: ' + (row.error || ''));
     }, 1000);
   }
@@ -600,9 +706,11 @@
       '<small>' + (row.duration_s ? Math.round(row.duration_s / 6) / 10 + ' דק\' · ' : '') + 'עלות ' + money(row.cost_usd) + ' · ' + esc(row.model) + '</small></div></div>';
     var actions, body;
     if (res.type === 'deck') {
-      actions = ed ? '' : '<button type="button" class="btn btn-gold" data-a="pptx">⬇ הורד PowerPoint</button>' +
-        '<button type="button" class="btn btn-ghost" data-a="tpl">💾 שמור כתבנית</button>';
       var br = brandOf(res);
+      actions = ed ? '' : '<button type="button" class="btn btn-gold" data-a="pptx">⬇ הורד PowerPoint</button>' +
+        '<button type="button" class="btn btn-ghost" data-a="tpl">💾 שמור כתבנית</button>' +
+        (br && (br.images || []).length ? '<button type="button" class="btn btn-ghost" data-a="photos">' + (res.photos === false ? '🖼 הוסף תמונות מהמותג' : '🖼 בלי תמונות') + '</button>' : '') +
+        ((res.missing || []).length && !state.job ? '<button type="button" class="btn btn-ghost" data-a="fill">➕ השלם נתונים חסרים</button>' : '');
       body = '<div class="st-deck" id="stDeck" style="' + R.deckVars(br) + '">' + R.deckPreview(res, MARK, ed, br) + '</div>';
     } else {
       actions = ed ? '' : '<button type="button" class="btn btn-gold" data-a="pdf">⬇ PDF</button><button type="button" class="btn btn-ghost" data-a="word">⬇ Word</button><button type="button" class="btn btn-ghost" data-a="copy">העתק טקסט</button>';
@@ -645,12 +753,14 @@
   // the saved client brand of a deck (or null for A.L Systems)
   function brandOf(res) {
     var c = res && res.brand_id ? state.clients.filter(function (x) { return x.id === Number(res.brand_id); })[0] : null;
-    return c && c.brand && c.brand.color ? Object.assign({ name: c.name }, c.brand) : null;
+    return c && c.brand && c.brand.color ? Object.assign({ name: c.name, logo_on_dark: !!c.logoLight }, c.brand) : null;
   }
   async function buildFile(a, res) {
     if (a === 'pptx') {
       await loadScript(PPTX_LIB);
-      return R.buildDeck(window.PptxGenJS, res, { mark: await markData(), brand: brandOf(res) }).write({ outputType: 'blob' });
+      var br = brandOf(res);
+      if (br) br = Object.assign({}, br, { images: await cleanPhotos(br.images) });
+      return R.buildDeck(window.PptxGenJS, res, { mark: await markData(), brand: br }).write({ outputType: 'blob' });
     }
     if (a === 'word') {
       await loadScript(DOCX_LIB);
@@ -681,6 +791,13 @@
         built[a] = { res: res, blob: blob };
         b.disabled = false; b.textContent = '✓ מוכן, לחץ להורדה';
         b.classList.add('st-ready');
+      } else if (a === 'photos') {
+        var withPhotos = Object.assign({}, res, { photos: res.photos === false });
+        var qp = await D.sb.from('studio_jobs').update({ result: withPhotos }).eq('id', current.id);
+        if (qp.error) throw new Error('השמירה נכשלה: ' + qp.error.message);
+        current.result = withPhotos; built = {}; show(current, true);
+      } else if (a === 'fill') {
+        fillMissing(current);
       } else if (a === 'edit') {
         state.editing = true; show(current, true);
       } else if (a === 'cancel') {
