@@ -22,17 +22,19 @@
   // PowerPoint flips Latin/number runs inside Hebrew ("TOP 10" shows as
   // "10TOP"). Writing each Latin chunk as its own left-to-right run keeps it
   // in order; the paragraph itself stays right-to-left.
-  var LATIN = /([A-Za-z0-9][A-Za-z0-9 .,:&'+/%-]*[A-Za-z0-9%])/;
+  // a sign in front of a number ("-5", "+44.87%") belongs to it, so it is part of the same run
+  var LATIN = /((?:^|(?<=\s))[+\-−]\d[\d.,:%]*|[A-Za-z0-9][A-Za-z0-9 .,:&'+/%-]*[A-Za-z0-9%])/;
   function splitRun(run) {
     var t = s(run.text), o = run.options || {};
-    var parts = t.split(LATIN).filter(function (x) { return x !== ''; });
+    // no Hebrew at all ("-7.5%", "+44%", "01:30"): one left-to-right run
+    if (!/[֐-׿]/.test(t)) return [{ text: t, options: Object.assign({}, o, { lang: 'en-US', rtlMode: !!o.bullet }) }];
+    var parts = t.split(LATIN).filter(function (x) { return x !== '' && x != null; });
     if (parts.length < 2 && !/[A-Za-z]/.test(t)) return [{ text: t, options: Object.assign({ lang: 'he-IL', rtlMode: true }, o) }];
-    var heb = /[֐-׿]/.test(t);
     return parts.map(function (x, i) {
       var po = {};
       for (var k in o) if (!((k === 'bullet' || k === 'paraSpaceAfter' || k === 'indentLevel') && i > 0) && !(k === 'breakLine' && i < parts.length - 1)) po[k] = o[k];
-      // the first run sets the paragraph direction: right-to-left when there is Hebrew
-      return { text: x, options: Object.assign(po, /[A-Za-z]/.test(x) ? { lang: 'en-US', rtlMode: i === 0 && heb } : { lang: 'he-IL', rtlMode: true }) };
+      // the first run sets the paragraph direction: right-to-left, since there is Hebrew
+      return { text: x, options: Object.assign(po, /[A-Za-z]|^[+\-−]\d/.test(x) ? { lang: 'en-US', rtlMode: i === 0 } : { lang: 'he-IL', rtlMode: true }) };
     });
   }
   function toRuns(text) {
@@ -51,57 +53,181 @@
   function arr(v) { return Array.isArray(v) ? v : []; }
   function nonEmpty(list) { return arr(list).map(s).map(function (x) { return x.trim(); }).filter(Boolean); }
 
-  // font size that keeps a block of text inside its box
-  function fitSize(lines, base, min, perLine) {
-    var total = lines.reduce(function (n, l) { return n + Math.max(1, Math.ceil(l.length / perLine)); }, 0);
-    var size = base;
-    while (size > min && total * size * 1.55 > 330) size -= 1;
-    return size;
+  // ---------- measured text fitting ----------
+  // PowerPoint's own "shrink on overflow" only works after the file is opened
+  // and edited, so every text box gets a font size that already fits: the
+  // text is word-wrapped here with Arial's character widths (in em).
+  function charEm(c) {
+    if (c === ' ') return 0.28;
+    if (/[֐-׿]/.test(c)) return 0.57;
+    if (/[0-9]/.test(c)) return 0.56;
+    if (/[A-Z]/.test(c)) return 0.68;
+    if (/[a-z]/.test(c)) return 0.52;
+    if (/[.,:;'|!ilj()\[\]\/-]/.test(c)) return 0.3;
+    if (/[%₪▲▼–—]/.test(c)) return 0.9;
+    return 0.6;
+  }
+  function textW(t, pt, bold) {
+    var em = 0; t = s(t);
+    for (var i = 0; i < t.length; i++) em += charEm(t[i]);
+    return em * pt / 72 * (bold ? 1.07 : 1);
+  }
+  // lines a text needs at this size in a box w inches wide
+  function wrapCount(text, pt, w, bold) {
+    return s(text).split('\n').reduce(function (n, para) {
+      var words = para.split(/\s+/).filter(Boolean), lines = 1, cur = 0, sp = textW(' ', pt, bold);
+      words.forEach(function (wd) {
+        var ww = textW(wd, pt, bold);
+        if (ww > w) { lines += (cur ? 1 : 0) + Math.ceil(ww / w) - 1; cur = ww % w; return; }
+        if (cur && cur + sp + ww > w) { lines++; cur = ww; } else cur += (cur ? sp : 0) + ww;
+      });
+      return n + lines;
+    }, 0);
+  }
+  var LH = 1.2; // line height as a share of the font size
+  // the biggest size (max..min, half points) at which the text fits the box;
+  // o: {bold, lines: most lines allowed, inset: inner margin of the box}
+  function fit(text, w, h, max, min, o) {
+    o = o || {};
+    var iw = w - (o.inset == null ? 0.2 : o.inset * 2), ih = h - 0.1;
+    for (var pt = max; pt >= min; pt -= 0.5) {
+      var n = wrapCount(text, pt, iw, o.bold);
+      if (n * pt * LH / 72 <= ih && (!o.lines || n <= o.lines)) return { size: pt, lines: n };
+    }
+    return { size: min, lines: wrapCount(text, min, iw, o.bold) };
+  }
+  // height a text takes (inches) at a size, box w wide
+  function textH(text, pt, w, bold) { return wrapCount(text, pt, w - 0.2, bold) * pt * LH / 72 + 0.1; }
+  // bullet list: size at which all items fit (bullet indent + space after)
+  function fitList(items, w, h, max, min) {
+    for (var pt = max; pt >= min; pt -= 0.5) {
+      var lines = items.reduce(function (n, t) { return n + wrapCount(t, pt, w - 0.2 - 0.3, false); }, 0);
+      if (lines * pt * LH / 72 + items.length * 7 / 72 + 0.1 <= h) return pt;
+    }
+    return min;
+  }
+
+  // ---------- colours and pictures ----------
+  function mix(hex, to, f) { // f = share of `to`
+    var a = parseInt(hex, 16), b = parseInt(to, 16), o = '';
+    for (var sh = 16; sh >= 0; sh -= 8) {
+      var x = (a >> sh) & 255, y = (b >> sh) & 255;
+      o += ('0' + Math.round(x + (y - x) * f).toString(16)).slice(-2);
+    }
+    return o.toUpperCase();
+  }
+  function tint(hex, f) { return mix(hex, 'FFFFFF', f); }
+  // pixel size of a data-URL picture (PNG / JPEG / GIF / WebP), or null
+  function imgSize(url) {
+    try {
+      var m = /^data:image\/([a-z+]+);base64,(.+)$/i.exec(s(url));
+      if (!m) return null;
+      var b64 = m[2].slice(0, 400000);
+      b64 = b64.slice(0, b64.length - (b64.length % 4));
+      var bin = typeof atob === 'function' ? atob(b64) : Buffer.from(b64, 'base64').toString('binary');
+      var u = function (i) { return bin.charCodeAt(i) & 255; };
+      if (u(0) === 0x89 && bin.slice(1, 4) === 'PNG') return { w: (u(16) << 24 | u(17) << 16 | u(18) << 8 | u(19)) >>> 0, h: (u(20) << 24 | u(21) << 16 | u(22) << 8 | u(23)) >>> 0 };
+      if (bin.slice(0, 3) === 'GIF') return { w: u(6) | u(7) << 8, h: u(8) | u(9) << 8 };
+      if (bin.slice(0, 4) === 'RIFF' && bin.slice(8, 12) === 'WEBP') {
+        if (bin.slice(12, 16) === 'VP8X') return { w: 1 + (u(24) | u(25) << 8 | u(26) << 16), h: 1 + (u(27) | u(28) << 8 | u(29) << 16) };
+        if (bin.slice(12, 16) === 'VP8 ') return { w: (u(26) | u(27) << 8) & 0x3fff, h: (u(28) | u(29) << 8) & 0x3fff };
+        if (bin.slice(12, 16) === 'VP8L') { var b0 = u(21), b1 = u(22), b2 = u(23), b3 = u(24); return { w: 1 + (((b1 & 0x3f) << 8) | b0), h: 1 + (((b3 & 0xf) << 10) | (b2 << 2) | ((b1 & 0xc0) >> 6)) }; }
+      }
+      if (u(0) === 0xFF && u(1) === 0xD8) {
+        for (var i = 2; i < bin.length - 9;) {
+          if (u(i) !== 0xFF) { i++; continue; }
+          var mk = u(i + 1), len = u(i + 2) << 8 | u(i + 3);
+          if (mk >= 0xC0 && mk <= 0xCF && mk !== 0xC4 && mk !== 0xC8 && mk !== 0xCC) return { h: u(i + 5) << 8 | u(i + 6), w: u(i + 7) << 8 | u(i + 8) };
+          i += 2 + len;
+        }
+      }
+    } catch (e) { /* not a picture we can read */ }
+    return null;
+  }
+  // a photo that fills the box (cropped, never stretched)
+  function photo(slide, im, x, y, w, h) {
+    var sz = imgSize(im);
+    if (!sz || !sz.w || !sz.h) { slide.addImage({ data: im, x: x, y: y, w: w, h: h }); return; }
+    slide.addImage({ data: im, x: x, y: y, w: sz.w / 100, h: sz.h / 100, sizing: { type: 'cover', w: w, h: h } });
+  }
+  // a picture of (almost) one colour compresses to almost nothing: an empty
+  // placeholder, or a transparent logo saved as a black JPEG. Not a photo.
+  function flatImage(url) {
+    var sz = imgSize(url), bytes = (s(url).length - s(url).indexOf(',') - 1) * 0.75;
+    return !!(sz && sz.w * sz.h > 40000 && bytes / (sz.w * sz.h) < 0.02);
+  }
+  // a logo inside the box, keeping its proportions; align: 'l' | 'r' | 'c'
+  // tile: a colour to put behind it (a white logo made for dark backgrounds)
+  function logo(slide, im, x, y, w, h, align, tile, pres) {
+    var sz = imgSize(im), lw = w, lh = h;
+    if (tile && pres) { x += 0.12; y += 0.08; w -= 0.24; h -= 0.16; lw = w; lh = h; }
+    if (sz && sz.w && sz.h) { var r = sz.w / sz.h; if (w / h > r) lw = h * r; else lh = w / r; }
+    var lx = align === 'l' ? x : align === 'c' ? x + (w - lw) / 2 : x + w - lw, ly = y + (h - lh) / 2;
+    if (tile && pres) slide.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: lx - 0.12, y: ly - 0.08, w: lw + 0.24, h: lh + 0.16, rectRadius: 0.08, fill: { color: tile } });
+    slide.addImage({ data: im, x: lx, y: ly, w: lw, h: lh });
   }
 
   // ---------- themes ----------
   // A deck is A.L Systems by default, or in a client's brand (colour, logo,
-  // cover photos) when the owner picks one of his saved clients.
+  // photos) when the owner picks one of his saved clients. Every slide is
+  // light; the brand colour is the accent and the photos open the parts.
   //   head:   table header and chart colour   accent: highlights, pills
-  //   dark:   cover, closing and total rows    logo: for light backgrounds
-  //   logoDark: for the dark cover (else the logo sits on a white tile)
-  function theme(t) {
+  //   dark:   kept for old saved brands        logo: the brand on light slides
+  function theme(t, photosOn) {
     t = t || {};
     var hex = function (v, d) { v = s(v).replace('#', '').toUpperCase(); return /^[0-9A-F]{6}$/.test(v) ? v : d; };
     var al = !t.color;
+    var imgs = photosOn === false ? [] : arr(t.images).filter(function (im) { return /^data:image\//.test(s(im)) && !flatImage(im); }).slice(0, 6);
+    var head = al ? '1C3D5E' : hex(t.color, '1C3D5E');
     return {
       al: al, name: s(t.name) || 'A.L Systems', site: s(t.site) || (al ? 'al-systems.co.il' : ''),
-      head: al ? '1C3D5E' : hex(t.color, '1C3D5E'), accent: al ? 'C99A3A' : hex(t.color, 'C99A3A'),
-      dark: al ? '142A45' : hex(t.dark, '1F2229'),
-      logo: t.logo || null, logoDark: t.logo_dark || null, images: arr(t.images).slice(0, 6), mark: t.mark || null
+      head: head, accent: al ? 'C99A3A' : head, dark: al ? '142A45' : hex(t.dark, '1F2229'),
+      logo: t.logo || t.logo_dark || null, logoDark: t.logo_dark || null, images: imgs, mark: t.mark || null,
+      // a white logo (made for dark backgrounds) sits on a small tile in the brand's dark colour
+      tile: t.logo_on_dark ? hex(t.dark, '1F2229') : null, pres: null,
+      pi: imgs.length > 1 ? 1 : 0 // next photo to use (the cover opens with the first)
     };
   }
-  var BG = 'F3F4F6', CARD = 'FFFFFF', CARD_LINE = 'E5E7EB', PREV = 'C9CDD4', GREEN = '16A34A', RED = 'DC2626';
+  function nextPhoto(T) { if (!T.images.length) return null; var im = T.images[T.pi % T.images.length]; T.pi++; return im; }
+  var BG = 'F4F5F7', CARD = 'FFFFFF', CARD_LINE = 'E5E7EB', PREV = 'C3C8D0', GREEN = '16A34A', RED = 'DC2626', INK = '111827', GREY = '6B7280';
 
   // ---------- PowerPoint ----------
-  var MAX_ROWS = 11; // a longer table continues on the next slide
-
   function card(pres, slide, x, y, w, h, fill) {
     slide.addShape(pres.shapes.ROUNDED_RECTANGLE, {
       x: x, y: y, w: w, h: h, rectRadius: 0.1, fill: { color: fill || CARD }, line: { color: CARD_LINE, width: 0.75 },
       shadow: { type: 'outer', color: '000000', opacity: 0.06, blur: 6, offset: 1.5, angle: 90 }
     });
   }
+  function brandMark(slide, T, x, y, w, h, align) {
+    if (T.logo) logo(slide, T.logo, x, y, w, h, align, T.tile, T.pres);
+    else if (T.mark) {
+      slide.addImage({ data: T.mark, x: x, y: y + (h - 0.53) / 2, w: 0.6, h: 0.53 });
+      slide.addText('A.L Systems', { x: x + 0.65, y: y, w: w - 0.65, h: h, fontFace: FONT, fontSize: 13, bold: true, color: '142A45', align: 'left', valign: 'middle', rtlMode: false });
+    }
+  }
 
-  // light content slide: title on the right, the brand on the left
+  // light content slide: title on the right, the brand on the left.
+  // Returns the top of the body.
+  var BOTTOM = H - 0.5;
   function frame(pres, slide, n, T, ttl, sub) {
     slide.background = { color: BG };
-    slide.addText(s(ttl), { x: 3.2, y: 0.28, w: W - 3.75, h: 0.62, fontFace: FONT, fontSize: s(ttl).length > 45 ? 22 : 26, bold: true, color: '111827', align: 'right', valign: 'middle' });
-    if (sub) slide.addText(s(sub), { x: 3.2, y: 0.86, w: W - 3.75, h: 0.34, fontFace: FONT, fontSize: 12, color: '6B7280', align: 'right' });
-    slide.addShape(pres.shapes.RECTANGLE, { x: W - 0.55 - 0.9, y: sub ? 1.24 : 0.94, w: 0.9, h: 0.05, fill: { color: T.accent } });
-    if (T.logo) slide.addImage({ data: T.logo, x: 0.55, y: 0.33, w: 1.7, h: 0.5, sizing: { type: 'contain', w: 1.7, h: 0.5 } });
-    else if (T.mark) {
-      slide.addImage({ data: T.mark, x: 0.55, y: 0.32, w: 0.6, h: 0.53 });
-      slide.addText('A.L Systems', { x: 1.2, y: 0.34, w: 2.2, h: 0.5, fontFace: FONT, fontSize: 14, bold: true, color: '142A45', align: 'left' });
+    slide.addShape(pres.shapes.RECTANGLE, { x: 0, y: 0, w: W, h: 0.06, fill: { color: T.accent } });
+    var x = 3.0, w = W - 0.55 - x, y = 0.3;
+    ttl = s(ttl);
+    var f = fit(ttl, w, 0.62, 26, 18, { bold: true, lines: 1 }), th = 0.62;
+    if (f.lines > 1) { f = fit(ttl, w, 1.0, 22, 14, { bold: true, lines: 2 }); th = 1.0; }
+    slide.addText(ttl, { x: x, y: y, w: w, h: th, fontFace: FONT, fontSize: f.size, bold: true, color: INK, align: 'right', valign: 'middle' });
+    y += th;
+    if (sub) {
+      var fs = fit(s(sub), w, 0.6, 13, 10, { lines: 2 }), sh = fs.lines > 1 ? 0.58 : 0.34;
+      slide.addText(s(sub), { x: x, y: y - 0.02, w: w, h: sh, fontFace: FONT, fontSize: fs.size, color: GREY, align: 'right', valign: 'top' });
+      y += sh;
     }
-    slide.addText(String(n), { x: 0.4, y: H - 0.45, w: 0.6, h: 0.3, fontFace: FONT, fontSize: 9, color: '9CA3AF', align: 'left' });
-    if (!T.al) slide.addText('A.L Systems', { x: W - 2.6, y: H - 0.45, w: 2.2, h: 0.3, fontFace: FONT, fontSize: 8, color: 'C4C8CF', align: 'right' });
-    return sub ? 1.5 : 1.22; // top of the body
+    slide.addShape(pres.shapes.RECTANGLE, { x: W - 0.55 - 0.9, y: y + 0.04, w: 0.9, h: 0.05, fill: { color: T.accent } });
+    brandMark(slide, T, 0.55, 0.33, 2.3, 0.52, 'l');
+    slide.addText(String(n), { x: 0.4, y: H - 0.42, w: 0.6, h: 0.3, fontFace: FONT, fontSize: 9, color: '9CA3AF', align: 'left' });
+    if (!T.al) slide.addText('A.L Systems', { x: W - 2.6, y: H - 0.42, w: 2.2, h: 0.3, fontFace: FONT, fontSize: 8, color: 'C4C8CF', align: 'right' });
+    return y + 0.3;
   }
 
   function bulletRuns(items, size, color) {
@@ -113,12 +239,57 @@
   // ---- blocks that go inside cards ----
   function kpi(pres, slide, T, k, x, y, w, h) {
     card(pres, slide, x, y, w, h);
-    slide.addText(s(k.label), { x: x + 0.15, y: y + 0.1, w: w - 0.3, h: 0.32, fontFace: FONT, fontSize: 10.5, color: '6B7280', align: 'right' });
-    slide.addText(s(k.value), { x: x + 0.15, y: y + 0.38, w: w - 0.3, h: h * 0.42, fontFace: FONT, fontSize: s(k.value).length > 7 ? 24 : 30, bold: true, color: T.head === 'C99A3A' ? '142A45' : T.head, align: 'right', valign: 'middle' });
-    if (k.note) {
-      var up = /^\s*\+|▲|↑|עלי|גידול/.test(s(k.note)), down = /^\s*[-−]|▼|↓|ירי|קיטון/.test(s(k.note));
-      slide.addText((up ? '▲ ' : down ? '▼ ' : '') + s(k.note), { x: x + 0.15, y: y + h - 0.42, w: w - 0.3, h: 0.32, fontFace: FONT, fontSize: 10, bold: up || down, color: up ? GREEN : down ? RED : '6B7280', align: 'right' });
+    slide.addShape(pres.shapes.RECTANGLE, { x: x + w - 0.07, y: y + 0.18, w: 0.07, h: Math.min(0.5, h - 0.36), fill: { color: T.accent } });
+    var iw = w - 0.3, ix = x + 0.12, pad = 0.1;
+    var label = s(k.label), value = s(k.value), note = s(k.note);
+    var up = /^\s*\+|▲|↑|עלי|גידול/.test(note), down = /^\s*[-−]|▼|↓|ירי|קיטון/.test(note);
+    if (note && (up || down) && !/^[▲▼]/.test(note)) note = (up ? '▲ ' : '▼ ') + note;
+    // label and note get what they need (up to 2 lines), the number gets the rest
+    var fl = fit(label, iw, 0.5, 11, 8.5, { lines: 2 }), lh = fl.lines * fl.size * LH / 72 + 0.1;
+    var fn = note ? fit(note, iw, 0.55, 10, 8, { lines: 3, bold: up || down }) : null, nh = fn ? fn.lines * fn.size * LH / 72 + 0.1 : 0;
+    var vh = h - pad * 2 - lh - nh;
+    if (vh < 0.4) { fn = note ? fit(note, iw, 0.32, 8.5, 7.5, { lines: 1 }) : null; nh = fn ? 0.3 : 0; vh = h - pad * 2 - lh - nh; }
+    var fv = fit(value, iw, Math.max(0.35, vh), Math.min(32, Math.max(12, vh * 72 / LH - 4)), 11, { bold: true, lines: 1 });
+    slide.addText(label, { x: ix, y: y + pad, w: iw, h: lh, fontFace: FONT, fontSize: fl.size, color: GREY, align: 'right', valign: 'top' });
+    slide.addText(value, { x: ix, y: y + pad + lh, w: iw, h: vh, fontFace: FONT, fontSize: fv.size, bold: true, color: T.head, align: 'right', valign: 'middle' });
+    if (fn) slide.addText(note, { x: ix, y: y + h - pad - nh, w: iw, h: nh, fontFace: FONT, fontSize: fn.size, bold: up || down, color: up ? GREEN : down ? RED : GREY, align: 'right', valign: 'bottom' });
+  }
+
+  // ---- tables: column widths by content, font size and row heights measured ----
+  function tableLayout(t, rows, total, w, h, maxPt, minPt) {
+    var heads = arr(t.headers).map(s), all = [heads].concat(rows, total ? [total] : []);
+    var nc = Math.max(1, all.reduce(function (m, r) { return Math.max(m, r.length); }, 0));
+    // what each column needs to keep its cells on one line (headers may wrap between words)
+    var need = [];
+    for (var c = 0; c < nc; c++) {
+      var body = all.slice(1).reduce(function (m, r) { return Math.max(m, textW(s(r[c]), 11.5, c === 0)); }, 0);
+      var head = s(heads[c]).split(/\s+/).reduce(function (m, wd) { return Math.max(m, textW(wd, 11.5, true)); }, 0);
+      need.push(Math.max(0.6, body, head) + 0.26);
     }
+    var total0 = need.reduce(function (a, b) { return a + b; }, 0), colW;
+    if (total0 <= w) colW = need.map(function (x) { return x / total0 * w; });
+    else {
+      // short columns (numbers, names) keep their width; long text columns share the rest and wrap
+      var shortW = 0, longW = 0;
+      need.forEach(function (x) { if (x <= 1.7) shortW += x; else longW += x; });
+      var room = w - shortW;
+      colW = need.map(function (x) { return x <= 1.7 || room <= 0 ? x : Math.max(1.0, x / longW * room); });
+      var sum2 = colW.reduce(function (a, b) { return a + b; }, 0);
+      colW = colW.map(function (x) { return x / sum2 * w; });
+    }
+    var rowHs = function (pt) {
+      return all.map(function (r, ri) {
+        var lines = 1;
+        for (var c2 = 0; c2 < nc; c2++) lines = Math.max(lines, wrapCount(s(r[c2]), pt, colW[c2] - 0.2, ri === 0 || c2 === 0));
+        return lines * pt * LH / 72 + 0.14;
+      });
+    };
+    for (var pt = maxPt; pt >= minPt; pt -= 0.5) {
+      var hs = rowHs(pt), tot = hs.reduce(function (a, b) { return a + b; }, 0);
+      if (tot <= h) return { size: pt, colW: colW, rowH: hs, height: tot, fits: true };
+    }
+    var hm = rowHs(minPt);
+    return { size: minPt, colW: colW, rowH: hm, height: hm.reduce(function (a, b) { return a + b; }, 0), fits: false };
   }
 
   function tableRows(T, t, rows, withTotal, size) {
@@ -129,30 +300,56 @@
       return r.slice().reverse().map(function (c, i) {
         var first = i === r.length - 1;
         return { text: toRuns(c), options: {
-          fontSize: size, bold: isTotal || first, color: isTotal ? 'FFFFFF' : '1F2937',
-          fill: { color: isTotal ? T.dark : (ri % 2 ? 'F9FAFB' : CARD) }, align: first ? 'right' : 'center'
+          fontSize: size, bold: isTotal || first, color: isTotal ? T.head : '1F2937',
+          fill: { color: isTotal ? tint(T.head, 0.85) : (ri % 2 ? 'F9FAFB' : CARD) }, align: first ? 'right' : 'center'
         } };
       });
     });
     return [head].concat(body);
   }
 
-  function tableBlock(pres, slide, T, t, rows, total, x, y, w, h) {
+  // the card height a table needs (title + rows), for placing a note under it
+  function tableBlock(pres, slide, T, t, rows, total, x, y, w, h, lay) {
     card(pres, slide, x, y, w, h);
     var top = y + 0.12;
-    if (t.title) { slide.addText(s(t.title), { x: x + 0.15, y: y + 0.08, w: w - 0.3, h: 0.32, fontFace: FONT, fontSize: 11, bold: true, color: '374151', align: 'right' }); top += 0.32; }
-    var n = rows.length + 1 + (total ? 1 : 0), size = n > 11 ? 9.5 : n > 8 ? 10.5 : 11.5;
-    slide.addTable(tableRows(T, t, rows, total, size), {
-      x: x + 0.12, y: top, w: w - 0.24, fontFace: FONT, rowH: Math.min(0.36, (y + h - top - 0.12) / n), valign: 'middle',
+    if (t.title) {
+      var ft = fit(s(t.title), w - 0.3, 0.34, 11.5, 9, { bold: true, lines: 1 });
+      slide.addText(s(t.title), { x: x + 0.15, y: y + 0.08, w: w - 0.3, h: 0.32, fontFace: FONT, fontSize: ft.size, bold: true, color: '374151', align: 'right' });
+      top += 0.32;
+    }
+    lay = lay || tableLayout(t, rows, total, w - 0.24, y + h - top - 0.12, 12, 8);
+    slide.addTable(tableRows(T, t, rows, total, lay.size), {
+      x: x + 0.12, y: top, w: w - 0.24, colW: lay.colW.slice().reverse(), rowH: lay.rowH, fontFace: FONT, valign: 'middle',
       border: { type: 'solid', pt: 0.5, color: 'E5E7EB' }, autoPage: false
     });
+    return lay;
+  }
+  // rows that fit in a table card of this size at a readable font (>= 9pt)
+  function rowsThatFit(t, rows, total, w, h) {
+    var titleH = t.title ? 0.32 : 0, avail = h - 0.24 - titleH;
+    var n = rows.length;
+    while (n > 1 && !tableLayout(t, rows.slice(0, n), n === rows.length ? total : null, w - 0.24, avail, 12, 9).fits) n--;
+    return n;
   }
 
   function seriesColors(T, n) {
     if (n <= 1) return [T.head];
     if (n === 2) return [PREV, T.head];
-    return [PREV, '6B7280', T.head, T.dark, T.accent].slice(0, n);
+    return [PREV, '8B93A1', tint(T.head, 0.45), T.head, T.accent].slice(-n);
   }
+  // number format for a set of values: thousands separator, decimals only when needed
+  function numFmt(vals) {
+    var d = vals.reduce(function (m, v) { var t = String(v).split('.')[1]; return Math.max(m, t ? Math.min(2, t.length) : 0); }, 0);
+    return d === 0 ? '#,##0' : d === 1 ? '#,##0.0' : '#,##0.00';
+  }
+  // least squares line through the points (index, value)
+  function trendLine(vals) {
+    var n = vals.length, sx = 0, sy = 0, sxy = 0, sxx = 0;
+    vals.forEach(function (v, i) { sx += i; sy += v; sxy += i * v; sxx += i * i; });
+    var b = (n * sxy - sx * sy) / ((n * sxx - sx * sx) || 1), a = (sy - b * sx) / n;
+    return vals.map(function (v, i) { return Math.round((a + b * i) * 100) / 100; });
+  }
+  var TREND = '374151';
 
   function chartBlock(pres, slide, T, ch, x, y, w, h) {
     card(pres, slide, x, y, w, h);
@@ -161,99 +358,153 @@
       return { name: s(q.name), labels: labels, values: arr(q.values).map(function (v) { return Number(v) || 0; }), as: q.as };
     });
     var top = y + 0.1;
-    if (ch.title) { slide.addText(s(ch.title), { x: x + 0.15, y: y + 0.08, w: w - 0.3, h: 0.32, fontFace: FONT, fontSize: 11, bold: true, color: '374151', align: 'center' }); top += 0.3; }
+    if (ch.title) {
+      var ft = fit(s(ch.title), w - 0.3, 0.34, 12, 9, { bold: true, lines: 1 });
+      slide.addText(s(ch.title), { x: x + 0.15, y: y + 0.08, w: w - 0.3, h: 0.32, fontFace: FONT, fontSize: ft.size, bold: true, color: '374151', align: 'center' });
+      top += 0.3;
+    }
     if (!ser.length) return;
     var box = { x: x + 0.12, y: top, w: w - 0.24, h: y + h - top - 0.08 };
+    var nl = labels.length, small = box.h < 2.6 || box.w < 5;
+    var catSize = nl > 18 ? 7 : nl > 12 ? 8 : small ? 8.5 : 9.5;
+    var labelsOn = nl <= (type === 'hbar' ? (ser.length > 1 ? 12 : 26) : 14);
     var base = {
-      showLegend: ser.length > 1 || type === 'pie', legendPos: 't', legendFontFace: FONT, legendFontSize: 9,
-      catAxisLabelFontFace: FONT, catAxisLabelFontSize: 9, valAxisLabelFontFace: FONT, valAxisLabelFontSize: 8, valAxisLabelColor: '9CA3AF', catAxisLabelColor: '4B5563',
-      valGridLine: { color: 'EEF0F3', size: 0.5 }, catGridLine: { style: 'none' }, catAxisLineShow: false, valAxisLineShow: false,
-      dataLabelFontSize: 8.5, dataLabelColor: '374151', dataLabelFontFace: FONT
+      showLegend: ser.length > 1 || type === 'pie', legendPos: 't', legendFontFace: FONT, legendFontSize: 9, legendColor: '4B5563',
+      catAxisLabelFontFace: FONT, catAxisLabelFontSize: catSize, valAxisLabelFontFace: FONT, valAxisLabelFontSize: 8, valAxisLabelColor: '9CA3AF', catAxisLabelColor: '4B5563',
+      valGridLine: { color: 'EEF0F3', size: 0.5 }, catGridLine: { style: 'none' }, catAxisLineShow: true, catAxisLineColor: 'D1D5DB', valAxisLineShow: false,
+      dataLabelFontSize: nl > 18 ? 7 : small ? 8 : 9, dataLabelColor: '374151', dataLabelFontFace: FONT
     };
+    // a trend line: asked for by the content, or always on a line over time with 4+ points
+    var wantTrend = (ch.trend === true || (ch.trend == null && type === 'line' && nl >= 4)) && nl >= 3 && (type === 'bar' || type === 'line' || type === 'combo');
     if (type === 'combo') {
       var bars = ser.filter(function (q) { return q.as !== 'line'; }), lines = ser.filter(function (q) { return q.as === 'line'; });
       if (!bars.length) bars = ser.slice(0, 1);
-      // bars in grey and the dark colour, the line in the brand colour
-      var bc = bars.length === 1 ? [T.dark] : [PREV, T.dark, '6B7280'].slice(0, bars.length);
-      slide.addChart([
-        { type: pres.charts.BAR, data: bars, options: { chartColors: bc, barGrouping: 'clustered', barGapWidthPct: 45, showValue: bars.length < 3 && labels.length <= 8, dataLabelPosition: 'outEnd' } },
-        { type: pres.charts.LINE, data: lines, options: { chartColors: [T.al ? T.accent : T.head], lineSize: 2.5, lineDataSymbol: 'circle', lineDataSymbolSize: 6, secondaryValAxis: true, secondaryCatAxis: true, showValue: labels.length <= 14, dataLabelPosition: 't', dataLabelFormatCode: '0%' } }
-      ], Object.assign({}, box, base, {
-        catAxisOrientation: 'maxMin',
-        valAxes: [{ showValAxisTitle: false, valGridLine: { color: 'EEF0F3', size: 0.5 } }, { showValAxisTitle: false, valGridLine: { style: 'none' }, valAxisLabelFormatCode: '0%' }],
-        catAxes: [{ catAxisTitle: '' }, { catAxisHidden: true }]
+      var pct = lines.length && lines.every(function (q) { return q.values.every(function (v) { return Math.abs(v) <= 1.5; }); });
+      var bc = bars.length === 1 ? [T.head] : [PREV, T.head, '8B93A1'].slice(0, bars.length);
+      var lineColor = T.al ? T.accent : mix(T.head, '000000', 0.35);
+      var types = [{ type: pres.charts.BAR, data: bars, options: { chartColors: bc, barGrouping: 'clustered', barGapWidthPct: 45, showValue: bars.length < 3 && nl <= 8 && labelsOn, dataLabelPosition: 'outEnd', dataLabelFormatCode: numFmt([].concat.apply([], bars.map(function (q) { return q.values; }))) } }];
+      if (wantTrend) {
+        var main = bars[bars.length - 1];
+        types.push({ type: pres.charts.LINE, data: [{ name: 'מגמה', labels: labels, values: trendLine(main.values) }], options: { chartColors: [TREND], lineSize: 1.75, lineDash: 'dash', lineDataSymbol: 'none', showValue: false, dataLabelPosition: 't' } });
+      }
+      if (lines.length) types.push({ type: pres.charts.LINE, data: lines, options: { chartColors: [lineColor], lineSize: 2.5, lineDataSymbol: 'circle', lineDataSymbolSize: 7, secondaryValAxis: true, secondaryCatAxis: true, showValue: nl <= 14, dataLabelPosition: 't', dataLabelFormatCode: pct ? '0%' : numFmt([].concat.apply([], lines.map(function (q) { return q.values; }))) } });
+      slide.addChart(types, Object.assign({}, box, base, {
+        showLegend: true, catAxisOrientation: 'maxMin',
+        valAxes: lines.length ? [{ showValAxisTitle: false, valGridLine: { color: 'EEF0F3', size: 0.5 } }, { showValAxisTitle: false, valGridLine: { style: 'none' }, valAxisLabelFormatCode: pct ? '0%' : numFmt([].concat.apply([], lines.map(function (q) { return q.values; }))) }] : undefined,
+        catAxes: lines.length ? [{ catAxisTitle: '' }, { catAxisHidden: true }] : undefined
       }));
       return;
     }
-    var t = { bar: pres.charts.BAR, hbar: pres.charts.BAR, line: pres.charts.LINE, pie: pres.charts.DOUGHNUT }[type] || pres.charts.BAR;
+    if (type === 'pie') {
+      slide.addChart(pres.charts.DOUGHNUT, ser.slice(0, 1), Object.assign({}, box, base, {
+        chartColors: [T.head, PREV, T.accent === T.head ? tint(T.head, 0.5) : T.accent, '8B93A1', mix(T.head, '000000', 0.4), 'D1D5DB'],
+        holeSize: 58, showPercent: true, showValue: false, legendPos: 'r', dataLabelColor: 'FFFFFF'
+      }));
+      return;
+    }
+    var all = [].concat.apply([], ser.map(function (q) { return q.values; })), fmt = numFmt(all);
+    var colors = seriesColors(T, ser.length);
     var opts = Object.assign({}, box, base, {
-      chartColors: type === 'pie' ? [T.head, PREV, T.accent, '6B7280', T.dark, '9CA3AF'] : seriesColors(T, ser.length),
-      barDir: type === 'hbar' ? 'bar' : 'col', barGapWidthPct: 50, barGrouping: 'clustered',
-      catAxisOrientation: type === 'pie' ? 'minMax' : 'maxMin',
-      showValue: type !== 'pie' && labels.length <= 14, dataLabelPosition: type === 'line' ? 't' : 'outEnd',
-      lineSize: 2.5, lineDataSymbol: 'circle', lineDataSymbolSize: 7, holeSize: 58, showPercent: type === 'pie'
+      chartColors: colors, barDir: type === 'hbar' ? 'bar' : 'col', barGapWidthPct: nl > 12 ? 30 : 50, barGrouping: 'clustered',
+      catAxisOrientation: 'maxMin', showValue: labelsOn, dataLabelPosition: type === 'line' ? 't' : 'outEnd', dataLabelFormatCode: fmt,
+      valAxisLabelFormatCode: fmt, lineSize: 2.5, lineDataSymbol: 'circle', lineDataSymbolSize: 7
     });
+    if (labelsOn) { opts.valAxisHidden = true; opts.valGridLine = { style: 'none' }; }
     if (type === 'hbar') { opts.catAxisOrientation = 'minMax'; opts.valAxisHidden = true; opts.valGridLine = { style: 'none' }; opts.catAxisLabelPos = 'high'; }
-    slide.addChart(t, type === 'pie' ? ser.slice(0, 1) : ser, opts);
+    if (wantTrend) {
+      var mainS = ser[ser.length - 1];
+      var t1 = { type: type === 'line' ? pres.charts.LINE : pres.charts.BAR, data: ser, options: { chartColors: colors, barDir: 'col', barGapWidthPct: 50, barGrouping: 'clustered', showValue: labelsOn, dataLabelPosition: type === 'line' ? 't' : 'outEnd', dataLabelFormatCode: fmt, lineSize: 2.5, lineDataSymbol: 'circle', lineDataSymbolSize: 7 } };
+      var t2 = { type: pres.charts.LINE, data: [{ name: 'מגמה', labels: labels, values: trendLine(mainS.values) }], options: { chartColors: [TREND], lineSize: 1.75, lineDash: 'dash', lineDataSymbol: 'none', showValue: false, dataLabelPosition: 't' } };
+      opts.showLegend = true;
+      delete opts.dataLabelPosition; // each type has its own (a line cannot take outEnd)
+      slide.addChart([t1, t2], opts);
+      return;
+    }
+    slide.addChart(type === 'hbar' ? pres.charts.BAR : type === 'line' ? pres.charts.LINE : pres.charts.BAR, ser, opts);
   }
 
   function bulletsBlock(pres, slide, items, x, y, w, h, base) {
     card(pres, slide, x, y, w, h);
-    slide.addText(bulletRuns(items, fitSize(items, base || 20, 11, w * 6)), { x: x + 0.25, y: y + 0.2, w: w - 0.5, h: h - 0.4, fontFace: FONT, align: 'right', valign: 'top' });
+    var size = fitList(items, w - 0.5, h - 0.4, base || 20, 10);
+    slide.addText(bulletRuns(items, size), { x: x + 0.25, y: y + 0.2, w: w - 0.5, h: h - 0.4, fontFace: FONT, align: 'right', valign: 'top' });
   }
 
   // ---- slides ----
+  // cover and closing: white, photos on the left (or a soft brand panel), the brand and title on the right
   function coverLike(pres, sl, deck, T, closing) {
     var slide = newSlide(pres);
-    slide.background = { color: T.dark };
-    var imgs = T.images, textX = 0.6, textW = W - 1.2;
-    if (imgs.length) {
-      // photo collage on the left half
-      var cols = imgs.length > 3 ? 2 : 1, rows = Math.ceil(Math.min(imgs.length, closing ? 4 : 6) / cols);
-      var gw = 5.6, gh = H, gap = 0.12, cw = (gw - gap * (cols - 1)) / cols, rh = (gh - gap * (rows - 1)) / rows;
-      if (closing) { cols = Math.min(4, imgs.length); rows = 1; cw = (6.2 - gap * (cols - 1)) / cols; rh = 2.2; }
-      imgs.slice(0, cols * rows).forEach(function (im, i) {
-        var c = i % cols, r = Math.floor(i / cols);
-        var x = closing ? 0.6 + c * (cw + gap) : c * (cw + gap), y = closing ? 2.65 : r * (rh + gap);
-        slide.addImage({ data: im, x: x, y: y, w: cw, h: rh, sizing: { type: 'cover', w: cw, h: rh } });
-      });
-      if (!closing) slide.addShape(pres.shapes.RECTANGLE, { x: gw - 0.02, y: 0, w: 0.06, h: H, fill: { color: T.accent } });
-      textX = closing ? 7.2 : 6.1; textW = W - textX - 0.6;
+    slide.background = { color: 'FFFFFF' };
+    var imgs = T.images.length ? T.images.slice(closing ? 1 : 0).concat(closing ? T.images.slice(0, 1) : []) : [];
+    var px = 0, pw = 6.4; // the picture side
+    if (imgs.length >= 3) {
+      photo(slide, imgs[0], 0, 0, 4.3, H);
+      photo(slide, imgs[1], 4.4, 0, 2.0, H / 2 - 0.05);
+      photo(slide, imgs[2], 4.4, H / 2 + 0.05, 2.0, H / 2 - 0.05);
+    } else if (imgs.length === 2) {
+      photo(slide, imgs[0], 0, 0, 3.15, H);
+      photo(slide, imgs[1], 3.25, 0, 3.15, H);
+    } else if (imgs.length === 1) {
+      photo(slide, imgs[0], 0, 0, pw, H);
     } else {
-      slide.addShape(pres.shapes.RECTANGLE, { x: 0, y: 0, w: 0.2, h: H, fill: { color: T.accent } });
-      var big = T.logoDark || T.logo || T.mark;
-      if (big) {
-        if (!T.logoDark && T.logo) slide.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.9, y: 2.55, w: 3.4, h: 2.0, rectRadius: 0.15, fill: { color: 'FFFFFF' } });
-        slide.addImage({ data: big, x: 1.1, y: 2.7, w: 3.0, h: 1.7, sizing: { type: 'contain', w: 3.0, h: 1.7 } });
-      }
-      textX = 4.8; textW = W - textX - 0.6;
+      pw = 5.2;
+      slide.addShape(pres.shapes.RECTANGLE, { x: 0, y: 0, w: pw, h: H, fill: { color: tint(T.head, 0.92) } });
+      slide.addShape(pres.shapes.OVAL, { x: -1.4, y: -1.2, w: 4.2, h: 4.2, fill: { color: tint(T.head, 0.84) } });
+      slide.addShape(pres.shapes.OVAL, { x: 2.7, y: 4.7, w: 3.6, h: 3.6, fill: { color: tint(T.accent, 0.8) } });
+      slide.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.8, y: 2.6, w: 3.6, h: 2.0, rectRadius: 0.15, fill: { color: 'FFFFFF' }, shadow: { type: 'outer', color: '000000', opacity: 0.08, blur: 10, offset: 2, angle: 90 } });
+      if (T.logo) logo(slide, T.logo, 1.05, 2.8, 3.1, 1.6, 'c', T.tile, pres);
+      else if (T.mark) logo(slide, T.mark, 1.05, 2.8, 3.1, 1.6, 'c');
     }
-    if (imgs.length && (T.logoDark || T.logo)) { // the brand above the title
-      var ly = closing ? 0.9 : 1.0;
-      if (!T.logoDark) slide.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: textX + textW - 2.9, y: ly - 0.12, w: 2.9, h: 1.14, rectRadius: 0.12, fill: { color: 'FFFFFF' } });
-      slide.addImage({ data: T.logoDark || T.logo, x: textX + textW - 2.75, y: ly, w: 2.6, h: 0.9, sizing: { type: 'contain', w: 2.6, h: 0.9 } });
-    }
+    slide.addShape(pres.shapes.RECTANGLE, { x: px + pw, y: 0, w: 0.08, h: H, fill: { color: T.accent } });
+    // soft brand circle behind the logo
+    slide.addShape(pres.shapes.OVAL, { x: W - 2.3, y: -1.5, w: 3.6, h: 3.6, fill: { color: tint(T.head, 0.93) } });
+    var tx = pw + 0.75, tw = W - 0.6 - tx;
+    if (imgs.length && (T.logo || T.mark)) logo(slide, T.logo || T.mark, W - 0.6 - 2.8, 0.55, 2.8, 0.85, 'r', T.logo ? T.tile : null, pres);
     var ttl = s(sl.title) || (closing ? 'תודה' : s(deck.title));
-    slide.addText(ttl, { x: textX, y: closing ? 2.5 : 2.3, w: textW, h: 1.4, fontFace: FONT, fontSize: closing ? 48 : (ttl.length > 34 ? 32 : 40), bold: true, color: 'FFFFFF', align: 'right', valign: 'bottom' });
-    var sub = s(sl.subtitle) || (closing ? 'שאלות והערות' : s(deck.subtitle));
-    if (sub) slide.addText(sub, { x: textX, y: closing ? 3.95 : 3.75, w: textW, h: 0.8, fontFace: FONT, fontSize: 17, color: 'D1D5DB', align: 'right', valign: 'top' });
+    var ft = fit(ttl, tw, 2.1, closing ? 54 : 40, 22, { bold: true, lines: 3 });
+    var th = Math.min(2.1, ft.lines * ft.size * LH / 72 + 0.15);
+    var ty = 3.85 - th;
+    slide.addText(ttl, { x: tx, y: ty, w: tw, h: th, fontFace: FONT, fontSize: ft.size, bold: true, color: INK, align: 'right', valign: 'bottom' });
+    slide.addShape(pres.shapes.RECTANGLE, { x: W - 0.6 - 1.2, y: 4.0, w: 1.2, h: 0.07, fill: { color: T.accent } });
+    var sub = s(sl.subtitle) || (closing ? 'שאלות והערות' : s(deck.subtitle)), y = 4.25;
+    if (sub) {
+      var fs = fit(sub, tw, 1.0, 18, 12, { lines: 3 }), sh = fs.lines * fs.size * LH / 72 + 0.12;
+      slide.addText(sub, { x: tx, y: y, w: tw, h: sh, fontFace: FONT, fontSize: fs.size, color: '4B5563', align: 'right', valign: 'top' });
+      y += sh + 0.25;
+    }
     var pill = closing ? T.site : s(deck.date_label);
     if (pill) {
-      var pw = Math.max(1.8, pill.length * 0.13 + 0.8);
-      slide.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: textX + textW - pw, y: closing ? 4.85 : 4.75, w: pw, h: 0.5, rectRadius: 0.25, fill: { color: T.accent } });
-      slide.addText(pill, { x: textX + textW - pw, y: closing ? 4.85 : 4.75, w: pw, h: 0.5, fontFace: FONT, fontSize: 13, bold: true, color: 'FFFFFF', align: 'center', valign: 'middle' });
+      var pw2 = Math.min(tw, Math.max(1.8, textW(pill, 13, true) + 0.7));
+      slide.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: tx + tw - pw2, y: y, w: pw2, h: 0.5, rectRadius: 0.25, fill: { color: T.accent } });
+      slide.addText(pill, { x: tx + tw - pw2, y: y, w: pw2, h: 0.5, fontFace: FONT, fontSize: 13, bold: true, color: 'FFFFFF', align: 'center', valign: 'middle' });
     }
-    if (!closing) slide.addText(T.al ? 'A.L Systems' : 'הוכן ע״י A.L Systems', { x: textX, y: H - 0.7, w: textW, h: 0.35, fontFace: FONT, fontSize: 10, color: '9CA3AF', align: 'right' });
+    if (!closing) slide.addText(T.al ? 'A.L Systems' : 'הוכן ע״י A.L Systems', { x: tx, y: H - 0.7, w: tw, h: 0.35, fontFace: FONT, fontSize: 10, color: '9CA3AF', align: 'right' });
     if (sl.notes) slide.addNotes(s(sl.notes));
   }
 
-  function slideSection(pres, sl, n, T) {
+  // a part of the deck: a photo (or a soft brand panel with the part number) and the title
+  function slideSection(pres, sl, n, T, part) {
     var slide = newSlide(pres);
-    slide.background = { color: T.dark };
-    slide.addShape(pres.shapes.RECTANGLE, { x: W - 0.2, y: 0, w: 0.2, h: H, fill: { color: T.accent } });
-    slide.addText(s(sl.title), { x: 0.8, y: 2.6, w: W - 1.8, h: 1.2, fontFace: FONT, fontSize: 38, bold: true, color: 'FFFFFF', align: 'right' });
-    if (sl.subtitle) slide.addText(s(sl.subtitle), { x: 0.8, y: 3.8, w: W - 1.8, h: 0.7, fontFace: FONT, fontSize: 18, color: 'D1D5DB', align: 'right' });
-    slide.addText(String(n), { x: 0.4, y: H - 0.45, w: 0.6, h: 0.3, fontFace: FONT, fontSize: 9, color: '9CA3AF', align: 'left' });
+    slide.background = { color: 'FFFFFF' };
+    var pw = 4.9, im = nextPhoto(T);
+    if (im) photo(slide, im, 0, 0, pw, H);
+    else {
+      slide.addShape(pres.shapes.RECTANGLE, { x: 0, y: 0, w: pw, h: H, fill: { color: tint(T.head, 0.92) } });
+      slide.addShape(pres.shapes.OVAL, { x: 0.9, y: 2.0, w: 3.1, h: 3.1, fill: { color: tint(T.head, 0.84) } });
+      slide.addText(String(part).padStart(2, '0'), { x: 0.9, y: 2.0, w: 3.1, h: 3.1, fontFace: FONT, fontSize: 80, bold: true, color: T.head, align: 'center', valign: 'middle', rtlMode: false });
+    }
+    slide.addShape(pres.shapes.RECTANGLE, { x: pw, y: 0, w: 0.08, h: H, fill: { color: T.accent } });
+    brandMark(slide, T, W - 0.6 - 2.3, 0.45, 2.3, 0.52, 'r');
+    var tx = pw + 0.8, tw = W - 0.7 - tx;
+    slide.addText('חלק ' + part, { x: tx, y: 2.25, w: tw, h: 0.4, fontFace: FONT, fontSize: 14, bold: true, color: T.accent, align: 'right' });
+    var ttl = s(sl.title), ft = fit(ttl, tw, 1.6, 40, 22, { bold: true, lines: 2 });
+    var th = ft.lines * ft.size * LH / 72 + 0.15;
+    slide.addText(ttl, { x: tx, y: 2.7, w: tw, h: th, fontFace: FONT, fontSize: ft.size, bold: true, color: INK, align: 'right', valign: 'top' });
+    slide.addShape(pres.shapes.RECTANGLE, { x: W - 0.7 - 1.2, y: 2.75 + th, w: 1.2, h: 0.07, fill: { color: T.accent } });
+    if (sl.subtitle) {
+      var fs = fit(s(sl.subtitle), tw, 1.2, 18, 12, { lines: 3 });
+      slide.addText(s(sl.subtitle), { x: tx, y: 3.0 + th, w: tw, h: 1.2, fontFace: FONT, fontSize: fs.size, color: '4B5563', align: 'right', valign: 'top' });
+    }
+    slide.addText(String(n), { x: W - 1.0, y: H - 0.42, w: 0.6, h: 0.3, fontFace: FONT, fontSize: 9, color: '9CA3AF', align: 'right' });
     if (sl.notes) slide.addNotes(s(sl.notes));
   }
 
@@ -263,83 +514,136 @@
     return { rows: rows, total: total };
   }
 
-  // stats + chart + table on one slide (or any two of them)
-  function slideDashboard(pres, sl, n, T) {
-    var slide = newSlide(pres), top = frame(pres, slide, n, T, sl.title, sl.subtitle);
-    var st = arr(sl.stats).slice(0, 4), tp = tableParts(sl.table || {}), hasT = tp.rows.length > 0;
-    var hasC = sl.chart && arr(sl.chart.series).some(function (q) { return arr(q.values).length; });
-    var bottom = H - 0.55, L = 0.55, R = W - 0.55, gap = 0.22;
-    var right = hasT ? 6.2 : 0, leftW = R - L - (hasT ? right + gap : 0);
-    if (hasT) tableBlock(pres, slide, T, sl.table, tp.rows.slice(0, 14), tp.total, R - right, top, right, bottom - top);
-    var y = top;
-    if (st.length) {
-      var kw = (leftW - gap * (st.length - 1)) / st.length, kh = 1.3;
-      st.forEach(function (k, i) { kpi(pres, slide, T, k, L + leftW - kw - i * (kw + gap), y, kw, kh); });
-      y += kh + gap;
+  // a table on its own slides: rows split evenly so no slide gets a short tail
+  function tableSlides(pres, sl, n, T, rows, total, cont) {
+    var t = sl.table || {}, chunks = [];
+    if (!rows.length) chunks.push([]);
+    else {
+      var maxH = H - 0.5 - 1.6 - 0.3; // body height with a one-line title and subtitle
+      var per = rowsThatFit(t, rows, total, W - 1.1, maxH);
+      var k = Math.ceil(rows.length / Math.max(1, per)), size = Math.ceil(rows.length / k);
+      for (var i = 0; i < rows.length; i += size) chunks.push(rows.slice(i, i + size));
     }
-    if (hasC) chartBlock(pres, slide, T, sl.chart, L, y, leftW, bottom - y);
-    else if (nonEmpty(sl.bullets).length) bulletsBlock(pres, slide, nonEmpty(sl.bullets), L, y, leftW, bottom - y, 16);
-    if (sl.notes) slide.addNotes(s(sl.notes));
-  }
-
-  function slideTable(pres, sl, n, T) {
-    var tp = tableParts(sl.table || {}), chunks = [];
-    for (var i = 0; i < tp.rows.length || (i === 0 && !chunks.length); i += MAX_ROWS) chunks.push(tp.rows.slice(i, i + MAX_ROWS));
-    chunks.forEach(function (rows, ci) {
+    chunks.forEach(function (part, ci) {
       var last = ci === chunks.length - 1, slide = newSlide(pres);
-      var top = frame(pres, slide, n + ci, T, s(sl.title) + (ci ? ' (המשך)' : ''), ci ? '' : sl.subtitle);
-      var h = Math.min(H - 0.55 - top, 0.5 + (rows.length + 2) * 0.38);
-      tableBlock(pres, slide, T, sl.table, rows, last ? tp.total : null, 0.55, top, W - 1.1, h);
-      if (last && sl.table.note) slide.addText(s(sl.table.note), { x: 0.55, y: top + h + 0.05, w: W - 1.1, h: 0.3, fontFace: FONT, fontSize: 9.5, color: '6B7280', align: 'right' });
-      if (sl.notes && !ci) slide.addNotes(s(sl.notes));
+      var top = frame(pres, slide, n + ci, T, s(sl.title) + (cont || ci ? ' (המשך)' : ''), cont || ci ? '' : sl.subtitle);
+      var avail = H - 0.5 - top - (last && t.note ? 0.4 : 0);
+      var room = avail - 0.24 - (t.title ? 0.32 : 0);
+      var lay = tableLayout(t, part, last ? total : null, W - 1.1 - 0.24, room, 13, 8);
+      // few rows: taller rows instead of an empty card
+      var rowMin = Math.min(0.48, room / lay.rowH.length);
+      lay.rowH = lay.rowH.map(function (r) { return Math.max(r, rowMin); });
+      lay.height = lay.rowH.reduce(function (a, b) { return a + b; }, 0);
+      var h = Math.min(avail, lay.height + 0.24 + (t.title ? 0.32 : 0));
+      tableBlock(pres, slide, T, t, part, last ? total : null, 0.55, top, W - 1.1, h, lay);
+      if (last && t.note) {
+        var fnote = fit(s(t.note), W - 1.1, 0.36, 10, 8, { lines: 1 });
+        slide.addText(s(t.note), { x: 0.55, y: top + h + 0.05, w: W - 1.1, h: 0.32, fontFace: FONT, fontSize: fnote.size, color: GREY, align: 'right' });
+      }
+      if (sl.notes && !ci && !cont) slide.addNotes(s(sl.notes));
     });
     return chunks.length;
   }
 
+  // stats + chart + table on one slide (or any two of them); a table too long
+  // for the slide continues on the next one
+  function slideDashboard(pres, sl, n, T) {
+    var slide = newSlide(pres), top = frame(pres, slide, n, T, sl.title, sl.subtitle);
+    var st = arr(sl.stats).slice(0, 4), tp = tableParts(sl.table || {}), hasT = tp.rows.length > 0;
+    var hasC = sl.chart && arr(sl.chart.series).some(function (q) { return arr(q.values).length; });
+    var items = nonEmpty(sl.bullets);
+    var L = 0.55, R = W - 0.55, gap = 0.22;
+    var right = hasT ? (hasC || st.length || items.length ? 6.2 : R - L) : 0, leftW = R - L - (hasT ? right + gap : 0);
+    var extra = 0;
+    if (hasT) {
+      var t = sl.table, fitN = rowsThatFit(t, tp.rows, tp.total, right, BOTTOM - top);
+      var shown = tp.rows.slice(0, fitN), rest = tp.rows.slice(fitN);
+      var titleH = t.title ? 0.32 : 0;
+      var lay = tableLayout(t, shown, rest.length ? null : tp.total, right - 0.24, BOTTOM - top - 0.24 - titleH, 12, 8);
+      tableBlock(pres, slide, T, t, shown, rest.length ? null : tp.total, R - right, top, right, Math.min(BOTTOM - top, lay.height + 0.24 + titleH), lay);
+      if (rest.length) extra = rest;
+    }
+    if (leftW > 0.5) {
+      var y = top;
+      if (st.length) {
+        var kw = (leftW - gap * (st.length - 1)) / st.length, kh = hasC || items.length ? (st.some(function (k) { return s(k.note).length > 28 || s(k.label).length > 22; }) ? 1.7 : 1.45) : BOTTOM - top;
+        st.forEach(function (k, i) { kpi(pres, slide, T, k, L + leftW - kw - i * (kw + gap), y, kw, Math.min(kh, 2.4)); });
+        y += Math.min(kh, 2.4) + gap;
+      }
+      if (hasC) chartBlock(pres, slide, T, sl.chart, L, y, leftW, BOTTOM - y);
+      else if (items.length && BOTTOM - y > 0.8) bulletsBlock(pres, slide, items, L, y, leftW, BOTTOM - y, 16);
+    }
+    if (sl.notes) slide.addNotes(s(sl.notes));
+    return 1 + (extra ? tableSlides(pres, sl, n + 1, T, extra, tp.total, true) : 0);
+  }
+
+  function slideTable(pres, sl, n, T) {
+    var tp = tableParts(sl.table || {});
+    return tableSlides(pres, sl, n, T, tp.rows, tp.total, false);
+  }
+
   function slideStats(pres, sl, n, T) {
     var slide = newSlide(pres), top = frame(pres, slide, n, T, sl.title, sl.subtitle);
-    var st = arr(sl.stats).slice(0, 4), gap = 0.25, w = (W - 1.1 - gap * (st.length - 1)) / Math.max(1, st.length);
-    st.forEach(function (k, i) { kpi(pres, slide, T, k, W - 0.55 - w - i * (w + gap), top, w, 1.7); });
-    var items = nonEmpty(sl.bullets);
-    if (items.length) bulletsBlock(pres, slide, items, 0.55, top + 1.95, W - 1.1, H - 0.55 - top - 1.95, 17);
+    var st = arr(sl.stats).slice(0, 4), gap = 0.25, items = nonEmpty(sl.bullets);
+    var w = (W - 1.1 - gap * (st.length - 1)) / Math.max(1, st.length);
+    var band = !items.length && T.images.length ? Math.min(3, T.images.length) : 0;
+    var kh = items.length || band ? 1.9 : Math.min(2.6, BOTTOM - top), ky = items.length || band ? top : top + (BOTTOM - top - kh) / 2.6;
+    st.forEach(function (k, i) { kpi(pres, slide, T, k, W - 0.55 - w - i * (w + gap), ky, w, kh); });
+    if (band) { // a strip of brand photos under the numbers
+      var py = top + kh + 0.25, pw = (W - 1.1 - gap * (band - 1)) / band;
+      for (var b = 0; b < band; b++) photo(slide, nextPhoto(T), W - 0.55 - pw - b * (pw + gap), py, pw, BOTTOM - py);
+    }
+    if (items.length) {
+      var by = top + kh + 0.25, im = items.length <= 4 ? nextPhoto(T) : null, iw = im ? 3.6 : 0;
+      if (im) photo(slide, im, 0.55, by, iw, BOTTOM - by);
+      bulletsBlock(pres, slide, items, 0.55 + (iw ? iw + 0.22 : 0), by, W - 1.1 - (iw ? iw + 0.22 : 0), BOTTOM - by, 17);
+    }
     if (sl.notes) slide.addNotes(s(sl.notes));
   }
 
   function slideChart(pres, sl, n, T) {
     var slide = newSlide(pres), top = frame(pres, slide, n, T, sl.title, sl.subtitle);
     var items = nonEmpty(sl.bullets), side = items.length ? 3.9 : 0;
-    chartBlock(pres, slide, T, sl.chart || {}, 0.55, top, W - 1.1 - (side ? side + 0.22 : 0), H - 0.55 - top);
-    if (side) bulletsBlock(pres, slide, items, W - 0.55 - side, top, side, H - 0.55 - top, 15);
+    chartBlock(pres, slide, T, sl.chart || {}, 0.55, top, W - 1.1 - (side ? side + 0.22 : 0), BOTTOM - top);
+    if (side) bulletsBlock(pres, slide, items, W - 0.55 - side, top, side, BOTTOM - top, 15);
     if (sl.notes) slide.addNotes(s(sl.notes));
   }
 
   function slideColumns(pres, sl, n, T) {
     var slide = newSlide(pres), top = frame(pres, slide, n, T, sl.title, sl.subtitle);
-    var cols = arr(sl.columns).slice(0, 3), gap = 0.25, w = (W - 1.1 - gap * (cols.length - 1)) / Math.max(1, cols.length), h = H - 0.55 - top;
+    var cols = arr(sl.columns).slice(0, 3), gap = 0.25, h = BOTTOM - top;
+    var im = cols.length <= 2 ? nextPhoto(T) : null, iw = im ? 3.3 : 0;
+    if (im) photo(slide, im, 0.55, top, iw, h);
+    var area = W - 1.1 - (iw ? iw + gap : 0);
+    var w = (area - gap * (cols.length - 1)) / Math.max(1, cols.length);
     cols.forEach(function (c, i) {
       var x = W - 0.55 - w - i * (w + gap);
       card(pres, slide, x, top, w, h);
-      slide.addShape(pres.shapes.RECTANGLE, { x: x, y: top + 0.18, w: 0.07, h: 0.45, fill: { color: T.accent } });
-      slide.addText(s(c.heading), { x: x + 0.25, y: top + 0.15, w: w - 0.5, h: 0.5, fontFace: FONT, fontSize: 17, bold: true, color: '111827', align: 'right' });
-      var items = nonEmpty(c.bullets);
-      slide.addText(bulletRuns(items, fitSize(items, cols.length > 2 ? 14 : 16, 10.5, cols.length > 2 ? 26 : 40)), { x: x + 0.25, y: top + 0.8, w: w - 0.5, h: h - 1.0, fontFace: FONT, align: 'right', valign: 'top' });
+      slide.addShape(pres.shapes.RECTANGLE, { x: x + w - 0.07, y: top + 0.2, w: 0.07, h: 0.45, fill: { color: T.accent } });
+      var hd = s(c.heading), fh = fit(hd, w - 0.5, 0.75, 17, 12, { bold: true, lines: 2 }), hh = fh.lines * fh.size * LH / 72 + 0.12;
+      slide.addText(hd, { x: x + 0.25, y: top + 0.15, w: w - 0.5, h: hh, fontFace: FONT, fontSize: fh.size, bold: true, color: INK, align: 'right', valign: 'middle' });
+      var items = nonEmpty(c.bullets), by = top + 0.25 + hh, bh = h - (by - top) - 0.2;
+      slide.addText(bulletRuns(items, fitList(items, w - 0.5, bh, cols.length > 2 ? 17 : 19, 9.5)), { x: x + 0.25, y: by, w: w - 0.5, h: bh, fontFace: FONT, align: 'right', valign: 'top' });
     });
     if (sl.notes) slide.addNotes(s(sl.notes));
   }
 
   function slideBullets(pres, sl, n, T) {
     var slide = newSlide(pres), top = frame(pres, slide, n, T, sl.title, sl.subtitle);
-    var items = nonEmpty(sl.bullets);
-    bulletsBlock(pres, slide, items, 0.55, top, W - 1.1, H - 0.55 - top, items.length <= 4 ? 24 : 20);
+    var items = nonEmpty(sl.bullets), im = nextPhoto(T), iw = im ? 4.3 : 0;
+    if (im) photo(slide, im, 0.55, top, iw, BOTTOM - top);
+    bulletsBlock(pres, slide, items, 0.55 + (iw ? iw + 0.25 : 0), top, W - 1.1 - (iw ? iw + 0.25 : 0), BOTTOM - top, items.length <= 4 ? 28 : 22);
     if (sl.notes) slide.addNotes(s(sl.notes));
   }
 
-  // deck: {title, subtitle, date_label, slides:[{layout,...}]}
-  // assets: {mark: A.L mark (data URL), brand: {name, color, dark, logo, logo_dark, images, site} or null}
+  // deck: {title, subtitle, date_label, photos?, slides:[{layout,...}]}
+  // assets: {mark: A.L mark (data URL), brand: {name, color, dark, logo, logo_dark, images, site} or null,
+  //          photos: false to leave the brand photos out}
   function buildDeck(PptxGenJS, deck, assets) {
     assets = assets || {};
-    var T = theme(Object.assign({}, assets.brand || {}, { mark: assets.mark }));
+    var T = theme(Object.assign({}, assets.brand || {}, { mark: assets.mark }), assets.photos === false || deck.photos === false ? false : true);
     var pres = new PptxGenJS();
+    T.pres = pres;
     pres.layout = 'LAYOUT_WIDE';
     pres.rtlMode = true;
     pres.author = 'A.L Systems';
@@ -347,13 +651,13 @@
     pres.title = s(deck.title);
     var slides = arr(deck.slides);
     if (!slides.length || slides[0].layout !== 'cover') slides = [{ layout: 'cover', title: deck.title, subtitle: deck.subtitle }].concat(slides);
-    var n = 1;
+    var n = 1, part = 0;
     slides.forEach(function (sl) {
       switch (sl.layout) {
         case 'cover': coverLike(pres, sl, deck, T, false); n++; break;
         case 'closing': coverLike(pres, sl, deck, T, true); n++; break;
-        case 'section': slideSection(pres, sl, n, T); n++; break;
-        case 'dashboard': slideDashboard(pres, sl, n, T); n++; break;
+        case 'section': slideSection(pres, sl, n, T, ++part); n++; break;
+        case 'dashboard': n += slideDashboard(pres, sl, n, T); break;
         case 'table': n += slideTable(pres, sl, n, T); break;
         case 'stats': slideStats(pres, sl, n, T); n++; break;
         case 'two_columns': slideColumns(pres, sl, n, T); n++; break;
@@ -398,7 +702,8 @@
   // ---------- HTML preview of a deck (what the dashboard shows) ----------
   // brand: the client brand or null; the colours come in as CSS variables
   function deckPreview(deck, markUrl, edit, brand) {
-    var T = theme(brand), logo = T.logoDark || T.logo || markUrl;
+    var T = theme(brand, deck.photos !== false), logo = T.logo || markUrl, ph = 0;
+    var tileCss = T.tile && T.logo ? ' style="background:#' + T.tile + ';padding:2px 4px;border-radius:3px"' : '';
     var slides = arr(deck.slides), auto = !slides.length || slides[0].layout !== 'cover';
     if (auto) slides = [{ layout: 'cover', title: deck.title, subtitle: deck.subtitle }].concat(slides);
     var html = slides.map(function (sl, i) {
@@ -427,7 +732,8 @@
           '<div>' + vals.map(function (v, j) { return '<i style="' + (ch.type === 'hbar' ? 'width' : 'height') + ':' + Math.max(4, Math.round(v / mx * 100)) + '%" title="' + esc(labels[j]) + ': ' + v + '"></i>'; }).join('') + '</div></div>';
       };
       if (L === 'cover' || L === 'closing' || L === 'section') {
-        inner = '<div class="sp-dark">' + (L !== 'section' && logo ? '<img src="' + esc(logo) + '" alt="">' : '') +
+        var im = T.images.length ? T.images[(ph++) % T.images.length] : null;
+        inner = '<div class="sp-dark">' + (im ? '<i class="sp-ph" style="background-image:url(' + esc(im) + ')"></i>' : '') + (L !== 'section' && logo ? '<img src="' + esc(logo) + '" alt=""' + tileCss + '>' : '') +
           '<div>' + E(pth('title'), sl.title || (L === 'closing' ? 'תודה' : deck.title), edit, 'b') + E(pth('subtitle'), sl.subtitle || (L === 'cover' ? deck.subtitle : ''), edit, 'span') + '</div></div>';
       } else {
         var body = '';
@@ -440,7 +746,7 @@
           }).join('') + '</div>';
         } else if (L === 'chart' && sl.chart) body = chart() + (arr(sl.bullets).length ? lis(sl.bullets, 'bullets') : '');
         else body = lis(sl.bullets, 'bullets');
-        inner = '<div class="sp-light">' + (T.logo || markUrl ? '<img class="sp-logo" src="' + esc(T.logo || markUrl) + '" alt="">' : '') +
+        inner = '<div class="sp-light">' + (T.logo || markUrl ? '<img class="sp-logo" src="' + esc(T.logo || markUrl) + '" alt=""' + (T.logo ? tileCss : '') + '>' : '') +
           E(pth('title'), sl.title, edit, 'h5') + (sl.subtitle || edit ? E(pth('subtitle'), sl.subtitle, edit, 'p', 'sp-sub') : '') + body + '<em>' + (i + 1) + '</em></div>';
       }
       return '<div class="sp-slide' + (edit ? ' sp-edit' : '') + (L === 'dashboard' ? ' sp-wide' : '') + '">' + inner + '</div>';
