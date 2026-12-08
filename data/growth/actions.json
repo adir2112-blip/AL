@@ -57,8 +57,9 @@
   "metric": "page",
   "what": "הוספת טבלת השוואה של מערכות CRM מוכרות (monday, Fireberry, Zoho, Pipedrive, HubSpot) עם מחירים ודצמבר 2026, לכוונת החיפוש 'מערכת crm מומלצת'",
   "baseline_manual": "28 יום עד 5.12: 573 הופעות, 0 קליקים; crm לעסקים קטנים מקום 88, מערכת crm מומלצת מקום 89, מערכת crm מקום 23",
-  "pr": "",
-  "rollback": "להסיר את הסעיף 'השוואה: מערכות CRM מוכרות לעסק קטן' (git revert של ה-PR)"
+  "pr": "https://github.com/adir2112-blip/AL/pull/215",
+  "rollback": "להסיר את הסעיף 'השוואה: מערכות CRM מוכרות לעסק קטן' (git revert של ה-PR)",
+  "type": "strengthen_page"
  },
  {
   "id": "2026-12-07-tool-pdf-to-image",
@@ -68,8 +69,9 @@
   "metric": "tools",
   "what": "כלי חינמי חדש: המרת PDF לתמונה (JPG/PNG, ZIP). נבחר לפי Keyword Planner: 'המרת pdf לתמונה' 1K-10K חיפושים בחודש, תחרות נמוכה",
   "baseline_manual": "עמוד חדש, 0 הופעות. שימוש בכלים 28 יום: 0 (לפי tool_events)",
-  "pr": "",
-  "rollback": "למחוק tools/pdf-to-image.html, להסיר את הכרטיס מעמודי הכלים ואת השורה מ-sitemap.xml"
+  "pr": "https://github.com/adir2112-blip/AL/pull/216",
+  "rollback": "למחוק tools/pdf-to-image.html, להסיר את הכרטיס מעמודי הכלים ואת השורה מ-sitemap.xml",
+  "type": "new_free_tool"
  },
  {
   "id": "2026-12-07-tool-digital-business-card",
@@ -79,8 +81,9 @@
   "metric": "tools",
   "what": "כלי חינמי חדש: כרטיס ביקור דיגיטלי (קישור, QR, vCard). נבחר לפי Keyword Planner: 'כרטיס ביקור דיגיטלי' 1K-10K חיפושים בחודש",
   "baseline_manual": "עמוד חדש, 0 הופעות. הכרטיסים עצמם (tools/card.html) מסומנים noindex",
-  "pr": "",
-  "rollback": "למחוק tools/digital-business-card.html, card.html, card-kit.js, card.css, להסיר את הכרטיס מעמודי הכלים ואת השורה מ-sitemap.xml"
+  "pr": "https://github.com/adir2112-blip/AL/pull/217",
+  "rollback": "למחוק tools/digital-business-card.html, card.html, card-kit.js, card.css, להסיר את הכרטיס מעמודי הכלים ואת השורה מ-sitemap.xml",
+  "type": "new_free_tool"
  },
  {
   "id": "2026-12-07-tool-barcode-generator",
@@ -90,7 +93,8 @@
   "metric": "tools",
   "what": "כלי חינמי חדש: מחולל ברקודים (EAN-13, CODE128, UPC, CODE39, QR, דף מדבקות). נבחר לפי Keyword Planner: 'יצירת ברקוד' 1K-10K חיפושים בחודש",
   "baseline_manual": "עמוד חדש, 0 הופעות",
-  "pr": "",
-  "rollback": "למחוק tools/barcode-generator.html, להסיר את הכרטיס מעמודי הכלים ואת השורה מ-sitemap.xml"
+  "pr": "https://github.com/adir2112-blip/AL/pull/220",
+  "rollback": "למחוק tools/barcode-generator.html, להסיר את הכרטיס מעמודי הכלים ואת השורה מ-sitemap.xml",
+  "type": "new_free_tool"
  }
 ]
