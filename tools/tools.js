@@ -70,6 +70,7 @@
     var u;
     try { u = new URL(a.getAttribute('href'), location.href); } catch (e) { return ''; }
     if (/(^|\.)wa\.me$/.test(u.hostname) || /whatsapp\.com$/.test(u.hostname)) return u.pathname.indexOf(OUR_WA) >= 0 || u.search.indexOf(OUR_WA) >= 0 ? 'whatsapp' : '';
+    if (/(^|\.)callio-ai\.com$/.test(u.hostname)) return 'callio';
     if (u.hostname !== location.hostname || NOT_INTENT.test(u.pathname)) return '';
     if (u.pathname === '/contact.html') return 'contact';
     if (u.pathname === '/systems.html') return 'systems';

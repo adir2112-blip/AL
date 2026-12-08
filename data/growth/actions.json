@@ -96,5 +96,29 @@
   "pr": "https://github.com/adir2112-blip/AL/pull/220",
   "rollback": "למחוק tools/barcode-generator.html, להסיר את הכרטיס מעמודי הכלים ואת השורה מ-sitemap.xml",
   "type": "new_free_tool"
+ },
+ {
+  "id": "2026-12-01-merge-document-management",
+  "date": "2026-12-01",
+  "type": "strengthen_page",
+  "product": "al",
+  "page": "/blog/document-management-alerts.html",
+  "metric": "page",
+  "what": "איחוד שני עמודי ניהול מסמכים (electronic-document-management, business-document-management-system-crm) לעמוד המורחב document-management-alerts: הפניה מיידית + canonical",
+  "baseline_manual": "נרשם ב-8.12 בדיעבד (נעשה לפני מנוע הצמיחה). העמודים הישנים: 349 ו-36 הופעות ב-28 יום עד 5.12",
+  "pr": "https://github.com/adir2112-blip/AL/pull/190",
+  "rollback": "להחזיר את שני העמודים הישנים מ-git (לפני #190)"
+ },
+ {
+  "id": "2026-12-08-cross-link-callio-transcription",
+  "date": "2026-12-08",
+  "type": "cross_link",
+  "product": "callio",
+  "page": "/tamlul-hakladot-bechinam",
+  "metric": "page",
+  "what": "כרטיס 'תמלול הקלטות בעברית' (Callio) בכל 12 עמודי הכלים ב-AL + קישור מעמוד הבית של AL לעמוד התמלול החינמי",
+  "baseline_manual": "28 יום עד 5.12: 201 הופעות, 0 קליקים; 'תמלול הקלטות' מקום 70.3",
+  "pr": "",
+  "rollback": "להסיר את הכרטיס tl-c-callio מעמודי הכלים ואת הקישור מעמוד הבית"
  }
 ]
