@@ -48,7 +48,8 @@ ${AL_FACTS}
 
 מצגת (deck):
 - slides לפי הסדר. הראשונה layout=cover, האחרונה closing (title "תודה", subtitle קצר כמו "שאלות והערות").
-- layouts: cover, dashboard, section (מעבר בין חלקים), bullets, table, stats (2-4 מספרים מרכזיים), two_columns (2-3 קופסאות, למשל "לשימור" מול "לשיפור"), chart, closing.
+- layouts: cover, dashboard, section (מעבר בין חלקים), bullets, table, stats (2-4 מספרים מרכזיים), two_columns (2-3 קופסאות, למשל "לשימור" מול "לשיפור"), chart, image (תמונה גדולה עם כותרת, subtitle כהסבר קצר ועד 3 bullets), closing.
+- image: מספר תמונה מהתמונות השמורות עם המצגת (0, 1, 2...) שתוצג בשקף, או -1 בלי תמונה. רק כשיש תמונות שמורות (כתוב למטה כמה). מתאים ל-image, bullets, two_columns, stats, section, cover ו-closing.
 - dashboard הוא השקף המרכזי במצגת נתונים, כמו דוח BI: באותו שקף 2-3 כרטיסי stats (המספרים החשובים, ב-note השינוי מהתקופה הקודמת, למשל "+74% משנה שעברה" או "-31% מהחודש הקודם"), גרף (chart עם title קצר) וטבלה (table, עד 12 שורות). כשיש נתונים, רוב השקפים הם dashboard.
 - chart.type: bar (עמודות), hbar (עמודות אופקיות, טוב לדירוג של שמות ארוכים), line (מגמה לאורך זמן), pie, combo (עמודות וקו אחוזים על ציר שני: סדרות הכמויות as="bar" וסדרת האחוז as="line" עם ערכים כשבר עשרוני, 0.71 = 71%).
 - chart.trend=true: קו מגמה (רגרסיה ליניארית, קו מקווקו) על הסדרה האחרונה. רק בגרף bar, line או combo לאורך זמן (labels הם תקופות לפי הסדר מהישנה לחדשה) עם 3 נקודות או יותר. בדירוג, בהשוואה בין קבוצות או ב-pie: false.
@@ -59,10 +60,10 @@ ${AL_FACTS}
 - נתונים בטבלה: table. headers ושורות באותו מספר עמודות, העמודה הראשונה היא שם השורה. שורת סיכום (סה"כ) אחרונה עם total_row=true. טבלה ארוכה מתפצלת לבד, אל תפצל.
 - כשיש מספרים להשוואה לאורך זמן או בין קבוצות, הוסף גם שקף chart או stats. מצגת טובה מערבבת סוגי שקפים ולא רק bullets.
 - notes: מה להגיד בעל פה בשקף (משפט או שניים), או ריק.
-- שדות שלא שייכים ל-layout: ריקים ("", [], false, ו-chart עם type "bar", title ריק, מערכים ריקים ו-trend false).
+- שדות שלא שייכים ל-layout: ריקים ("", [], false, image -1, ו-chart עם type "bar", title ריק, מערכים ריקים ו-trend false).
 - date_label: החודש והשנה של המצגת, או ריק.
 - כל הנתונים מהחומר נכנסים למצגת: כל טבלה, כל שורה וכל מספר, גם מטבלאות וגרפים שמופיעים כתמונה (תמונה משקף = העתק את הנתונים שבה לטבלה). מותר לקצר טקסט, אסור להשמיט נתון. [להשלים] רק כשהנתון באמת לא קיים בשום מקום בחומר.
-- עיצוב: המערכת מעצבת לבד ברקע בהיר, עם צבע ולוגו של המותג ותמונות מהאתר שלו בשער, במעברי החלקים ובשקפי bullets ו-two_columns; הגופנים מותאמים אוטומטית כך שטקסט לא עולה על טקסט, וטבלה ארוכה מתפצלת לבד. בקשות עיצוב של אדיר מתורגמות לתוכן: "גרפים עם קו מגמה" = chart עם trend=true בגרפים לאורך זמן; "תמונות" = שקפי section ו-bullets (שם יופיעו התמונות); "לא עמוס" = פחות טקסט בשקף ויותר שקפים; "גרפים לטבלאות" = dashboard עם chart לצד ה-table. אל תכתוב הוראות עיצוב בתוך הטקסט.
+- עיצוב: המערכת מעצבת לבד ברקע בהיר, עם צבע ולוגו של המותג ותמונות מהאתר שלו בשער, במעברי החלקים ובשקפי bullets ו-two_columns; הגופנים מותאמים אוטומטית כך שטקסט לא עולה על טקסט, וטבלה ארוכה מתפצלת לבד. בקשות עיצוב של אדיר מתורגמות לתוכן: "גרפים עם קו מגמה" = chart עם trend=true בגרפים לאורך זמן; "תמונות" = שקפי section ו-bullets (שם יופיעו תמונות המותג), ואם יש תמונות שמורות עם המצגת: להציב אותן בשדה image; "לא עמוס" = פחות טקסט בשקף ויותר שקפים; "גרפים לטבלאות" = dashboard עם chart לצד ה-table. אל תכתוב הוראות עיצוב בתוך הטקסט.
 
 מסמך (doc):
 - sections לפי הסדר, kind לכל אחד: text (פסקאות), bullets, table, pricing (שורות מחיר וסה"כ), terms (paragraphs[0]=כותרת הקופסה, bullets=התנאים, paragraphs[1]=הערה קטנה), signature (paragraphs[0]=סוג תשלום), callout (הדגשה), gallery (צילומי מסך שצורפו: gallery=[{image, title, caption}], רק כשהבקשה מציינת שיש תמונות לגלריה).
@@ -95,9 +96,10 @@ const DECK_SCHEMA = {
       type: 'array',
       items: {
         type: 'object', additionalProperties: false,
-        required: ['layout', 'title', 'subtitle', 'bullets', 'table', 'stats', 'columns', 'chart', 'notes'],
+        required: ['layout', 'image', 'title', 'subtitle', 'bullets', 'table', 'stats', 'columns', 'chart', 'notes'],
         properties: {
-          layout: { type: 'string', enum: ['cover', 'dashboard', 'section', 'bullets', 'table', 'stats', 'two_columns', 'chart', 'closing'] },
+          layout: { type: 'string', enum: ['cover', 'dashboard', 'section', 'bullets', 'table', 'stats', 'two_columns', 'chart', 'image', 'closing'] },
+          image: { type: 'integer' },
           title: STR, subtitle: STR, bullets: STRS, notes: STR,
           table: {
             type: 'object', additionalProperties: false, required: ['title', 'headers', 'rows', 'total_row', 'note'],
@@ -285,7 +287,7 @@ async function deckInParts(run: Run, model: string, input: any[]): Promise<any> 
   const plan = await structured(run, model, [...content, { type: 'text', text:
     'שלב 1 מתוך 2: עוד לא כותבים את השקפים. החזר את פרטי המצגת (title, subtitle, date_label, summary) ו-outline: רשימת כל השקפים לפי הסדר, ' +
     'לכל שקף layout, כותרת, ו-brief קצר (עד 25 מילים): מה ייכנס בו ומאיזה חלק בחומר (מספרי שקפים או נושא). ' +
-    'ה-outline חייב לכסות את כל המידע שבחומר, בלי להשמיט אף טבלה או מספר. אם יש תוצאה קודמת ובקשת שיפור, ה-outline הוא המצגת אחרי השיפור. השקף הראשון cover והאחרון closing.' }], OUTLINE_SCHEMA, 20000)
+    'ה-outline חייב לכסות את כל המידע שבחומר, בלי להשמיט אף טבלה או מספר. אם יש תוצאה קודמת ובקשת שיפור, ה-outline הוא המצגת אחרי השיפור. השקף הראשון cover והאחרון closing. שקף שתופיע בו תמונה שמורה: כתוב ב-brief "תמונה N".' }], OUTLINE_SCHEMA, 20000)
   const outline: any[] = Array.isArray(plan.outline) ? plan.outline : []
   if (!outline.length) return await structured(run, model, input, DECK_SCHEMA, 32000)
   const parts: any[][] = []
@@ -430,8 +432,9 @@ async function runJob(job: any, files: InFile[], parent: any, extra: Extra = {})
     }
     const deckJob = isDeck(parent?.kind || kind)
     // pictures kept with a document: the parent's, then the new ones; the model points at them by number
-    const images: Shot[] = deckJob ? [] : (Array.isArray(parent?.result?.images) ? parent.result.images.filter(okShot) : []).slice(0, MAX_SHOTS)
-    if (!deckJob) for (const f of files) {
+    const images: Shot[] = (Array.isArray(parent?.result?.images) ? parent.result.images.filter(okShot) : []).slice(0, MAX_SHOTS)
+    // slide pictures of a deck to copy ("הפיכה לעריכה") are material, not pictures to show
+    if (!(kind === 'deck_editable' && !parent)) for (const f of files) {
       if (images.length >= MAX_SHOTS || !okShot(f.show)) continue
       f.shot = images.length
       images.push({ src: f.show.src, w: Math.round(Number(f.show.w)) || 0, h: Math.round(Number(f.show.h)) || 0, name: clip(f.name, 120) })
@@ -456,7 +459,15 @@ async function runJob(job: any, files: InFile[], parent: any, extra: Extra = {})
       ask += `\n\nזו הצעת מחיר מספר ${q.no}. התעריף לשעה: ${q.rate} ₪ לפני מע"מ (אלא אם אדיר כתב אחרת). מע"מ: ${q.vat}%.` +
         (q.client ? `\nהלקוח: ${c.name}${c.company_no ? `, ח.פ ${c.company_no}` : ''}${c.contact ? `, איש קשר: ${c.contact}` : ''}${c.address ? `, ${c.address}` : ''}${c.notes ? `\nהערות על הלקוח: ${c.notes}` : ''}. to = שם הלקוח.` : '')
     }
-    if (images.length) {
+    if (images.length && deckJob) {
+      const fresh = files.filter((f) => f.shot != null).length
+      ask += `
+
+למצגת שמורות ${images.length} תמונות שאפשר להציג בשקפים (מספרים 0 עד ${images.length - 1}${fresh ? ', כל תמונה חדשה מסומנת ליד הקובץ שלה' : ''}). ` +
+        images.map((im, i) => `תמונה ${i}: ${im.name || 'ללא שם'}`).join('; ') + '. ' +
+        `כשאדיר מבקש תמונות, או כשתמונה מתאימה לתוכן של שקף, הצב אותה בשדה image של השקף (image = מספר התמונה). כשאדיר אומר לאיזה שקף או נושא התמונה שייכת, שים אותה בדיוק שם. ` +
+        `תמונה שעומדת לבד (צילום מסך, מוצר, לוגו של לקוח עם הסבר): layout=image. תמונה לצד נקודות: bullets עם image. כל תמונה שאדיר צירף מופיעה לפחות פעם אחת, אלא אם ביקש אחרת. שקפים קיימים שכבר יש בהם image: להשאיר את אותו מספר. אל תמציא מספרים שאין.`
+    } else if (images.length) {
       const fresh = files.filter((f) => f.shot != null).length
       ask += `\n\nלמסמך שמורות ${images.length} תמונות שאפשר להציג בו (מספרים 0 עד ${images.length - 1}${fresh ? ', כל תמונה חדשה מסומנת ליד הקובץ שלה' : ', כבר מופיעות בתוצאה הקודמת'}). ` +
         `אם הן צילומי מסך של מערכת, מוצר או עבודה שרלוונטיים לקורא, הוסף section מסוג gallery: heading קצר (למשל "כך תיראה המערכת"), paragraphs ריק או משפט אחד, ו-gallery עם {image: מספר, title: כותרת קצרה, caption: משפט אחד שמסביר מה רואים ומה זה נותן ללקוח} לכל תמונה רלוונטית. ` +
@@ -491,7 +502,7 @@ async function runJob(job: any, files: InFile[], parent: any, extra: Extra = {})
         result.summary = `${result.summary || ''} ${missingNote(missing)}`.trim()
       }
     }
-    if (!deck && images.length) result.images = images
+    if (images.length) result.images = images
     if (extra.quote) {
       result.quote_no = extra.quote.no
       result.vat_pct = extra.quote.vat

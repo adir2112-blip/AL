@@ -612,7 +612,7 @@
       else if (/\.docx$/.test(n)) out.push({ name: f.name, type: 'text', text: await docxText(f) });
       else if (/\.(xlsx|xls|xlsm)$/.test(n)) out.push({ name: f.name, type: 'text', text: await xlsxText(f) });
       else if (/\.(txt|csv|md)$/.test(n)) out.push({ name: f.name, type: 'text', text: await f.text() });
-      else if (/^image\//.test(f.type)) out.push({ name: f.name, type: 'image/jpeg', data: await shrinkImage(f), show: /^deck_/.test(state.kind) ? undefined : await showImage(f) });
+      else if (/^image\//.test(f.type)) out.push({ name: f.name, type: 'image/jpeg', data: await shrinkImage(f), show: state.kind === 'deck_editable' ? undefined : await showImage(f) });
       else if (f.type === 'application/pdf' || /\.pdf$/.test(n)) out.push({ name: f.name, type: 'application/pdf', data: b64(await f.arrayBuffer()) });
       else throw new Error('סוג קובץ לא נתמך: ' + f.name);
       var o = out[out.length - 1]; total += (o.data || o.text || '').length + (o.show ? o.show.src.length : 0);
@@ -724,6 +724,7 @@
     actions += '<div class="st-tplsave st-hide" id="stTplSave"><input id="stTplName" placeholder="שם התבנית, למשל: פריפיט מכירות חודשי" aria-label="שם התבנית"><button type="button" class="btn btn-gold" data-a="tplok">שמור</button></div>';
     el.innerHTML = head + '<div class="st-actions">' + actions + '</div>' + body +
       '<form class="st-improve" id="stImprove"><textarea id="stImpText" rows="2" placeholder="רוצה לשנות משהו? למשל: להוסיף שקף על יעדים, לקצר את התנאים, לשנות את המחיר ל-1,200 ₪"></textarea>' +
+      '<label class="st-imp-pics" title="תמונות שייכנסו לתוצר. כתוב לאן כל תמונה שייכת">📎 <span id="stImpPicsN">צרף תמונות</span><input type="file" id="stImpPics" accept="image/*" multiple></label>' +
       '<button type="submit" class="btn btn-ghost">המשך שיפור ✨</button></form>';
     el.classList.remove('st-hide');
     if (res.type !== 'deck') {
@@ -873,13 +874,23 @@
     });
   }
 
+  $('stResult').addEventListener('change', function (e) {
+    if (e.target.id !== 'stImpPics') return;
+    var n = e.target.files.length;
+    $('stImpPicsN').textContent = n ? n + ' תמונות' : 'צרף תמונות';
+  });
   $('stResult').addEventListener('submit', async function (e) {
     if (e.target.id !== 'stImprove') return;
     e.preventDefault(); err('');
-    var text = $('stImpText').value.trim();
-    if (!text) return;
-    busy(true, 'משפר...');
-    try { var j = await call({ action: 'start', parent_id: current.id, prompt: text, model: state.model, web: false, files: [] }); watch(j.id); }
+    var text = $('stImpText').value.trim(), pics = Array.prototype.slice.call(($('stImpPics') || {}).files || [], 0, 8);
+    if (!text && !pics.length) return;
+    if (!text) text = 'הוסף את התמונות המצורפות במקומות המתאימים';
+    busy(true, pics.length ? 'מכין את התמונות...' : 'משפר...');
+    try {
+      var files = [];
+      for (var i = 0; i < pics.length; i++) files.push({ name: pics[i].name, type: 'image/jpeg', data: await shrinkImage(pics[i]), show: await showImage(pics[i]) });
+      var j = await call({ action: 'start', parent_id: current.id, prompt: text, model: state.model, web: false, files: files }); watch(j.id);
+    }
     catch (x) { busy(false); err(x.message); }
   });
 
