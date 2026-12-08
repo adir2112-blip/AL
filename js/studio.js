@@ -899,7 +899,7 @@
       sitePics.url = f.site || url;
       var before = sitePics.list.length;
       addSitePics(await cleanPhotos(f.photos || []));
-      addSitePics(f.logos || []);
+      addSitePics(await cleanPhotos(f.logos || []));
       if (sitePics.list.length === before) err('לא מצאתי באתר תמונות חדשות.');
     } catch (x) { err(x.message); }
     paintSitePics();
@@ -919,14 +919,14 @@
       img.src = dataUrl;
     });
   }
-  $('stResult').addEventListener('click', function (e) {
+  $('stResult').addEventListener('click', async function (e) {
     var t = e.target.closest ? e.target.closest('#stSitePicsBtn, #stSiteLoad, [data-sp]') : null;
     if (!t) return;
     if (t.id === 'stSitePicsBtn') {
       var el = $('stSitePick'), open = el.classList.contains('st-hide');
       if (open && !sitePics.list.length) {
         var br = brandOf(current && current.result);
-        if (br) { addSitePics(br.images || []); addSitePics([br.logo, br.logo_dark]); sitePics.url = br.site || ''; }
+        if (br) { addSitePics(await cleanPhotos((br.images || []).concat([br.logo, br.logo_dark]).filter(Boolean))); sitePics.url = br.site || ''; }
       }
       el.classList.toggle('st-hide', !open);
       if (open) paintSitePics();
