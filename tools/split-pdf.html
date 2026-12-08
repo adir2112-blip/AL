@@ -477,7 +477,7 @@
   }
   async function thumbs(buf){
     try {
-      var js = await alPdf.pdfJs(), doc = await js.getDocument({ data: buf.slice(0) }).promise, imgs = $('sGrid').querySelectorAll('img');
+      var js = await alPdf.pdfJs(), doc = await js.getDocument({ data: buf.slice(0), isEvalSupported: false }).promise, imgs = $('sGrid').querySelectorAll('img');
       for (var i = 1; i <= doc.numPages; i++) {
         if (st.bytes !== buf) return; // another file was opened
         var p = await doc.getPage(i), v1 = p.getViewport({ scale: 1 }), vp = p.getViewport({ scale: 240 / v1.width });

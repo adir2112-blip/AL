@@ -16,11 +16,13 @@
 // 3) When all targets of a post are done it is marked done / partial /
 //    failed, the owner gets one WhatsApp summary, and (if everything was
 //    published) the video file is deleted from storage.
+// Callers: pg_cron (header x-cron-secret) or the owner's dashboard session.
 // Deploy with: supabase functions deploy social-publish --no-verify-jwt
 
 import {
-  CORS, DASH, GRAPH_VERSION, coverBytes, coverPath, deleteVideo, getSetting, graph, json, patch, rest, sendWhatsApp, signedVideoUrl,
+  CORS, DASH, GRAPH_VERSION, coverBytes, coverPath, deleteVideo, getSetting, graph, isOwner, json, patch, rest, sendWhatsApp, signedVideoUrl,
 } from '../_shared/social.ts'
+import { cronOk } from '../_shared/cron.ts'
 import { TIKTOK_DIRECT, listVideos, refreshToken, startUpload, uploadStatus, type TikTokPostOptions, type TikTokToken, type TikTokVideo } from '../_shared/tiktok.ts'
 import { channelFeedStats, setYoutubeThumbnail, uploadYoutube, youtubeAccess } from '../_shared/youtube.ts'
 import { postLinkedinVideo } from '../_shared/linkedin.ts'
@@ -481,6 +483,7 @@ async function collectStats(deadline: number) {
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS })
+  if (!cronOk(req) && !(await isOwner(req))) return json({ ok: false, error: 'unauthorized' }, 401)
   const deadline = Date.now() + BUDGET_MS
   const body = await req.json().catch(() => ({}))
   try {
@@ -491,6 +494,6 @@ Deno.serve(async (req) => {
     return json({ ok: true })
   } catch (e) {
     console.error('social-publish', e)
-    return json({ ok: false, error: (e as Error).message }, 500)
+    return json({ ok: false, error: 'internal_error' }, 500)
   }
 })

@@ -4,9 +4,11 @@
 // Israel time, and only while "wa_weekly_report" is on in the dashboard
 // (public.site_settings). The owner can also send a sample on demand from the
 // dashboard: that call carries his login token and skips the schedule checks.
+// Any other caller must be pg_cron with header x-cron-secret (else 401).
 // Deploy with: supabase functions deploy al-weekly-report --no-verify-jwt
 
 import { CHANNEL_LABELS } from '../_shared/attribution.ts'
+import { cronOk } from '../_shared/cron.ts'
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
@@ -158,6 +160,7 @@ Deno.serve(async (req) => {
   if (req.method !== 'POST') return json({ ok: false, error: 'method_not_allowed' }, 405)
 
   const manual = await isOwner(req)
+  if (!manual && !cronOk(req)) return json({ ok: false, error: 'unauthorized' }, 401)
   const il = israelNow()
   if (!manual) {
     if (il.weekday !== 'Sun' || il.hour < 8) return json({ ok: true, skipped: 'not_sunday_morning' })

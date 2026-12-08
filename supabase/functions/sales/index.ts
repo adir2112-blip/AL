@@ -15,6 +15,7 @@
 // Deploy with: supabase functions deploy sales --no-verify-jwt
 
 import { CORS, json, rest, sendWhatsApp, SUPABASE_URL, SERVICE_KEY, OWNER_EMAIL } from '../_shared/social.ts'
+import { cronOk } from '../_shared/cron.ts'
 
 const AGENT_DOMAIN = 'agents.al-systems.co.il' // agents sign in with "username"; auth stores username@this
 const STATUSES = ['no_answer', 'callback', 'meeting', 'not_interested']
@@ -229,7 +230,7 @@ async function importPlaces(b: any) {
   return { ok: true, query, found: found.length, with_phone: rows.length, added, no_phone: noPhone, closed }
 }
 
-// ---------- meeting reminders (pg_cron every 5 minutes, no login) ----------
+// ---------- meeting reminders (pg_cron every 5 minutes, x-cron-secret) ----------
 // Idempotent, so anyone calling it changes nothing: each meeting is reminded
 // once per meeting time (sales_leads.meeting_reminded_for), the morning list
 // once a day (site_settings sales_meetings_digest). Goes only to the owner.
@@ -301,7 +302,8 @@ Deno.serve(async (req) => {
   if (req.method !== 'POST') return json({ ok: false, error: 'method_not_allowed' }, 405)
   const peek = await req.clone().json().catch(() => ({}))
   if (peek.action === 'remind') {
-    try { return json(await remindMeetings()) } catch (e) { console.error('sales remind', e); return json({ ok: false, error: (e as Error).message.slice(0, 200) }, 500) }
+    if (!cronOk(req)) return json({ ok: false, error: 'unauthorized' }, 401)
+    try { return json(await remindMeetings()) } catch (e) { console.error('sales remind', e); return json({ ok: false, error: 'internal_error' }, 500) }
   }
   const who = await whoIs(req)
   if (!who) return json({ ok: false, error: 'unauthorized' }, 401)
@@ -322,6 +324,8 @@ Deno.serve(async (req) => {
     return json({ ok: false, error: 'unknown_action' }, 400)
   } catch (e) {
     console.error('sales', b.action, e)
-    return json({ ok: false, error: (e as Error).message.slice(0, 300) }, 400)
+    // Our own messages (Hebrew validation) are shown to the user; database internals are not.
+    const msg = (e as Error).message || ''
+    return json({ ok: false, error: /^rest /.test(msg) ? 'שגיאת שרת, נסה שוב' : msg.slice(0, 300) }, 400)
   }
 })
