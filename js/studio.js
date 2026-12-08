@@ -670,6 +670,7 @@
   function watch(id, msg) {
     stopPoll();
     state.job = id;
+    remember(id);
     var t0 = Date.now();
     busy(true, msg || (state.web || state.kind === 'research' ? 'מחפש באינטרנט וכותב... (מחקר לוקח כמה דקות)' : 'Claude כותב... (משימה גדולה יכולה לקחת כמה דקות)'));
     if (!msg) $('stResult').classList.add('st-hide');
@@ -698,6 +699,7 @@
   var current = null;
   function money(v) { return '$' + Number(v || 0).toFixed(2); }
   function show(row, keepEdit) {
+    remember(row.id);
     current = row;
     if (!keepEdit) state.editing = false;
     var res = row.result || {}, el = $('stResult'), ed = state.editing;
@@ -915,8 +917,24 @@
     else err(row.status === 'error' ? 'המשימה נכשלה: ' + (row.error || '') : 'המשימה בוטלה');
   });
 
+  // ---------- resume after the page was closed ----------
+  // the job runs on the server; on reopen go back to the running job, else to the last one opened
+  function remember(id) { try { localStorage.setItem('al_studio_last', String(id)); } catch (x) { /* private mode */ } }
+  var resumed = false;
+  async function resume() {
+    if (resumed || state.job || current) return;
+    resumed = true;
+    var run = state.jobs.filter(function (j) { return j.status === 'running' && Date.now() - new Date(j.created_at) < 15 * 60e3; })[0];
+    if (run) { watch(run.id); return; }
+    var last = 0;
+    try { last = Number(localStorage.getItem('al_studio_last') || 0); } catch (x) { /* private mode */ }
+    if (!last) return;
+    var row = (await D.sb.from('studio_jobs').select('*').eq('id', last).maybeSingle()).data;
+    if (row && row.status === 'done' && !state.job && !current) show(row);
+  }
+
   paint();
-  function loadAll() { return Promise.all([loadHist(), loadLists()]); }
+  function loadAll() { return Promise.all([loadHist(), loadLists()]).then(resume); }
   window.ALStudio = { load: loadAll };
   D.sb.auth.getSession().then(function (r) { if (r.data && r.data.session) loadAll(); });
 })();
