@@ -124,6 +124,28 @@ const DECK_SCHEMA = {
     },
   },
 }
+// Big decks are written in parts so no single call runs past the worker's
+// time limit (~150s): first a short outline, then the slides in parallel batches.
+const SLIDE_ITEM = (DECK_SCHEMA.properties.slides as any).items
+const OUTLINE_SCHEMA = {
+  type: 'object', additionalProperties: false,
+  required: ['title', 'subtitle', 'date_label', 'summary', 'outline'],
+  properties: {
+    title: STR, subtitle: STR, date_label: STR, summary: STR,
+    outline: {
+      type: 'array',
+      items: {
+        type: 'object', additionalProperties: false, required: ['layout', 'title', 'brief'],
+        properties: { layout: SLIDE_ITEM.properties.layout, title: STR, brief: STR },
+      },
+    },
+  },
+}
+const SLIDES_SCHEMA = {
+  type: 'object', additionalProperties: false, required: ['slides'],
+  properties: { slides: { type: 'array', items: SLIDE_ITEM } },
+}
+const PART = 5
 const DOC_SCHEMA = {
   type: 'object', additionalProperties: false,
   required: ['title', 'subtitle', 'to', 'date', 'sections', 'sources', 'footer_note', 'summary'],
@@ -250,6 +272,31 @@ async function structured(run: Run, model: string, content: any[], schema: unkno
   return JSON.parse(msg.content.filter((b: any) => b.type === 'text').map((b: any) => b.text).join(''))
 }
 
+async function deckInParts(run: Run, model: string, input: any[]): Promise<any> {
+  // the material is the same in every call: cache it once (the outline call writes it)
+  const content = input.map((b, i) => (i === input.length - 1 ? { ...b, cache_control: { type: 'ephemeral' } } : b))
+  const plan = await structured(run, model, [...content, { type: 'text', text:
+    'שלב 1 מתוך 2: עוד לא כותבים את השקפים. החזר את פרטי המצגת (title, subtitle, date_label, summary) ו-outline: רשימת כל השקפים לפי הסדר, ' +
+    'לכל שקף layout, כותרת, ו-brief: 1-3 משפטים על מה ייכנס בו ומאיזה חלק בחומר (מספרי שקפים או נושא), כולל המספרים העיקריים. ' +
+    'ה-outline חייב לכסות את כל המידע שבחומר. השקף הראשון cover והאחרון closing.' }], OUTLINE_SCHEMA, 8000)
+  const outline: any[] = Array.isArray(plan.outline) ? plan.outline : []
+  if (!outline.length) throw new Error('לא התקבל מבנה למצגת')
+  const parts: any[][] = []
+  for (let i = 0; i < outline.length; i += PART) parts.push(outline.slice(i, i + PART))
+  const full = JSON.stringify(outline.map((o, i) => ({ n: i + 1, layout: o.layout, title: o.title })))
+  const written = await Promise.all(parts.map((part, p) => {
+    const from = p * PART + 1, to = from + part.length - 1
+    return structured(run, model, [...content, { type: 'text', text:
+      `שלב 2: כותבים חלק מהמצגת "${plan.title}". זה המבנה המלא (לידיעה בלבד): ${full}\n` +
+      `כתוב עכשיו רק את שקפים ${from} עד ${to}, בדיוק לפי התיאור הזה ובאותו סדר (${part.length} שקפים, לא יותר ולא פחות):\n` +
+      JSON.stringify(part.map((o, i) => ({ n: from + i, ...o }))) +
+      '\nכל הכללים למצגת חלים. נתונים ומספרים רק מהחומר, בדיוק כפי שהם.' }], SLIDES_SCHEMA, 16000)
+  }))
+  const slides = written.flatMap((w) => (Array.isArray(w?.slides) ? w.slides : []))
+  if (!slides.length) throw new Error('לא התקבלו שקפים')
+  return { title: plan.title, subtitle: plan.subtitle, date_label: plan.date_label, summary: plan.summary, slides }
+}
+
 // Jobs this worker is running. If Supabase stops the worker (time limit),
 // they are marked as failed instead of staying "running" forever.
 const active = new Set<number>()
@@ -307,7 +354,7 @@ async function runJob(job: any, files: InFile[], parent: any, extra: Extra = {})
       content.push({ type: 'text', text: `<research_notes>\n${notes}\n</research_notes>\nעכשיו כתוב את התוצר הסופי לפי ההערות האלה.` })
     }
     const deck = isDeck(parent?.kind || kind)
-    const result = await structured(run, job.model, content, deck ? DECK_SCHEMA : DOC_SCHEMA, deck ? 32000 : 24000)
+    const result = deck ? await deckInParts(run, job.model, content) : await structured(run, job.model, content, DOC_SCHEMA, 24000)
     result.type = deck ? 'deck' : 'doc'
     if (!deck && images.length) result.images = images
     if (extra.quote) {
