@@ -84,6 +84,46 @@ async function opportunities() {
   return out.sort((a, b) => b.impressions - a.impressions).slice(0, 25);
 }
 
+// ---------- what each page says right now (so the plan never proposes what is already there) ----------
+const ORIGIN = { al: "https://al-systems.co.il", callio: "https://callio-ai.com", stopzkor: "https://stopzkor.co.il" };
+const decode = (t) => t.replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&nbsp;/g, " ").replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n));
+const textOf = (h) => decode(h.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
+async function pageFacts(product, page) {
+  if (!ORIGIN[product] || !page) return null;
+  try {
+    const ctl = AbortSignal.timeout(10000);
+    const r = await fetch(ORIGIN[product] + page, { signal: ctl, redirect: "follow", headers: { "User-Agent": "Mozilla/5.0 (compatible; growth-engine)" } });
+    if (!r.ok) return { status: r.status };
+    const html = await r.text();
+    const pick = (re) => { const m = html.match(re); return m ? textOf(m[1]).slice(0, 200) : ""; };
+    const body = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<header[\s\S]*?<\/header>|<footer[\s\S]*?<\/footer>|<nav[\s\S]*?<\/nav>/gi, " ");
+    const h2 = [...body.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/gi)].map((m) => textOf(m[1]).slice(0, 80)).filter(Boolean).slice(0, 12);
+    return {
+      title: pick(/<title[^>]*>([\s\S]*?)<\/title>/i),
+      description: pick(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i) || pick(/<meta\s+content=["']([^"']*)["']\s+name=["']description["']/i),
+      h1: pick(/<h1[^>]*>([\s\S]*?)<\/h1>/i),
+      h2,
+      words: textOf(body).split(" ").length,
+      noindex: /<meta[^>]+name=["']robots["'][^>]+noindex/i.test(html) || undefined,
+    };
+  } catch (e) { return { error: String(e.name || e) }; }
+}
+async function withFacts(list) {
+  const out = [];
+  for (const x of list) out.push({ ...x, now: await pageFacts(x.product, x.page) });
+  return out;
+}
+// the free tools that already exist on the AL site (titles from the repo, which is checked out here)
+function existingTools() {
+  const dir = path.join(ROOT, "tools");
+  try {
+    return fs.readdirSync(dir).filter((f) => f.endsWith(".html") && !["index.html", "card.html"].includes(f)).map((f) => {
+      const t = (fs.readFileSync(path.join(dir, f), "utf8").match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || "";
+      return `/tools/${f}: ${textOf(t)}`;
+    });
+  } catch { return []; }
+}
+
 // ---------- action ledger ----------
 async function measure(action, from, to) {
   const h = loadHistory();
@@ -160,7 +200,7 @@ const PLAN_TOOL = {
   },
 };
 
-async function plan(score, opps, lessons, recent) {
+async function plan(score, opps, lessons, recent, past, tools) {
   if (!process.env.ANTHROPIC_API_KEY) return null;
   const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
   const prompt = `אתה מנהל הצמיחה של שלושה מוצרים של אדיר לוי: A.L Systems (al-systems.co.il, מערכות לעסקים + כלים חינמיים), Callio (callio-ai.com, ניתוח שיחות למוקדים), StopZkor (stopzkor.co.il + אפליקציית אנדרואיד להקלטת ותמלול שיחות).
@@ -170,7 +210,14 @@ async function plan(score, opps, lessons, recent) {
 ${JSON.stringify(score, null, 1)}
 
 ## עמודים עם הכי הרבה הופעות ב-28 יום (הזדמנויות)
+לכל עמוד, בשדה now: מה כתוב בו היום באתר החי (כותרת, תיאור, H1, כותרות הפרקים, מספר מילים).
 ${JSON.stringify(opps, null, 1)}
+
+## הכלים החינמיים שכבר קיימים באתר AL (לא להציע אותם שוב)
+${tools.length ? tools.map((t) => `- ${t}`).join("\n") : "(לא ידוע)"}
+
+## כל מה שכבר נעשה ב-60 הימים האחרונים בעמודים האלה (לפי עמוד)
+${past.length ? past.map((a) => `- ${a.date} ${a.type || ""} ${a.product} ${a.page}: ${a.what}`).join("\n") : "(אין)"}
 
 ## לקחים מפעולות קודמות (נמדדו אחרי 14/28 יום)
 ${lessons.length ? lessons.map((l) => `- ${l}`).join("\n") : "(עוד אין)"}
@@ -188,6 +235,10 @@ ${PLAYBOOK}
 - לכל היותר משימה אחת לאדיר ביום, וקצרה.
 - StopZkor: בלי שום אזכור של וואטסאפ.
 - גם כשחסרים נתונים, תמיד יש 1-3 פעולות לפי מה שכן ידוע (למשל העמודים עם הכי הרבה הופעות).
+- לפני ctr_fix: קרא את הכותרת והתיאור שבשדה now. אל תציע כותרת שכבר קיימת או כמעט זהה לה; אם הכותרת הנוכחית כבר מכסה את החיפושים, בחר פעולה אחרת.
+- לפני strengthen_page: קרא את כותרות הפרקים (h2) שבשדה now. אל תציע להוסיף פרק שכבר קיים בעמוד.
+- עמוד שעבר שינוי ב-14 הימים האחרונים (ברשימת מה שכבר נעשה): לא לגעת בו שוב עד שהשינוי נמדד, אחרת אי אפשר לדעת מה עזר.
+- עמוד שבשדה now יש לו status או error: אל תציע עליו פעולה בלי לציין שהוא לא נטען.
 
 החזר JSON בלבד, בלי טקסט לפני או אחרי, במבנה הזה:
 ${JSON.stringify(PLAN_TOOL.input_schema.properties.actions.items.properties)}
@@ -257,9 +308,11 @@ async function main() {
     writeJson(`checkpoint-${CHECKPOINT_DATE}.json`, cp);
   }
 
-  const opps = await opportunities();
+  const opps = await withFacts(await opportunities());
+  const oppPages = new Set(opps.map((o) => o.product + o.page));
+  const past = actions.filter((a) => a.page && a.date >= addDays(today, -60) && oppPages.has(a.product + a.page));
   let p = null;
-  try { p = await plan(score, opps, lessons, recent); } catch (e) { console.warn("plan failed:", e.message); }
+  try { p = await plan(score, opps, lessons, recent, past, existingTools()); } catch (e) { console.warn("plan failed:", e.message); }
   writeJson("plan.json", { date: today, score, opportunities: opps.slice(0, 12), plan: p, evaluated: evaluated.map(({ a, n }) => ({ id: a.id, days: n, verdict: a["check" + n].verdict, what: a.what })) });
 
   // WhatsApp text (no ⚠️ — owner rule)
