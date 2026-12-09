@@ -1877,7 +1877,7 @@
     "avgPosition": 67.2,
     "clicks": 0,
     "impressions": 99,
-    "provisional": true,
+    "provisional": false,
     "queries": 53,
     "top10": 5,
     "topQueries": [
@@ -1910,6 +1910,47 @@
         "clicks": 0,
         "impressions": 4,
         "position": 85.3
+      }
+    ]
+  },
+  {
+    "date": "2026-12-07",
+    "avgPosition": 61,
+    "clicks": 0,
+    "impressions": 132,
+    "provisional": true,
+    "queries": 64,
+    "top10": 2,
+    "topQueries": [
+      {
+        "query": "crm לעסקים קטנים",
+        "clicks": 0,
+        "impressions": 6,
+        "position": 87.2
+      },
+      {
+        "query": "מחשבון שעות עבודה",
+        "clicks": 0,
+        "impressions": 6,
+        "position": 73.7
+      },
+      {
+        "query": "מחשבון שעות",
+        "clicks": 0,
+        "impressions": 5,
+        "position": 63.8
+      },
+      {
+        "query": "איך בוחרים מערכת ניהול מסמכים",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 9.8
+      },
+      {
+        "query": "איך מחשבים סכום ללא מע מ",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 71
       }
     ]
   }
