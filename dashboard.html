@@ -149,6 +149,15 @@
   .rk-do{ margin-top:9px; padding-top:8px; border-top:1px dashed var(--line); font-size:0.88rem; line-height:1.5; }
   .rk-do b{ color:#1d4f91; } .rk-do .st{ display:inline-block; font-size:0.75rem; border-radius:4px; padding:0 6px; margin-inline-end:5px; background:#e8eef8; color:#1d4f91; }
   .rk-do .st.owner{ background:#fff3d6; color:#8a5a00; }
+  .rk-ov{ margin:0 0 26px; } .rk-ov h3{ margin:0 0 8px; font-size:1.15rem; }
+  .rk-ov-table td, .rk-ov-table th{ text-align:center; vertical-align:middle; } .rk-ov-table td:first-child, .rk-ov-table th:first-child{ text-align:right; }
+  .rk-ov-table small{ display:block; color:var(--ink-faint); font-size:0.78rem; }
+  .rk-state{ display:inline-block; border-radius:20px; padding:2px 12px; font-size:0.82rem; font-weight:700; white-space:nowrap; }
+  .rk-state.up{ background:#e6f3e8; color:#1e7d3a; } .rk-state.down{ background:#fbe9e7; color:#b3261e; } .rk-state.flat{ background:#f1eee7; color:var(--ink-faint); }
+  .rk-charts{ display:grid; gap:18px; margin-top:16px; } .rk-chart h4{ margin:0 0 6px; font-size:1rem; } .rk-chart h4 small{ font-weight:400; color:var(--ink-faint); }
+  .rk-chart .wk-bars{ height:150px; gap:6px; } .rk-chart .wk-bar-labels{ gap:6px; } .rk-chart .wk-bar b{ font-size:0.72rem; } .rk-chart .wk-bar-labels span{ font-size:0.64rem; }
+  .rk-chart .wk-bar.last i{ background:linear-gradient(180deg,#7fb98f,#2f7a45); }
+  .rk-chart .wk-bar em{ font-style:normal; font-size:0.64rem; color:#2f5fa8; margin-top:2px; height:14px; }
   .rk-more{ margin-top:34px; border-top:1px solid var(--line); padding-top:14px; } .rk-more > summary{ cursor:pointer; font-weight:700; }
   @media (max-width: 760px){ .rk-top{ grid-template-columns:1fr; } }
   .gr-pages td{ vertical-align:top; }
@@ -1100,6 +1109,7 @@
             </div>
           </div>
           <p class="rk-meta" id="rkMeta">טוען…</p>
+          <div class="rk-ov" id="rkOverview"></div>
           <div class="rk-moves" id="rkMoves"></div>
           <div id="rkProducts"></div>
 
@@ -3106,6 +3116,37 @@
     document.getElementById('rkMoves').innerHTML =
       '<div class="rk-box up"><h4>▲ מה עלה</h4>' + (r.up.length ? '<ol>' + r.up.map(m => mv(m, true)).join('') + '</ol>' : '<p>אין עליות משמעותיות השבוע.</p>') + '</div>' +
       '<div class="rk-box down"><h4>▼ מה ירד</h4>' + (r.down.length ? '<ol>' + r.down.map(m => mv(m, false)).join('') + '</ol>' : '<p>אין ירידות משמעותיות השבוע.</p>') + '</div>';
+    // ---- overview: one table row per product + weekly impressions chart ----
+    const sysMoves = p => { let up = 0, down = 0, top = 0;
+      (p.systems || []).forEach(s => { const now = s.now ? s.now.pos : null, was = s.month ? s.month.pos : s.week ? s.week.pos : null;
+        if (now != null && now <= 10) top++;
+        if (!s.main) return; if (now != null && (was == null || was - now >= 1)) up++; else if (was != null && (now == null || now - was >= 1)) down++; });
+      return { up, down, top, all: (p.systems || []).length }; };
+    const pct = (a, b) => !b ? (a ? '<b class="gr-up">חדש</b>' : '—') : b < 10 ? '<b class="' + (a > b ? 'gr-up' : a < b ? 'gr-down' : '') + '">' + (a > b ? '▲ ' : a < b ? '▼ ' : '') + 'היה ' + n(Math.round(b)) + ', עכשיו ' + n(a) + '</b>' : (() => { const v = Math.round((a - b) / b * 100); return '<b class="' + (v > 0 ? 'gr-up' : v < 0 ? 'gr-down' : '') + '">' + (v > 0 ? '▲ +' : v < 0 ? '▼ ' : '') + v + '%</b>'; })();
+    const ovRows = Object.entries(r.products).map(([k, p]) => {
+      if (p.error) return '<tr><td><b>' + esc(p.name) + '</b></td><td colspan="6" class="gr-down">' + esc(p.error) + '</td></tr>';
+      const t = p.totals, m = sysMoves(p), wk = p.weekly || [];
+      const prev4 = wk.slice(-5, -1), avg4 = prev4.length ? prev4.reduce((a, w) => a + w.i, 0) / prev4.length : 0;
+      const ratio = avg4 ? t.now.i / avg4 : (t.now.i ? 2 : 1);
+      const st = ratio >= 1.1 ? ['up', '▲ משתפר'] : ratio <= 0.9 ? ['down', '▼ יורד'] : ['flat', 'יציב'];
+      const lastPos = wk.length ? wk[wk.length - 1].pos : null, prevPos = wk.length > 4 ? wk[wk.length - 5].pos : null;
+      const posCls = lastPos != null && prevPos != null ? (lastPos < prevPos - 0.5 ? 'gr-up' : lastPos > prevPos + 0.5 ? 'gr-down' : '') : '';
+      return '<tr><td><b>' + esc(p.name) + '</b></td><td><span class="rk-state ' + st[0] + '">' + st[1] + '</span></td>' +
+        '<td>' + num(t.now.i, t.week.i, '') + '</td><td>' + num(t.now.c, t.week.c, '') + '</td>' +
+        '<td>' + pct(t.now.i, avg4) + '<small>ממוצע 4 שבועות קודמים: ' + n(Math.round(avg4)) + '</small></td>' +
+        '<td><b class="' + posCls + '">' + (lastPos == null ? '—' : pl(lastPos)) + '</b>' + (prevPos != null ? '<small>לפני 4 שבועות: ' + pl(prevPos) + '</small>' : '') + '</td>' +
+        '<td><b>' + m.top + '</b> מתוך ' + m.all + '<small><span class="gr-up">▲ ' + m.up + ' עלו</span> · <span class="gr-down">▼ ' + m.down + ' ירדו</span></small></td></tr>';
+    }).join('');
+    const charts = Object.entries(r.products).filter(([k, p]) => !p.error && (p.weekly || []).length).map(([k, p]) => {
+      const wk = p.weekly, max = Math.max(1, ...wk.map(w => w.i)), tot = wk.reduce((a, w) => a + w.i, 0), totc = wk.reduce((a, w) => a + w.c, 0);
+      return '<div class="rk-chart"><h4>' + esc(p.name) + ' <small>· הופעות בגוגל בכל שבוע (12 שבועות: ' + n(tot) + ' הופעות, ' + n(totc) + ' קליקים). המספר הכחול = קליקים</small></h4>' +
+        '<div class="wk-bars">' + wk.map((w, i) => '<div class="wk-bar' + (i === wk.length - 1 ? ' last' : '') + '" title="' + d(w.from) + '–' + d(w.to) + ': ' + w.i + ' הופעות, ' + w.c + ' קליקים' + (w.pos != null ? ', מקום ממוצע ' + pl(w.pos) : '') + '"><b>' + n(w.i) + '</b><i style="height:' + Math.round(w.i / max * 105) + 'px"></i><em>' + (w.c ? w.c : '') + '</em></div>').join('') + '</div>' +
+        '<div class="wk-bar-labels">' + wk.map(w => '<span>' + d(w.from) + '</span>').join('') + '</div></div>';
+    }).join('');
+    document.getElementById('rkOverview').innerHTML = '<h3>מצב כל מוצר בגוגל</h3>' +
+      '<div style="overflow-x:auto"><table class="dash-table rk-ov-table"><thead><tr><th>מוצר</th><th>מגמה</th><th>הופעות השבוע<small>(שבוע קודם)</small></th><th>קליקים השבוע<small>(שבוע קודם)</small></th><th>שינוי בהופעות<small>מול ממוצע חודש</small></th><th>מקום ממוצע<small>נמוך = טוב</small></th><th>מערכות בעמוד 1</th></tr></thead><tbody>' + ovRows + '</tbody></table></div>' +
+      '<p class="rk-meta">"הופעות" = כמה פעמים גוגל הראה אותנו בתוצאות. "מגמה" = השבוע מול ממוצע 4 השבועות שלפניו (10% ומעלה). הגרף: כל עמודה היא שבוע, העמודה הירוקה היא השבוע האחרון.</p>' +
+      '<div class="rk-charts">' + charts + '</div>';
     const ST = { done: 'בוצע', waiting: 'ממתין לאישור שלך', planned: 'מתוכנן היום', owner: 'משימה שלך' };
     document.getElementById('rkProducts').innerHTML = Object.entries(r.products).map(([k, p]) => {
       if (p.error) return '<div class="rk-prod"><div class="rk-prod-head"><h3>' + esc(p.name) + '</h3><span class="gr-down">' + esc(p.error) + '</span></div></div>';
