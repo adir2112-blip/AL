@@ -3112,9 +3112,14 @@
       const t = p.totals;
       const rows = p.systems.map(s => {
         const was = s.month ? s.month.pos : s.week ? s.week.pos : null, now = s.now ? s.now.pos : null, c = chg(now, was);
+        if (s.main && now == null && was != null) c.cls = 'down';
+        if (s.main && now != null && was == null) c.cls = 'up';
+        const wasTxt = was == null ? '' : (s.month ? '' : ' <small>(לפני שבוע)</small>');
         const place = !s.main ? '<span class="gr-down">לא מופיעים בגוגל על אף חיפוש של המערכת הזו</span>'
-          : now == null ? 'היה מקום ' + pl(was) + ' ← <b class="gr-down">השבוע לא הופענו</b>'
-          : 'היה מקום <b>' + pl(was) + '</b> ← עכשיו מקום <b class="' + (c.cls === 'up' ? 'gr-up' : c.cls === 'down' ? 'gr-down' : '') + '">' + pl(now) + '</b>' + c.chip +
+          : now == null ? 'היה מקום <b>' + pl(was) + '</b>' + wasTxt + ' ← <b class="gr-down">השבוע לא הופענו בכלל</b><span class="rk-chip down">▼ נעלם</span>'
+          : was == null ? 'לא הופענו לפני 4 שבועות ← עכשיו מקום <b class="gr-up">' + pl(now) + '</b><span class="rk-chip up">▲ חדש בגוגל</span>' +
+            '<span class="rk-sub">' + pg(now) + ' · ' + n(s.now.i) + ' הופעות, ' + n(s.now.c) + ' קליקים השבוע</span>'
+          : 'היה מקום <b>' + pl(was) + '</b>' + wasTxt + ' ← עכשיו מקום <b class="' + (c.cls === 'up' ? 'gr-up' : c.cls === 'down' ? 'gr-down' : '') + '">' + pl(now) + '</b>' + c.chip +
             '<span class="rk-sub">' + pg(now) + ' · ' + n(s.now.i) + ' הופעות, ' + n(s.now.c) + ' קליקים השבוע' + (s.week ? ' · לפני שבוע: מקום ' + pl(s.week.pos) : '') + '</span>';
         const q = s.main ? '"' + esc(s.main) + '"' + (s.page ? '<small dir="ltr" style="text-align:right">' + esc(s.page) + '</small>' : '') +
           (s.also.length ? '<small>עוד: ' + s.also.map(a => esc(a.q) + (a.pos != null ? ' (' + pl(a.pos) + ')' : '')).join(' · ') + '</small>' : '') : '—';

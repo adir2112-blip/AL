@@ -44,7 +44,8 @@ export const SYSTEMS = {
     { name: "הקלטת שיחות בסמסונג", re: /סמסונג|samsung|גלקסי|galaxy|one ?ui/i },
     { name: "הקלטת שיחות באייפון", re: /אייפון|iphone|ios/i },
     { name: "הקלטת שיחות (כללי)", re: /הקלט|מקליט|record/i },
-    { name: "סיכומי שיחות ותזכורות", re: /סיכום|תזכור|לזכור|שכח/i },
+    { name: "סיכומי שיחות ותזכורות", re: /סיכום|תזכור|לזכור|שכח|תרשום/i },
+    { name: "האם מותר להקליט (חוק)", re: /מותר|חוק|ידיעת|האזנת סתר/i },
     { name: "השם StopZkor", re: /stop ?zkor|סטופ ?זכור|סטופזכור/i },
   ],
 };
@@ -63,6 +64,13 @@ function defaultNext(pos, impressions) {
 }
 
 const PLACE_MIN_IMPR = 3; // a place based on 1-2 impressions jumps around; show it but do not call it a move
+
+// Totals without dimensions: per-search rows leave out rare (anonymized) searches, so they undercount.
+async function siteTotal(sc, site, from, to) {
+  const res = await sc.searchanalytics.query({ siteUrl: site, requestBody: { startDate: from, endDate: to } });
+  const r = (res.data.rows || [])[0];
+  return { c: r ? r.clicks : 0, i: r ? r.impressions : 0 };
+}
 
 async function queryPage(sc, site, from, to) {
   const res = await sc.searchanalytics.query({ siteUrl: site, requestBody: { startDate: from, endDate: to, dimensions: ["query", "page"], rowLimit: 5000 } });
@@ -123,14 +131,13 @@ export async function buildRank(sc, today = fmt(new Date())) {
   const actions = loadActions();
   const products = {}, movers = [];
   for (const [p, site] of Object.entries(SITES)) {
-    const data = {};
+    const data = {}, totals = {};
     try {
-      for (const [k, [from, to]] of Object.entries(win)) data[k] = await queryPage(sc, site, from, to);
+      for (const [k, [from, to]] of Object.entries(win)) { data[k] = await queryPage(sc, site, from, to); totals[k] = await siteTotal(sc, site, from, to); }
     } catch (e) {
       products[p] = { name: NAMES[p], error: "אין גישה לנתוני גוגל: " + short(e.message || e, 100) };
       continue;
     }
-    const tot = (k) => Object.values(data[k]).reduce((s, x) => ({ c: s.c + x.c, i: s.i + x.i }), { c: 0, i: 0 });
     const allQ = new Set([...Object.keys(data.now), ...Object.keys(data.week), ...Object.keys(data.month)]);
     const sysOf = (q) => SYSTEMS[p].find((s) => s.re.test(q));
     const systems = SYSTEMS[p].map((s) => ({ name: s.name, re: s.re, qs: [] }));
@@ -151,7 +158,7 @@ export async function buildRank(sc, today = fmt(new Date())) {
     const pick = (x) => x ? { pos: x.pos, i: x.i, c: x.c } : null;
     products[p] = {
       name: NAMES[p], host: HOSTS[p],
-      totals: { now: tot("now"), week: tot("week"), month: tot("month") },
+      totals,
       systems: systems.map((s) => {
         s.qs.sort((a, b) => b.total - a.total);
         const m = s.qs[0];
