@@ -38,7 +38,7 @@
       "page": "https://al-systems.co.il/",
       "query": "סוכן ai לעסק",
       "proposedAt": "2026-11-18",
-      "status": "live",
+      "status": "measured",
       "branch": "auto/loop-ctr-home",
       "baseline": {
         "impressions": 173,
@@ -57,46 +57,83 @@
       },
       "reason": "הכותרת הנוכחית כוללת שני מושגים (מערכות AI וסוכן AI) ולא ממוקדת במונח החיפוש המוביל \"סוכן ai לעסק\" שמביא הכי הרבה הופעות, מה שמקשה על המחפש לזהות התאמה מיידית. הכותרת החדשה פותחת בדיוק בביטוי החיפוש והתיאור ממוקד בהבטחה קונקרטית וברורה מתוך תוכן העמוד, כולל ההדגמה החינמית שקיימת בפועל.",
       "pr": 157,
-      "liveAt": "2026-11-18"
+      "liveAt": "2026-11-18",
+      "result": {
+        "impressions": 50,
+        "clicks": 4,
+        "ctr": 8,
+        "position": 14.1,
+        "perDay": 3.3,
+        "from": "2026-11-21",
+        "to": "2026-12-05"
+      },
+      "verdict": "improved",
+      "measuredAt": "2026-12-09"
+    },
+    {
+      "id": "2026-12-09-ctr-entrepreneur-dashboards-business-control",
+      "kind": "ctr",
+      "page": "https://al-systems.co.il/blog/entrepreneur-dashboards-business-control.html",
+      "query": "דשבורדים ליזמים",
+      "proposedAt": "2026-12-09",
+      "status": "proposed",
+      "branch": "auto/loop-ctr-entrepreneur-dashboards-business-control",
+      "baseline": {
+        "impressions": 31,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 13.2,
+        "perDay": 1.1,
+        "from": "2026-11-08",
+        "to": "2026-12-06"
+      },
+      "change": {
+        "oldTitle": "דשבורדים ליזמים: לראות את העסק במבט אחד | A.L Systems",
+        "newTitle": "דשבורדים ליזמים: לראות את כל העסק במסך אחד | A.L Systems",
+        "oldDescription": "דשבורד ליזמים הוא לא גרף יפה - הוא כלי שמראה מי עובד, איפה, ומתי משהו לא מסתדר. איך ShiftSync בונה את זה בפועל לעסקים קטנים.",
+        "newDescription": "מסך בקרה חי שמראה מי במשמרת, איפה חסר כוח אדם וכמה עולות השעות הנוספות - לפני שזה הופך לבעיה. דוגמה אמיתית, השוואה לחלופות ותשובות לשאלות נפוצות."
+      },
+      "reason": "הכותרת הנוכחית כבר מכילה את הביטוי המדויק וממוקמת ראשונה, אבל \"לראות את העסק במבט אחד\" לא מבטיחה תועלת קונקרטית ולא יוצרת סיבה ללחוץ כשהתוצאה כבר מופיעה. התיאור החדש מציג תועלת ברורה ומוחשית (מניעת בעיה לפני שהיא קורית) שמופיעה בפועל בתוכן, בלי מספרים או הבטחות שלא נכתבו.",
+      "engine": "לכתוב כותרת ותיאור מטא חדשים שמבטיחים תועלת ברורה לבעל עסק, למשל ״דשבורדים ליזמים: לראות את כל העסק במסך אחד (עם דוגמאות)״. בנוסף להוסיף בראש העמוד קריאה לפעולה לשיחת ייעוץ או לכלי החינמי."
     }
   ],
   "lastOpportunities": [
     {
       "kind": "strengthen",
-      "page": "https://al-systems.co.il/",
-      "query": "סוכן ai לעסק",
-      "position": 8.6,
-      "impressions": 28,
+      "page": "https://al-systems.co.il/blog/electronic-document-management.html",
+      "query": "איך בוחרים מערכת ניהול מסמכים",
+      "position": 10.3,
+      "impressions": 19,
       "clicks": 0,
-      "score": 348
+      "score": 203
     },
     {
       "kind": "strengthen",
-      "page": "https://al-systems.co.il/blog/customer-sentiment-analysis-calls.html",
-      "query": "ניתוח סנטימנט",
-      "position": 13.6,
-      "impressions": 9,
+      "page": "https://al-systems.co.il/",
+      "query": "סוכן ai לעסק",
+      "position": 9.8,
+      "impressions": 14,
       "clicks": 0,
-      "score": 67
+      "score": 157
     },
     {
       "kind": "strengthen",
       "page": "https://al-systems.co.il/blog/crm-recommended-small-business-comparison.html",
       "query": "מערכת לניהול לקוחות",
-      "position": 15.5,
-      "impressions": 6,
+      "position": 14.9,
+      "impressions": 18,
       "clicks": 0,
-      "score": 33
+      "score": 110
     },
     {
-      "kind": "strengthen",
-      "page": "https://al-systems.co.il/",
-      "query": "סוכן ai לעסקים",
-      "position": 11,
-      "impressions": 3,
+      "kind": "ctr",
+      "page": "https://al-systems.co.il/blog/entrepreneur-dashboards-business-control.html",
+      "query": "דשבורדים ליזמים",
+      "position": 10,
+      "impressions": 29,
       "clicks": 0,
-      "score": 30
+      "score": 43.5
     }
   ],
-  "updatedAt": "2026-11-25T17:50:11.091Z"
+  "updatedAt": "2026-12-09T22:07:43.920Z"
 }
