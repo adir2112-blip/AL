@@ -197,7 +197,9 @@ async function actCtr(opp, state) {
 
 החיפושים שבהם הוא מופיע:
 ${queries}
-
+${opp.engine ? `
+מנוע הצמיחה ביקש בדיוק את זה (בדוק מול הכותרת והתיאור הנוכחיים, ואם זה כבר קיים אל תשנה סתם): ${opp.engine}
+` : ""}
 תוכן העמוד (לקריאה, כדי לא להבטיח משהו שלא כתוב בו):
 ${G.plainText(html.match(/<main[^>]*>([\s\S]*?)<\/main>/)?.[1] || html).slice(0, 6000)}
 
@@ -260,7 +262,9 @@ async function actStrengthen(opp, state, takenTopics) {
   };
   const extra = `## היעד של הסבב הזה
 ${opp.longTail ? `החיפוש הארוך "${opp.query}": אנשים שואלים בדיוק את זה, והפוסט מופיע עבורו (מיקום ${opp.position}, ${opp.impressions} הופעות ב-28 ימים) אבל כמעט לא מקבל קליקים. התמקד בו:` : `החיפוש "${opp.query}": הפוסט במיקום ${opp.position} (${opp.impressions} הופעות ב-28 ימים), קרוב לעמוד הראשון. התמקד בו:`} ענה עליו ישירות ובהרחבה, עם כותרת סעיף שמכילה את הביטוי או ניסוח קרוב, ובשאלה נפוצה אחת לפחות סביבו.
-${historyText(state.history)}${state.lastVerdict && state.lastVerdict !== "improved" && state.lastKind === "strengthen" ? "\nהניסיון הקודם להוסיף תוכן לא הזיז את הדירוג. הפעם בחר זווית אחרת לגמרי: שאלות מעשיות ספציפיות, השוואה, או צעדים, ולא הרחבה של אותו רעיון." : ""}`;
+${opp.engine ? `
+מנוע הצמיחה ביקש בדיוק את זה (אם זה כבר קיים בעמוד, בחר זווית משלימה ולא כפילות): ${opp.engine}
+` : ""}${historyText(state.history)}${state.lastVerdict && state.lastVerdict !== "improved" && state.lastKind === "strengthen" ? "\nהניסיון הקודם להוסיף תוכן לא הזיז את הדירוג. הפעם בחר זווית אחרת לגמרי: שאלות מעשיות ספציפיות, השוואה, או צעדים, ולא הרחבה של אותו רעיון." : ""}`;
   const refresh = await G.draftRefresh(candidate, takenTopics, extra);
   if (refresh.decision !== "refresh" || (!refresh.new_sections?.length && !refresh.new_faq?.length)) { console.log("Strengthen: model declined", refresh.reason); return null; }
   const updated = G.applyRefresh(candidate, refresh);
@@ -292,6 +296,21 @@ async function main() {
     .map((o) => ({ ...o, kind: "strengthen", longTail: true }));
   opportunities.push(...longTail);
 
+  // Pages the daily growth engine asked to change (data/growth/loop-priority.json) are tried first,
+  // with the engine's instruction passed to the model. This is how its ideas get carried out.
+  const engineOpps = [];
+  try {
+    const prio = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "growth", "loop-priority.json"), "utf8")).pages || [];
+    for (const pr of prio) {
+      const want = pr.page.startsWith("/") ? pr.page.slice(1) : pr.page;
+      const top = rows.filter((r) => relOf(r.page) === want).sort((a, b) => b.impressions - a.impressions)[0];
+      if (!top) { console.log(`Engine asked for ${pr.page}: no Google rows in 28 days`); continue; }
+      const sum = rows.filter((r) => relOf(r.page) === want).reduce((a, r) => ({ impressions: a.impressions + r.impressions, clicks: a.clicks + r.clicks }), { impressions: 0, clicks: 0 });
+      engineOpps.push({ page: top.page, query: top.query, position: round1(top.position), impressions: pr.type === "ctr_fix" ? sum.impressions : top.impressions, clicks: pr.type === "ctr_fix" ? sum.clicks : top.clicks, kind: pr.type === "ctr_fix" ? "ctr" : "strengthen", engine: pr.what });
+    }
+  } catch { /* no engine file yet */ }
+  opportunities.unshift(...engineOpps);
+
   let summary = { act: false };
   const pending = await G.fetchPendingAutoPRHeads();
   if (!gsc || !process.env.ANTHROPIC_API_KEY) {
@@ -318,7 +337,7 @@ async function main() {
         id: `${G.TODAY}-${opp.kind}-${slug}`,
         kind: opp.kind, page: opp.page, query: opp.query,
         proposedAt: G.TODAY, status: "proposed", branch,
-        baseline, change: done.change, reason: done.reason,
+        baseline, change: done.change, reason: done.reason, ...(opp.engine ? { engine: opp.engine } : {}),
       });
       summary = { act: true, kind: opp.kind, branch, files: done.files, title: done.title, query: opp.query, position: opp.position, reason: done.reason, rel };
       break;

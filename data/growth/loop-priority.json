@@ -1,0 +1,17 @@
+{
+ "date": "2026-12-09",
+ "pages": [
+  {
+   "page": "/blog/entrepreneur-dashboards-business-control.html",
+   "type": "ctr_fix",
+   "what": "לכתוב כותרת ותיאור מטא חדשים שמבטיחים תועלת ברורה לבעל עסק, למשל ״דשבורדים ליזמים: לראות את כל העסק במסך אחד (עם דוגמאות)״. בנוסף להוסיף בראש העמוד קריאה לפעולה לשיחת ייעוץ או לכלי החינמי.",
+   "since": "2026-12-05"
+  },
+  {
+   "page": "/blog/document-management-alerts.html",
+   "type": "strengthen_page",
+   "what": "להחליף את שני העמודים הישנים /blog/business-document-management-system-crm.html ו-/blog/electronic-document-management.html, שכרגע הם noindex עם 52-54 מילים ו״התוכן הזה עבר לעמוד מורחב״, בהפניית 301 לעמוד /blog/document-management-alerts.html. במקביל להוסיף אליו קישור פנימי מעמוד הבית ומבלוג ניהול הידע עם הטקסט ״איך בוחרים מערכת ניהול מסמכים״.",
+   "since": "2026-12-08"
+  }
+ ]
+}
