@@ -3092,8 +3092,8 @@
     const chg = (now, was) => { // places: lower is better
       if (now == null || was == null) return { cls: 'none', chip: '' };
       const diff = Math.round(was - now);
-      if (diff >= 1) return { cls: 'up', chip: '<span class="rk-chip up">▲ עלינו ' + diff + ' מקומות</span>' };
-      if (diff <= -1) return { cls: 'down', chip: '<span class="rk-chip down">▼ ירדנו ' + (-diff) + ' מקומות</span>' };
+      if (diff >= 1) return { cls: 'up', chip: '<span class="rk-chip up">▲ עלינו ' + (diff === 1 ? 'מקום אחד' : diff + ' מקומות') + '</span>' };
+      if (diff <= -1) return { cls: 'down', chip: '<span class="rk-chip down">▼ ירדנו ' + (diff === -1 ? 'מקום אחד' : (-diff) + ' מקומות') + '</span>' };
       return { cls: 'flat', chip: '<span class="rk-chip flat">ללא שינוי</span>' };
     };
     const num = (now, was, word) => { // counts: higher is better
