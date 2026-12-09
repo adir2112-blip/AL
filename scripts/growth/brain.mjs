@@ -95,12 +95,12 @@ async function pageFacts(product, page) {
     const r = await fetch(ORIGIN[product] + page, { signal: ctl, redirect: "follow", headers: { "User-Agent": "Mozilla/5.0 (compatible; growth-engine)" } });
     if (!r.ok) return { status: r.status };
     const html = await r.text();
-    const pick = (re) => { const m = html.match(re); return m ? textOf(m[1]).slice(0, 200) : ""; };
+    const pick = (re) => { const m = html.match(re); const v = m && (m[1] ?? m[2]); return v ? textOf(v).slice(0, 200) : ""; };
     const body = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<header[\s\S]*?<\/header>|<footer[\s\S]*?<\/footer>|<nav[\s\S]*?<\/nav>/gi, " ");
     const h2 = [...body.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/gi)].map((m) => textOf(m[1]).slice(0, 80)).filter(Boolean).slice(0, 12);
     return {
       title: pick(/<title[^>]*>([\s\S]*?)<\/title>/i),
-      description: pick(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i) || pick(/<meta\s+content=["']([^"']*)["']\s+name=["']description["']/i),
+      description: pick(/<meta\s+name=["']description["']\s+content=(?:"([^"]*)"|'([^']*)')/i) || pick(/<meta\s+content=(?:"([^"]*)"|'([^']*)')\s+name=["']description["']/i),
       h1: pick(/<h1[^>]*>([\s\S]*?)<\/h1>/i),
       h2,
       words: textOf(body).split(" ").length,
@@ -163,6 +163,59 @@ async function evaluateActions(actions) {
   return done;
 }
 
+// ---------- learning: what the engine proposed, what happened to it, what works ----------
+// data/growth/suggestions.json: every proposal, once per (product, page, type). It is "done" when a
+// matching change is logged (actions.json, or the weekly SEO loop proposed a PR for that page), and
+// "expired" after EXPIRE_DAYS without one: expired ideas are not proposed again for COOLDOWN_DAYS, and an
+// owner "rejected" one never again. The brain sees all of this, so it stops repeating itself and learns
+// which kinds of action are actually carried out and actually help.
+const EXPIRE_DAYS = 7, COOLDOWN_DAYS = 21;
+const sugKey = (a) => [a.product, a.page || "", a.type].join("|");
+const relPath = (u) => String(u || "").replace(/^https?:\/\/[^/]+/, "") || "/";
+function loopLedger() { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "data", "seo-actions.json"), "utf8")); } catch { return { actions: [] }; } }
+function syncSuggestions(sugs, actions, loop) {
+  for (const s of sugs) {
+    if (s.status !== "open") continue;
+    const hit = actions.find((a) => a.product === s.product && (s.page ? a.page === s.page : a.type === s.type) && a.date >= s.first)
+      || (s.product === "al" && s.page && (loop.actions || []).find((x) => relPath(x.page) === s.page && (x.proposedAt || "") >= s.first));
+    if (hit) { s.status = "done"; s.closed = today; s.by = hit.pr || hit.branch || hit.id || ""; }
+    else if (addDays(s.first, EXPIRE_DAYS) <= today) { s.status = "expired"; s.closed = today; }
+  }
+}
+function blockedReason(sugs, a) {
+  const k = sugKey(a);
+  const prev = sugs.filter((s) => s.key === k);
+  const rej = prev.find((s) => s.status === "rejected"); if (rej) return rej.note || "נדחה על ידי אדיר";
+  const exp = prev.find((s) => s.status === "expired" && addDays(s.closed, COOLDOWN_DAYS) > today);
+  if (exp) return "הוצע " + exp.times + " פעמים מ-" + exp.first + " ולא בוצע; מנוחה עד " + addDays(exp.closed, COOLDOWN_DAYS);
+  const done = prev.find((s) => s.status === "done" && addDays(s.closed, 14) > today);
+  if (done) return "בוצע ב-" + done.closed + ", ממתינים למדידה";
+  return null;
+}
+function recordSuggestions(sugs, planActions) {
+  for (const a of planActions) {
+    const k = sugKey(a);
+    const open = sugs.find((s) => s.key === k && s.status === "open");
+    if (open) { open.last = today; open.times++; open.what = a.what; continue; }
+    sugs.push({ key: k, product: a.product, page: a.page || "", type: a.type, owner_task: !!a.owner_task, what: a.what, why: a.why, first: today, last: today, times: 1, status: "open" });
+  }
+}
+function whatWorks(actions, loop) {
+  const t = {};
+  const add = (type, v) => { const x = (t[type] ||= { better: 0, worse: 0, flat: 0 }); if (v in x) x[v]++; };
+  for (const a of actions) { const c = a.check28 || a.check14; if (c) add(a.type || "other", c.verdict); }
+  const map = { improved: "better", worse: "worse", flat: "flat" };
+  for (const x of loop.actions || []) if (map[x.verdict]) add(x.kind === "ctr" ? "ctr_fix" : "strengthen_page", map[x.verdict]);
+  return t;
+}
+function engineHealth(sugs) {
+  const w = sugs.filter((s) => s.first >= addDays(today, -14));
+  const n = (st) => w.filter((s) => s.status === st).length;
+  return { window_days: 14, suggested: w.length, done: n("done"), expired: n("expired"), open: n("open"), rejected: n("rejected"),
+    done_auto: w.filter((s) => s.status === "done" && !s.owner_task).length, done_owner: w.filter((s) => s.status === "done" && s.owner_task).length,
+    owner_open: w.filter((s) => s.status !== "done" && s.owner_task).length };
+}
+
 // ---------- the daily plan ----------
 const PLAYBOOK = `
 - strengthen_page: עמוד עם הרבה הופעות במקום 8-30: להרחיב, לענות טוב יותר על החיפושים שלו, קישורים פנימיים אליו. (אוטומטי: PR)
@@ -202,7 +255,7 @@ const PLAN_TOOL = {
   },
 };
 
-async function plan(score, opps, lessons, recent, past, tools) {
+async function plan(score, opps, lessons, recent, past, tools, learn = {}) {
   if (!process.env.ANTHROPIC_API_KEY) return null;
   const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
   const prompt = `אתה מנהל הצמיחה של שלושה מוצרים של אדיר לוי: A.L Systems (al-systems.co.il, מערכות לעסקים + כלים חינמיים), Callio (callio-ai.com, ניתוח שיחות למוקדים), StopZkor (stopzkor.co.il + אפליקציית אנדרואיד להקלטת ותמלול שיחות).
@@ -227,6 +280,16 @@ ${lessons.length ? lessons.map((l) => `- ${l}`).join("\n") : "(עוד אין)"}
 ## פעולות ב-14 הימים האחרונים (לא לחזור עליהן)
 ${recent.length ? recent.map((a) => `- ${a.date} ${a.type} ${a.product} ${a.page || ""}: ${a.what}`).join("\n") : "(אין)"}
 
+## מה עובד ומה לא, לפי סוג פעולה (כל הפעולות שנמדדו עד היום)
+${Object.keys(learn.works || {}).length ? Object.entries(learn.works).map(([k, v]) => `- ${k}: עזר ${v.better}, בלי שינוי ${v.flat}, הזיק ${v.worse}`).join("\n") : "(עוד אין מדידות)"}
+
+## ההמלצות שלך מהימים הקודמים ומה קרה איתן
+${learn.health ? `ב-14 הימים האחרונים: הצעת ${learn.health.suggested}, בוצעו ${learn.health.done}, פגו בלי ביצוע ${learn.health.expired}, עדיין פתוחות ${learn.health.open}. משימות של אדיר שלא בוצעו: ${learn.health.owner_open}.` : ""}
+פתוחות (כבר בתור, אל תציע אותן שוב כאילו הן חדשות; אפשר לחזור על אחת רק אם היא עדיין הכי חשובה):
+${(learn.open || []).length ? learn.open.map((s) => `- מאז ${s.first} (${s.times} פעמים) ${s.type} ${s.product} ${s.page}: ${s.what}`).join("\n") : "(אין)"}
+חסומות (אסור להציע שוב היום):
+${(learn.blocked || []).length ? learn.blocked.map((b) => `- ${b.type} ${b.product} ${b.page}: ${b.reason}`).join("\n") : "(אין)"}
+
 ## תפריט הפעולות
 ${PLAYBOOK}
 
@@ -236,6 +299,8 @@ ${PLAYBOOK}
 - כל פעולה חייבת להיות מבוססת על מספר מהנתונים למעלה. בלי להמציא.
 - לכל היותר משימה אחת לאדיר ביום, וקצרה.
 - StopZkor: בלי שום אזכור של וואטסאפ.
+- סוג פעולה שהזיק פעמיים או יותר ולא עזר אף פעם: לא לבחור אותו. העדף סוגים שעזרו.
+- אם רוב משימות אדיר לא בוצעו: לכל היותר משימה אחת לאדיר בכל 3 ימים, והעדף פעולות שהמערכת מבצעת לבד (strengthen_page / ctr_fix באתר AL עוברים ללולאת ה-SEO השבועית, שפותחת PR לאישור).
 - גם כשחסרים נתונים, תמיד יש 1-3 פעולות לפי מה שכן ידוע (למשל העמודים עם הכי הרבה הופעות).
 - לפני ctr_fix: קרא את הכותרת והתיאור שבשדה now. אל תציע כותרת שכבר קיימת או כמעט זהה לה; אם הכותרת הנוכחית כבר מכסה את החיפושים, בחר פעולה אחרת.
 - לפני strengthen_page: קרא את כותרות הפרקים (h2) שבשדה now. אל תציע להוסיף פרק שכבר קיים בעמוד.
@@ -257,6 +322,7 @@ ${JSON.stringify(PLAN_TOOL.input_schema.properties.actions.items.properties)}
   const types = PLAN_TOOL.input_schema.properties.actions.items.properties.type.enum;
   out.actions = (Array.isArray(out.actions) ? out.actions : [])
     .filter((a) => a && types.includes(a.type) && PRODUCTS[a.product] && a.what)
+    .filter((a) => { const r = learn.isBlocked ? learn.isBlocked(a) : null; if (r) console.log("blocked repeat:", sugKey(a), r); return !r; })
     .slice(0, 3);
   return out;
 }
@@ -314,9 +380,25 @@ async function main() {
   const opps = await withFacts(await opportunities());
   const oppPages = new Set(opps.map((o) => o.product + o.page));
   const past = actions.filter((a) => a.page && a.date >= addDays(today, -60) && oppPages.has(a.product + a.page));
+  const loop = loopLedger();
+  const sugs = readJson("suggestions.json", []);
+  syncSuggestions(sugs, actions, loop);
+  const works = whatWorks(actions, loop);
+  const closedKeys = [...new Set(sugs.filter((s) => s.status !== "open").map((s) => s.key))];
+  const blocked = closedKeys.map((k) => { const s = sugs.find((x) => x.key === k); const reason = blockedReason(sugs, s); return reason ? { type: s.type, product: s.product, page: s.page, reason } : null; }).filter(Boolean);
+  const learn = { works, health: engineHealth(sugs), open: sugs.filter((s) => s.status === "open"), blocked, isBlocked: (a) => blockedReason(sugs, a) };
   let p = null;
-  try { p = await plan(score, opps, lessons, recent, past, existingTools()); } catch (e) { console.warn("plan failed:", e.message); }
-  writeJson("plan.json", { date: today, score, opportunities: opps.slice(0, 12), plan: p, evaluated: evaluated.map(({ a, n }) => ({ id: a.id, days: n, verdict: a["check" + n].verdict, what: a.what })) });
+  try { p = await plan(score, opps, lessons, recent, past, existingTools(), learn); } catch (e) { console.warn("plan failed:", e.message); }
+  if (p) recordSuggestions(sugs, p.actions);
+  writeJson("suggestions.json", sugs);
+  const health = engineHealth(sugs);
+  // AL page changes the weekly SEO loop can make by itself: it tries these pages first (scripts/weekly-content/seo-loop.mjs)
+  // a page that was merged into another (meta refresh stub) is never a target: close its open ideas
+  const isStub = (pg) => { try { return /http-equiv=["']refresh["']/i.test(fs.readFileSync(path.join(ROOT, (pg.startsWith("/") ? pg.slice(1) : pg) || "index.html"), "utf8")); } catch { return false; } };
+  for (const s of sugs) if (s.status === "open" && s.product === "al" && s.page && isStub(s.page)) { s.status = "rejected"; s.closed = today; s.note = "העמוד כבר מאוחד לעמוד אחר (הפניה)"; }
+  writeJson("suggestions.json", sugs);
+  writeJson("loop-priority.json", { date: today, pages: sugs.filter((s) => s.status === "open" && s.product === "al" && s.page && !s.owner_task && ["strengthen_page", "ctr_fix"].includes(s.type)).map((s) => ({ page: s.page, type: s.type, what: s.what, since: s.first })) });
+  writeJson("plan.json", { date: today, score, opportunities: opps.slice(0, 12), plan: p, health, works, evaluated: evaluated.map(({ a, n }) => ({ id: a.id, days: n, verdict: a["check" + n].verdict, what: a.what })) });
 
   // WhatsApp text (no ⚠️ — owner rule)
   const L = [];
@@ -341,6 +423,7 @@ async function main() {
     for (const r of cp.products) L.push(`• ${PRODUCTS[r.product]}: ${r.before.clicks}→${r.now.clicks} קליקים, ${r.before.impressions}→${r.now.impressions} הופעות: ${{ better: "השתפר", worse: "הידרדר", flat: "יציב" }[r.verdict]}`);
     L.push(cp.rollback.length ? `לחזרה אחורה (${cp.rollback.length}): ${cp.rollback.map((x) => x.what).join(" | ")}` : "אין שינוי שהזיק, אין מה להחזיר.");
   }
+  if (health.suggested) L.push("", `ביצוע ההמלצות (14 יום): ${health.done} מתוך ${health.suggested} בוצעו, ${health.expired} פגו${health.owner_open ? `, ${health.owner_open} משימות שלך פתוחות` : ""}.`);
   L.push("", "הפירוט בדשבורד, לשונית צמיחה.");
   fs.writeFileSync(path.join(ROOT, ".growth-message.txt"), L.join("\n"));
   console.log(L.join("\n"));
