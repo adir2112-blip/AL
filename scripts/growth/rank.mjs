@@ -117,7 +117,7 @@ function actionsFor(product, sys, actions) {
   // An action with a page belongs to the system that ranks with that page (or whose search it targets);
   // only actions without a page are matched by their wording.
   const hits = actions.filter((a) => a.product === product && (
-    a.page ? pages.has(a.page) || (a.query && sys.re.test(a.query)) : (a.query ? sys.re.test(a.query) : sys.re.test(a.text))));
+    a.query ? sys.re.test(a.query) : a.page ? pages.has(a.page) : sys.re.test(a.text)));
   hits.sort((a, b) => String(b.date).localeCompare(String(a.date)));
   const seen = new Set();
   return hits.filter((a) => { const k = a.text; if (seen.has(k)) return false; seen.add(k); return true; })
@@ -166,7 +166,7 @@ export async function buildRank(sc, today = fmt(new Date())) {
         s.qs.sort((a, b) => b.total - a.total);
         const m = s.qs[0];
         const sum = (k) => s.qs.reduce((t, r) => ({ c: t.c + (r[k]?.c || 0), i: t.i + (r[k]?.i || 0) }), { c: 0, i: 0 });
-        const pages = [...new Set(s.qs.slice(0, 8).map((r) => (r.now || r.week || r.month).page).filter(Boolean).map(pathOf))];
+        const pages = [...new Set(s.qs.map((r) => (r.now || r.week || r.month).page).filter(Boolean).map(pathOf))];
         const out = {
           name: s.name,
           main: m ? m.q : null,
