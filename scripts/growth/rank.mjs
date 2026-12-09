@@ -72,6 +72,23 @@ async function siteTotal(sc, site, from, to) {
   return { c: r ? r.clicks : 0, i: r ? r.impressions : 0 };
 }
 
+// Weekly totals for the trend chart: one query by date, grouped into 7-day weeks ending at `end`.
+const WEEKS = 12;
+async function weeklySeries(sc, site, end) {
+  const from = addDays(end, -(WEEKS * 7 - 1));
+  const res = await sc.searchanalytics.query({ siteUrl: site, requestBody: { startDate: from, endDate: end, dimensions: ["date"], rowLimit: 500 } });
+  const byDay = {};
+  for (const r of res.data.rows || []) byDay[r.keys[0]] = r;
+  const weeks = [];
+  for (let w = WEEKS - 1; w >= 0; w--) {
+    const to = addDays(end, -7 * w), wf = addDays(to, -6);
+    let c = 0, i = 0, pw = 0;
+    for (let d = 0; d < 7; d++) { const r = byDay[addDays(wf, d)]; if (r) { c += r.clicks; i += r.impressions; pw += r.position * r.impressions; } }
+    weeks.push({ from: wf, to, c, i, pos: i ? r1(pw / i) : null });
+  }
+  return weeks;
+}
+
 async function queryPage(sc, site, from, to) {
   const res = await sc.searchanalytics.query({ siteUrl: site, requestBody: { startDate: from, endDate: to, dimensions: ["query", "page"], rowLimit: 5000 } });
   const byQ = {};
@@ -134,9 +151,10 @@ export async function buildRank(sc, today = fmt(new Date())) {
   const actions = loadActions();
   const products = {}, movers = [];
   for (const [p, site] of Object.entries(SITES)) {
-    const data = {}, totals = {};
+    const data = {}, totals = {}; let weekly = [];
     try {
       for (const [k, [from, to]] of Object.entries(win)) { data[k] = await queryPage(sc, site, from, to); totals[k] = await siteTotal(sc, site, from, to); }
+      try { weekly = await weeklySeries(sc, site, end); } catch (e) { weekly = []; }
     } catch (e) {
       products[p] = { name: NAMES[p], error: "אין גישה לנתוני גוגל: " + short(e.message || e, 100) };
       continue;
@@ -161,7 +179,7 @@ export async function buildRank(sc, today = fmt(new Date())) {
     const pick = (x) => x ? { pos: x.pos, i: x.i, c: x.c } : null;
     products[p] = {
       name: NAMES[p], host: HOSTS[p],
-      totals,
+      totals, weekly,
       systems: systems.map((s) => {
         s.qs.sort((a, b) => b.total - a.total);
         const m = s.qs[0];
