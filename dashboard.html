@@ -128,6 +128,29 @@
   .gr-row{ display:flex; justify-content:space-between; gap:8px; font-family:var(--font-label); font-size:0.84rem; color:var(--ink-soft); padding:3px 0; }
   .gr-row b{ color:var(--ink); font-variant-numeric:tabular-nums; }
   .gr-up{ color:#2f7a45; } .gr-down{ color:#b3453a; }
+  /* "where are we in Google" (data/growth/rank.json) */
+  .rk-meta{ font-size:0.85rem; color:var(--muted, #667); margin:0 0 14px; }
+  .rk-moves{ display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px; margin-bottom:26px; }
+  .rk-box{ border-radius:var(--radius-sm); padding:14px 16px; border:1px solid var(--line); }
+  .rk-box.up{ background:#eef7f0; border-color:#bfe0c8; } .rk-box.down{ background:#fbefed; border-color:#efc9c3; }
+  .rk-box h4{ margin:0 0 8px; font-size:1rem; } .rk-box.up h4{ color:#2f7a45; } .rk-box.down h4{ color:#b3453a; }
+  .rk-box ol{ margin:0; padding-inline-start:20px; } .rk-box li{ margin:5px 0; font-size:0.9rem; line-height:1.45; }
+  .rk-box small{ color:var(--muted, #667); }
+  .rk-prod{ margin:0 0 30px; }
+  .rk-prod-head{ display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 16px; margin:0 0 10px; padding-bottom:8px; border-bottom:2px solid var(--line); }
+  .rk-prod-head h3{ margin:0; font-size:1.2rem; } .rk-prod-head span{ font-size:0.9rem; }
+  .rk-row{ background:var(--paper); border:1px solid var(--line); border-inline-start:5px solid #c9c9c9; border-radius:var(--radius-sm); padding:12px 14px; margin:0 0 10px; }
+  .rk-row.up{ border-inline-start-color:#2f7a45; } .rk-row.down{ border-inline-start-color:#b3453a; } .rk-row.none{ border-inline-start-color:#d9d9d9; }
+  .rk-top{ display:grid; grid-template-columns:minmax(150px,1.1fr) minmax(170px,1.4fr) minmax(220px,1.5fr); gap:6px 16px; align-items:center; }
+  .rk-sys{ font-weight:700; } .rk-q{ font-size:0.92rem; } .rk-q small, .rk-sub{ display:block; color:var(--muted, #667); font-size:0.8rem; }
+  .rk-place{ font-size:0.95rem; } .rk-place b{ font-size:1.1rem; }
+  .rk-chip{ display:inline-block; border-radius:20px; padding:1px 9px; font-size:0.8rem; font-weight:700; margin-inline-start:6px; }
+  .rk-chip.up{ background:#2f7a45; color:#fff; } .rk-chip.down{ background:#b3453a; color:#fff; } .rk-chip.flat{ background:#ececec; color:#555; }
+  .rk-do{ margin-top:9px; padding-top:8px; border-top:1px dashed var(--line); font-size:0.88rem; line-height:1.5; }
+  .rk-do b{ color:#1d4f91; } .rk-do .st{ display:inline-block; font-size:0.75rem; border-radius:4px; padding:0 6px; margin-inline-end:5px; background:#e8eef8; color:#1d4f91; }
+  .rk-do .st.owner{ background:#fff3d6; color:#8a5a00; }
+  .rk-more{ margin-top:34px; border-top:1px solid var(--line); padding-top:14px; } .rk-more > summary{ cursor:pointer; font-weight:700; }
+  @media (max-width: 760px){ .rk-top{ grid-template-columns:1fr; } }
   .gr-pages td{ vertical-align:top; }
   .gr-pages .q{ display:block; font-family:var(--font-label); font-size:0.78rem; color:var(--ink-soft); white-space:nowrap; }
   .gr-pages .bad{ color:#b3261e; font-weight:700; }
@@ -1072,10 +1095,16 @@
           <div class="panel-head">
             <div>
               <p class="eyebrow">ניתוח SEO</p>
-              <h2>האתר בגוגל</h2>
-              <p>תמונת מצב חיה: קליקים והופעות, מגמת מיקום, פוסטים שממתינים לאישור ודירוג לפי דף ושאילתה.</p>
+              <h2>איפה אנחנו בגוגל</h2>
+              <p>כל מערכת שלנו: על איזה חיפוש היא מופיעה, באיזה מקום היא הייתה ובאיזה מקום היא עכשיו, ומה עושים כדי לעלות. <span class="gr-up">ירוק = עלינו</span>, <span class="gr-down">אדום = ירדנו</span>. מקום 1-10 = העמוד הראשון בגוגל.</p>
             </div>
           </div>
+          <p class="rk-meta" id="rkMeta">טוען…</p>
+          <div class="rk-moves" id="rkMoves"></div>
+          <div id="rkProducts"></div>
+
+        <details class="rk-more">
+          <summary>פירוט מתקדם של אתר A.L (גרפים, שאילתות, טיוטות ממתינות)</summary>
 
         <div class="dash-grid" style="margin-top:0;">
           <div class="dash-stat reveal">
@@ -1152,6 +1181,7 @@
           <div id="queryTableWrap" style="margin-top:14px;"></div>
         </div>
 
+        </details>
         </div><!-- /panel seo -->
         </div><!-- /dash-main -->
       </div>
@@ -1186,6 +1216,7 @@
   function showPanel(name){
     if (!['seo', 'settings', 'social', 'consult', 'opps', 'studio', 'sales', 'tools', 'growth', 'partners'].includes(name)) name = 'leads';
     if (name === 'growth') loadGrowth();
+    if (name === 'seo') loadRank();
     if (name === 'tools') loadTools();
     document.querySelectorAll('.side-link').forEach(a => a.classList.toggle('on', a.dataset.panel === name));
     document.querySelectorAll('.dash-panel').forEach(p => p.classList.toggle('on', p.dataset.panel === name));
@@ -3042,6 +3073,59 @@
     } catch (e) {
       el.innerHTML = '<p class="dash-empty">אין עדיין מספיק נתונים לגרף שבועי.</p>';
     }
+  }
+
+  // ---------- "where are we in Google": data/growth/rank.json (scripts/growth/rank.mjs, daily) ----------
+  let rankLoaded = false;
+  async function loadRank(){
+    if (rankLoaded) return; rankLoaded = true;
+    const meta = document.getElementById('rkMeta');
+    let r = null;
+    try { const res = await fetch('data/growth/rank.json?t=' + Date.now()); if (res.ok) r = await res.json(); } catch (e) {}
+    if (!r) { rankLoaded = false; meta.textContent = 'הנתונים עוד לא נוצרו. הם מתעדכנים כל בוקר עם מנוע הצמיחה.'; return; }
+    const d = s => s ? s.split('-').reverse().slice(0, 2).join('.') : '';
+    const w = r.windows;
+    meta.textContent = 'השבוע שנמדד: ' + d(w.now[0]) + '–' + d(w.now[1]) + '. "היה" = המקום לפני 4 שבועות (' + d(w.month[0]) + '–' + d(w.month[1]) + '). גוגל מעדכן באיחור של 3 ימים. עודכן ' + new Date(r.generated).toLocaleDateString('he-IL') + '.';
+    const n = x => Number(x || 0).toLocaleString('he-IL');
+    const pl = p => p == null ? '—' : String(Math.round(p));
+    const pg = p => p == null ? '' : p <= 10 ? 'עמוד 1 בגוגל' : 'עמוד ' + Math.ceil(p / 10);
+    const chg = (now, was) => { // places: lower is better
+      if (now == null || was == null) return { cls: 'none', chip: '' };
+      const diff = Math.round(was - now);
+      if (diff >= 1) return { cls: 'up', chip: '<span class="rk-chip up">▲ עלינו ' + diff + ' מקומות</span>' };
+      if (diff <= -1) return { cls: 'down', chip: '<span class="rk-chip down">▼ ירדנו ' + (-diff) + ' מקומות</span>' };
+      return { cls: 'flat', chip: '<span class="rk-chip flat">ללא שינוי</span>' };
+    };
+    const num = (now, was, word) => { // counts: higher is better
+      const a = now || 0, b = was || 0, c = a > b ? 'gr-up' : a < b ? 'gr-down' : '';
+      return '<b class="' + c + '">' + n(a) + ' ' + word + '</b> <small>(שבוע קודם ' + n(b) + ')</small>';
+    };
+    const NAMES = {}; Object.entries(r.products).forEach(([k, p]) => NAMES[k] = p.name);
+    const mv = (m, up) => '<li><b>' + esc(m.q) + '</b> <small>(' + esc(NAMES[m.product] || m.product) + ')</small><br>' +
+      'היה מקום ' + pl(m.from) + ' ← עכשיו מקום <b class="' + (up ? 'gr-up' : 'gr-down') + '">' + pl(m.to) + '</b> <small>' + (m.since === 'week' ? 'לעומת שבוע שעבר' : 'לעומת לפני 4 שבועות') + ', ' + n(m.impressions) + ' הופעות השבוע</small></li>';
+    document.getElementById('rkMoves').innerHTML =
+      '<div class="rk-box up"><h4>▲ מה עלה</h4>' + (r.up.length ? '<ol>' + r.up.map(m => mv(m, true)).join('') + '</ol>' : '<p>אין עליות משמעותיות השבוע.</p>') + '</div>' +
+      '<div class="rk-box down"><h4>▼ מה ירד</h4>' + (r.down.length ? '<ol>' + r.down.map(m => mv(m, false)).join('') + '</ol>' : '<p>אין ירידות משמעותיות השבוע.</p>') + '</div>';
+    const ST = { done: 'בוצע', waiting: 'ממתין לאישור שלך', planned: 'מתוכנן היום', owner: 'משימה שלך' };
+    document.getElementById('rkProducts').innerHTML = Object.entries(r.products).map(([k, p]) => {
+      if (p.error) return '<div class="rk-prod"><div class="rk-prod-head"><h3>' + esc(p.name) + '</h3><span class="gr-down">' + esc(p.error) + '</span></div></div>';
+      const t = p.totals;
+      const rows = p.systems.map(s => {
+        const was = s.month ? s.month.pos : s.week ? s.week.pos : null, now = s.now ? s.now.pos : null, c = chg(now, was);
+        const place = !s.main ? '<span class="gr-down">לא מופיעים בגוגל על אף חיפוש של המערכת הזו</span>'
+          : now == null ? 'היה מקום ' + pl(was) + ' ← <b class="gr-down">השבוע לא הופענו</b>'
+          : 'היה מקום <b>' + pl(was) + '</b> ← עכשיו מקום <b class="' + (c.cls === 'up' ? 'gr-up' : c.cls === 'down' ? 'gr-down' : '') + '">' + pl(now) + '</b>' + c.chip +
+            '<span class="rk-sub">' + pg(now) + ' · ' + n(s.now.i) + ' הופעות, ' + n(s.now.c) + ' קליקים השבוע' + (s.week ? ' · לפני שבוע: מקום ' + pl(s.week.pos) : '') + '</span>';
+        const q = s.main ? '"' + esc(s.main) + '"' + (s.page ? '<small dir="ltr" style="text-align:right">' + esc(s.page) + '</small>' : '') +
+          (s.also.length ? '<small>עוד: ' + s.also.map(a => esc(a.q) + (a.pos != null ? ' (' + pl(a.pos) + ')' : '')).join(' · ') + '</small>' : '') : '—';
+        const acts = (s.actions || []).map(a => '<div><span class="st' + (a.state === 'owner' ? ' owner' : '') + '">' + (ST[a.state] || '') + (a.date ? ' ' + d(a.date) : '') + '</span>' + esc(a.text) + '</div>').join('');
+        const next = s.next ? '<div><span class="st">הצעד הבא</span>' + esc(s.next) + '</div>' : '';
+        return '<div class="rk-row ' + (s.main ? c.cls : 'none') + '"><div class="rk-top"><div class="rk-sys">' + esc(s.name) + '</div><div class="rk-q">' + q + '</div><div class="rk-place">' + place + '</div></div>' +
+          '<div class="rk-do"><b>מה עושים כדי לעלות:</b>' + acts + next + '</div></div>';
+      }).join('');
+      const other = p.other && p.other.length ? '<p class="rk-meta" style="margin-top:4px">חיפושים נוספים שגוגל מציג אותנו עליהם: ' + p.other.map(o => esc(o.q) + (o.pos != null ? ' (מקום ' + pl(o.pos) + (o.was != null ? ', היה ' + pl(o.was) : '') + ')' : '')).join(' · ') + '</p>' : '';
+      return '<div class="rk-prod"><div class="rk-prod-head"><h3><a href="' + esc(p.host) + '" target="_blank" rel="noopener">' + esc(p.name) + '</a></h3><span>השבוע: ' + num(t.now.c, t.week.c, 'קליקים') + ' · ' + num(t.now.i, t.week.i, 'הופעות') + '</span></div>' + rows + other + '</div>';
+    }).join('');
   }
 
   async function loadSnapshot(){
