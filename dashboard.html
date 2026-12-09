@@ -3122,7 +3122,7 @@
         if (now != null && now <= 10) top++;
         if (!s.main) return; if (now != null && (was == null || was - now >= 1)) up++; else if (was != null && (now == null || now - was >= 1)) down++; });
       return { up, down, top, all: (p.systems || []).length }; };
-    const pct = (a, b) => !b ? (a ? '<b class="gr-up">חדש</b>' : '—') : (() => { const v = Math.round((a - b) / b * 100); return '<b class="' + (v > 0 ? 'gr-up' : v < 0 ? 'gr-down' : '') + '">' + (v > 0 ? '▲ +' : v < 0 ? '▼ ' : '') + v + '%</b>'; })();
+    const pct = (a, b) => !b ? (a ? '<b class="gr-up">חדש</b>' : '—') : b < 10 ? '<b class="' + (a > b ? 'gr-up' : a < b ? 'gr-down' : '') + '">' + (a > b ? '▲ ' : a < b ? '▼ ' : '') + 'מ-' + n(Math.round(b)) + ' ל-' + n(a) + '</b>' : (() => { const v = Math.round((a - b) / b * 100); return '<b class="' + (v > 0 ? 'gr-up' : v < 0 ? 'gr-down' : '') + '">' + (v > 0 ? '▲ +' : v < 0 ? '▼ ' : '') + v + '%</b>'; })();
     const ovRows = Object.entries(r.products).map(([k, p]) => {
       if (p.error) return '<tr><td><b>' + esc(p.name) + '</b></td><td colspan="6" class="gr-down">' + esc(p.error) + '</td></tr>';
       const t = p.totals, m = sysMoves(p), wk = p.weekly || [];
