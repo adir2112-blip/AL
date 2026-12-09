@@ -114,7 +114,10 @@ function loadActions() {
 
 function actionsFor(product, sys, actions) {
   const pages = new Set(sys.pages);
-  const hits = actions.filter((a) => a.product === product && ((a.page && pages.has(a.page)) || (a.query && sys.re.test(a.query)) || sys.re.test(a.text)));
+  // An action with a page belongs to the system that ranks with that page (or whose search it targets);
+  // only actions without a page are matched by their wording.
+  const hits = actions.filter((a) => a.product === product && (
+    a.page ? pages.has(a.page) || (a.query && sys.re.test(a.query)) : (a.query ? sys.re.test(a.query) : sys.re.test(a.text))));
   hits.sort((a, b) => String(b.date).localeCompare(String(a.date)));
   const seen = new Set();
   return hits.filter((a) => { const k = a.text; if (seen.has(k)) return false; seen.add(k); return true; })
