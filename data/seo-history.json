@@ -1918,7 +1918,7 @@
     "avgPosition": 61,
     "clicks": 0,
     "impressions": 132,
-    "provisional": true,
+    "provisional": false,
     "queries": 64,
     "top10": 2,
     "topQueries": [
@@ -1951,6 +1951,47 @@
         "clicks": 0,
         "impressions": 4,
         "position": 71
+      }
+    ]
+  },
+  {
+    "date": "2026-12-08",
+    "avgPosition": 60.9,
+    "clicks": 0,
+    "impressions": 135,
+    "provisional": true,
+    "queries": 49,
+    "top10": 1,
+    "topQueries": [
+      {
+        "query": "crm לעסקים קטנים",
+        "clicks": 0,
+        "impressions": 16,
+        "position": 68.9
+      },
+      {
+        "query": "איך בוחרים מערכת ניהול מסמכים",
+        "clicks": 0,
+        "impressions": 9,
+        "position": 21
+      },
+      {
+        "query": "סוכן ai לעסק",
+        "clicks": 0,
+        "impressions": 9,
+        "position": 62.3
+      },
+      {
+        "query": "ניהול מסמכים",
+        "clicks": 0,
+        "impressions": 8,
+        "position": 86.1
+      },
+      {
+        "query": "חישוב מחיר לפני מעמ",
+        "clicks": 0,
+        "impressions": 5,
+        "position": 74.2
       }
     ]
   }
