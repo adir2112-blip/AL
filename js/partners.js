@@ -1,6 +1,6 @@
 /* Profit split, 50/50, between Adir and a partner (dashboard.html#partners
-   for Ori, #partnersTom for Tom). One engine, mounted once per partner, each
-   with its own table (partner_settlements, tom_settlements).
+   for Ori). One engine, mountable per partner, each with its own table
+   (partner_settlements). Tom has a different model: js/partners-tom.js.
    A client pays; each side may have paid expenses from his own pocket.
    Profit = payment - all expenses, split 50/50; each side also gets back
    what he paid. The payment always reaches Adir, so the bottom line is
@@ -245,7 +245,6 @@
   }
 
   mount({ app: 'partnersApp', pre: 'pt', table: 'partner_settlements', key: 'ori', name: 'אורי' });
-  mount({ app: 'partnersTomApp', pre: 'tm', table: 'tom_settlements', key: 'tom', name: 'תום' });
 
   function loadAll() { return Promise.all(loaders.map(function (f) { return f(); })); }
   window.ALPartners = { load: loadAll };
