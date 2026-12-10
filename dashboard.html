@@ -550,6 +550,17 @@
   .pt-who div{ border:1px solid var(--line); border-radius:10px; padding:10px; text-align:center; }
   .pt-who span{ display:block; font-size:0.8rem; color:var(--ink-faint); }
   .pt-who b{ display:block; font-family:var(--font-display); font-size:1.35rem; color:var(--ink); }
+  .tm-kinds{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+  .pt-card label.tm-kind{ flex-direction:row; align-items:center; gap:6px; border:1px solid var(--line); border-radius:20px; padding:6px 12px; cursor:pointer; color:var(--ink); font-size:0.88rem; }
+  .pt-card label.tm-kind:has(input:checked){ border-color:var(--gold-deep,#9C7530); background:#fff7e0; font-weight:600; }
+  .tm-row2{ display:grid; grid-template-columns:1.6fr 1fr; gap:10px; margin-top:10px; }
+  .pt-card select{ font-size:0.92rem; padding:7px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); }
+  .tm-filters{ display:flex; gap:6px; flex-wrap:wrap; }
+  .tm-filters select{ font-size:0.86rem; padding:6px 12px; border:1px solid var(--line); border-radius:20px; background:var(--paper); }
+  .tm-settle{ display:block; width:100%; margin-top:10px; }
+  .tm-tag{ font-size:0.78rem; padding:2px 8px; border-radius:10px; background:#eef0f3; white-space:nowrap; }
+  .tm-expense{ background:#fdecea; color:#b42318; } .tm-income{ background:#e7f6ec; color:#067647; } .tm-withdrawal{ background:#fff4e0; color:#b54708; } .tm-settlement{ background:#eaf1fb; color:#1d4ed8; }
+  @media (max-width: 700px){ .tm-row2{ grid-template-columns:1fr; } }
   .pt-who small{ font-size:0.72rem; color:var(--ink-faint); }
   .pt-transfer{ margin:12px 0 0; padding:10px; border-radius:10px; background:#fff7e0; text-align:center; font-size:1rem; }
   .pt-warn{ color:#b42318; font-size:0.82rem; margin:8px 0 0; }
@@ -688,7 +699,7 @@
             </a>
             <a href="#partnersTom" class="side-link" data-panel="partnersTom">
               <span class="side-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
-              <span class="side-txt"><b>חלוקת רווחים - תום</b><small>אדיר ותום, 50/50</small></span>
+              <span class="side-txt"><b>שותפות - תום</b><small>הוצאות, הכנסות וקיזוז 50/50</small></span>
             </a>
             <a href="#seo" class="side-link" data-panel="seo">
               <span class="side-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>
@@ -1016,9 +1027,9 @@
         <div id="partnersTom" class="dash-panel" data-panel="partnersTom">
           <div class="panel-head">
             <div>
-              <p class="eyebrow">חלוקת רווחים - תום</p>
+              <p class="eyebrow">שותפות - תום</p>
               <h2>אדיר ותום, 50/50</h2>
-              <p>מזינים כמה הלקוח/ה שילמ/ה ומה כל אחד הוציא מהכיס. מהתשלום מורידים את כל ההוצאות, הרווח מתחלק חצי-חצי, וכל אחד מקבל בחזרה את מה שהוציא. התשלום נכנס לאדיר, ולכן רואים כמה להעביר לתום ומסמנים כשההעברה הבנקאית בוצעה.</p>
+              <p>שותפות חצי-חצי. רושמים כל הוצאה (מי שילם: אדיר, תום או הקופה המשותפת), כל הכנסה (לקופה או ישירות לאחד מכם), משיכות מהקופה וקיזוזים. המאזן מראה כל הזמן מי מעביר למי וכמה, כך שכל אחד נושא בחצי מההוצאות ומקבל חצי מההכנסות. "בוצע קיזוז" רושם את ההעברה ומאפס את המאזן.</p>
             </div>
           </div>
           <div id="partnersTomApp"></div>
@@ -1313,7 +1324,7 @@
   });
 
   async function loadData(){
-    await Promise.all([loadLeads(), loadConsult(), loadSnapshot(), loadPRs(), loadHistory(), loadWeekBars(), loadSettings(), loadLoop(), loadSocial(), loadOpps(), window.ALStudio ? window.ALStudio.load() : null, window.ALSales ? window.ALSales.load() : null, window.ALPartners ? window.ALPartners.load() : null]);
+    await Promise.all([loadLeads(), loadConsult(), loadSnapshot(), loadPRs(), loadHistory(), loadWeekBars(), loadSettings(), loadLoop(), loadSocial(), loadOpps(), window.ALStudio ? window.ALStudio.load() : null, window.ALSales ? window.ALSales.load() : null, window.ALPartners ? window.ALPartners.load() : null, window.ALTom ? window.ALTom.load() : null]);
   }
 
   // ---------------- OPPORTUNITIES (posts worth a reply) ----------------
@@ -3269,6 +3280,7 @@
 <script src="js/studio-pdf.js?v=7"></script>
 <script src="js/studio.js?v=15"></script>
 <script src="js/sales-admin.js?v=5"></script>
-<script src="js/partners.js?v=3"></script>
+<script src="js/partners.js?v=4"></script>
+<script src="js/partners-tom.js?v=1"></script>
 </body>
 </html>
