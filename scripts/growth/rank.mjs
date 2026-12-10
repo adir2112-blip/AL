@@ -16,8 +16,8 @@ const addDays = (s, n) => { const d = new Date(s + "T00:00:00Z"); d.setUTCDate(d
 const r1 = (n) => Math.round(n * 10) / 10;
 const readJson = (f, def) => { try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch { return def; } };
 
-export const NAMES = { al: "A.L Systems", callio: "Callio", stopzkor: "StopZkor" };
-export const HOSTS = { al: "https://al-systems.co.il", callio: "https://callio-ai.com", stopzkor: "https://stopzkor.co.il" };
+export const NAMES = { al: "A.L Systems", callio: "Callio", stopzkor: "StopZkor", parkingcar: "ParkingCar" };
+export const HOSTS = { al: "https://al-systems.co.il", callio: "https://callio-ai.com", stopzkor: "https://stopzkor.co.il", parkingcar: "https://parkingcar-site.vercel.app" };
 
 // Systems inside each product. A search belongs to the first system whose pattern matches it.
 // Searches that match nothing are listed under "חיפושים נוספים" so nothing is hidden.
@@ -47,6 +47,13 @@ export const SYSTEMS = {
     { name: "סיכומי שיחות ותזכורות", re: /סיכום|תזכור|לזכור|שכח|תרשום/i },
     { name: "האם מותר להקליט (חוק)", re: /מותר|חוק|ידיעת|האזנת סתר/i },
     { name: "השם StopZkor", re: /stop ?zkor|סטופ ?זכור|סטופזכור/i },
+  ],
+  parkingcar: [
+    { name: "השכרת חנייה (בעלי חניות)", re: /להשכיר|השכרת|משכיר|הכנסה מחני/i },
+    { name: "חנייה לפי שעה / חנייה פנויה", re: /לפי שעה|פנוי|למצוא חני|חניה ב|חנייה ב|חניה ליד|חנייה ליד/i },
+    { name: "חניון משותף ושכנים", re: /חניון משותף|שכנ|ועד בית|בניין|מתחם/i },
+    { name: "חנייה (כללי)", re: /חני|parking/i },
+    { name: "השם ParkingCar", re: /parking ?car|פארקינג ?קאר/i },
   ],
 };
 
