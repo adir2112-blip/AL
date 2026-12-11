@@ -1959,7 +1959,7 @@
     "avgPosition": 60.9,
     "clicks": 0,
     "impressions": 135,
-    "provisional": true,
+    "provisional": false,
     "queries": 49,
     "top10": 1,
     "topQueries": [
@@ -1992,6 +1992,47 @@
         "clicks": 0,
         "impressions": 5,
         "position": 74.2
+      }
+    ]
+  },
+  {
+    "date": "2026-12-09",
+    "avgPosition": 70.1,
+    "clicks": 2,
+    "impressions": 162,
+    "provisional": true,
+    "queries": 82,
+    "top10": 1,
+    "topQueries": [
+      {
+        "query": "סוכן ai לעסק",
+        "clicks": 0,
+        "impressions": 8,
+        "position": 69.9
+      },
+      {
+        "query": "ייצור ברקוד",
+        "clicks": 0,
+        "impressions": 6,
+        "position": 74.5
+      },
+      {
+        "query": "ניהול מסמכים",
+        "clicks": 0,
+        "impressions": 6,
+        "position": 64.8
+      },
+      {
+        "query": "crm לעסקים קטנים",
+        "clicks": 0,
+        "impressions": 5,
+        "position": 87
+      },
+      {
+        "query": "חישוב מעמ",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 82
       }
     ]
   }
