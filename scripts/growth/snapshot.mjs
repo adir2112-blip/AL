@@ -16,7 +16,7 @@ export const SITES = {
   al: "sc-domain:al-systems.co.il",
   callio: "https://callio-ai.com/",
   stopzkor: "https://stopzkor.co.il/",
-  parkingcar: "https://parkingcar-site.vercel.app/",
+  parkingcar: "https://parkingcar-9mp.pages.dev/",
 };
 
 const fmt = (d) => d.toISOString().slice(0, 10);

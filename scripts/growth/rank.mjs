@@ -17,7 +17,7 @@ const r1 = (n) => Math.round(n * 10) / 10;
 const readJson = (f, def) => { try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch { return def; } };
 
 export const NAMES = { al: "A.L Systems", callio: "Callio", stopzkor: "StopZkor", parkingcar: "ParkingCar" };
-export const HOSTS = { al: "https://al-systems.co.il", callio: "https://callio-ai.com", stopzkor: "https://stopzkor.co.il", parkingcar: "https://parkingcar-site.vercel.app" };
+export const HOSTS = { al: "https://al-systems.co.il", callio: "https://callio-ai.com", stopzkor: "https://stopzkor.co.il", parkingcar: "https://parkingcar-9mp.pages.dev" };
 
 // Systems inside each product. A search belongs to the first system whose pattern matches it.
 // Searches that match nothing are listed under "חיפושים נוספים" so nothing is hidden.
