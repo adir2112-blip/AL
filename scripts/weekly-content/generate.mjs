@@ -143,10 +143,10 @@ const PRODUCTS = {
     label: "ParkingCar",
     image: "parkingcar-site.jpg",
     aspect: "2.234",
-    linkHtml: `<a href="https://parkingcar-site.vercel.app/" target="_blank" rel="noopener">ParkingCar</a>`,
+    linkHtml: `<a href="https://parkingcar-9mp.pages.dev/" target="_blank" rel="noopener">ParkingCar</a>`,
     ctaExtra: "",
     demo: {
-      href: "https://parkingcar-site.vercel.app/", name: "ParkingCar", eyebrow: "אפליקציה חדשה",
+      href: "https://parkingcar-9mp.pages.dev/", name: "ParkingCar", eyebrow: "אפליקציה חדשה",
       title: "יש לכם חנייה שעומדת ריקה, או שאתם מחפשים חנייה?",
       button: "לאתר של ParkingCar",
       text: "ב-ParkingCar שכנים בחניון המשותף משכירים זה לזה חניות פנויות לפי שעה: בעל החנייה מפרסם מתי היא פנויה, ומי שצריך מוצא, מזמין ומשלם באפליקציה.",
@@ -980,7 +980,7 @@ ${demoCtaHtml(prod)}
         <ul class="footer-links">
           <li><a href="https://stopzkor.co.il/" target="_blank" rel="noopener">StopZkor ↗</a></li>
           <li><a href="https://callio-ai.com/landing" target="_blank" rel="noopener">Callio ↗</a></li>
-          <li><a href="https://parkingcar-site.vercel.app/" target="_blank" rel="noopener">ParkingCar ↗</a></li>
+          <li><a href="https://parkingcar-9mp.pages.dev/" target="_blank" rel="noopener">ParkingCar ↗</a></li>
         </ul>
       </div>
       <div>

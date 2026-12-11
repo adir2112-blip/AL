@@ -2658,7 +2658,7 @@
     const gn = n => Number(n || 0).toLocaleString('he-IL');
     document.getElementById('grPages').innerHTML = '<thead><tr><th>עמוד</th><th>הופעות / קליקים</th><th>מה מחפשים (מקום בגוגל)</th><th>מה כתוב בו היום</th></tr></thead><tbody>' +
       (pages.length ? pages.map(o => {
-        const n = o.now || {}, site = { al: 'https://al-systems.co.il', callio: 'https://callio-ai.com', stopzkor: 'https://stopzkor.co.il', parkingcar: 'https://parkingcar-site.vercel.app' }[o.product] || '';
+        const n = o.now || {}, site = { al: 'https://al-systems.co.il', callio: 'https://callio-ai.com', stopzkor: 'https://stopzkor.co.il', parkingcar: 'https://parkingcar-9mp.pages.dev' }[o.product] || '';
         const state = n.status ? '<span class="bad">לא נטען (' + esc(String(n.status)) + ')</span>' : n.error ? '<span class="bad">לא נטען</span>' :
           (n.noindex ? '<span class="bad">מוסתר מגוגל (noindex)</span><br>' : '') + '<b>' + esc(n.title || '') + '</b>' +
           '<small>' + esc(n.description || 'אין תיאור') + '</small><small>' + gn(n.words) + ' מילים' + (n.h2 && n.h2.length ? ' · פרקים: ' + esc(n.h2.slice(0, 6).join(' | ')) : '') + '</small>';

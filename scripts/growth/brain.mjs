@@ -85,7 +85,7 @@ async function opportunities() {
 }
 
 // ---------- what each page says right now (so the plan never proposes what is already there) ----------
-const ORIGIN = { al: "https://al-systems.co.il", callio: "https://callio-ai.com", stopzkor: "https://stopzkor.co.il", parkingcar: "https://parkingcar-site.vercel.app" };
+const ORIGIN = { al: "https://al-systems.co.il", callio: "https://callio-ai.com", stopzkor: "https://stopzkor.co.il", parkingcar: "https://parkingcar-9mp.pages.dev" };
 const decode = (t) => t.replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&nbsp;/g, " ").replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n));
 const textOf = (h) => decode(h.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
 async function pageFacts(product, page) {
@@ -258,7 +258,7 @@ const PLAN_TOOL = {
 async function plan(score, opps, lessons, recent, past, tools, learn = {}) {
   if (!process.env.ANTHROPIC_API_KEY) return null;
   const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
-  const prompt = `אתה מנהל הצמיחה של ארבעה מוצרים של אדיר לוי: A.L Systems (al-systems.co.il, מערכות לעסקים + כלים חינמיים), Callio (callio-ai.com, ניתוח שיחות למוקדים), StopZkor (stopzkor.co.il + אפליקציית אנדרואיד להקלטת ותמלול שיחות), ParkingCar (אפליקציה חדשה שהושקה בדצמבר 2026: שכנים משכירים זה לזה חניות פנויות בחניון המשותף של הבניין לפי שעה; parkingcar-site.vercel.app). ל-ParkingCar אין עדיין נתוני בסיס; המטרה בה: להופיע בגוגל על חיפושי חנייה לפי שעה והשכרת חנייה, ולהביא הרשמות.
+  const prompt = `אתה מנהל הצמיחה של ארבעה מוצרים של אדיר לוי: A.L Systems (al-systems.co.il, מערכות לעסקים + כלים חינמיים), Callio (callio-ai.com, ניתוח שיחות למוקדים), StopZkor (stopzkor.co.il + אפליקציית אנדרואיד להקלטת ותמלול שיחות), ParkingCar (אפליקציה חדשה שהושקה בדצמבר 2026: שכנים משכירים זה לזה חניות פנויות בחניון המשותף של הבניין לפי שעה; parkingcar-9mp.pages.dev). ל-ParkingCar אין עדיין נתוני בסיס; המטרה בה: להופיע בגוגל על חיפושי חנייה לפי שעה והשכרת חנייה, ולהביא הרשמות.
 המטרה: יותר לידים, הרשמות והתקנות, ולא רק כניסות. בחר עד 3 פעולות להיום עם ההשפעה הגדולה ביותר.
 
 ## לוח תוצאות (7 ימים אחרונים מול 7 קודמים מול בסיס 4.12)
