@@ -17,7 +17,7 @@ const ROOT = path.resolve(import.meta.dirname, "..", "..");
 const DIR = path.join(ROOT, "data", "growth");
 const CHECKPOINT_DATE = "2026-12-18";
 const BASELINE_DATE = "2026-12-04";
-const PRODUCTS = { al: "A.L Systems", callio: "Callio", stopzkor: "StopZkor" };
+const PRODUCTS = { al: "A.L Systems", callio: "Callio", stopzkor: "StopZkor", parkingcar: "ParkingCar" };
 const LAG = 3; // Search Console days are final after ~3 days
 
 const fmt = (d) => d.toISOString().slice(0, 10);
@@ -85,7 +85,7 @@ async function opportunities() {
 }
 
 // ---------- what each page says right now (so the plan never proposes what is already there) ----------
-const ORIGIN = { al: "https://al-systems.co.il", callio: "https://callio-ai.com", stopzkor: "https://stopzkor.co.il" };
+const ORIGIN = { al: "https://al-systems.co.il", callio: "https://callio-ai.com", stopzkor: "https://stopzkor.co.il", parkingcar: "https://parkingcar-site.vercel.app" };
 const decode = (t) => t.replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&nbsp;/g, " ").replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n));
 const textOf = (h) => decode(h.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
 async function pageFacts(product, page) {
@@ -222,7 +222,7 @@ const PLAYBOOK = `
 - ctr_fix: עמוד במקום 1-10 עם הרבה הופעות ומעט קליקים: כותרת ותיאור חדשים. (אוטומטי: PR דרך seo-loop)
 - weekly_post: פוסט על החיפוש הכי מבוקש השבוע שעוד לא כוסה. (אוטומטי: בוט הבלוג)
 - new_free_tool: כלי חינמי חדש ב-AL לפי נפח חיפוש מוכח, שמפנה ל-StopZkor/Callio. (אוטומטי: PR)
-- cross_link: קישור בין האתרים (AL↔Callio↔StopZkor) מעמוד חזק לעמוד שצריך חיזוק. (אוטומטי: PR)
+- cross_link: קישור בין האתרים (AL↔Callio↔StopZkor↔ParkingCar) מעמוד חזק לעמוד שצריך חיזוק. (אוטומטי: PR)
 - youtube_howto: סרטון קצר "איך עושים X" לכלי או למוצר, עם קישור. (הסטודיו, אישור של אדיר)
 - play_listing: שיפור/ניסוי בדף של StopZkor בגוגל פליי (כותרת, תיאור, צילומי מסך, בקשת דירוג). (משימה לאדיר, עם טקסט מוכן)
 - outreach: פנייה לאתר/עיתון/קהילה ישראלית לקישור או אזכור. (משימה לאדיר, עם טיוטה מוכנה)
@@ -258,7 +258,7 @@ const PLAN_TOOL = {
 async function plan(score, opps, lessons, recent, past, tools, learn = {}) {
   if (!process.env.ANTHROPIC_API_KEY) return null;
   const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
-  const prompt = `אתה מנהל הצמיחה של שלושה מוצרים של אדיר לוי: A.L Systems (al-systems.co.il, מערכות לעסקים + כלים חינמיים), Callio (callio-ai.com, ניתוח שיחות למוקדים), StopZkor (stopzkor.co.il + אפליקציית אנדרואיד להקלטת ותמלול שיחות).
+  const prompt = `אתה מנהל הצמיחה של ארבעה מוצרים של אדיר לוי: A.L Systems (al-systems.co.il, מערכות לעסקים + כלים חינמיים), Callio (callio-ai.com, ניתוח שיחות למוקדים), StopZkor (stopzkor.co.il + אפליקציית אנדרואיד להקלטת ותמלול שיחות), ParkingCar (אפליקציה חדשה שהושקה בדצמבר 2026: שכנים משכירים זה לזה חניות פנויות בחניון המשותף של הבניין לפי שעה; parkingcar-site.vercel.app). ל-ParkingCar אין עדיין נתוני בסיס; המטרה בה: להופיע בגוגל על חיפושי חנייה לפי שעה והשכרת חנייה, ולהביא הרשמות.
 המטרה: יותר לידים, הרשמות והתקנות, ולא רק כניסות. בחר עד 3 פעולות להיום עם ההשפעה הגדולה ביותר.
 
 ## לוח תוצאות (7 ימים אחרונים מול 7 קודמים מול בסיס 4.12)
@@ -295,7 +295,7 @@ ${PLAYBOOK}
 
 ## כללים
 - סמכות (קישורים ואזכורים) היא המנוף העיקרי; עדיף לחזק עמוד קיים מאשר לכתוב עוד פוסט על אותו נושא (קניבליזציה).
-- רק חיפושים של לקוחות פוטנציאליים (בעלי עסקים/מנהלים/משתמשי אנדרואיד שרוצים להקליט שיחות).
+- רק חיפושים של לקוחות פוטנציאליים (בעלי עסקים/מנהלים/משתמשי אנדרואיד שרוצים להקליט שיחות/מי שמחפש חנייה ליד הבית או רוצה להשכיר את החנייה שלו).
 - כל פעולה חייבת להיות מבוססת על מספר מהנתונים למעלה. בלי להמציא.
 - לכל היותר משימה אחת לאדיר ביום, וקצרה.
 - StopZkor: בלי שום אזכור של וואטסאפ.
@@ -331,7 +331,8 @@ ${JSON.stringify(PLAN_TOOL.input_schema.properties.actions.items.properties)}
 function checkpoint(h, baseline, actions) {
   const end = addDays(today, -LAG), start = addDays(end, -13);
   const now = sumRange(h, start, end);
-  const rows = Object.keys(PRODUCTS).map((p) => {
+  // products added after 4.12 (ParkingCar) have no baseline and are not part of the checkpoint
+  const rows = Object.keys(PRODUCTS).filter((p) => baseline.per14[p]).map((p) => {
     const b = baseline.per14[p], n = now[p];
     const v = verdict(b, n);
     return { product: p, before: b, now: n, verdict: v };

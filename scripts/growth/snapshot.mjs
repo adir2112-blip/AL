@@ -1,5 +1,5 @@
 // Growth engine, step 1: collect the daily scoreboard for all products into data/growth/history.json.
-//   Search Console: AL, Callio, StopZkor (clicks, impressions, position per day; data lags ~3 days)
+//   Search Console: AL, Callio, StopZkor, ParkingCar (clicks, impressions, position per day; data lags ~3 days)
 //   AL database:    leads, free-tool usage, social views (needs GROWTH_KEY; skipped without it)
 // Runs daily from .github/workflows/growth-daily.yml. Re-fetches the last 10 days each run, so late
 // Search Console data fills in; the first run backfills 90 days for the baseline.
@@ -16,6 +16,7 @@ export const SITES = {
   al: "sc-domain:al-systems.co.il",
   callio: "https://callio-ai.com/",
   stopzkor: "https://stopzkor.co.il/",
+  parkingcar: "https://parkingcar-site.vercel.app/",
 };
 
 const fmt = (d) => d.toISOString().slice(0, 10);
