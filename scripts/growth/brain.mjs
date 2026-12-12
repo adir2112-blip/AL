@@ -12,6 +12,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import fs from "node:fs";
 import path from "node:path";
 import { SITES, loadHistory } from "./snapshot.mjs";
+import { runTargets, escalationAction, LEVEL_HE, ARROW } from "./targets.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..", "..");
 const DIR = path.join(ROOT, "data", "growth");
@@ -220,7 +221,8 @@ function engineHealth(sugs) {
 const PLAYBOOK = `
 - strengthen_page: עמוד עם הרבה הופעות במקום 8-30: להרחיב, לענות טוב יותר על החיפושים שלו, קישורים פנימיים אליו. (אוטומטי: PR)
 - ctr_fix: עמוד במקום 1-10 עם הרבה הופעות ומעט קליקים: כותרת ותיאור חדשים. (אוטומטי: PR דרך seo-loop)
-- weekly_post: פוסט על החיפוש הכי מבוקש השבוע שעוד לא כוסה. (אוטומטי: בוט הבלוג)
+- weekly_post: פוסט על החיפוש הכי מבוקש השבוע שעוד לא כוסה. (אוטומטי: בוט הבלוג, שכותב רק באתר AL; פוסט על Callio/StopZkor/ParkingCar נכתב באתר AL עם קישור למוצר)
+- new_page: עמוד ייעודי חדש לחיפוש-יעד שלא זז גם אחרי חיזוק העמוד הקיים. (AL: אוטומטי; שאר המוצרים: PR באתר שלהם)
 - new_free_tool: כלי חינמי חדש ב-AL לפי נפח חיפוש מוכח, שמפנה ל-StopZkor/Callio. (אוטומטי: PR)
 - cross_link: קישור בין האתרים (AL↔Callio↔StopZkor↔ParkingCar) מעמוד חזק לעמוד שצריך חיזוק. (אוטומטי: PR)
 - youtube_howto: סרטון קצר "איך עושים X" לכלי או למוצר, עם קישור. (הסטודיו, אישור של אדיר)
@@ -240,7 +242,7 @@ const PLAN_TOOL = {
         items: {
           type: "object",
           properties: {
-            type: { type: "string", enum: ["strengthen_page", "ctr_fix", "weekly_post", "new_free_tool", "cross_link", "youtube_howto", "play_listing", "outreach", "fb_scan"] },
+            type: { type: "string", enum: ["strengthen_page", "ctr_fix", "new_page", "weekly_post", "new_free_tool", "cross_link", "youtube_howto", "play_listing", "outreach", "fb_scan"] },
             product: { type: "string", enum: Object.keys(PRODUCTS) },
             page: { type: "string", description: "path on the product's site, if the action is about one page" },
             what: { type: "string", description: "Hebrew, one concrete sentence: exactly what to do" },
@@ -255,14 +257,20 @@ const PLAN_TOOL = {
   },
 };
 
-async function plan(score, opps, lessons, recent, past, tools, learn = {}) {
+async function plan(score, opps, lessons, recent, past, tools, learn = {}, tg = {}) {
   if (!process.env.ANTHROPIC_API_KEY) return null;
   const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
-  const prompt = `אתה מנהל הצמיחה של ארבעה מוצרים של אדיר לוי: A.L Systems (al-systems.co.il, מערכות לעסקים + כלים חינמיים), Callio (callio-ai.com, ניתוח שיחות למוקדים), StopZkor (stopzkor.co.il + אפליקציית אנדרואיד להקלטת ותמלול שיחות), ParkingCar (אפליקציה חדשה שהושקה בדצמבר 2026: שכנים משכירים זה לזה חניות פנויות בחניון המשותף של הבניין לפי שעה; parkingcar-9mp.pages.dev). ל-ParkingCar אין עדיין נתוני בסיס; המטרה בה: להופיע בגוגל על חיפושי חנייה לפי שעה והשכרת חנייה, ולהביא הרשמות.
+  const prompt = `אתה מנהל הצמיחה של ארבעה מוצרים של אדיר לוי: A.L Systems (al-systems.co.il, מערכות לעסקים + כלים חינמיים), Callio (callio-ai.com, ניתוח שיחות למוקדים), StopZkor (stopzkor.co.il + אפליקציית אנדרואיד להקלטת ותמלול שיחות), ParkingCar (אפליקציה חדשה שהושקה בדצמבר 2026: שכנים משכירים זה לזה חניות פנויות בחניון המשותף של הבניין לפי שעה; parkingcar-9mp.pages.dev). ל-ParkingCar אין עדיין נתוני בסיס, והאתר שלו פתוח לגוגל רק מ-11.12.2026 (לפני כן היה חסום לאינדוקס), כך שאפס הופעות לפני כן הוא לא כישלון; המטרה בה: להופיע בגוגל על חיפושי חנייה לפי שעה והשכרת חנייה, ולהביא הרשמות.
 המטרה: יותר לידים, הרשמות והתקנות, ולא רק כניסות. בחר עד 3 פעולות להיום עם ההשפעה הגדולה ביותר.
 
 ## לוח תוצאות (7 ימים אחרונים מול 7 קודמים מול בסיס 4.12)
 ${JSON.stringify(score, null, 1)}
+
+## יעדים (כלל של אדיר: כל מוצר חייב להשתפר בגוגל כל 14 יום, עד מקום 1)
+לכל מוצר עד 4 חיפושים מרכזיים. pos = מיקום ממוצע ב-7 הימים האחרונים, prev_pos = 7 הימים שלפני, level = שלב ההסלמה (0 חיזוק, 1 עמוד חדש, 2 קישורים פנימיים, 3 קישורים חיצוניים).
+${JSON.stringify(Object.fromEntries(Object.entries((tg.targets || {}).products || {}).map(([p, l]) => [p, l.map((x) => ({ query: x.query, page: x.page, pos: x.last?.pos, prev_pos: x.last?.prev_pos, trend: x.last?.trend, level: x.level, since: x.level_since }))])), null, 1)}
+מצב לפי מוצר: ${JSON.stringify(tg.status || {})}
+הסלמות של היום (כבר נרשמו כמשימות, אל תציע אותן שוב): ${(tg.escalations || []).length ? tg.escalations.map((e) => `${e.product} ״${e.query}״ → ${e.type}`).join("; ") : "אין"}
 
 ## עמודים עם הכי הרבה הופעות ב-28 יום (הזדמנויות)
 לכל עמוד, בשדה now: מה כתוב בו היום באתר החי (כותרת, תיאור, H1, כותרות הפרקים, מספר מילים).
@@ -294,6 +302,7 @@ ${(learn.blocked || []).length ? learn.blocked.map((b) => `- ${b.type} ${b.produ
 ${PLAYBOOK}
 
 ## כללים
+- עדיפות ראשונה: יעד במצב down או מוצר במצב red. כל פעולה שעוסקת ביעד צריכה לציין את החיפוש שלו.
 - סמכות (קישורים ואזכורים) היא המנוף העיקרי; עדיף לחזק עמוד קיים מאשר לכתוב עוד פוסט על אותו נושא (קניבליזציה).
 - רק חיפושים של לקוחות פוטנציאליים (בעלי עסקים/מנהלים/משתמשי אנדרואיד שרוצים להקליט שיחות/מי שמחפש חנייה ליד הבית או רוצה להשכיר את החנייה שלו).
 - כל פעולה חייבת להיות מבוססת על מספר מהנתונים למעלה. בלי להמציא.
@@ -371,6 +380,11 @@ async function main() {
     return `${a.type} ${a.product} ${a.page || ""} (${a.what}): ${c.verdict} — לפני ${JSON.stringify(c.before)}, אחרי ${JSON.stringify(c.after)}`;
   });
   const recent = actions.filter((a) => a.date >= addDays(today, -14));
+  // rollback (owner rule): a change measured "worse" gets a revert PR (opened by the workflow, merged only after his OK)
+  const rollbackQueue = actions.filter((a) => (a.check28 || a.check14)?.verdict === "worse" && !a.rollback_pr && /github\.com\/adir2112-blip\/AL\/pull\/\d+/.test(a.pr || ""))
+    .map((a) => ({ id: a.id, pr: +a.pr.match(/pull\/(\d+)/)[1], what: a.what }));
+  writeJson("rollback-queue.json", rollbackQueue);
+  const rollbackManual = actions.filter((a) => (a.check28 || a.check14)?.verdict === "worse" && !a.rollback_pr && !/github\.com\/adir2112-blip\/AL\/pull\/\d+/.test(a.pr || "") && !a.rollback_done);
 
   let cp = null;
   if (today >= CHECKPOINT_DATE && !fs.existsSync(path.join(DIR, `checkpoint-${CHECKPOINT_DATE}.json`))) {
@@ -379,6 +393,8 @@ async function main() {
   }
 
   const opps = await withFacts(await opportunities());
+  let tg = { status: {}, escalations: [] };
+  try { tg = await runTargets({ dir: DIR, sites: SITES, products: PRODUCTS, today, lag: LAG }); } catch (e) { console.warn("targets failed:", e.message); }
   const oppPages = new Set(opps.map((o) => o.product + o.page));
   const past = actions.filter((a) => a.page && a.date >= addDays(today, -60) && oppPages.has(a.product + a.page));
   const loop = loopLedger();
@@ -389,7 +405,9 @@ async function main() {
   const blocked = closedKeys.map((k) => { const s = sugs.find((x) => x.key === k); const reason = blockedReason(sugs, s); return reason ? { type: s.type, product: s.product, page: s.page, reason } : null; }).filter(Boolean);
   const learn = { works, health: engineHealth(sugs), open: sugs.filter((s) => s.status === "open"), blocked, isBlocked: (a) => blockedReason(sugs, a) };
   let p = null;
-  try { p = await plan(score, opps, lessons, recent, past, existingTools(), learn); } catch (e) { console.warn("plan failed:", e.message); }
+  const escActions = (tg.escalations || []).map((e) => escalationAction(e, PRODUCTS[e.product]));
+  recordSuggestions(sugs, escActions);
+  try { p = await plan(score, opps, lessons, recent, past, existingTools(), learn, tg); } catch (e) { console.warn("plan failed:", e.message); }
   if (p) recordSuggestions(sugs, p.actions);
   writeJson("suggestions.json", sugs);
   const health = engineHealth(sugs);
@@ -399,7 +417,7 @@ async function main() {
   for (const s of sugs) if (s.status === "open" && s.product === "al" && s.page && isStub(s.page)) { s.status = "rejected"; s.closed = today; s.note = "העמוד כבר מאוחד לעמוד אחר (הפניה)"; }
   writeJson("suggestions.json", sugs);
   writeJson("loop-priority.json", { date: today, pages: sugs.filter((s) => s.status === "open" && s.product === "al" && s.page && !s.owner_task && ["strengthen_page", "ctr_fix"].includes(s.type)).map((s) => ({ page: s.page, type: s.type, what: s.what, since: s.first })) });
-  writeJson("plan.json", { date: today, score, opportunities: opps.slice(0, 12), plan: p, health, works, evaluated: evaluated.map(({ a, n }) => ({ id: a.id, days: n, verdict: a["check" + n].verdict, what: a.what })) });
+  writeJson("plan.json", { date: today, score, opportunities: opps.slice(0, 12), plan: p, health, works, targets: tg.status, escalations: tg.escalations, evaluated: evaluated.map(({ a, n }) => ({ id: a.id, days: n, verdict: a["check" + n].verdict, what: a.what })) });
 
   // WhatsApp text (no ⚠️ — owner rule)
   const L = [];
@@ -411,6 +429,25 @@ async function main() {
     L.push(`• ${n}: ${s.clicks} קליקים ${arrow(s.clicks, s.clicks_prev)} (היו ${s.clicks_prev}), ${s.impressions} הופעות ${arrow(s.impressions, s.impressions_prev)}`);
   }
   L.push(`• לידים באתר AL: ${week.leads} (היו ${prev.leads}) · כלים: ${week.tool_use} שימושים, ${week.tool_download} הורדות`);
+  if (Object.keys(tg.status || {}).length) {
+    L.push("", "🎯 יעדים בגוגל (מיקום ממוצע, 7 ימים מול 7 קודמים):");
+    for (const [k, n] of Object.entries(PRODUCTS)) {
+      const st = tg.status[k]; if (!st || !st.targets) continue;
+      const dot = { green: "🟢", red: "🔴", flat: "⚪" }[st.color];
+      L.push(`${dot} ${n}: ${st.avg_prev ?? "?"}→${st.avg_pos ?? "?"} · עלו ${st.green}, ירדו ${st.red}, בטופ 3 ${st.top}${st.nodata ? `, בלי נתונים ${st.nodata}` : ""}`);
+    }
+    const t = tg.targets || {}, fullTable = (tg.escalations || []).length || (t.started && Math.round((new Date(today) - new Date(t.started)) / 864e5) % 14 === 0);
+    if (fullTable) {
+      L.push("", "📋 כל היעדים:");
+      for (const [k, list] of Object.entries(t.products || {})) for (const x of list) {
+        const l = x.last || {};
+        L.push(`${ARROW[l.trend] || "…"} ${PRODUCTS[k]} · ״${x.query}״: ${x.start_pos ?? "?"}→${l.pos ?? "?"} · עכשיו: ${LEVEL_HE[["strengthen_page", "new_page", "cross_link", "outreach"][x.level]]}`);
+      }
+    }
+    for (const e of tg.escalations || []) L.push(`⏫ ${PRODUCTS[e.product]} ״${e.query}״ לא עלה ב-14 יום (מקום ${e.pos}): עובר ל${LEVEL_HE[e.type]}`);
+  }
+  if (rollbackQueue.length) L.push("", `↩️ נפתח PR להחזרת שינוי שהזיק (${rollbackQueue.length}): ${rollbackQueue.map((x) => x.what).join(" | ")}. מחכה ל"מאשר".`);
+  if (rollbackManual.length) L.push("", `↩️ שינוי שהזיק וצריך להחזיר ידנית: ${rollbackManual.map((x) => x.what + (x.rollback ? ` (${x.rollback})` : "")).join(" | ")}`);
   if (p) {
     L.push("", p.summary, "", "היום:");
     p.actions.forEach((a, i) => L.push(`${i + 1}. ${a.owner_task ? "👤 שלך: " : "🤖 שלי: "}${a.what}`));
