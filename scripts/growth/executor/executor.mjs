@@ -46,7 +46,8 @@ function clone(p) {
   if (!fs.existsSync(path.join(dir, ".git"))) sh(`gh repo clone ${r.repo} "${dir}" -- --depth 50`);
   sh("git fetch origin --prune", dir);
   const main = sh("git symbolic-ref --short refs/remotes/origin/HEAD", dir).replace("origin/", "");
-  sh('git config user.name "al-growth-engine"', dir); sh('git config user.email "actions@users.noreply.github.com"', dir);
+  // owner identity: Vercel builds previews only for commits by a project member
+  sh('git config user.name "adir2112-blip"', dir); sh('git config user.email "271635811+adir2112-blip@users.noreply.github.com"', dir);
   sh(`git checkout -f ${main}`, dir); sh(`git reset --hard origin/${main}`, dir); sh("git clean -fd", dir);
   return { dir, main };
 }
