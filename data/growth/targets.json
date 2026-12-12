@@ -1,0 +1,325 @@
+{
+ "started": "2026-12-12",
+ "products": {
+  "al": [
+   {
+    "query": "crm לעסקים קטנים",
+    "page": "/blog/crm-recommended-small-business-comparison.html",
+    "added": "2026-12-12",
+    "level": 0,
+    "level_since": "2026-12-12",
+    "level_pos": 81.2,
+    "start_pos": 81.2,
+    "best_pos": 81.2,
+    "hist": [
+     {
+      "d": "2026-12-12",
+      "pos": 81.2,
+      "impr": 55
+     }
+    ],
+    "last": {
+     "date": "2026-12-12",
+     "pos": 81.2,
+     "impr": 55,
+     "clicks": 0,
+     "prev_pos": 90,
+     "delta": 8.8,
+     "trend": "up"
+    }
+   },
+   {
+    "query": "איך בוחרים מערכת ניהול מסמכים",
+    "page": "/blog/document-management-alerts.html",
+    "added": "2026-12-12",
+    "level": 0,
+    "level_since": "2026-12-12",
+    "level_pos": 15.5,
+    "start_pos": 15.5,
+    "best_pos": 15.5,
+    "hist": [
+     {
+      "d": "2026-12-12",
+      "pos": 15.5,
+      "impr": 30
+     }
+    ],
+    "last": {
+     "date": "2026-12-12",
+     "pos": 15.5,
+     "impr": 30,
+     "clicks": 0,
+     "prev_pos": 31.8,
+     "delta": 16.3,
+     "trend": "up"
+    }
+   },
+   {
+    "query": "סוכן ai לעסק",
+    "page": "/blog/ai-agent-for-small-business-guide.html",
+    "added": "2026-12-12",
+    "level": 0,
+    "level_since": "2026-12-12",
+    "level_pos": 72.9,
+    "start_pos": 72.9,
+    "best_pos": 72.9,
+    "hist": [
+     {
+      "d": "2026-12-12",
+      "pos": 72.9,
+      "impr": 32
+     }
+    ],
+    "last": {
+     "date": "2026-12-12",
+     "pos": 72.9,
+     "impr": 32,
+     "clicks": 0,
+     "prev_pos": 47.3,
+     "delta": -25.6,
+     "trend": "down"
+    }
+   },
+   {
+    "query": "דשבורדים ליזמים",
+    "page": "/blog/entrepreneur-dashboards-business-control.html",
+    "added": "2026-12-12",
+    "level": 0,
+    "level_since": "2026-12-12",
+    "level_pos": 26.2,
+    "start_pos": 26.2,
+    "best_pos": 26.2,
+    "hist": [
+     {
+      "d": "2026-12-12",
+      "pos": 26.2,
+      "impr": 16
+     }
+    ],
+    "last": {
+     "date": "2026-12-12",
+     "pos": 26.2,
+     "impr": 16,
+     "clicks": 0,
+     "prev_pos": 20.1,
+     "delta": -6.1,
+     "trend": "down"
+    }
+   }
+  ],
+  "callio": [
+   {
+    "query": "תמלול הקלטות",
+    "page": "/tamlul-hakladot-bechinam",
+    "added": "2026-12-12",
+    "level": 0,
+    "level_since": "2026-12-12",
+    "level_pos": 43.7,
+    "start_pos": 43.7,
+    "best_pos": 43.7,
+    "hist": [
+     {
+      "d": "2026-12-12",
+      "pos": 43.7,
+      "impr": 13
+     }
+    ],
+    "last": {
+     "date": "2026-12-12",
+     "pos": 43.7,
+     "impr": 13,
+     "clicks": 0,
+     "prev_pos": 65.3,
+     "delta": 21.6,
+     "trend": "up"
+    }
+   },
+   {
+    "query": "ניתוח שיחות ai",
+    "page": "/blog/whatsapp-business-conversation-analysis",
+    "added": "2026-12-12",
+    "level": 0,
+    "level_since": "2026-12-12",
+    "level_pos": 79.5,
+    "start_pos": 79.5,
+    "best_pos": 79.5,
+    "hist": [
+     {
+      "d": "2026-12-12",
+      "pos": 79.5,
+      "impr": 4
+     }
+    ],
+    "last": {
+     "date": "2026-12-12",
+     "pos": 79.5,
+     "impr": 4,
+     "clicks": 0,
+     "prev_pos": 64,
+     "delta": -15.5,
+     "trend": "down"
+    }
+   },
+   {
+    "query": "תהליך שיפור מוקד",
+    "page": "/blog/call-center-improvement-process-90-days",
+    "added": "2026-12-12",
+    "level": 0,
+    "level_since": null,
+    "level_pos": null,
+    "start_pos": null,
+    "best_pos": null,
+    "hist": [
+     {
+      "d": "2026-12-12",
+      "pos": null,
+      "impr": 0
+     }
+    ],
+    "last": {
+     "date": "2026-12-12",
+     "pos": null,
+     "impr": 0,
+     "clicks": 0,
+     "prev_pos": 6.1,
+     "delta": null,
+     "trend": "nodata"
+    }
+   },
+   {
+    "query": "תמלול שיחות",
+    "page": "/tamlul-hakladot-bechinam",
+    "added": "2026-12-12",
+    "level": 0,
+    "level_since": "2026-12-12",
+    "level_pos": 8.5,
+    "start_pos": 8.5,
+    "best_pos": 8.5,
+    "hist": [
+     {
+      "d": "2026-12-12",
+      "pos": 8.5,
+      "impr": 2
+     }
+    ],
+    "last": {
+     "date": "2026-12-12",
+     "pos": 8.5,
+     "impr": 2,
+     "clicks": 0,
+     "prev_pos": 89.5,
+     "delta": 81,
+     "trend": "up"
+    }
+   }
+  ],
+  "stopzkor": [
+   {
+    "query": "התקנת מקליט שיחות סמסונג",
+    "page": "/call-recording-samsung.html",
+    "added": "2026-12-12",
+    "level": 0,
+    "level_since": "2026-12-12",
+    "level_pos": 41.7,
+    "start_pos": 41.7,
+    "best_pos": 41.7,
+    "hist": [
+     {
+      "d": "2026-12-12",
+      "pos": 41.7,
+      "impr": 6
+     }
+    ],
+    "last": {
+     "date": "2026-12-12",
+     "pos": 41.7,
+     "impr": 6,
+     "clicks": 0,
+     "prev_pos": null,
+     "delta": null,
+     "trend": "new"
+    }
+   },
+   {
+    "query": "הקלטת שיחות אנדרואיד",
+    "page": "/call-recording-samsung.html",
+    "added": "2026-12-12",
+    "level": 0,
+    "level_since": "2026-12-12",
+    "level_pos": 90,
+    "start_pos": 90,
+    "best_pos": 90,
+    "hist": [
+     {
+      "d": "2026-12-12",
+      "pos": 90,
+      "impr": 4
+     }
+    ],
+    "last": {
+     "date": "2026-12-12",
+     "pos": 90,
+     "impr": 4,
+     "clicks": 0,
+     "prev_pos": null,
+     "delta": null,
+     "trend": "new"
+    }
+   },
+   {
+    "query": "תרשום לי",
+    "page": "/blog/tirshom-tazkir-li",
+    "added": "2026-12-12",
+    "level": 0,
+    "level_since": "2026-12-12",
+    "level_pos": 8,
+    "start_pos": 8,
+    "best_pos": 8,
+    "hist": [
+     {
+      "d": "2026-12-12",
+      "pos": 8,
+      "impr": 3
+     }
+    ],
+    "last": {
+     "date": "2026-12-12",
+     "pos": 8,
+     "impr": 3,
+     "clicks": 0,
+     "prev_pos": 8,
+     "delta": 0,
+     "trend": "flat"
+    }
+   },
+   {
+    "query": "הקלטת שיחות בטלפון",
+    "page": "/call-recording-samsung.html",
+    "added": "2026-12-12",
+    "level": 0,
+    "level_since": "2026-12-12",
+    "level_pos": 97.8,
+    "start_pos": 97.8,
+    "best_pos": 97.8,
+    "hist": [
+     {
+      "d": "2026-12-12",
+      "pos": 97.8,
+      "impr": 4
+     }
+    ],
+    "last": {
+     "date": "2026-12-12",
+     "pos": 97.8,
+     "impr": 4,
+     "clicks": 0,
+     "prev_pos": null,
+     "delta": null,
+     "trend": "new"
+    }
+   }
+  ],
+  "parkingcar": []
+ },
+ "updated": "2026-12-12"
+}

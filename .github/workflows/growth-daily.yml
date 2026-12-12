@@ -16,6 +16,10 @@ on:
         description: "Do not send WhatsApp (test run)"
         type: boolean
         default: false
+      targets_only:
+        description: "Only refresh data/growth/targets.json (no AI, no WhatsApp)"
+        type: boolean
+        default: false
       rank_only:
         description: "Only rebuild data/growth/rank.json (dashboard 'where are we in Google'); no plan, no WhatsApp"
         type: boolean
@@ -23,6 +27,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: growth-daily
@@ -52,22 +57,39 @@ jobs:
         working-directory: scripts/growth
         run: npm install --no-save
 
+      - name: Targets only
+        if: inputs.targets_only
+        env:
+          GOOGLE_SERVICE_ACCOUNT_KEY: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_KEY }}
+        run: node scripts/growth/targets.mjs
+
       - name: Collect today's numbers
-        if: steps.guard.outputs.skip != 'true' && !inputs.rank_only
+        if: steps.guard.outputs.skip != 'true' && !inputs.rank_only && !inputs.targets_only
         env:
           GOOGLE_SERVICE_ACCOUNT_KEY: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_KEY }}
           GROWTH_KEY: ${{ secrets.GROWTH_KEY }}
         run: node scripts/growth/snapshot.mjs
 
       - name: Evaluate past actions and plan today
-        if: steps.guard.outputs.skip != 'true' && !inputs.rank_only
+        if: steps.guard.outputs.skip != 'true' && !inputs.rank_only && !inputs.targets_only
         env:
           GOOGLE_SERVICE_ACCOUNT_KEY: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: node scripts/growth/brain.mjs
 
+      - name: Open revert PRs for changes measured worse
+        if: steps.guard.outputs.skip != 'true' && !inputs.rank_only && !inputs.targets_only
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "al-growth-engine"
+          git config user.email "actions@users.noreply.github.com"
+          git fetch origin "${GITHUB_REF_NAME}"
+          node scripts/growth/rollback.mjs
+
       - name: Where are we in Google (dashboard)
-        if: steps.guard.outputs.skip != 'true'
+        if: steps.guard.outputs.skip != 'true' && !inputs.targets_only
         continue-on-error: true
         env:
           GOOGLE_SERVICE_ACCOUNT_KEY: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_KEY }}
@@ -84,7 +106,7 @@ jobs:
           git push origin "HEAD:${GITHUB_REF_NAME}"
 
       - name: Send to WhatsApp
-        if: ${{ steps.guard.outputs.skip != 'true' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.quiet && !inputs.rank_only)) }}
+        if: ${{ steps.guard.outputs.skip != 'true' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.quiet && !inputs.rank_only && !inputs.targets_only)) }}
         env:
           EXTERNAL_SEND_SECRET: ${{ secrets.EXTERNAL_SEND_SECRET }}
           NOTIFY_PHONE: ${{ vars.NOTIFY_PHONE }}
