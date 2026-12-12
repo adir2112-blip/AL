@@ -419,6 +419,10 @@
   .soc-bar .track i{ display:block; height:100%; border-radius:6px; background:linear-gradient(90deg, var(--gold-bright), var(--gold-deep)); }
   .soc-bar b{ color:var(--ink); font-weight:600; min-width:34px; text-align:end; }
   /* posts */
+  .soc-pf{ display:flex; flex-wrap:wrap; gap:8px; margin:4px 0 6px; }
+  .soc-pf button{ font:inherit; font-size:.86rem; padding:6px 14px; border-radius:20px; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; }
+  .soc-pf button.on{ background:var(--ink); color:#fff; border-color:var(--ink); }
+  .soc-pf .sep{ width:1px; background:var(--line); margin:2px 4px; }
   .soc-post{ position:relative; background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 18px 14px 16px; margin-top:10px; border-inline-start:4px solid #ddd5c4; transition:box-shadow .15s; }
   .soc-post:hover{ box-shadow:var(--shadow-soft); }
   .soc-post.upcoming{ background:#fff4dc; border-color:#ecd3a0; border-inline-start:6px solid var(--gold); }
@@ -964,6 +968,7 @@
                 <p>לחיצה על רשת פותחת את הפוסט.</p>
               </div>
             </div>
+            <div class="soc-pf" id="socPostFilter"></div>
             <div id="socialPosts"></div>
           </section>
         </div>
@@ -2037,9 +2042,29 @@
     el.querySelectorAll('[data-connect]').forEach(b => b.addEventListener('click', (e) => startConnect(e, b.dataset.connect)));
   }
 
-  function renderPosts(posts){
+  // Filter: brand (all / Callio / StopZkor) + "only what's waiting" (scheduled, or some networks still to go up)
+  const socPF = { brand: 'all', waiting: false };
+  let socPFPosts = [];
+  const isWaiting = (p) => p.status === 'scheduled' || (p.status === 'publishing' && (p.targets || []).some(t => t.status === 'pending' && t.next_check_at && new Date(t.next_check_at) > new Date(Date.now() + 60000)));
+  function renderPostFilter(posts){
+    const box = document.getElementById('socPostFilter');
+    const cnt = (b) => posts.filter(p => (b === 'all' || p.brand === b) && isWaiting(p)).length;
+    const btn = (k, v, label) => '<button type="button" data-pf="' + k + ':' + v + '" class="' + (String(socPF[k]) === String(v) ? 'on' : '') + '">' + label + '</button>';
+    box.innerHTML = btn('brand', 'all', 'הכל') + btn('brand', 'callio', 'Callio · ' + cnt('callio') + ' ממתינים') + btn('brand', 'stopzkor', 'StopZkor · ' + cnt('stopzkor') + ' ממתינים') +
+      '<span class="sep"></span>' + btn('waiting', socPF.waiting ? 'true' : 'false', socPF.waiting ? '✓ רק מה שממתין לעלות' : 'רק מה שממתין לעלות');
+    box.querySelectorAll('[data-pf]').forEach(b => b.addEventListener('click', () => {
+      const [k, v] = b.dataset.pf.split(':');
+      if (k === 'waiting') socPF.waiting = !socPF.waiting; else socPF.brand = v;
+      renderPosts(socPFPosts);
+    }));
+  }
+  function renderPosts(all){
+    socPFPosts = all; renderPostFilter(all);
+    let posts = all.filter(p => (socPF.brand === 'all' || p.brand === socPF.brand) && (!socPF.waiting || isWaiting(p)));
+    // waiting items: soonest first
+    if (socPF.waiting) posts = posts.slice().sort((a, b) => new Date(a.scheduled_at || 0) - new Date(b.scheduled_at || 0));
     const el = document.getElementById('socialPosts');
-    if (!posts.length) { el.innerHTML = '<p class="dash-empty">עוד לא פורסם כלום.</p>'; return; }
+    if (!posts.length) { el.innerHTML = '<p class="dash-empty">' + (all.length ? 'אין פריטים בסינון הזה.' : 'עוד לא פורסם כלום.') + '</p>'; return; }
     el.innerHTML = posts.map(p => {
       let st = POST_ST[p.status] || [p.status, ''];
       const tg = (p.targets || []).slice().sort((a, b) => NET_ORDER.indexOf(a.platform) - NET_ORDER.indexOf(b.platform));
@@ -2077,12 +2102,12 @@
     }).join('');
     // Re-attach open players (same element, so playback survives a refresh).
     Object.keys(watchEls).forEach(id => { const box = document.getElementById('sw' + id); if (box) box.appendChild(watchEls[id]); else delete watchEls[id]; });
-    el.querySelectorAll('[data-watch]').forEach(b => b.addEventListener('click', () => toggleWatch(+b.dataset.watch, posts)));
-    el.querySelectorAll('[data-cancel]').forEach(b => b.addEventListener('click', () => postAction('cancel', +b.dataset.cancel, posts)));
-    el.querySelectorAll('[data-retry]').forEach(b => b.addEventListener('click', () => postAction('retry', +b.dataset.retry, posts)));
-    el.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => postAction('del', +b.dataset.del, posts)));
-    el.querySelectorAll('[data-dl]').forEach(b => b.addEventListener('click', () => postAction('download', +b.dataset.dl, posts)));
-    el.querySelectorAll('[data-resend]').forEach(b => b.addEventListener('click', () => postAction('resend', +b.dataset.resend, posts)));
+    el.querySelectorAll('[data-watch]').forEach(b => b.addEventListener('click', () => toggleWatch(+b.dataset.watch, all)));
+    el.querySelectorAll('[data-cancel]').forEach(b => b.addEventListener('click', () => postAction('cancel', +b.dataset.cancel, all)));
+    el.querySelectorAll('[data-retry]').forEach(b => b.addEventListener('click', () => postAction('retry', +b.dataset.retry, all)));
+    el.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => postAction('del', +b.dataset.del, all)));
+    el.querySelectorAll('[data-dl]').forEach(b => b.addEventListener('click', () => postAction('download', +b.dataset.dl, all)));
+    el.querySelectorAll('[data-resend]').forEach(b => b.addEventListener('click', () => postAction('resend', +b.dataset.resend, all)));
   }
 
   const fmtN = (n) => Number(n || 0).toLocaleString('he-IL');
