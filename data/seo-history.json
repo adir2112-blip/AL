@@ -2000,7 +2000,7 @@
     "avgPosition": 70.1,
     "clicks": 2,
     "impressions": 162,
-    "provisional": true,
+    "provisional": false,
     "queries": 82,
     "top10": 1,
     "topQueries": [
@@ -2033,6 +2033,47 @@
         "clicks": 0,
         "impressions": 4,
         "position": 82
+      }
+    ]
+  },
+  {
+    "date": "2026-12-10",
+    "avgPosition": 56.5,
+    "clicks": 4,
+    "impressions": 98,
+    "provisional": true,
+    "queries": 44,
+    "top10": 4,
+    "topQueries": [
+      {
+        "query": "סוכן ai לעסק",
+        "clicks": 0,
+        "impressions": 7,
+        "position": 67
+      },
+      {
+        "query": "ייצור ברקוד",
+        "clicks": 0,
+        "impressions": 5,
+        "position": 84.2
+      },
+      {
+        "query": "מערכת לניהול מסמכים",
+        "clicks": 4,
+        "impressions": 4,
+        "position": 66
+      },
+      {
+        "query": "crm לעסקים קטנים",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 74.8
+      },
+      {
+        "query": "njacui ngn",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 28.3
       }
     ]
   }
