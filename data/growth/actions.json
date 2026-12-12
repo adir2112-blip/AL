@@ -120,5 +120,17 @@
   "baseline_manual": "28 יום עד 5.12: 201 הופעות, 0 קליקים; 'תמלול הקלטות' מקום 70.3",
   "pr": "",
   "rollback": "להסיר את הכרטיס tl-c-callio מעמודי הכלים ואת הקישור מעמוד הבית"
+ },
+ {
+  "id": "2026-12-12-callio-strengthen_page--blog-customer-analysis-from-calls",
+  "date": "2026-12-12",
+  "type": "strengthen_page",
+  "product": "callio",
+  "page": "/blog/customer-analysis-from-calls",
+  "metric": "page",
+  "what": "להוסיף בראש העמוד פרק קצר ״מה זה ניתוח לקוחות ולמה להתחיל מהשיחות״ עם הגדרה ישירה. במקביל, בעמוד /blog/call-analysis-phone-sales-businesses להוסיף קישור אליו עם העוגן ״ניתוח לקוחות״, כדי ששני העמודים יפסיקו להתחרות על אותו חיפוש.",
+  "pr": "https://github.com/adir2112-blip/callio/pull/96",
+  "by": "executor",
+  "rollback": "להחזיר את ה-PR (revert)"
  }
 ]
