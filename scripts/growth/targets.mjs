@@ -9,6 +9,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { google } from "googleapis";
+import { SYSTEMS } from "./rank.mjs";
 
 const r1 = (n) => Math.round(n * 10) / 10;
 const fmt = (d) => d.toISOString().slice(0, 10);
@@ -17,7 +18,9 @@ const days = (a, b) => Math.round((new Date(b) - new Date(a)) / 864e5);
 
 export const LEVELS = ["strengthen_page", "new_page", "cross_link", "outreach"];
 export const LEVEL_HE = { strengthen_page: "חיזוק העמוד", new_page: "עמוד ייעודי חדש", cross_link: "קישורים פנימיים מכל האתרים", outreach: "קישורים מאתרים אחרים" };
-const PER_PRODUCT = 4, STEP_DAYS = 14, MIN_IMPR = 8;
+const PER_PRODUCT = 4, STEP_DAYS = 14, MIN_IMPR = 3;
+// customer-intent groups per product (same as the dashboard), without the brand-name group
+const intentOf = (p, q) => (SYSTEMS[p] || []).filter((g) => !g.name.startsWith("השם")).find((g) => g.re.test(q));
 const BRAND = /callio|קליו|stop ?zkor|סטופ ?זכור|סטופזכור|parking ?car|פרקינג|a\.?l ?systems|al-systems|אדיר|controller|קונטרולר/i;
 
 let sc = null;
@@ -38,7 +41,7 @@ async function posOf(site, q, from, to) {
 const norm = (s) => s.toLowerCase().replace(/[^\p{L}\p{N} ]/gu, " ").replace(/\s+/g, " ").trim();
 const similar = (a, b) => { const A = norm(a), B = norm(b); return A === B || A.includes(B) || B.includes(A); };
 
-async function pickNew(site, have, n, today, lag) {
+async function pickNew(p, site, have, n, today, lag) {
   const to = addDays(today, -lag), from = addDays(to, -27);
   const rows = await query(site, { startDate: from, endDate: to, dimensions: ["query", "page"], rowLimit: 2000 });
   if (!rows) return [];
@@ -48,14 +51,26 @@ async function pickNew(site, have, n, today, lag) {
     x.impr += r.impressions; x.pages[page] = (x.pages[page] || 0) + r.impressions;
   }
   const out = [];
-  for (const x of Object.values(byQ).sort((a, b) => b.impr - a.impr)) {
+  const sorted = Object.values(byQ).sort((a, b) => b.impr - a.impr).filter((x) => x.impr >= MIN_IMPR && !BRAND.test(x.q) && norm(x.q).length >= 4 && intentOf(p, x.q));
+  // first pass: one target per intent group (spread), second pass: fill up by impressions
+  for (const pass of [1, 2]) for (const x of sorted) {
     if (out.length >= n) break;
-    if (x.impr < MIN_IMPR || BRAND.test(x.q) || norm(x.q).length < 4) continue;
     if ([...have, ...out].some((t) => similar(t.query, x.q))) continue;
+    if (pass === 1 && [...have, ...out].some((t) => intentOf(p, t.query) === intentOf(p, x.q))) continue;
     const page = Object.entries(x.pages).sort((a, b) => b[1] - a[1])[0][0].replace(/^https?:\/\/[^/]+/, "") || "/";
-    out.push({ query: x.q, page });
+    out.push({ query: x.q, page: p === "al" ? livePage(page) : page });
   }
   return out;
+}
+
+// AL pages merged into another page are meta-refresh stubs: the target belongs to the page they point to
+function livePage(page) {
+  try {
+    const f = path.resolve(import.meta.dirname, "..", "..", page.replace(/^\//, "") || "index.html");
+    const m = fs.readFileSync(f, "utf8").match(/http-equiv=["']refresh["'][^>]+url=([^"'>]+)/i);
+    if (!m) return page;
+    return new URL(m[1].trim(), "https://al-systems.co.il" + page).pathname;
+  } catch { return page; }
 }
 
 // Returns { targets, status: {product: {...}}, escalations: [...] } and writes targets.json
@@ -67,9 +82,10 @@ export async function runTargets({ dir, sites, products, today, lag }) {
   const status = {}, escalations = [];
   for (const p of Object.keys(products)) {
     const site = sites[p]; if (!site) continue;
-    const list = (t.products[p] ||= []);
+    // targets that are not a customer search for this product are dropped, unless the owner pinned them
+    const list = (t.products[p] = (t.products[p] || []).filter((x) => x.pinned || intentOf(p, x.query)));
     if (list.length < PER_PRODUCT) {
-      for (const n of await pickNew(site, list, PER_PRODUCT - list.length, today, lag)) list.push({ ...n, added: today, level: 0, level_since: null, level_pos: null, start_pos: null, best_pos: null, hist: [] });
+      for (const n of await pickNew(p, site, list, PER_PRODUCT - list.length, today, lag)) list.push({ ...n, added: today, level: 0, level_since: null, level_pos: null, start_pos: null, best_pos: null, hist: [] });
     }
     let green = 0, red = 0, flat = 0, top = 0, nodata = 0;
     for (const x of list) {
