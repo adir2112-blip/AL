@@ -429,7 +429,7 @@ async function main() {
     L.push(`• ${n}: ${s.clicks} קליקים ${arrow(s.clicks, s.clicks_prev)} (היו ${s.clicks_prev}), ${s.impressions} הופעות ${arrow(s.impressions, s.impressions_prev)}`);
   }
   L.push(`• לידים באתר AL: ${week.leads} (היו ${prev.leads}) · כלים: ${week.tool_use} שימושים, ${week.tool_download} הורדות`);
-  if (Object.keys(tg.status || {}).length) {
+  try { if (Object.keys(tg.status || {}).length) {
     L.push("", "🎯 יעדים בגוגל (מיקום ממוצע, 7 ימים מול 7 קודמים):");
     for (const [k, n] of Object.entries(PRODUCTS)) {
       const st = tg.status[k]; if (!st || !st.targets) continue;
@@ -445,7 +445,7 @@ async function main() {
       }
     }
     for (const e of tg.escalations || []) L.push(`⏫ ${PRODUCTS[e.product]} ״${e.query}״ לא עלה ב-14 יום (מקום ${e.pos}): עובר ל${LEVEL_HE[e.type]}`);
-  }
+  } } catch (e) { console.warn("targets message:", e.message); }
   if (rollbackQueue.length) L.push("", `↩️ נפתח PR להחזרת שינוי שהזיק (${rollbackQueue.length}): ${rollbackQueue.map((x) => x.what).join(" | ")}. מחכה ל"מאשר".`);
   if (rollbackManual.length) L.push("", `↩️ שינוי שהזיק וצריך להחזיר ידנית: ${rollbackManual.map((x) => x.what + (x.rollback ? ` (${x.rollback})` : "")).join(" | ")}`);
   if (p) {
