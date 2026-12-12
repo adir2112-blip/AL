@@ -1093,6 +1093,26 @@
    "social_total": {
     "callio": 5043,
     "stopzkor": 8354
+   },
+   "al": {
+    "clicks": 4,
+    "impressions": 98,
+    "position": 56.5
+   },
+   "callio": {
+    "clicks": 0,
+    "impressions": 10,
+    "position": 33.6
+   },
+   "stopzkor": {
+    "clicks": 4,
+    "impressions": 26,
+    "position": 11.8
+   },
+   "parkingcar": {
+    "clicks": 0,
+    "impressions": 0,
+    "position": 0
    }
   },
   "2026-12-11": {
@@ -1115,5 +1135,5 @@
   "db": "ok",
   "parkingcar": "ok"
  },
- "updated": "2026-12-12T00:34:11.329Z"
+ "updated": "2026-12-12T05:00:17.072Z"
 }
