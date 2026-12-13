@@ -2041,7 +2041,7 @@
     "avgPosition": 56.5,
     "clicks": 4,
     "impressions": 98,
-    "provisional": true,
+    "provisional": false,
     "queries": 44,
     "top10": 4,
     "topQueries": [
@@ -2074,6 +2074,47 @@
         "clicks": 0,
         "impressions": 4,
         "position": 28.3
+      }
+    ]
+  },
+  {
+    "date": "2026-12-11",
+    "avgPosition": 58.3,
+    "clicks": 0,
+    "impressions": 105,
+    "provisional": true,
+    "queries": 52,
+    "top10": 6,
+    "topQueries": [
+      {
+        "query": "crm לעסקים קטנים",
+        "clicks": 0,
+        "impressions": 8,
+        "position": 82.3
+      },
+      {
+        "query": "ייצור ברקוד",
+        "clicks": 0,
+        "impressions": 8,
+        "position": 79.8
+      },
+      {
+        "query": "סוכן ai לעסק",
+        "clicks": 0,
+        "impressions": 7,
+        "position": 49.7
+      },
+      {
+        "query": "מערכת ניהול מסמכים",
+        "clicks": 0,
+        "impressions": 5,
+        "position": 15.6
+      },
+      {
+        "query": "איך בוחרים מערכת ניהול מסמכים",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 5.5
       }
     ]
   }
