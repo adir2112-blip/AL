@@ -83,7 +83,8 @@
   "first": "2026-12-06",
   "last": "2026-12-06",
   "times": 1,
-  "status": "open"
+  "status": "expired",
+  "closed": "2026-12-13"
  },
  {
   "key": "al|/blog/electronic-document-management.html|strengthen_page",
@@ -221,7 +222,9 @@
   "first": "2026-12-10",
   "last": "2026-12-10",
   "times": 1,
-  "status": "open"
+  "status": "done",
+  "closed": "2026-12-13",
+  "by": "https://github.com/adir2112-blip/callio/pull/96"
  },
  {
   "key": "callio|/blog/remote-support-troubleshooting-calls|strengthen_page",
@@ -337,6 +340,45 @@
   "why": "העמוד כבר מופיע על ״פיתוח מוקד״ (5 הופעות, מקום 3.4), ״איך לנהל מוקד״ (6, מקום 15) ו״תהליך שיפור מוקד״ (9, מקום 18.9), סה״כ 25 הופעות ו-0 קליקים. כל כותרות הפרקים (h2) עוסקות רק בקליטת נציג, ואין פרק שעונה על ניהול או פיתוח מוקד. אלה חיפושים של מנהלי מוקדים, הקהל של Callio.",
   "first": "2026-12-12",
   "last": "2026-12-12",
+  "times": 1,
+  "status": "open"
+ },
+ {
+  "key": "stopzkor|/blog/tirshom-tazkir-li|strengthen_page",
+  "product": "stopzkor",
+  "page": "/blog/tirshom-tazkir-li",
+  "type": "strengthen_page",
+  "owner_task": false,
+  "what": "להוסיף בראש העמוד תשובה ישירה בשתי שורות לחיפוש ״תרשום לי״: אומרים לטלפון ״תרשום לי״ באמצע שיחה, ו-StopZkor שומר את הפרט ומזכיר לכם אחרי השיחה. אחריה כפתור התקנה בגוגל פליי, ובסוף העמוד שאלה נפוצה ״איך אומרים לטלפון תרשום לי בשיחה?״ עם קישור ל-/call-recording-samsung.html. אם אחד הרכיבים כבר קיים בעמוד, משפרים את הקיים במקום להוסיף כפילות.",
+  "why": "היעד ״תרשום לי״ במגמת ירידה: ממקום 8 בשבוע הקודם למקום 19.5 השבוע. הוא היעד היחיד של StopZkor שירד, והוא הכי קרוב לעמוד הראשון מבין ארבעת היעדים שלו (השאר במקומות 41.7 עד 97.5). ההופעות של StopZkor עלו ב-318% (163 מול 39), ולכן כדאי לעצור את הירידה עכשיו ולהפוך את התנועה להתקנות. העמוד לא שונה ב-14 הימים האחרונים.",
+  "first": "2026-12-13",
+  "last": "2026-12-13",
+  "times": 1,
+  "status": "open"
+ },
+ {
+  "key": "al|/blog/ai-agent-for-small-business-guide.html|strengthen_page",
+  "product": "al",
+  "page": "/blog/ai-agent-for-small-business-guide.html",
+  "type": "strengthen_page",
+  "owner_task": false,
+  "what": "למקד את המדריך בחיפוש ״איך מתחילים עם סוכן AI״, ולהוסיף בפסקת הפתיחה ובפרק ״שאלות נפוצות״ קישור לעמוד /ai-agent-for-business.html עם העוגן ״סוכן AI לעסק״, כדי שגוגל יבין איזה עמוד הוא התשובה הראשית לחיפוש.",
+  "why": "היעד ״סוכן ai לעסק״ ירד ממקום 63 למקום 71.6. ב-28 הימים האחרונים שלושה עמודים מתחרים עליו: המדריך (22 הופעות, מקום 78), העמוד הייעודי (18 הופעות, מקום 82.6) ועמוד הבית (14 הופעות, מקום 8.9). זו קניבליזציה מובהקת. ההמלצה הפתוחה לשנות את כותרת עמוד הבית עדיין בתור ומשלימה את הפעולה הזו.",
+  "first": "2026-12-13",
+  "last": "2026-12-13",
+  "times": 1,
+  "status": "open"
+ },
+ {
+  "key": "callio|/blog/whatsapp-business-conversation-analysis|cross_link",
+  "product": "callio",
+  "page": "/blog/whatsapp-business-conversation-analysis",
+  "type": "cross_link",
+  "owner_task": false,
+  "what": "להוסיף בעמוד /ai-agent-for-business.html באתר AL, בפרק ״סוכני AI שכבר עובדים בעסקים״, משפט עם קישור לעמוד callio-ai.com/blog/whatsapp-business-conversation-analysis בעוגן ״ניתוח שיחות AI״.",
+  "why": "היעד ״ניתוח שיחות ai״ של Callio ירד ממקום 64 למקום 79.5, והוא היעד היחיד של Callio שירד. ההופעות של Callio ירדו ב-20% (98 מול 122). קישור מהאתר של AL, שיש לו פי 7.8 הופעות (767), מעביר סמכות ישירות לעמוד היעד. העמוד המקשר והעמוד המקושר לא שונו ב-14 הימים האחרונים.",
+  "first": "2026-12-13",
+  "last": "2026-12-13",
   "times": 1,
   "status": "open"
  }

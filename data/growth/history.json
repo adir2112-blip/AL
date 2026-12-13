@@ -1119,12 +1119,38 @@
    "social_total": {
     "callio": 5166,
     "stopzkor": 8791
+   },
+   "al": {
+    "clicks": 0,
+    "impressions": 105,
+    "position": 58.3
+   },
+   "callio": {
+    "clicks": 0,
+    "impressions": 20,
+    "position": 31.6
+   },
+   "stopzkor": {
+    "clicks": 4,
+    "impressions": 26,
+    "position": 34.7
+   },
+   "parkingcar": {
+    "clicks": 0,
+    "impressions": 0,
+    "position": 0
    }
   },
   "2026-12-12": {
    "social_total": {
     "callio": 5284,
     "stopzkor": 9153
+   }
+  },
+  "2026-12-13": {
+   "social_total": {
+    "callio": 5288,
+    "stopzkor": 9172
    }
   }
  },
@@ -1135,5 +1161,5 @@
   "db": "ok",
   "parkingcar": "ok"
  },
- "updated": "2026-12-12T05:00:17.072Z"
+ "updated": "2026-12-13T05:00:26.512Z"
 }
