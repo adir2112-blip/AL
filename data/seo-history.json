@@ -2082,7 +2082,7 @@
     "avgPosition": 58.3,
     "clicks": 0,
     "impressions": 105,
-    "provisional": true,
+    "provisional": false,
     "queries": 52,
     "top10": 6,
     "topQueries": [
@@ -2115,6 +2115,47 @@
         "clicks": 0,
         "impressions": 4,
         "position": 5.5
+      }
+    ]
+  },
+  {
+    "date": "2026-12-12",
+    "avgPosition": 49.7,
+    "clicks": 1,
+    "impressions": 92,
+    "provisional": true,
+    "queries": 43,
+    "top10": 6,
+    "topQueries": [
+      {
+        "query": "crm לעסקים קטנים",
+        "clicks": 0,
+        "impressions": 7,
+        "position": 71.6
+      },
+      {
+        "query": "מחיר כולל מע מ",
+        "clicks": 0,
+        "impressions": 7,
+        "position": 26.3
+      },
+      {
+        "query": "סוכן ai לעסק",
+        "clicks": 0,
+        "impressions": 6,
+        "position": 81.2
+      },
+      {
+        "query": "מערכת ניהול מסמכים",
+        "clicks": 0,
+        "impressions": 5,
+        "position": 40.8
+      },
+      {
+        "query": "ניהול מסמכים",
+        "clicks": 0,
+        "impressions": 5,
+        "position": 51.4
       }
     ]
   }
