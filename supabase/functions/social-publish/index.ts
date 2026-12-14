@@ -30,7 +30,7 @@ import { postLinkedinVideo } from '../_shared/linkedin.ts'
 const BUDGET_MS = 100_000
 const STEP_TIMEOUT_MIN = 30
 const PLATFORM_HE: Record<string, string> = { instagram: 'אינסטגרם', facebook: 'פייסבוק', tiktok: 'טיקטוק', youtube: 'יוטיוב', linkedin: 'לינקדאין' }
-const BRAND_HE: Record<string, string> = { callio: 'Callio', stopzkor: 'StopZkor', al: 'A.L Systems' }
+const BRAND_HE: Record<string, string> = { callio: 'Callio', stopzkor: 'StopZkor', al: 'A.L Systems', parkingcar: 'ParkingCar' }
 const NOT_CONNECTED: Record<string, string> = {}
 
 const now = () => new Date().toISOString()

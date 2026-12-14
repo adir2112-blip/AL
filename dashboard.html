@@ -303,6 +303,7 @@
   .soc-brand-top{ display:flex; align-items:center; gap:12px; padding:14px 16px; background:linear-gradient(135deg, var(--gold-wash), #fff); border-bottom:1px solid var(--line); }
   .soc-mark{ width:38px; height:38px; border-radius:11px; display:flex; align-items:center; justify-content:center; color:#fff; font-family:var(--font-display); font-size:1.15rem; font-weight:700; background:linear-gradient(135deg, var(--gold-bright), var(--gold-deep)); box-shadow:0 6px 14px -8px rgba(156,117,48,.8); }
   .soc-mark.stopzkor{ background:linear-gradient(135deg, #3f6fd8, #1f3f8f); box-shadow:0 6px 14px -8px rgba(31,63,143,.8); }
+  .soc-mark.parkingcar{ background:linear-gradient(135deg, #f2b33d, #c97a10); box-shadow:0 6px 14px -8px rgba(201,122,16,.8); }
   .soc-brand-top b{ display:block; font-size:1.02rem; color:var(--ink); }
   .soc-brand-top small{ font-family:var(--font-label); font-size:.78rem; color:var(--ink-faint); }
   .soc-meter{ margin-inline-start:auto; display:flex; gap:4px; }
@@ -852,6 +853,7 @@
                     <div class="soc-seg" id="socBrand">
                       <label><input type="radio" name="socBrand" value="callio" checked><span class="soc-mark">C</span> Callio</label>
                       <label><input type="radio" name="socBrand" value="stopzkor"><span class="soc-mark stopzkor">S</span> StopZkor</label>
+                      <label><input type="radio" name="socBrand" value="parkingcar"><span class="soc-mark parkingcar">P</span> ParkingCar</label>
                     </div>
                   </div>
                 </div>
@@ -945,6 +947,7 @@
                 <label><input type="radio" name="socInsBrand" value="all" checked> הכל</label>
                 <label><input type="radio" name="socInsBrand" value="callio"> Callio</label>
                 <label><input type="radio" name="socInsBrand" value="stopzkor"> StopZkor</label>
+                <label><input type="radio" name="socInsBrand" value="parkingcar"> ParkingCar</label>
               </div>
             </div>
             <div id="socialInsights" class="soc-ins"></div>
@@ -1671,7 +1674,7 @@
   // ---------------- SOCIAL PUBLISHER ----------------
   const NET_HE = { instagram: 'אינסטגרם', facebook: 'פייסבוק', tiktok: 'טיקטוק', youtube: 'יוטיוב', linkedin: 'לינקדאין' };
   const NET_ORDER = ['instagram', 'facebook', 'tiktok', 'youtube', 'linkedin'];
-  const BRAND_HE = { callio: 'Callio', stopzkor: 'StopZkor', al: 'A.L Systems', other: 'אחר' };
+  const BRAND_HE = { callio: 'Callio', stopzkor: 'StopZkor', al: 'A.L Systems', parkingcar: 'ParkingCar', other: 'אחר' };
   const NET_GLYPH = {
     instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.2" fill="#fff" stroke="none"/></svg>',
     facebook: 'f',
@@ -1684,7 +1687,7 @@
   document.querySelectorAll('[data-ico]').forEach(el => { el.innerHTML = NET_GLYPH[el.dataset.ico] || ''; });
   const POST_ST = { review: ['ממתין לאישור', 'pending'], scheduled: ['מתוזמן', 'pending'], publishing: ['בפרסום...', 'processing'], done: ['עלה בכל הרשתות', 'published'], partial: ['עלה חלקית', 'failed'], failed: ['נכשל', 'failed'], canceled: ['בוטל', ''] };
   const TGT_ST = { pending: 'ממתין', processing: 'בעיבוד', published: 'עלה', failed: 'נכשל' };
-  let socRoutes = { callio: ['instagram', 'tiktok', 'facebook', 'youtube', 'linkedin'], stopzkor: ['instagram', 'tiktok', 'facebook'] };
+  let socRoutes = { callio: ['instagram', 'tiktok', 'facebook', 'youtube', 'linkedin'], stopzkor: ['instagram', 'tiktok', 'facebook'], parkingcar: ['facebook', 'tiktok'] };
   let socAccounts = [];
   let socTimer = null;
   const socNote = (text, ok) => { const el = document.getElementById('socialNote'); el.textContent = text || ''; el.style.color = ok ? '#1e7d3a' : '#b3261e'; };
@@ -2018,7 +2021,7 @@
         '<div class="who"><b>' + esc(a.username ? '@' + a.username : a.name) + '</b><small' + (soon ? ' class="warn"' : '') + '>' + NET_HE[a.platform] +
         (exp ? ' · ' + (soon ? 'לחבר מחדש עד ' : 'פג ב-') + exp.toLocaleDateString('he-IL') : ' · ' + ago(a.connected_at)) + '</small></div>' +
         '<span class="soc-dot' + (a.status === 'ok' ? '' : ' bad') + '">' + (a.status === 'ok' ? 'מחובר' : 'לחבר מחדש') + '</span>' +
-        '<select data-acc="' + a.id + '" aria-label="שייך למותג">' + ['callio', 'stopzkor', 'al', 'other'].map(b => '<option value="' + b + '"' + (a.brand === b ? ' selected' : '') + '>' + BRAND_HE[b] + '</option>').join('') + '</select></div>';
+        '<select data-acc="' + a.id + '" aria-label="שייך למותג">' + ['callio', 'stopzkor', 'parkingcar', 'al', 'other'].map(b => '<option value="' + b + '"' + (a.brand === b ? ' selected' : '') + '>' + BRAND_HE[b] + '</option>').join('') + '</select></div>';
     };
     const card = (b, list, wanted) => {
       const have = new Set(list.filter(a => a.status === 'ok').map(a => a.platform));
@@ -2050,7 +2053,7 @@
     const box = document.getElementById('socPostFilter');
     const cnt = (b) => posts.filter(p => (b === 'all' || p.brand === b) && isWaiting(p)).length;
     const btn = (k, v, label) => '<button type="button" data-pf="' + k + ':' + v + '" class="' + (String(socPF[k]) === String(v) ? 'on' : '') + '">' + label + '</button>';
-    box.innerHTML = btn('brand', 'all', 'הכל') + btn('brand', 'callio', 'Callio · ' + cnt('callio') + ' ממתינים') + btn('brand', 'stopzkor', 'StopZkor · ' + cnt('stopzkor') + ' ממתינים') +
+    box.innerHTML = btn('brand', 'all', 'הכל') + btn('brand', 'callio', 'Callio · ' + cnt('callio') + ' ממתינים') + btn('brand', 'stopzkor', 'StopZkor · ' + cnt('stopzkor') + ' ממתינים') + btn('brand', 'parkingcar', 'ParkingCar · ' + cnt('parkingcar') + ' ממתינים') +
       '<span class="sep"></span>' + btn('waiting', socPF.waiting ? 'true' : 'false', socPF.waiting ? '✓ רק מה שממתין לעלות' : 'רק מה שממתין לעלות');
     box.querySelectorAll('[data-pf]').forEach(b => b.addEventListener('click', () => {
       const [k, v] = b.dataset.pf.split(':');
