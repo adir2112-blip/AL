@@ -108,6 +108,7 @@ export function brandOf(name: string): string {
   const n = (name || '').toLowerCase().replace(/[\s._-]/g, '')
   if (n.includes('callio')) return 'callio'
   if (n.includes('stopzkor')) return 'stopzkor'
+  if (n.includes('parkingcar')) return 'parkingcar'
   if (n.includes('alsystems')) return 'al'
   return 'other'
 }

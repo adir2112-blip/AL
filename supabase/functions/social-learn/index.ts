@@ -29,7 +29,7 @@ const client = new Anthropic({ apiKey: Deno.env.get('ANTHROPIC_API_KEY') || '' }
 const MIN_MEASURED = 4
 const STALE_MS = 7 * 864e5
 const NET_HE: Record<string, string> = { instagram: 'אינסטגרם', facebook: 'פייסבוק', tiktok: 'טיקטוק', youtube: 'יוטיוב', linkedin: 'לינקדאין' }
-const BRAND_HE: Record<string, string> = { callio: 'Callio', stopzkor: 'StopZkor' }
+const BRAND_HE: Record<string, string> = { callio: 'Callio', stopzkor: 'StopZkor', parkingcar: 'ParkingCar' }
 
 type Net = { net: string; views: number; watch_pct: number | null; skip: number | null; at48: boolean }
 type Video = {
