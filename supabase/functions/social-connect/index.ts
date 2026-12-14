@@ -16,6 +16,7 @@ import {
 import { TIKTOK_CLIENT_SECRET, TIKTOK_DIRECT, creatorInfo, exchangeCode, refreshToken, tiktokAuthUrl, userInfo, type TikTokToken } from '../_shared/tiktok.ts'
 import { GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, exchangeYoutubeCode, youtubeAuthUrl } from '../_shared/youtube.ts'
 import { LINKEDIN_CLIENT_SECRET, exchangeLinkedinCode, linkedinAuthUrl } from '../_shared/linkedin.ts'
+import { PUBLISH_PAGE, finishTiktokClient } from '../_shared/clients.ts'
 
 // YouTube and LinkedIn are Callio's for now; the owner can change the brand
 // in the dashboard and a reconnect keeps it.
@@ -139,8 +140,13 @@ Deno.serve(async (req) => {
   const url = new URL(req.url)
 
   if (req.method === 'POST') {
-    if (!(await isOwner(req))) return json({ ok: false, error: 'unauthorized' }, 401)
     const body = await req.json().catch(() => ({}))
+    // A client business signs in with its own TikTok (publish.html): no owner login needed.
+    if (body.platform === 'tiktok' && body.client === true) {
+      if (!TIKTOK_CLIENT_SECRET) return json({ ok: false, error: 'not_configured' }, 500)
+      return json({ ok: true, url: tiktokAuthUrl(await newState('tiktok-client')) })
+    }
+    if (!(await isOwner(req))) return json({ ok: false, error: 'unauthorized' }, 401)
     // The TikTok post form asks who it will post as and what the account allows
     if (body.action === 'tiktok_creator') {
       const acc = (await rest(`social_accounts?platform=eq.tiktok&brand=eq.${encodeURIComponent(String(body.brand || ''))}&status=eq.ok&select=id,token,token_expires_at&limit=1`))?.[0]
@@ -177,6 +183,16 @@ Deno.serve(async (req) => {
   // GET: the redirect back from the network's login dialog.
   const state = url.searchParams.get('state') || ''
   const platform = await takeState(state).catch(() => null)
+  if (platform === 'tiktok-client') {
+    const toPage = (q: string) => new Response(null, { status: 302, headers: { Location: `${PUBLISH_PAGE}${q}` } })
+    if (url.searchParams.get('error') || !url.searchParams.get('code')) return toPage('?error=canceled')
+    try {
+      return toPage('#s=' + await finishTiktokClient(url.searchParams.get('code') || ''))
+    } catch (e) {
+      console.error('tiktok client connect failed', e)
+      return toPage('?error=' + ((e as Error).message === 'blocked' ? 'blocked' : 'failed'))
+    }
+  }
   if (!platform) return back('connect_error=' + encodeURIComponent('הקישור פג תוקף. נסה שוב.'))
   if (url.searchParams.get('error')) return back('connect_error=' + encodeURIComponent('החיבור בוטל.'))
   const code = url.searchParams.get('code') || ''
