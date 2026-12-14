@@ -112,7 +112,8 @@
   "first": "2026-12-07",
   "last": "2026-12-07",
   "times": 1,
-  "status": "open"
+  "status": "expired",
+  "closed": "2026-12-14"
  },
  {
   "key": "al|/blog/document-management-alerts.html|strengthen_page",
@@ -237,7 +238,9 @@
   "first": "2026-12-10",
   "last": "2026-12-10",
   "times": 1,
-  "status": "open"
+  "status": "done",
+  "closed": "2026-12-14",
+  "by": "https://github.com/adir2112-blip/callio/pull/97"
  },
  {
   "key": "stopzkor|/call-recording-android.html|weekly_post",
@@ -354,7 +357,9 @@
   "first": "2026-12-13",
   "last": "2026-12-13",
   "times": 1,
-  "status": "open"
+  "status": "done",
+  "closed": "2026-12-14",
+  "by": "https://github.com/azriasolutions-coder/stopzkor/pull/140"
  },
  {
   "key": "al|/blog/ai-agent-for-small-business-guide.html|strengthen_page",
@@ -379,6 +384,45 @@
   "why": "היעד ״ניתוח שיחות ai״ של Callio ירד ממקום 64 למקום 79.5, והוא היעד היחיד של Callio שירד. ההופעות של Callio ירדו ב-20% (98 מול 122). קישור מהאתר של AL, שיש לו פי 7.8 הופעות (767), מעביר סמכות ישירות לעמוד היעד. העמוד המקשר והעמוד המקושר לא שונו ב-14 הימים האחרונים.",
   "first": "2026-12-13",
   "last": "2026-12-13",
+  "times": 1,
+  "status": "open"
+ },
+ {
+  "key": "callio|/blog/whatsapp-business-conversation-analysis|strengthen_page",
+  "product": "callio",
+  "page": "/blog/whatsapp-business-conversation-analysis",
+  "type": "strengthen_page",
+  "owner_task": false,
+  "what": "להוסיף בראש העמוד פרק קצר ״מה זה ניתוח שיחות AI״. הפרק ייפתח בהגדרה ישירה בשתי שורות שמכסה גם שיחות טלפון במוקד, ולא רק וואטסאפ, וייסגר בקישור לעמוד /tamlul-sichot-telefon בעוגן ״תמלול וניתוח שיחות טלפון״ ובכפתור ל-10 דקות ניתוח חינם. אם פרק הגדרה כזה כבר קיים, משפרים אותו במקום להוסיף כפילות.",
+  "why": "היעד ״ניתוח שיחות AI״ במגמת ירידה: ממקום 62 למקום 80.4 בשבוע אחד. זה היעד היחיד של Callio שיורד, ולפי הכללים יעד במצב down הוא בעדיפות ראשונה. העמוד לא השתנה ב-14 הימים האחרונים. הקישור מ-AL שכבר בתור (מ-13.12) משלים את הפעולה הזו ולא מחליף אותה.",
+  "first": "2026-12-14",
+  "last": "2026-12-14",
+  "times": 1,
+  "status": "open"
+ },
+ {
+  "key": "stopzkor|/call-recording-android.html|new_page",
+  "product": "stopzkor",
+  "page": "/call-recording-android.html",
+  "type": "new_page",
+  "owner_task": false,
+  "what": "לפתוח PR באתר StopZkor עם עמוד חדש: ״הקלטת שיחות באנדרואיד: איך מפעילים הקלטה אוטומטית ומקבלים תמלול וסיכום בעברית״. העמוד יכלול הוראות לפי יצרן (שיאומי, פיקסל, וסמסונג עם קישור ל-/call-recording-samsung.html) וכפתור התקנה בגוגל פליי בראש העמוד ובסופו. העמוד מחליף את ה-weekly_post שתקוע בתור.",
+  "why": "״הקלטת שיחות אנדרואיד״ במקום 88.5 (היה 91.5), ו״הקלטת שיחות בטלפון״ במקום 98 בלי שום תזוזה. שני החיפושים מופנים היום לעמוד סמסונג, שכבר חוזק ב-9.12 ולא זז בהם. ההמלצה הוצעה 3 פעמים כפוסט ולא בוצעה, כי בוט הבלוג כותב רק באתר AL. StopZkor הוא המוצר עם הצמיחה הגדולה ביותר: 174 הופעות (פלוס 222%) ו-10 קליקים השבוע.",
+  "first": "2026-12-14",
+  "last": "2026-12-14",
+  "times": 1,
+  "status": "open"
+ },
+ {
+  "key": "parkingcar|/hashkarat-chanaya-lefi-shaa|new_page",
+  "product": "parkingcar",
+  "page": "/hashkarat-chanaya-lefi-shaa",
+  "type": "new_page",
+  "owner_task": false,
+  "what": "לפתוח PR באתר ParkingCar עם עמוד ״השכרת חנייה לפי שעה בבניין משותף: איך משכירים חנייה פנויה לשכנים ואיך מוצאים חנייה ליד הבית״. העמוד יכלול שאלות נפוצות (כמה גובים לשעה, ועד הבית, ביטוח), כפתור הרשמה בראש העמוד ובסופו, ויתווסף ל-sitemap. העמוד מחליף את ה-weekly_post שתקוע בתור.",
+  "why": "ל-ParkingCar יש 0 הופעות ו-0 קליקים. האתר פתוח לגוגל רק מ-11.12, ואין לו אף עמוד שמכוון לחיפושים ״השכרת חנייה״ ו״חנייה לפי שעה״, ולכן אין לו גם יעדים מוגדרים (targets: 0). ההמלצה הוצעה פעמיים כפוסט ולא בוצעה, כי בוט הבלוג לא כותב באתר ParkingCar.",
+  "first": "2026-12-14",
+  "last": "2026-12-14",
   "times": 1,
   "status": "open"
  }
