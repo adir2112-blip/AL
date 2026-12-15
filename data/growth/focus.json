@@ -1,0 +1,8 @@
+{
+ "_note": "Owner decision 15.12.2026: for a product listed here, the engine works ONLY on these money pages (customer-intent searches). Actions on any other page of that product are dropped. Remove a product to lift the focus.",
+ "callio": {
+  "since": "2026-12-15",
+  "pages": ["/tamlul-hakladot-bechinam", "/tamlul-sichot-telefon", "/landing", "/nituach-sichot-mechira"],
+  "why": "Engine actions 12-15.12 went to off-intent posts (customer segmentation, IT support, contact title); buyers search transcription."
+ }
+}

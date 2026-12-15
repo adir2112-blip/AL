@@ -173,8 +173,8 @@
     "page": "/tamlul-hakladot-bechinam",
     "added": "2026-12-12",
     "level": 0,
-    "level_since": "2026-12-12",
-    "level_pos": 43.7,
+    "level_since": null,
+    "level_pos": null,
     "start_pos": 43.7,
     "best_pos": 37.8,
     "hist": [
@@ -207,97 +207,16 @@
      "prev_pos": 46.2,
      "delta": 8.4,
      "trend": "up"
-    }
+    },
+    "pinned": true
    },
    {
-    "query": "ניתוח שיחות ai",
-    "page": "/blog/whatsapp-business-conversation-analysis",
-    "added": "2026-12-12",
-    "level": 0,
-    "level_since": "2026-12-12",
-    "level_pos": 79.5,
-    "start_pos": 79.5,
-    "best_pos": 79.5,
-    "hist": [
-     {
-      "d": "2026-12-12",
-      "pos": 79.5,
-      "impr": 4
-     },
-     {
-      "d": "2026-12-13",
-      "pos": 79.5,
-      "impr": 4
-     },
-     {
-      "d": "2026-12-14",
-      "pos": 80.4,
-      "impr": 5
-     },
-     {
-      "d": "2026-12-15",
-      "pos": 80.4,
-      "impr": 5
-     }
-    ],
-    "last": {
-     "date": "2026-12-15",
-     "pos": 80.4,
-     "impr": 5,
-     "clicks": 0,
-     "prev_pos": 62,
-     "delta": -18.4,
-     "trend": "down"
-    }
-   },
-   {
-    "query": "תהליך שיפור מוקד",
-    "page": "/blog/call-center-improvement-process-90-days",
+    "query": "תמלול שיחות",
+    "page": "/tamlul-sichot-telefon",
     "added": "2026-12-12",
     "level": 0,
     "level_since": null,
     "level_pos": null,
-    "start_pos": null,
-    "best_pos": null,
-    "hist": [
-     {
-      "d": "2026-12-12",
-      "pos": null,
-      "impr": 0
-     },
-     {
-      "d": "2026-12-13",
-      "pos": null,
-      "impr": 0
-     },
-     {
-      "d": "2026-12-14",
-      "pos": null,
-      "impr": 0
-     },
-     {
-      "d": "2026-12-15",
-      "pos": null,
-      "impr": 0
-     }
-    ],
-    "last": {
-     "date": "2026-12-15",
-     "pos": null,
-     "impr": 0,
-     "clicks": 0,
-     "prev_pos": 8,
-     "delta": null,
-     "trend": "nodata"
-    }
-   },
-   {
-    "query": "תמלול שיחות",
-    "page": "/tamlul-hakladot-bechinam",
-    "added": "2026-12-12",
-    "level": 0,
-    "level_since": "2026-12-12",
-    "level_pos": 8.5,
     "start_pos": 8.5,
     "best_pos": 6,
     "hist": [
@@ -330,7 +249,62 @@
      "prev_pos": 11,
      "delta": 5,
      "trend": "up"
-    }
+    },
+    "pinned": true
+   },
+   {
+    "query": "עלות תמלול הקלטות",
+    "page": "/tamlul-sichot-telefon",
+    "pinned": true,
+    "added": "2026-12-15",
+    "level": 0,
+    "level_since": null,
+    "level_pos": null,
+    "start_pos": null,
+    "best_pos": null,
+    "hist": []
+   },
+   {
+    "query": "ניתוח שיחות ai",
+    "page": "/landing",
+    "added": "2026-12-12",
+    "level": 0,
+    "level_since": null,
+    "level_pos": null,
+    "start_pos": 79.5,
+    "best_pos": 79.5,
+    "hist": [
+     {
+      "d": "2026-12-12",
+      "pos": 79.5,
+      "impr": 4
+     },
+     {
+      "d": "2026-12-13",
+      "pos": 79.5,
+      "impr": 4
+     },
+     {
+      "d": "2026-12-14",
+      "pos": 80.4,
+      "impr": 5
+     },
+     {
+      "d": "2026-12-15",
+      "pos": 80.4,
+      "impr": 5
+     }
+    ],
+    "last": {
+     "date": "2026-12-15",
+     "pos": 80.4,
+     "impr": 5,
+     "clicks": 0,
+     "prev_pos": 62,
+     "delta": -18.4,
+     "trend": "down"
+    },
+    "pinned": true
    }
   ],
   "stopzkor": [
