@@ -422,6 +422,19 @@ async function main() {
   writeJson("loop-priority.json", { date: today, pages: sugs.filter((s) => s.status === "open" && s.product === "al" && s.page && !s.owner_task && ["strengthen_page", "ctr_fix"].includes(s.type)).map((s) => ({ page: s.page, type: s.type, what: s.what, since: s.first })) });
   writeJson("plan.json", { date: today, score, opportunities: opps.slice(0, 12), plan: p, health, works, targets: tg.status, escalations: tg.escalations, evaluated: evaluated.map(({ a, n }) => ({ id: a.id, days: n, verdict: a["check" + n].verdict, what: a.what })) });
 
+  // close watch (owner asked 15.12): every page change that went live in the last 28 days and is not measured yet,
+  // daily: does the page load, and Google numbers since go-live vs the same number of days before
+  const watch = [];
+  for (const a of actions) {
+    if (!a.page || !SITES[a.product] || a.check14 || a.date < addDays(today, -28) || a.rollback_done) continue;
+    const url = (a.product === "al" ? "https://al-systems.co.il" : SITES[a.product].replace(/\/$/, "")) + a.page;
+    let live = null; try { live = (await fetch(url, { redirect: "follow", signal: AbortSignal.timeout(15000) })).status; } catch { live = 0; }
+    const days = Math.round((new Date(end) - new Date(a.date)) / 864e5) + 1;
+    const w = { id: a.id, product: a.product, page: a.page, url, since: a.date, live, days: Math.max(days, 0) };
+    if (days >= 1) { try { w.after = await measure(a, a.date, end); w.before = await measure(a, addDays(a.date, -days), addDays(a.date, -1)); } catch (e) { w.error = e.message; } }
+    watch.push(w);
+  }
+  writeJson("watch.json", { date: today, data_until: end, pages: watch });
   // WhatsApp text (no ⚠️ — owner rule)
   const L = [];
   const arrow = (a, b) => (a > b ? "↑" : a < b ? "↓" : "=");
@@ -449,6 +462,16 @@ async function main() {
     }
     for (const e of tg.escalations || []) L.push(`⏫ ${PRODUCTS[e.product]} ״${e.query}״ לא עלה ב-14 יום (מקום ${e.pos}): עובר ל${LEVEL_HE[e.type]}`);
   } } catch (e) { console.warn("targets message:", e.message); }
+  if (watch.length) {
+    L.push("", `👀 מעקב צמוד, שינויים שעלו לאוויר (נתוני גוגל עד ${end.slice(5).split("-").reverse().join(".")}):`);
+    for (const w of watch.slice(0, 10)) {
+      const head = `${PRODUCTS[w.product]} ${w.page} (מ-${w.since.slice(5).split("-").reverse().join(".")})`;
+      if (w.live !== 200) { L.push(`❌ ${head}: העמוד לא נטען (${w.live || "אין תגובה"})`); continue; }
+      if (!w.after) { L.push(`✅ ${head}: באוויר, עוד אין נתוני גוגל`); continue; }
+      const A = w.after, B = w.before || {};
+      L.push(`✅ ${head}: ${w.days} ימים · ${A.impressions || 0} הופעות (לפני: ${B.impressions || 0}) · ${A.clicks || 0} קליקים (לפני: ${B.clicks || 0})${A.position ? ` · מקום ${A.position}${B.position ? ` (היה ${B.position})` : ""}` : ""}`);
+    }
+  }
   if (rollbackQueue.length) L.push("", `↩️ נפתח PR להחזרת שינוי שהזיק (${rollbackQueue.length}): ${rollbackQueue.map((x) => x.what).join(" | ")}. מחכה ל"מאשר".`);
   if (rollbackManual.length) L.push("", `↩️ שינוי שהזיק וצריך להחזיר ידנית: ${rollbackManual.map((x) => x.what + (x.rollback ? ` (${x.rollback})` : "")).join(" | ")}`);
   if (p) {
