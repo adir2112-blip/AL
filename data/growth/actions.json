@@ -135,7 +135,7 @@
  },
  {
   "id": "2026-12-13-callio-strengthen_page--blog-remote-support-troubleshooting-cal",
-  "date": "2026-12-13",
+  "date": "2026-12-15",
   "type": "strengthen_page",
   "product": "callio",
   "page": "/blog/remote-support-troubleshooting-calls",
@@ -143,11 +143,13 @@
   "what": "להוסיף פרק ״צמצום קריאות שירות IT: חמש פעולות שמורידות קריאות חוזרות״, ולסיים אותו בהזמנה לנתח 10 דקות של שיחות תמיכה בחינם ב-Callio. להוסיף גם שאלה נפוצה ״איך מצמצמים קריאות שירות IT?״ עם תשובה ישירה.",
   "pr": "https://github.com/adir2112-blip/callio/pull/97",
   "by": "executor",
-  "rollback": "להחזיר את ה-PR (revert)"
+  "rollback": "להחזיר את ה-PR (revert)",
+  "pr_opened": "2026-12-13",
+  "note": "עלה לאוויר ב-15.12 (המדידה מיום העלייה)"
  },
  {
   "id": "2026-12-13-stopzkor-strengthen_page--blog-tirshom-tazkir-li",
-  "date": "2026-12-13",
+  "date": "2026-12-15",
   "type": "strengthen_page",
   "product": "stopzkor",
   "page": "/blog/tirshom-tazkir-li",
@@ -155,7 +157,9 @@
   "what": "להוסיף בראש העמוד תשובה ישירה בשתי שורות לחיפוש ״תרשום לי״: אומרים לטלפון ״תרשום לי״ באמצע שיחה, ו-StopZkor שומר את הפרט ומזכיר לכם אחרי השיחה. אחריה כפתור התקנה בגוגל פליי, ובסוף העמוד שאלה נפוצה ״איך אומרים לטלפון תרשום לי בשיחה?״ עם קישור ל-/call-recording-samsung.html. אם אחד הרכיבים כבר קיים בעמוד, משפרים את הקיים במקום להוסיף כפילות.",
   "pr": "https://github.com/azriasolutions-coder/stopzkor/pull/140",
   "by": "executor",
-  "rollback": "להחזיר את ה-PR (revert)"
+  "rollback": "להחזיר את ה-PR (revert)",
+  "pr_opened": "2026-12-13",
+  "note": "עלה לאוויר ב-15.12 (המדידה מיום העלייה)"
  },
  {
   "id": "2026-12-15-callio-ctr_fix--contact",
