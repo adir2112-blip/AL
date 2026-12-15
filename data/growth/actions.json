@@ -156,5 +156,41 @@
   "pr": "https://github.com/azriasolutions-coder/stopzkor/pull/140",
   "by": "executor",
   "rollback": "להחזיר את ה-PR (revert)"
+ },
+ {
+  "id": "2026-12-15-callio-ctr_fix--contact",
+  "date": "2026-12-15",
+  "type": "ctr_fix",
+  "product": "callio",
+  "page": "/contact",
+  "metric": "page",
+  "what": "להחליף את הכותרת ״צור קשר · Callio״ ב״Callio - תמלול וניתוח שיחות למוקדים | צור קשר ו-10 דקות חינם״. התיאור ייפתח ב״Callio מתמללת ומנתחת שיחות טלפון בעברית: מעלים הקלטה ומקבלים תמלול, סיכום וציון איכות. 10 דקות חינם, או דברו איתנו בטלפון ובמייל.״",
+  "pr": "https://github.com/adir2112-blip/callio/pull/98",
+  "by": "executor",
+  "rollback": "להחזיר את ה-PR (revert)"
+ },
+ {
+  "id": "2026-12-15-stopzkor-new_page--call-recording-android-html",
+  "date": "2026-12-15",
+  "type": "new_page",
+  "product": "stopzkor",
+  "page": "/call-recording-android.html",
+  "metric": "page",
+  "what": "לאשר ולמזג היום את ה-PR שבתור באתר StopZkor לעמוד ״הקלטת שיחות באנדרואיד: איך מפעילים הקלטה אוטומטית ומקבלים תמלול וסיכום בעברית״, לחיפושים ״הקלטת שיחות אנדרואיד״ ו״הקלטת שיחות בטלפון״. העמוד כולל הוראות לשיאומי, לפיקסל ולסמסונג (עם קישור ל-/call-recording-samsung.html), כפתור התקנה בגוגל פליי בראש העמוד ובסופו, והוספה ל-sitemap.",
+  "pr": "https://github.com/azriasolutions-coder/stopzkor/pull/141",
+  "by": "executor",
+  "rollback": "להחזיר את ה-PR (revert)"
+ },
+ {
+  "id": "2026-12-15-parkingcar-new_page--hashkarat-chanaya-lefi-shaa",
+  "date": "2026-12-15",
+  "type": "new_page",
+  "product": "parkingcar",
+  "page": "/hashkarat-chanaya-lefi-shaa",
+  "metric": "page",
+  "what": "לאשר ולמזג את ה-PR שבתור באתר ParkingCar לעמוד ״השכרת חנייה לפי שעה בבניין משותף: איך משכירים חנייה פנויה לשכנים ואיך מוצאים חנייה ליד הבית״, לחיפושים ״השכרת חנייה״ ו״חנייה לפי שעה״. העמוד כולל שאלות נפוצות (כמה גובים לשעה, ועד הבית, ביטוח), כפתור הרשמה בראש העמוד ובסופו, והוספה ל-sitemap ושליחה לאינדוקס.",
+  "pr": "https://github.com/adir2112-blip/ParkingCar/pull/5",
+  "by": "executor",
+  "rollback": "להחזיר את ה-PR (revert)"
  }
 ]
