@@ -255,7 +255,9 @@
   "first": "2026-12-11",
   "last": "2026-12-12",
   "times": 3,
-  "status": "open"
+  "status": "done",
+  "closed": "2026-12-15",
+  "by": "https://github.com/azriasolutions-coder/stopzkor/pull/141"
  },
  {
   "key": "callio|/contact|ctr_fix",
@@ -268,7 +270,9 @@
   "first": "2026-12-11",
   "last": "2026-12-11",
   "times": 1,
-  "status": "open"
+  "status": "done",
+  "closed": "2026-12-15",
+  "by": "https://github.com/adir2112-blip/callio/pull/98"
  },
  {
   "key": "callio|/tamlul-sichot-telefon|strengthen_page",
@@ -302,11 +306,11 @@
   "page": "/",
   "type": "cross_link",
   "owner_task": false,
-  "what": "להוסיף לפוטר של כל עמודי al-systems.co.il קישור לאתר parkingcar-9mp.pages.dev, עם הטקסט ״ParkingCar - השכרת חנייה לפי שעה בין שכנים בבניין״.",
+  "what": "להוסיף לפוטר של כל עמודי stopzkor.co.il קישור לעמוד הבית של parkingcar-9mp.pages.dev בעוגן ״ParkingCar - השכרת חנייה לפי שעה בין שכנים בבניין״.",
   "why": "ל-ParkingCar יש 0 הופעות ו-0 קליקים מאז ההשקה, ואין אליו אף קישור חיצוני. אתר AL הוא החזק מבין האתרים: 721 הופעות השבוע (עלייה של 66%), כך שגוגל סורק אותו לעיתים קרובות. קישור מכל עמודיו הוא הדרך המהירה ביותר לגרום לגוגל לגלות את ParkingCar ולאנדקס אותו.",
   "first": "2026-12-12",
-  "last": "2026-12-12",
-  "times": 1,
+  "last": "2026-12-15",
+  "times": 2,
   "status": "open"
  },
  {
@@ -413,7 +417,9 @@
   "first": "2026-12-14",
   "last": "2026-12-15",
   "times": 3,
-  "status": "open"
+  "status": "done",
+  "closed": "2026-12-15",
+  "by": "https://github.com/azriasolutions-coder/stopzkor/pull/141"
  },
  {
   "key": "parkingcar|/hashkarat-chanaya-lefi-shaa|new_page",
@@ -426,7 +432,9 @@
   "first": "2026-12-14",
   "last": "2026-12-15",
   "times": 3,
-  "status": "open"
+  "status": "done",
+  "closed": "2026-12-15",
+  "by": "https://github.com/adir2112-blip/ParkingCar/pull/5"
  },
  {
   "key": "stopzkor|/call-recording-samsung.html|cross_link",
@@ -434,8 +442,21 @@
   "page": "/call-recording-samsung.html",
   "type": "cross_link",
   "owner_task": false,
-  "what": "בעמוד callio-ai.com/tamlul-sichot-telefon, בפרק ״איך מעבירים הקלטות מהמרכזייה לתמלול״, להוסיף משפט לעובדים שמקליטים מהנייד עם קישור ל-stopzkor.co.il/call-recording-samsung.html בעוגן ״התקנת מקליט שיחות סמסונג״. עמוד הסמסונג עצמו לא משתנה.",
+  "what": "בעמוד callio-ai.com/tamlul-sichot-telefon, בפרק ״איך מעבירים הקלטות מהמרכזייה לתמלול״, להוסיף משפט לעובדים שמקליטים שיחות מהנייד, עם קישור ל-stopzkor.co.il/call-recording-samsung.html בעוגן ״התקנת מקליט שיחות סמסונג״. עמוד הסמסונג עצמו לא משתנה.",
   "why": "היעד ״התקנת מקליט שיחות סמסונג״ ירד ממקום 35 למקום 43. עמוד הסמסונג חוזק כבר ב-9.12 ולכן אסור לגעת בו עד המדידה, וסמכות היא המנוף העיקרי. עמוד התמלול של Callio כולל 1,573 מילים, קיבל 60 הופעות ב-28 יום ועוסק בהקלטות טלפון, כך שהקישור רלוונטי לקורא.",
+  "first": "2026-12-15",
+  "last": "2026-12-15",
+  "times": 2,
+  "status": "open"
+ },
+ {
+  "key": "al|/blog/how-to-choose-knowledge-management-system.html|strengthen_page",
+  "product": "al",
+  "page": "/blog/how-to-choose-knowledge-management-system.html",
+  "type": "strengthen_page",
+  "owner_task": false,
+  "what": "לקצר את הפרק ״איך בוחרים מערכת ניהול מסמכים: הקריטריונים שלא קשורים לניהול ידע״ לפסקה אחת, שמסתיימת בקישור ל-/blog/document-management-alerts.html בעוגן ״איך בוחרים מערכת ניהול מסמכים״. במקומו להרחיב את הפתיחה סביב ״מערכת ניהול ידע״, כדי שהעמוד יפסיק להתחרות על חיפוש המסמכים.",
+  "why": "החיפוש ״איך בוחרים מערכת ניהול מסמכים״ מתחלק היום בין שני עמודים. עמוד ניהול הידע קיבל עליו 34 מתוך 43 ההופעות שלו, במקום 16.4. עמוד היעד document-management-alerts עלה ממקום 23.7 ל-12.1, כך שהוא קרוב לעמוד הראשון. הפניית הסמכות לעמוד אחד יכולה להכניס אותו לעשירייה. ״מערכת ניהול ידע״ מקבל 6 הופעות במקום 60.3, ונשאר כחיפוש של העמוד הזה.",
   "first": "2026-12-15",
   "last": "2026-12-15",
   "times": 1,
