@@ -52,13 +52,21 @@ function clone(p) {
   return { dir, main };
 }
 
+// owner focus (data/growth/focus.json, same rule as brain.mjs): a listed product only gets changes on its money pages
+function focusOk(s) {
+  let f; try { f = JSON.parse(fs.readFileSync(path.join(AL, "data", "growth", "focus.json"), "utf8"))[s.product]; } catch { return true; }
+  if (!f || !Array.isArray(f.pages)) return true;
+  const n = (pg) => (pg || "").replace(/^https?:\/\/[^/]+/, "").replace(/[?#].*$/, "").replace(/\/$/, "") || "/";
+  return !!s.page && f.pages.map(n).includes(n(s.page));
+}
+
 function pick(sugs) {
   const out = {};
   for (const p of Object.keys(REPOS)) {
     if (ONLY && p !== ONLY) continue;
     // a change on the AL site itself (e.g. a link to the product from al-systems.co.il) belongs to the AL pipeline
     const onAL = (s) => /al-systems\.co\.il|באתר AL|באתר A\.L|עמודי AL/i.test(s.what || "");
-    const open = sugs.filter((s) => s.product === p && s.status === "open" && AUTO.includes(s.type) && !onAL(s) && !state.done[s.key + "|" + s.first]);
+    const open = sugs.filter((s) => s.product === p && s.status === "open" && AUTO.includes(s.type) && !onAL(s) && focusOk(s) && !state.done[s.key + "|" + s.first]);
     open.sort((a, b) => (b.escalation ? 1 : 0) - (a.escalation ? 1 : 0) || (b.times || 1) - (a.times || 1) || a.first.localeCompare(b.first));
     if (open[0]) out[p] = open[0];
   }

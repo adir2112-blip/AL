@@ -25,6 +25,15 @@ const fmt = (d) => d.toISOString().slice(0, 10);
 const addDays = (s, n) => { const d = new Date(s + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return fmt(d); };
 const today = fmt(new Date());
 const readJson = (f, def) => { try { return JSON.parse(fs.readFileSync(path.join(DIR, f), "utf8")); } catch { return def; } };
+// owner focus (data/growth/focus.json): a listed product may only get actions on its money pages
+const FOCUS = Object.fromEntries(Object.entries(readJson("focus.json", {})).filter(([k, v]) => !k.startsWith("_") && Array.isArray(v?.pages)));
+const normPage = (pg) => (pg || "").replace(/^https?:\/\/[^/]+/, "").replace(/[?#].*$/, "").replace(/\/$/, "") || "/";
+export function offFocus(a) {
+  const f = FOCUS[a.product]; if (!f) return null;
+  if (a.type === "new_free_tool" || a.type === "fb_scan") return null; // not about a page of this product's site
+  if (!a.page) return "no page (focus product)";
+  return f.pages.map(normPage).includes(normPage(a.page)) ? null : `page ${a.page} is not a focus page`;
+}
 const writeJson = (f, v) => fs.writeFileSync(path.join(DIR, f), JSON.stringify(v, null, 1) + "\n");
 const r1 = (n) => Math.round(n * 10) / 10;
 
@@ -301,6 +310,9 @@ ${(learn.blocked || []).length ? learn.blocked.map((b) => `- ${b.type} ${b.produ
 ## תפריט הפעולות
 ${PLAYBOOK}
 
+## מיקוד (החלטת אדיר)
+${Object.keys(FOCUS).length ? Object.entries(FOCUS).map(([p, f]) => `- ${PRODUCTS[p] || p}: מותר לעבוד רק על העמודים ${f.pages.join(", ")}. כל פעולה על עמוד אחר של המוצר הזה תיפסל. cross_link פירושו קישור מעמוד חזק (גם באתר אחר) אל אחד העמודים האלה.`).join("\n") : "(אין)"}
+
 ## כללים
 - עדיפות ראשונה: יעד במצב down או מוצר במצב red. כל פעולה שעוסקת ביעד צריכה לציין את החיפוש שלו.
 - סמכות (קישורים ואזכורים) היא המנוף העיקרי; עדיף לחזק עמוד קיים מאשר לכתוב עוד פוסט על אותו נושא (קניבליזציה).
@@ -335,6 +347,7 @@ ${JSON.stringify(PLAN_TOOL.input_schema.properties.actions.items.properties)}
   out.actions = (Array.isArray(out.actions) ? out.actions : [])
     .filter((a) => a && types.includes(a.type) && PRODUCTS[a.product] && a.what)
     .filter((a) => { const r = learn.isBlocked ? learn.isBlocked(a) : null; if (r) console.log("blocked repeat:", sugKey(a), r); return !r; })
+    .filter((a) => { const r = offFocus(a); if (r) console.log("off focus:", sugKey(a), r); return !r; })
     .slice(0, 3);
   return out;
 }
