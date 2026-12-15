@@ -1,0 +1,198 @@
+{
+ "date": "2026-12-15",
+ "data_until": "2026-12-12",
+ "pages": [
+  {
+   "id": "2026-12-07-crm-products-table",
+   "product": "al",
+   "page": "/blog/crm-recommended-small-business-comparison.html",
+   "url": "https://al-systems.co.il/blog/crm-recommended-small-business-comparison.html",
+   "since": "2026-12-07",
+   "live": 200,
+   "days": 6,
+   "after": {
+    "clicks": 0,
+    "impressions": 114,
+    "position": 78.4,
+    "scope": "page"
+   },
+   "before": {
+    "clicks": 0,
+    "impressions": 153,
+    "position": 81.1,
+    "scope": "page"
+   }
+  },
+  {
+   "id": "2026-12-07-tool-pdf-to-image",
+   "product": "al",
+   "page": "/tools/pdf-to-image.html",
+   "url": "https://al-systems.co.il/tools/pdf-to-image.html",
+   "since": "2026-12-07",
+   "live": 200,
+   "days": 6,
+   "after": {
+    "clicks": 0,
+    "impressions": 0,
+    "position": null,
+    "scope": "page"
+   },
+   "before": {
+    "clicks": 0,
+    "impressions": 0,
+    "position": null,
+    "scope": "page"
+   }
+  },
+  {
+   "id": "2026-12-07-tool-digital-business-card",
+   "product": "al",
+   "page": "/tools/digital-business-card.html",
+   "url": "https://al-systems.co.il/tools/digital-business-card.html",
+   "since": "2026-12-07",
+   "live": 200,
+   "days": 6,
+   "after": {
+    "clicks": 0,
+    "impressions": 0,
+    "position": null,
+    "scope": "page"
+   },
+   "before": {
+    "clicks": 0,
+    "impressions": 0,
+    "position": null,
+    "scope": "page"
+   }
+  },
+  {
+   "id": "2026-12-07-tool-barcode-generator",
+   "product": "al",
+   "page": "/tools/barcode-generator.html",
+   "url": "https://al-systems.co.il/tools/barcode-generator.html",
+   "since": "2026-12-07",
+   "live": 200,
+   "days": 6,
+   "after": {
+    "clicks": 0,
+    "impressions": 28,
+    "position": 74.5,
+    "scope": "page"
+   },
+   "before": {
+    "clicks": 0,
+    "impressions": 0,
+    "position": null,
+    "scope": "page"
+   }
+  },
+  {
+   "id": "2026-12-01-merge-document-management",
+   "product": "al",
+   "page": "/blog/document-management-alerts.html",
+   "url": "https://al-systems.co.il/blog/document-management-alerts.html",
+   "since": "2026-12-01",
+   "live": 200,
+   "days": 12,
+   "after": {
+    "clicks": 2,
+    "impressions": 57,
+    "position": 72.1,
+    "scope": "page"
+   },
+   "before": {
+    "clicks": 0,
+    "impressions": 10,
+    "position": 61.8,
+    "scope": "page"
+   }
+  },
+  {
+   "id": "2026-12-08-cross-link-callio-transcription",
+   "product": "callio",
+   "page": "/tamlul-hakladot-bechinam",
+   "url": "https://callio-ai.com/tamlul-hakladot-bechinam",
+   "since": "2026-12-08",
+   "live": 200,
+   "days": 5,
+   "after": {
+    "clicks": 0,
+    "impressions": 17,
+    "position": 40.8,
+    "scope": "page"
+   },
+   "before": {
+    "clicks": 0,
+    "impressions": 17,
+    "position": 36.8,
+    "scope": "page"
+   }
+  },
+  {
+   "id": "2026-12-12-callio-strengthen_page--blog-customer-analysis-from-calls",
+   "product": "callio",
+   "page": "/blog/customer-analysis-from-calls",
+   "url": "https://callio-ai.com/blog/customer-analysis-from-calls",
+   "since": "2026-12-12",
+   "live": 200,
+   "days": 1,
+   "after": {
+    "clicks": 0,
+    "impressions": 1,
+    "position": 15,
+    "scope": "page"
+   },
+   "before": {
+    "clicks": 0,
+    "impressions": 0,
+    "position": null,
+    "scope": "page"
+   }
+  },
+  {
+   "id": "2026-12-13-callio-strengthen_page--blog-remote-support-troubleshooting-cal",
+   "product": "callio",
+   "page": "/blog/remote-support-troubleshooting-calls",
+   "url": "https://callio-ai.com/blog/remote-support-troubleshooting-calls",
+   "since": "2026-12-15",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2026-12-13-stopzkor-strengthen_page--blog-tirshom-tazkir-li",
+   "product": "stopzkor",
+   "page": "/blog/tirshom-tazkir-li",
+   "url": "https://stopzkor.co.il/blog/tirshom-tazkir-li",
+   "since": "2026-12-15",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2026-12-15-callio-ctr_fix--contact",
+   "product": "callio",
+   "page": "/contact",
+   "url": "https://callio-ai.com/contact",
+   "since": "2026-12-15",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2026-12-15-stopzkor-new_page--call-recording-android-html",
+   "product": "stopzkor",
+   "page": "/call-recording-android.html",
+   "url": "https://stopzkor.co.il/call-recording-android.html",
+   "since": "2026-12-15",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2026-12-15-parkingcar-new_page--hashkarat-chanaya-lefi-shaa",
+   "product": "parkingcar",
+   "page": "/hashkarat-chanaya-lefi-shaa",
+   "url": "https://parkingcar-9mp.pages.dev/hashkarat-chanaya-lefi-shaa",
+   "since": "2026-12-15",
+   "live": 200,
+   "days": 0
+  }
+ ]
+}
