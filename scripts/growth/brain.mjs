@@ -464,7 +464,7 @@ async function main() {
   } } catch (e) { console.warn("targets message:", e.message); }
   if (watch.length) {
     L.push("", `👀 מעקב צמוד, שינויים שעלו לאוויר (נתוני גוגל עד ${end.slice(5).split("-").reverse().join(".")}):`);
-    for (const w of watch.slice(0, 10)) {
+    for (const w of [...watch].sort((x, y) => y.since.localeCompare(x.since)).slice(0, 14)) {
       const head = `${PRODUCTS[w.product]} ${w.page} (מ-${w.since.slice(5).split("-").reverse().join(".")})`;
       if (w.live !== 200) { L.push(`❌ ${head}: העמוד לא נטען (${w.live || "אין תגובה"})`); continue; }
       if (!w.after) { L.push(`✅ ${head}: באוויר, עוד אין נתוני גוגל`); continue; }
