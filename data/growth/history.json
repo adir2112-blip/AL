@@ -1182,6 +1182,17 @@
    "social_total": {
     "callio": 5458,
     "stopzkor": 9215
+   },
+   "tools": {
+    "use": 1,
+    "download": 1,
+    "promo_view": 1
+   }
+  },
+  "2026-12-15": {
+   "social_total": {
+    "callio": 5447,
+    "stopzkor": 9129
    }
   }
  },
@@ -1192,5 +1203,5 @@
   "db": "ok",
   "parkingcar": "ok"
  },
- "updated": "2026-12-14T05:00:24.266Z"
+ "updated": "2026-12-15T03:43:27.363Z"
 }
