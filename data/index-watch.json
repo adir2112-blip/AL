@@ -85,7 +85,7 @@
   },
   {
    "page": "https://al-systems.co.il/publish.html",
-   "firstSeen": "2000-01-01",
+   "firstSeen": "2026-12-14",
    "checked": "2026-12-15",
    "verdict": "NEUTRAL",
    "coverage": "Discovered - currently not indexed",
@@ -93,15 +93,7 @@
    "lastCrawl": null,
    "impr14": 0,
    "imprBefore": 0,
-   "problem": "not_indexed",
-   "since": "2026-12-15",
-   "days": 0,
-   "resubmitted": {
-    "date": "2026-12-15",
-    "sitemap": true,
-    "indexnow": true
-   },
-   "escalate": false
+   "problem": null
   },
   {
    "page": "https://al-systems.co.il/contact.html",
@@ -717,7 +709,7 @@
   },
   {
    "page": "https://al-systems.co.il/tools/pdf-to-image.html",
-   "firstSeen": "2000-01-01",
+   "firstSeen": "2026-12-07",
    "checked": "2026-12-15",
    "verdict": "NEUTRAL",
    "coverage": "Discovered - currently not indexed",
@@ -725,15 +717,7 @@
    "lastCrawl": null,
    "impr14": 0,
    "imprBefore": 0,
-   "problem": "not_indexed",
-   "since": "2026-12-15",
-   "days": 0,
-   "resubmitted": {
-    "date": "2026-12-15",
-    "sitemap": true,
-    "indexnow": true
-   },
-   "escalate": false
+   "problem": null
   },
   {
    "page": "https://al-systems.co.il/tools/digital-business-card.html",
