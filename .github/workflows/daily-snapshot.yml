@@ -28,8 +28,27 @@ jobs:
           GOOGLE_SERVICE_ACCOUNT_KEY: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_KEY }}
         run: |
           node scripts/weekly-content/snapshot.mjs
+          # Is every sitemap page still in Google's index? Non-fatal: a failure
+          # here must never block the snapshot itself.
+          node scripts/weekly-content/index-watch.mjs || echo '{"alert":false}' > .index-watch-summary
           git config user.name "al-content-bot"
           git config user.email "actions@users.noreply.github.com"
           git add data/seo-status.json data/seo-history.json
+          if [ -f data/index-watch.json ]; then git add data/index-watch.json; fi
           git diff --cached --quiet || git commit -m "Update SEO status snapshot"
           git push origin main
+
+      - name: WhatsApp alert when a page drops out of Google
+        env:
+          EXTERNAL_SEND_SECRET: ${{ secrets.EXTERNAL_SEND_SECRET }}
+          NOTIFY_PHONE: ${{ vars.NOTIFY_PHONE }}
+        run: |
+          [ -f .index-watch-summary ] || exit 0
+          [ "$(jq -r '.alert' .index-watch-summary)" = "true" ] || { echo "Index watch: nothing new."; exit 0; }
+          BODY=$(jq -r '.message' .index-watch-summary)
+          MESSAGE=$(printf '%s\n\n%s\n\n%s' "🔎 בדיקת אינדקס בגוגל - al-systems.co.il" "$BODY" "https://al-systems.co.il/dashboard.html#seo")
+          curl -sS -X POST "https://whatsapp-bot-production-120a.up.railway.app/api/external-send" \
+            -H "Authorization: Bearer $EXTERNAL_SEND_SECRET" \
+            -H "Content-Type: application/json" \
+            -d "$(jq -n --arg phone "$NOTIFY_PHONE" --arg message "$MESSAGE" --arg source "al-systems index-watch" '{phone:$phone, message:$message, source:$source}')" \
+            || echo "WhatsApp notification failed (non-fatal)"

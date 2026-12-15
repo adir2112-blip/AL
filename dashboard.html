@@ -137,6 +137,11 @@
   .rk-box ol{ margin:0; padding-inline-start:20px; } .rk-box li{ margin:5px 0; font-size:0.9rem; line-height:1.45; }
   .rk-box small{ color:var(--muted, #667); }
   .rk-prod{ margin:0 0 30px; }
+  .ix-watch{ margin:0 0 30px; padding:16px 18px; border:1px solid rgba(0,0,0,.08); border-radius:12px; }
+  .ix-watch h3{ margin:0 0 6px; font-size:1.05rem; }
+  .ix-watch ul{ margin:8px 0 0; padding-inline-start:18px; }
+  .ix-watch li{ margin:4px 0; }
+  .ix-watch .ix-ok{ color:#1a7f37; } .ix-watch .ix-bad{ color:#c62828; }
   .rk-prod-head{ display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 16px; margin:0 0 10px; padding-bottom:8px; border-bottom:2px solid var(--line); }
   .rk-prod-head h3{ margin:0; font-size:1.2rem; } .rk-prod-head span{ font-size:0.9rem; }
   .rk-row{ background:var(--paper); border:1px solid var(--line); border-inline-start:5px solid #c9c9c9; border-radius:var(--radius-sm); padding:12px 14px; margin:0 0 10px; }
@@ -1147,6 +1152,7 @@
           <div class="rk-ov" id="rkOverview"></div>
           <div class="rk-moves" id="rkMoves"></div>
           <div id="rkProducts"></div>
+          <div id="ixWatch" class="ix-watch"></div>
 
         <details class="rk-more">
           <summary>פירוט מתקדם של אתר A.L (גרפים, שאילתות, טיוטות ממתינות)</summary>
@@ -1332,7 +1338,7 @@
   });
 
   async function loadData(){
-    await Promise.all([loadLeads(), loadConsult(), loadSnapshot(), loadPRs(), loadHistory(), loadWeekBars(), loadSettings(), loadLoop(), loadSocial(), loadOpps(), window.ALStudio ? window.ALStudio.load() : null, window.ALSales ? window.ALSales.load() : null, window.ALPartners ? window.ALPartners.load() : null, window.ALTom ? window.ALTom.load() : null]);
+    await Promise.all([loadLeads(), loadConsult(), loadSnapshot(), loadIndexWatch(), loadPRs(), loadHistory(), loadWeekBars(), loadSettings(), loadLoop(), loadSocial(), loadOpps(), window.ALStudio ? window.ALStudio.load() : null, window.ALSales ? window.ALSales.load() : null, window.ALPartners ? window.ALPartners.load() : null, window.ALTom ? window.ALTom.load() : null]);
   }
 
   // ---------------- OPPORTUNITIES (posts worth a reply) ----------------
@@ -3227,6 +3233,30 @@
       const other = p.other && p.other.length ? '<p class="rk-meta" style="margin-top:4px">חיפושים נוספים שגוגל מציג אותנו עליהם: ' + p.other.map(o => esc(o.q) + (o.pos != null ? ' (מקום ' + pl(o.pos) + (o.was != null ? ', היה ' + pl(o.was) : '') + ')' : '')).join(' · ') + '</p>' : '';
       return '<div class="rk-prod"><div class="rk-prod-head"><h3><a href="' + esc(p.host) + '" target="_blank" rel="noopener">' + esc(p.name) + '</a></h3><span>השבוע: ' + num(t.now.c, t.week.c, 'קליקים') + ' · ' + num(t.now.i, t.week.i, 'הופעות') + '</span></div>' + rows + other + '</div>';
     }).join('');
+  }
+
+  // Daily index check (scripts/weekly-content/index-watch.mjs): is every
+  // sitemap page still in Google? Pages that dropped out are listed with the
+  // Search Console step that is still manual ("בקשה לאינדקס").
+  async function loadIndexWatch(){
+    const box = document.getElementById('ixWatch');
+    if (!box) return;
+    try {
+      const res = await fetch('data/index-watch.json?t=' + Date.now());
+      if (!res.ok) throw new Error('none');
+      const d = await res.json();
+      const bad = (d.pages || []).filter(p => p.problem);
+      const head = '<h3>דפים באינדקס של גוגל</h3><p class="rk-meta" style="margin:0">' + esc(d.indexed) + ' מתוך ' + esc(d.checked) + ' דפים באינדקס · נבדק ' + esc(d.date) + ' (כל יום אוטומטית)</p>';
+      if (!bad.length) { box.innerHTML = head + '<p class="ix-ok" style="margin:8px 0 0">כל הדפים תקינים.</p>'; return; }
+      const gsc = 'https://search.google.com/search-console?resource_id=sc-domain%3Aal-systems.co.il';
+      box.innerHTML = head + '<ul>' + bad.map(p => {
+        const path = p.page.replace('https://al-systems.co.il', '') || '/';
+        const why = p.problem === 'no_impressions' ? 'באינדקס אבל 0 הופעות ב-14 יום' : esc(p.coverageHe);
+        return '<li class="ix-bad"><a href="' + esc(p.page) + '" target="_blank" rel="noopener">' + esc(path) + '</a> - ' + why +
+          (p.lastCrawl ? ' · נסרק ' + esc(p.lastCrawl) : '') + ' · ' + esc(p.days) + ' ימים' +
+          (p.escalate ? ' · הבוט השבועי יחזק את התוכן' : '') + '</li>';
+      }).join('') + '</ul><p class="rk-meta" style="margin:8px 0 0">sitemap ו-IndexNow נשלחים אוטומטית. בקשה לאינדקס: <a href="' + gsc + '" target="_blank" rel="noopener">Search Console</a> → בדיקת דף → הגש בקשה.</p>';
+    } catch { box.innerHTML = ''; }
   }
 
   async function loadSnapshot(){

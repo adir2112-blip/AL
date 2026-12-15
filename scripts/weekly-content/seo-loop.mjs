@@ -309,6 +309,20 @@ async function main() {
       engineOpps.push({ page: top.page, query: top.query, position: round1(top.position), impressions: pr.type === "ctr_fix" ? sum.impressions : top.impressions, clicks: pr.type === "ctr_fix" ? sum.clicks : top.clicks, kind: pr.type === "ctr_fix" ? "ctr" : "strengthen", engine: pr.what });
     }
   } catch { /* no engine file yet */ }
+  // Pages Google dropped from the index and that a week of re-submits did not
+  // bring back (data/index-watch.json, written daily). Not a technical bug at
+  // that point: Google judged the page too thin, so strengthen it first.
+  try {
+    const iw = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "index-watch.json"), "utf8")).pages || [];
+    for (const p of iw.filter((x) => x.escalate)) {
+      const q = p.topQuery || {};
+      engineOpps.unshift({
+        page: p.page, query: q.query || slugOf(relOf(p.page)).replace(/-/g, " "), position: q.position ?? "לא מופיע",
+        impressions: p.imprBefore || 0, clicks: 0, kind: "strengthen",
+        engine: `גוגל הוציא את הדף מהאינדקס ("${p.coverageHe}", כבר ${p.days} ימים, נסרק לאחרונה ${p.lastCrawl || "לא ידוע"}). כנראה שהוא נראה לגוגל דל או כפול לדפים אחרים באתר. הוסף תוכן מעשי וייחודי שלא קיים בשום דף אחר שלנו: דוגמאות אמיתיות, צעדים, שאלות נפוצות.`,
+      });
+    }
+  } catch { /* no index-watch file yet */ }
   opportunities.unshift(...engineOpps);
 
   let summary = { act: false };
