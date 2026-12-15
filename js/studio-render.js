@@ -399,7 +399,7 @@
       }
       if (lines.length) types.push({ type: pres.charts.LINE, data: lines, options: { chartColors: [lineColor], lineSize: 2.5, lineDataSymbol: 'circle', lineDataSymbolSize: 7, secondaryValAxis: true, secondaryCatAxis: true, showValue: nl <= 14, dataLabelPosition: 't', dataLabelFormatCode: pct ? '0%' : numFmt([].concat.apply([], lines.map(function (q) { return q.values; }))) } });
       slide.addChart(types, Object.assign({}, box, base, {
-        showLegend: true, catAxisOrientation: 'maxMin',
+        showLegend: true, catAxisOrientation: 'minMax',
         valAxes: lines.length ? [{ showValAxisTitle: false, valGridLine: { color: 'EEF0F3', size: 0.5 } }, { showValAxisTitle: false, valGridLine: { style: 'none' }, valAxisLabelFormatCode: pct ? '0%' : numFmt([].concat.apply([], lines.map(function (q) { return q.values; }))) }] : undefined,
         catAxes: lines.length ? [{ catAxisTitle: '' }, { catAxisHidden: true }] : undefined
       }));
@@ -416,7 +416,7 @@
     var colors = seriesColors(T, ser.length);
     var opts = Object.assign({}, box, base, {
       chartColors: colors, barDir: type === 'hbar' ? 'bar' : 'col', barGapWidthPct: nl > 12 ? 30 : 50, barGrouping: 'clustered',
-      catAxisOrientation: 'maxMin', showValue: labelsOn, dataLabelPosition: type === 'line' ? 't' : 'outEnd', dataLabelFormatCode: fmt,
+      catAxisOrientation: 'minMax', showValue: labelsOn, dataLabelPosition: type === 'line' ? 't' : 'outEnd', dataLabelFormatCode: fmt,
       valAxisLabelFormatCode: fmt, lineSize: 2.5, lineDataSymbol: 'circle', lineDataSymbolSize: 7
     });
     if (labelsOn) { opts.valAxisHidden = true; opts.valGridLine = { style: 'none' }; }
@@ -872,7 +872,7 @@
       showLegend: ser.length > 1 || type === 'pie', legendPos: 't', legendFontFace: FONT, legendFontSize: 10, legendColor: V_SOFT,
       catAxisLabelFontFace: FONT, catAxisLabelFontSize: nl > 12 ? 8 : 10, catAxisLabelColor: V_SOFT, valAxisLabelFontFace: FONT, valAxisLabelFontSize: 8, valAxisLabelColor: 'A0A6B4',
       valGridLine: { color: 'EEF0F4', size: 0.5 }, catGridLine: { style: 'none' }, catAxisLineShow: true, catAxisLineColor: 'DDE1E8', valAxisLineShow: false,
-      dataLabelFontFace: FONT, dataLabelFontSize: nl > 12 ? 7.5 : 9, dataLabelColor: V_INK, catAxisOrientation: 'maxMin'
+      dataLabelFontFace: FONT, dataLabelFontSize: nl > 12 ? 7.5 : 9, dataLabelColor: V_INK, catAxisOrientation: 'minMax'
     };
     var all = [].concat.apply([], ser.map(function (q) { return q.values; })), fmt = numFmt(all);
     // shares written as fractions (0.56) under a title about percent show as 56%
