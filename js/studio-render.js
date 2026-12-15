@@ -692,9 +692,402 @@
     if (sl.notes) slide.addNotes(s(sl.notes));
   }
 
+  // =====================================================================
+  // Design "vivid": a second, completely different look for decks.
+  // Bright and playful: organic waves in the brand's palette on the cover,
+  // the closing and the section slides; content slides on white with a
+  // three-colour rule under the title, numbered cards, rows with number
+  // pills and charts in the palette. Same JSON as the classic design, so
+  // any deck can be built in either one.
+  // =====================================================================
+  var V_INK = '1F2A44', V_SOFT = '5B6478', V_BG = 'FAFAFC', V_LINE = 'E8EAF0';
+  // the default palette (and the one for A.L itself)
+  var V_PAL = ['2F75BB', 'E03E62', 'F6BA5D', '7FD1E8', 'A9C94F', '8E6BD8'];
+
+  function hsl(hex) {
+    var r = parseInt(hex.slice(0, 2), 16) / 255, g = parseInt(hex.slice(2, 4), 16) / 255, b = parseInt(hex.slice(4, 6), 16) / 255;
+    var mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, h = 0, sat = 0, d = mx - mn;
+    if (d) {
+      sat = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+      h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+      h /= 6;
+    }
+    return [h, sat, l];
+  }
+  function fromHsl(h, sat, l) {
+    function f(p, q, t) { if (t < 0) t += 1; if (t > 1) t -= 1; return t < 1 / 6 ? p + (q - p) * 6 * t : t < 1 / 2 ? q : t < 2 / 3 ? p + (q - p) * (2 / 3 - t) * 6 : p; }
+    var q = l < 0.5 ? l * (1 + sat) : l + sat - l * sat, p = 2 * l - q;
+    return [f(p, q, h + 1 / 3), f(p, q, h), f(p, q, h - 1 / 3)].map(function (x) { return ('0' + Math.round(x * 255).toString(16)).slice(-2); }).join('').toUpperCase();
+  }
+  // the brand's own palette, or one built around its colour
+  function vPalette(brand, T) {
+    var hex = function (v) { v = s(v).replace('#', '').toUpperCase(); return /^[0-9A-F]{6}$/.test(v) ? v : null; };
+    var own = arr(brand && brand.palette).map(hex).filter(Boolean);
+    if (own.length >= 3) return own.concat(V_PAL).slice(0, 6);
+    if (T.al) return ['1C3D5E', 'C99A3A', '4F86C6', 'E3B860', '8FB3D9', 'B07A2A'];
+    var c = hsl(T.head), sat = Math.max(0.55, c[1]), l = Math.min(0.55, Math.max(0.42, c[2]));
+    return [T.head].concat([0.42, 0.12, 0.55, 0.28, 0.75].map(function (dh, i) {
+      return fromHsl((c[0] + dh) % 1, sat, i === 2 ? 0.7 : l + (i % 2 ? 0.08 : 0));
+    }));
+  }
+
+  // a band from the left edge to an S curve, from x=a at the top to x=b at
+  // the bottom (c1, c2: the curve's control points), as one editable shape
+  function vWave(pres, slide, a, b, c1, c2, color, flip, top, height) {
+    top = top || 0; height = height || H;
+    var k = height / H, X = function (x) { return flip ? W - x : x; };
+    var pts = [{ x: X(0), y: 0 }, { x: X(a), y: 0 }, { x: X(b), y: height, curve: { type: 'cubic', x1: X(c1[0]), y1: c1[1] * k, x2: X(c2[0]), y2: c2[1] * k } }, { x: X(0), y: height }, { close: true }];
+    slide.addShape(pres.shapes.CUSTOM_GEOMETRY, { x: 0, y: top, w: W, h: height, points: pts, fill: { color: color }, line: { type: 'none' } });
+  }
+  // the cover's wave group, also used (smaller) on section slides
+  function vWaves(pres, slide, P, flip, scale) {
+    scale = scale || 1;
+    var m = function (v) { return v * scale; };
+    vWave(pres, slide, m(4.7), m(8.6), [m(2.0), 2.4], [m(10.4), 4.8], P[1], flip);
+    vWave(pres, slide, m(4.25), m(7.75), [m(1.5), 2.6], [m(9.3), 5.0], P[2], flip);
+    vWave(pres, slide, m(3.0), m(3.9), [m(2.0), 2.2], [m(4.6), 4.6], tint(P[3], 0.35), flip);
+    vWave(pres, slide, m(1.3), m(3.25), [m(1.6), 2.5], [m(3.0), 5.0], P[3], flip);
+  }
+  // the brand in a corner: its logo, or its name
+  function vBrand(slide, T, x, y, w, h, align) {
+    if (T.logo) logo(slide, T.logo, x, y, w, h, align, T.tile, T.pres);
+    else slide.addText(T.name, { x: x, y: y, w: w, h: h, fontFace: FONT, fontSize: 14, bold: true, color: T.P[0], align: align === 'l' ? 'left' : 'right', valign: 'middle' });
+  }
+
+  // white content slide: title on the right, the palette rule under it,
+  // the brand top left, the page number in a coloured circle. Returns the body top.
+  function vFrame(pres, slide, n, T, ttl, sub) {
+    var P = T.P;
+    slide.background = { color: V_BG };
+    // a soft corner of colour, top left
+    slide.addShape(pres.shapes.CUSTOM_GEOMETRY, { x: 0, y: 0, w: 1.6, h: 1.1, points: [{ x: 0, y: 0 }, { x: 1.6, y: 0 }, { x: 0, y: 1.1, curve: { type: 'cubic', x1: 1.0, y1: 0.15, x2: 0.55, y2: 0.9 } }, { close: true }], fill: { color: tint(P[3], 0.55) }, line: { type: 'none' } });
+    slide.addShape(pres.shapes.CUSTOM_GEOMETRY, { x: 0, y: 0, w: 0.95, h: 0.62, points: [{ x: 0, y: 0 }, { x: 0.95, y: 0 }, { x: 0, y: 0.62, curve: { type: 'cubic', x1: 0.6, y1: 0.1, x2: 0.3, y2: 0.5 } }, { close: true }], fill: { color: tint(P[2], 0.25) }, line: { type: 'none' } });
+    var x = 3.1, w = W - 0.6 - x, y = 0.38;
+    ttl = s(ttl);
+    var f = fit(ttl, w, 0.7, 30, 18, { bold: true, lines: 1 }), th = 0.7;
+    if (f.lines > 1) { f = fit(ttl, w, 1.1, 24, 15, { bold: true, lines: 2 }); th = 1.1; }
+    slide.addText(ttl, { x: x, y: y, w: w, h: th, fontFace: FONT, fontSize: f.size, bold: true, color: V_INK, align: 'right', valign: 'middle' });
+    y += th + 0.06;
+    // the rule: three short bars in the palette
+    [[0, 0.75], [1, 0.32], [2, 0.18]].forEach(function (b, i, all) {
+      var right = W - 0.6 - all.slice(0, i).reduce(function (t, q) { return t + q[1] + 0.07; }, 0);
+      slide.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: right - b[1], y: y, w: b[1], h: 0.07, rectRadius: 0.035, fill: { color: P[b[0]] }, line: { type: 'none' } });
+    });
+    y += 0.14;
+    if (sub) {
+      var fs = fit(s(sub), w, 0.6, 14, 10, { lines: 2 }), sh = fs.lines > 1 ? 0.6 : 0.38;
+      slide.addText(s(sub), { x: x, y: y, w: w, h: sh, fontFace: FONT, fontSize: fs.size, color: V_SOFT, align: 'right', valign: 'top' });
+      y += sh;
+    }
+    vBrand(slide, T, 0.5, 0.42, 2.4, 0.62, 'l');
+    slide.addShape(pres.shapes.OVAL, { x: 0.45, y: H - 0.62, w: 0.38, h: 0.38, fill: { color: P[0] }, line: { type: 'none' } });
+    slide.addText(String(n), { x: 0.45, y: H - 0.62, w: 0.38, h: 0.38, fontFace: FONT, fontSize: 10, bold: true, color: 'FFFFFF', align: 'center', valign: 'middle', rtlMode: false });
+    if (!T.al) slide.addText('A.L Systems', { x: W - 2.6, y: H - 0.5, w: 2.0, h: 0.3, fontFace: FONT, fontSize: 8, color: 'C4C8CF', align: 'right' });
+    return y + 0.22;
+  }
+  var V_BOTTOM = H - 0.75;
+
+  function vCard(pres, slide, x, y, w, h, fill, line) {
+    slide.addShape(pres.shapes.ROUNDED_RECTANGLE, {
+      x: x, y: y, w: w, h: h, rectRadius: 0.16, fill: { color: fill || 'FFFFFF' }, line: line ? { color: line, width: 1 } : { color: V_LINE, width: 0.75 },
+      shadow: { type: 'outer', color: '1F2A44', opacity: 0.07, blur: 10, offset: 2, angle: 90 }
+    });
+  }
+
+  function vCoverLike(pres, sl, deck, T, closing) {
+    var slide = newSlide(pres), P = T.P;
+    slide.background = { color: 'FFFFFF' };
+    vWaves(pres, slide, P, false, 0.84);
+    var x = 7.0, w = W - 0.7 - x;
+    vBrand(slide, T, W - 0.7 - 3.2, 0.5, 3.2, 1.0, 'r');
+    var title = s(sl.title || (closing ? 'תודה' : deck.title)), sub = s(sl.subtitle || (closing ? '' : deck.subtitle));
+    var ft = fit(title, w, closing ? 1.4 : 1.9, closing ? 54 : 40, 22, { bold: true, lines: closing ? 1 : 3 });
+    var th = Math.max(0.9, ft.lines * ft.size * LH / 72 + 0.15), y = closing ? 2.75 : 2.35;
+    slide.addText(title, { x: x, y: y, w: w, h: th, fontFace: FONT, fontSize: ft.size, bold: true, color: P[0], align: 'right', valign: 'middle', italic: closing });
+    y += th + 0.12;
+    slide.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: W - 0.7 - 1.1, y: y, w: 1.1, h: 0.09, rectRadius: 0.045, fill: { color: P[1] }, line: { type: 'none' } });
+    y += 0.25;
+    if (sub) {
+      var fs = fit(sub, w, 1.0, 18, 11, { lines: 3 });
+      slide.addText(sub, { x: x, y: y, w: w, h: 1.0, fontFace: FONT, fontSize: fs.size, color: V_SOFT, align: 'right', valign: 'top' });
+      y += 1.0;
+    }
+    var date = s(deck.date_label);
+    if (!closing && date) {
+      var dw = Math.min(w, textW(date, 13, true) + 0.6);
+      slide.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: W - 0.7 - dw, y: y + 0.05, w: dw, h: 0.46, rectRadius: 0.23, fill: { color: tint(P[2], 0.55) }, line: { type: 'none' } });
+      slide.addText(date, { x: W - 0.7 - dw, y: y + 0.05, w: dw, h: 0.46, fontFace: FONT, fontSize: 13, bold: true, color: V_INK, align: 'center', valign: 'middle' });
+    }
+    slide.addText(T.al ? 'al-systems.co.il' : 'הוכן ע״י A.L Systems', { x: x, y: H - 0.65, w: w, h: 0.3, fontFace: FONT, fontSize: 9, color: '9CA3AF', align: 'right' });
+    if (sl.notes) slide.addNotes(s(sl.notes));
+  }
+
+  function vSection(pres, sl, n, T, part) {
+    var slide = newSlide(pres), P = T.P;
+    slide.background = { color: tint(P[0], 0.92) };
+    vWaves(pres, slide, P, true, 0.62);
+    var num = ('0' + part).slice(-2), x = 0.8, w = 6.6;
+    slide.addText(num, { x: x, y: 1.7, w: 2.6, h: 1.4, fontFace: FONT, fontSize: 80, bold: true, color: P[1], align: 'left', valign: 'middle', rtlMode: false });
+    var ft = fit(s(sl.title), w, 1.5, 40, 22, { bold: true, lines: 2 });
+    slide.addText(s(sl.title), { x: x, y: 3.15, w: w, h: 1.5, fontFace: FONT, fontSize: ft.size, bold: true, color: V_INK, align: 'right', valign: 'top' });
+    if (sl.subtitle) slide.addText(s(sl.subtitle), { x: x, y: 4.7, w: w, h: 0.9, fontFace: FONT, fontSize: fit(s(sl.subtitle), w, 0.9, 18, 11, { lines: 2 }).size, color: V_SOFT, align: 'right', valign: 'top' });
+    if (sl.notes) slide.addNotes(s(sl.notes));
+  }
+
+  // a number tile: a coloured dot and value, the label under it
+  function vStat(pres, slide, T, k, i, x, y, w, h) {
+    var c = T.P[i % T.P.length];
+    vCard(pres, slide, x, y, w, h);
+    slide.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: x, y: y, w: w, h: 0.12, rectRadius: 0.06, fill: { color: c }, line: { type: 'none' } });
+    var note = s(k.note), up = /^\s*\+|▲|↑|עלי|גידול/.test(note), down = /^\s*[-−]|▼|↓|ירי|קיטון/.test(note);
+    // a low tile (on a dashboard) gets a one-line label and note, so the number keeps its room
+    var low = h < 2.3, lh = low ? 0.38 : 0.62, nh = note ? (low ? 0.3 : 0.5) : 0;
+    var fl = fit(s(k.label), w - 0.4, lh, low ? 12 : 14, 8.5, { lines: low ? 1 : 2 }), fn = note ? fit(note, w - 0.4, nh, low ? 10 : 11, 8, { lines: low ? 1 : 2 }) : null;
+    var vh = h - (low ? 0.22 : 0.35) - lh - nh - 0.08;
+    var fv = fit(s(k.value), w - 0.4, vh, 46, 16, { bold: true, lines: 1 });
+    slide.addText(s(k.value), { x: x + 0.2, y: y + (low ? 0.17 : 0.25), w: w - 0.4, h: vh, fontFace: FONT, fontSize: fv.size, bold: true, color: c === T.P[2] || c === T.P[3] ? mix(c, '000000', 0.25) : c, align: 'center', valign: 'middle' });
+    slide.addText(s(k.label), { x: x + 0.2, y: y + (low ? 0.17 : 0.25) + vh, w: w - 0.4, h: lh, fontFace: FONT, fontSize: fl.size, bold: true, color: V_INK, align: 'center', valign: 'top' });
+    if (fn) slide.addText(note, { x: x + 0.2, y: y + h - nh - 0.08, w: w - 0.4, h: nh, fontFace: FONT, fontSize: fn.size, bold: up || down, color: up ? GREEN : down ? RED : V_SOFT, align: 'center', valign: 'middle' });
+  }
+  function vStatsRow(pres, slide, T, st, x, y, w, h) {
+    var gap = 0.25, cw = (w - gap * (st.length - 1)) / st.length;
+    st.forEach(function (k, i) { vStat(pres, slide, T, k, i, x + w - cw - i * (cw + gap), y, cw, h); });
+  }
+
+  function vChart(pres, slide, T, ch, x, y, w, h) {
+    var P = T.P;
+    vCard(pres, slide, x, y, w, h);
+    var labels = arr(ch.labels).map(s), type = ch.type;
+    var ser = arr(ch.series).filter(function (q) { return q && arr(q.values).length; }).map(function (q) {
+      return { name: s(q.name), labels: labels, values: arr(q.values).map(function (v) { return Number(v) || 0; }), as: q.as };
+    });
+    var top = y + 0.15;
+    if (ch.title) {
+      slide.addText(s(ch.title), { x: x + 0.2, y: y + 0.12, w: w - 0.4, h: 0.38, fontFace: FONT, fontSize: fit(s(ch.title), w - 0.4, 0.38, 14, 9, { bold: true, lines: 1 }).size, bold: true, color: V_INK, align: 'right' });
+      top += 0.38;
+    }
+    if (!ser.length) return;
+    var box = { x: x + 0.15, y: top, w: w - 0.3, h: y + h - top - 0.12 }, nl = labels.length;
+    var base = {
+      showLegend: ser.length > 1 || type === 'pie', legendPos: 't', legendFontFace: FONT, legendFontSize: 10, legendColor: V_SOFT,
+      catAxisLabelFontFace: FONT, catAxisLabelFontSize: nl > 12 ? 8 : 10, catAxisLabelColor: V_SOFT, valAxisLabelFontFace: FONT, valAxisLabelFontSize: 8, valAxisLabelColor: 'A0A6B4',
+      valGridLine: { color: 'EEF0F4', size: 0.5 }, catGridLine: { style: 'none' }, catAxisLineShow: true, catAxisLineColor: 'DDE1E8', valAxisLineShow: false,
+      dataLabelFontFace: FONT, dataLabelFontSize: nl > 12 ? 7.5 : 9, dataLabelColor: V_INK, catAxisOrientation: 'maxMin'
+    };
+    var all = [].concat.apply([], ser.map(function (q) { return q.values; })), fmt = numFmt(all);
+    // shares written as fractions (0.56) under a title about percent show as 56%
+    if (all.every(function (v) { return v >= 0 && v <= 1; }) && /%|אחוז/.test(s(ch.title) + ser.map(function (q) { return q.name; }).join(' '))) fmt = '0%';
+    if (type === 'pie') {
+      slide.addChart(pres.charts.DOUGHNUT, ser.slice(0, 1), Object.assign({}, box, base, { chartColors: P, holeSize: 55, showPercent: true, showValue: false, legendPos: 'r', dataLabelColor: 'FFFFFF', catAxisOrientation: undefined }));
+      return;
+    }
+    if (type === 'combo') {
+      var bars = ser.filter(function (q) { return q.as !== 'line'; }), lines = ser.filter(function (q) { return q.as === 'line'; });
+      if (!bars.length) bars = ser.slice(0, 1);
+      var pct = lines.length && lines.every(function (q) { return q.values.every(function (v) { return Math.abs(v) <= 1.5; }); });
+      var lf = pct ? '0%' : numFmt([].concat.apply([], lines.map(function (q) { return q.values; })));
+      var maxBar = Math.max.apply(null, [].concat.apply([0], bars.map(function (q) { return q.values; })));
+      var types = [{ type: pres.charts.BAR, data: bars, options: { chartColors: bars.length === 1 ? [P[0]] : P, barGrouping: 'clustered', barGapWidthPct: 40, showValue: nl <= 14, dataLabelPosition: 'inEnd', dataLabelColor: 'FFFFFF', dataLabelFormatCode: numFmt([].concat.apply([], bars.map(function (q) { return q.values; }))) } }];
+      if (lines.length) types.push({ type: pres.charts.LINE, data: lines, options: { chartColors: [P[2]], lineSize: 3, lineDataSymbol: 'circle', lineDataSymbolSize: 9, secondaryValAxis: true, secondaryCatAxis: true, showValue: nl <= 14, dataLabelPosition: 't', dataLabelFormatCode: lf } });
+      slide.addChart(types, Object.assign({}, box, base, {
+        showLegend: true,
+        // the bars keep to the lower part, so the percent line above them never crosses them
+        valAxes: lines.length ? [{ showValAxisTitle: false, valGridLine: { color: 'EEF0F4', size: 0.5 }, valAxisMinVal: 0, valAxisMaxVal: maxBar > 0 ? Math.ceil(maxBar * 1.5 / 50) * 50 : undefined }, { showValAxisTitle: false, valGridLine: { style: 'none' }, valAxisLabelFormatCode: lf, valAxisMinVal: 0 }] : undefined,
+        catAxes: lines.length ? [{ catAxisTitle: '' }, { catAxisHidden: true }] : undefined
+      }));
+      return;
+    }
+    var single = ser.length === 1 && type !== 'line';
+    var opts = Object.assign({}, box, base, {
+      // one series: every bar in its own palette colour; several: one colour each
+      chartColors: single ? P.concat(P.map(function (c) { return tint(c, 0.3); })) : P, barDir: type === 'hbar' ? 'bar' : 'col', barGapWidthPct: nl > 12 ? 35 : 55, barGrouping: 'clustered',
+      showValue: nl <= (ser.length > 2 ? 14 : 18), dataLabelPosition: type === 'line' ? 't' : 'outEnd', dataLabelFormatCode: fmt, valAxisLabelFormatCode: fmt,
+      lineSize: 3, lineDataSymbol: 'circle', lineDataSymbolSize: 8
+    });
+    if (opts.showValue && type !== 'line') { opts.valAxisHidden = true; opts.valGridLine = { style: 'none' }; }
+    // right to left: the first item on top, the bars grow from the names on the right
+    if (type === 'hbar') { opts.catAxisOrientation = 'maxMin'; opts.valAxisOrientation = 'maxMin'; opts.catAxisLabelPos = 'low'; opts.valAxisHidden = true; opts.valGridLine = { style: 'none' }; }
+    if (ch.trend === true && nl >= 3 && type !== 'hbar') {
+      var mainS = ser[ser.length - 1];
+      var t1 = { type: type === 'line' ? pres.charts.LINE : pres.charts.BAR, data: ser, options: { chartColors: opts.chartColors, barGapWidthPct: opts.barGapWidthPct, barGrouping: 'clustered', showValue: opts.showValue, dataLabelPosition: type === 'line' ? 't' : 'inEnd', dataLabelColor: type === 'line' ? V_INK : 'FFFFFF', dataLabelFormatCode: fmt, lineSize: 3, lineDataSymbol: 'circle' } };
+      var t2 = { type: pres.charts.LINE, data: [{ name: 'מגמה', labels: labels, values: trendLine(mainS.values) }], options: { chartColors: [V_INK], lineSize: 1.75, lineDash: 'dash', lineDataSymbol: 'none', showValue: false } };
+      opts.showLegend = true;
+      delete opts.dataLabelPosition;
+      slide.addChart([t1, t2], opts);
+      return;
+    }
+    slide.addChart(type === 'line' ? pres.charts.LINE : pres.charts.BAR, ser, opts);
+  }
+
+  // a bullet "heading: detail" (or "heading | detail" / "heading – detail") splits in two
+  function vSplit(t) {
+    var m = /^(.{2,48}?)\s*(?:\||:|\s[–-]\s)\s*(.+)$/.exec(s(t));
+    return m ? { head: m[1].trim(), body: m[2].trim() } : { head: s(t), body: '' };
+  }
+  // numbered cards, two columns, right to left
+  function vNumbered(pres, slide, T, items, x, y, w, h) {
+    var P = T.P, nItems = items.length, cols = nItems > 3 ? 2 : 1, rows = Math.ceil(nItems / cols);
+    var gap = 0.22, cw = (w - gap * (cols - 1)) / cols, ch = Math.min(1.45, (h - gap * (rows - 1)) / rows);
+    items.forEach(function (t, i) {
+      var c = i % cols, r = Math.floor(i / cols), cx = x + w - cw - c * (cw + gap), cy = y + r * (ch + gap), col = P[i % P.length], sp = vSplit(t);
+      vCard(pres, slide, cx, cy, cw, ch);
+      var bw = Math.min(0.9, ch - 0.3);
+      slide.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: cx + cw - bw - 0.18, y: cy + (ch - bw) / 2, w: bw, h: bw, rectRadius: 0.14, fill: { color: col }, line: { type: 'none' } });
+      slide.addText(String(i + 1), { x: cx + cw - bw - 0.18, y: cy + (ch - bw) / 2, w: bw, h: bw, fontFace: FONT, fontSize: Math.min(28, bw * 34), bold: true, color: 'FFFFFF', align: 'center', valign: 'middle', rtlMode: false });
+      var tx = cx + 0.2, tw = cw - bw - 0.55;
+      if (sp.body) {
+        var fh = fit(sp.head, tw, 0.42, 17, 11, { bold: true, lines: 1 }), fb = fit(sp.body, tw, ch - 0.62, 13, 8.5, {});
+        slide.addText(sp.head, { x: tx, y: cy + 0.12, w: tw, h: 0.42, fontFace: FONT, fontSize: fh.size, bold: true, color: V_INK, align: 'right', valign: 'middle' });
+        slide.addText(sp.body, { x: tx, y: cy + 0.52, w: tw, h: ch - 0.62, fontFace: FONT, fontSize: fb.size, color: V_SOFT, align: 'right', valign: 'top' });
+      } else {
+        var f1 = fit(sp.head, tw, ch - 0.2, 17, 9, {});
+        slide.addText(sp.head, { x: tx, y: cy + 0.1, w: tw, h: ch - 0.2, fontFace: FONT, fontSize: f1.size, color: V_INK, align: 'right', valign: 'middle' });
+      }
+    });
+  }
+  function vBullets(pres, sl, n, T) {
+    var slide = newSlide(pres), top = vFrame(pres, slide, n, T, sl.title, sl.subtitle);
+    var items = nonEmpty(sl.bullets), own = ownPic(T, sl), x = 0.6, w = W - 1.2;
+    if (own) { fitPic(pres, slide, own, x, top, 4.6, V_BOTTOM - top); x += 4.85; w -= 4.85; }
+    if (items.length <= 8) vNumbered(pres, slide, T, items, x, top, w, V_BOTTOM - top);
+    else {
+      vCard(pres, slide, x, top, w, V_BOTTOM - top);
+      var size = fitList(items, w - 0.6, V_BOTTOM - top - 0.4, 18, 9);
+      slide.addText(bulletRuns(items, size, V_INK), { x: x + 0.3, y: top + 0.2, w: w - 0.6, h: V_BOTTOM - top - 0.4, fontFace: FONT, align: 'right', valign: 'top' });
+    }
+    if (sl.notes) slide.addNotes(s(sl.notes));
+  }
+
+  // a table as rows of cards: the name on the right, numbers in pills
+  var V_NUM = /^[\s+\-−]?[\d.,]+\s*%?\s*$|^[\d.,]+\s*₪$/;
+  function vRows(pres, slide, T, t, rows, total, x, y, w, h) {
+    var P = T.P, heads = arr(t.headers).map(s), nc = Math.max(heads.length, rows.reduce(function (m, r) { return Math.max(m, r.length); }, 0));
+    var list = rows.concat(total ? [total] : []), nr = list.length + (heads.length ? 1 : 0);
+    var rh = Math.min(0.62, (h - 0.05) / Math.max(1, nr)), gap = Math.min(0.1, rh * 0.18), cellH = rh - gap;
+    // first column (the name) gets the room it needs, the rest share the remainder
+    var nameW = Math.min(w * 0.55, Math.max(2.2, list.concat(heads.length ? [heads] : []).reduce(function (m, r) { return Math.max(m, textW(s(r[0]), 13, true) + 0.5); }, 0)));
+    var restW = Math.min(2.3, (w - nameW - 0.3) / Math.max(1, nc - 1));
+    var numeric = []; for (var c = 1; c < nc; c++) numeric[c] = rows.every(function (r) { return !s(r[c]).trim() || V_NUM.test(s(r[c])); });
+    var fsz = Math.max(9, Math.min(14, cellH * 30)), cy = y;
+    if (heads.length) {
+      heads.forEach(function (hd, ci) {
+        var cx = ci === 0 ? x + w - nameW : x + w - nameW - 0.3 - ci * restW;
+        slide.addText(hd, { x: cx, y: cy, w: ci === 0 ? nameW - 0.25 : restW, h: cellH, fontFace: FONT, fontSize: fit(hd, ci === 0 ? nameW : restW, cellH, fsz - 1, 8, { bold: true, lines: 2 }).size, bold: true, color: V_SOFT, align: ci === 0 ? 'right' : 'center', valign: 'middle' });
+      });
+      cy += rh;
+    }
+    list.forEach(function (r, ri) {
+      var isTotal = total && ri === list.length - 1;
+      slide.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: x, y: cy, w: w, h: cellH, rectRadius: Math.min(0.14, cellH / 2), fill: { color: isTotal ? tint(P[0], 0.85) : ri % 2 ? 'FFFFFF' : 'F4F6FA' }, line: { color: V_LINE, width: 0.5 } });
+      slide.addShape(pres.shapes.RECTANGLE, { x: x + w - 0.09, y: cy + cellH * 0.2, w: 0.06, h: cellH * 0.6, fill: { color: P[ri % P.length] }, line: { type: 'none' } });
+      for (var ci = 0; ci < nc; ci++) {
+        var v = s(r[ci]);
+        if (ci === 0) {
+          slide.addText(v, { x: x + w - nameW, y: cy, w: nameW - 0.25, h: cellH, fontFace: FONT, fontSize: fit(v, nameW - 0.25, cellH, fsz, 8, { bold: isTotal, lines: 2 }).size, bold: !!isTotal, color: V_INK, align: 'right', valign: 'middle' });
+          continue;
+        }
+        var cx = x + w - nameW - 0.3 - ci * restW;
+        if (numeric[ci] && v.trim()) {
+          var pw = Math.min(restW - 0.2, Math.max(0.75, textW(v, fsz, true) + 0.35)), ph = Math.min(0.42, cellH - 0.12), col = P[(ci - 1) % P.length];
+          slide.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: cx + (restW - pw) / 2, y: cy + (cellH - ph) / 2, w: pw, h: ph, rectRadius: ph / 2, fill: { color: isTotal ? V_INK : col }, line: { type: 'none' } });
+          slide.addText(v, { x: cx + (restW - pw) / 2, y: cy + (cellH - ph) / 2, w: pw, h: ph, fontFace: FONT, fontSize: Math.min(fsz, ph * 30), bold: true, color: col === P[2] || col === P[3] ? V_INK : 'FFFFFF', align: 'center', valign: 'middle', rtlMode: false });
+        } else {
+          slide.addText(v, { x: cx, y: cy, w: restW, h: cellH, fontFace: FONT, fontSize: fit(v, restW, cellH, fsz - 1, 8, { lines: 2 }).size, color: V_INK, align: 'center', valign: 'middle' });
+        }
+      }
+      cy += rh;
+    });
+    return cy - y;
+  }
+  function vTableSlides(pres, sl, n, T) {
+    var t = sl.table || {}, tp = tableParts(t), rows = tp.rows, per = 9, chunks = [];
+    if (!rows.length) chunks.push([]);
+    else { var k = Math.ceil(rows.length / per), size = Math.ceil(rows.length / k); for (var i = 0; i < rows.length; i += size) chunks.push(rows.slice(i, i + size)); }
+    chunks.forEach(function (part, ci) {
+      var last = ci === chunks.length - 1, slide = newSlide(pres);
+      var top = vFrame(pres, slide, n + ci, T, s(sl.title) + (ci ? ' (המשך)' : ''), ci ? '' : sl.subtitle);
+      if (t.title) { slide.addText(s(t.title), { x: 0.6, y: top - 0.05, w: W - 1.2, h: 0.4, fontFace: FONT, fontSize: 15, bold: true, color: T.P[0], align: 'right' }); top += 0.4; }
+      var used = vRows(pres, slide, T, t, part, last ? tp.total : null, 0.6, top, W - 1.2, V_BOTTOM - top - (last && t.note ? 0.4 : 0));
+      if (last && t.note) slide.addText(s(t.note), { x: 0.6, y: top + used + 0.05, w: W - 1.2, h: 0.35, fontFace: FONT, fontSize: 10, color: V_SOFT, align: 'right' });
+      if (sl.notes && !ci) slide.addNotes(s(sl.notes));
+    });
+    return chunks.length;
+  }
+
+  function vStats(pres, sl, n, T) {
+    var slide = newSlide(pres), top = vFrame(pres, slide, n, T, sl.title, sl.subtitle), st = arr(sl.stats).slice(0, 4), items = nonEmpty(sl.bullets);
+    var h = items.length ? Math.min(2.6, (V_BOTTOM - top) * 0.55) : Math.min(3.2, V_BOTTOM - top);
+    vStatsRow(pres, slide, T, st, 0.6, top + (items.length ? 0 : (V_BOTTOM - top - h) / 3), W - 1.2, h);
+    if (items.length) vNumbered(pres, slide, T, items.slice(0, 4), 0.6, top + h + 0.3, W - 1.2, V_BOTTOM - top - h - 0.3);
+    if (sl.notes) slide.addNotes(s(sl.notes));
+  }
+
+  function vChartSlide(pres, sl, n, T) {
+    var slide = newSlide(pres), top = vFrame(pres, slide, n, T, sl.title, sl.subtitle), items = nonEmpty(sl.bullets), side = items.length ? 3.6 : 0;
+    vChart(pres, slide, T, sl.chart || {}, 0.6, top, W - 1.2 - (side ? side + 0.25 : 0), V_BOTTOM - top);
+    if (side) vNumbered(pres, slide, T, items.slice(0, 4), W - 0.6 - side, top, side, V_BOTTOM - top);
+    if (sl.notes) slide.addNotes(s(sl.notes));
+  }
+
+  function vDashboard(pres, sl, n, T) {
+    var slide = newSlide(pres), top = vFrame(pres, slide, n, T, sl.title, sl.subtitle), st = arr(sl.stats).slice(0, 4);
+    var hasC = sl.chart && arr(sl.chart.series).some(function (q) { return arr(q.values).length; }), tp = tableParts(sl.table || {});
+    var y = top;
+    if (st.length) { var sh = hasC || tp.rows.length ? 1.75 : 3; vStatsRow(pres, slide, T, st, 0.6, y, W - 1.2, sh); y += sh + 0.25; }
+    var restH = V_BOTTOM - y;
+    if (hasC && tp.rows.length) {
+      vChart(pres, slide, T, sl.chart, 0.6, y, 6.0, restH);
+      vRows(pres, slide, T, sl.table, tp.rows.slice(0, 6), tp.total, 6.85, y, W - 0.6 - 6.85, restH);
+    } else if (hasC) vChart(pres, slide, T, sl.chart, 0.6, y, W - 1.2, restH);
+    else if (tp.rows.length) vRows(pres, slide, T, sl.table, tp.rows.slice(0, 7), tp.total, 0.6, y, W - 1.2, restH);
+    if (sl.notes) slide.addNotes(s(sl.notes));
+    return 1;
+  }
+
+  function vColumns(pres, sl, n, T) {
+    var slide = newSlide(pres), top = vFrame(pres, slide, n, T, sl.title, sl.subtitle), cols = arr(sl.columns).slice(0, 3);
+    var gap = 0.3, cw = (W - 1.2 - gap * (cols.length - 1)) / Math.max(1, cols.length), h = V_BOTTOM - top;
+    cols.forEach(function (c, i) {
+      var x = W - 0.6 - cw - i * (cw + gap), col = T.P[i % T.P.length], items = nonEmpty(c.bullets);
+      vCard(pres, slide, x, top, cw, h);
+      slide.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: x + 0.2, y: top + 0.2, w: cw - 0.4, h: 0.62, rectRadius: 0.31, fill: { color: col }, line: { type: 'none' } });
+      slide.addText(s(c.heading), { x: x + 0.3, y: top + 0.2, w: cw - 0.6, h: 0.62, fontFace: FONT, fontSize: fit(s(c.heading), cw - 0.6, 0.62, 17, 10, { bold: true, lines: 1 }).size, bold: true, color: col === T.P[2] || col === T.P[3] ? V_INK : 'FFFFFF', align: 'center', valign: 'middle' });
+      if (items.length) {
+        var size = fitList(items, cw - 0.5, h - 1.2, 16, 9);
+        slide.addText(bulletRuns(items, size, V_INK), { x: x + 0.25, y: top + 1.0, w: cw - 0.5, h: h - 1.2, fontFace: FONT, align: 'right', valign: 'top' });
+      }
+    });
+    if (sl.notes) slide.addNotes(s(sl.notes));
+  }
+
+  function vImage(pres, sl, n, T) {
+    var slide = newSlide(pres), top = vFrame(pres, slide, n, T, sl.title, sl.subtitle), own = ownPic(T, sl), items = nonEmpty(sl.bullets), side = items.length ? 3.8 : 0;
+    if (own) fitPic(pres, slide, own, 0.6, top, W - 1.2 - (side ? side + 0.25 : 0), V_BOTTOM - top);
+    if (side) vNumbered(pres, slide, T, items.slice(0, 4), W - 0.6 - side, top, side, V_BOTTOM - top);
+    if (sl.notes) slide.addNotes(s(sl.notes));
+  }
+
+  function buildVivid(pres, slides, deck, T) {
+    var n = 1, part = 0;
+    slides.forEach(function (sl) {
+      switch (sl.layout) {
+        case 'cover': vCoverLike(pres, sl, deck, T, false); n++; break;
+        case 'closing': vCoverLike(pres, sl, deck, T, true); n++; break;
+        case 'section': vSection(pres, sl, n, T, ++part); n++; break;
+        case 'dashboard': n += vDashboard(pres, sl, n, T); break;
+        case 'table': n += vTableSlides(pres, sl, n, T); break;
+        case 'stats': vStats(pres, sl, n, T); n++; break;
+        case 'two_columns': vColumns(pres, sl, n, T); n++; break;
+        case 'chart': vChartSlide(pres, sl, n, T); n++; break;
+        case 'image': vImage(pres, sl, n, T); n++; break;
+        default: vBullets(pres, sl, n, T); n++;
+      }
+    });
+  }
+
   // deck: {title, subtitle, date_label, photos?, images?:[{src,w,h,name}], slides:[{layout, image?,...}]}
-  // assets: {mark: A.L mark (data URL), brand: {name, color, dark, logo, logo_dark, images, site} or null,
-  //          photos: false to leave the brand photos out}
+  // assets: {mark: A.L mark (data URL), brand: {name, color, dark, logo, logo_dark, images, site, palette?} or null,
+  //          photos: false to leave the brand photos out, design: 'classic' (default) | 'vivid'}
   function buildDeck(PptxGenJS, deck, assets) {
     assets = assets || {};
     var T = theme(Object.assign({}, assets.brand || {}, { mark: assets.mark }), assets.photos === false || deck.photos === false ? false : true);
@@ -708,6 +1101,11 @@
     pres.title = s(deck.title);
     var slides = arr(deck.slides);
     if (!slides.length || slides[0].layout !== 'cover') slides = [{ layout: 'cover', title: deck.title, subtitle: deck.subtitle }].concat(slides);
+    if ((assets.design || deck.design) === 'vivid') {
+      T.P = vPalette(assets.brand, T);
+      buildVivid(pres, slides, deck, T);
+      return pres;
+    }
     var n = 1, part = 0;
     slides.forEach(function (sl) {
       switch (sl.layout) {
