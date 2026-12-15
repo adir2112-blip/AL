@@ -47,7 +47,7 @@
     { k: 'sonnet', t: 'Sonnet', d: 'מהיר וזול' }
   ];
 
-  var state = { kind: 'deck_new', model: 'opus', web: false, files: [], job: null, poll: null, jobs: [],
+  var state = { design: (function () { try { return localStorage.getItem('st_design') === 'vivid' ? 'vivid' : 'classic'; } catch (e) { return 'classic'; } })(), kind: 'deck_new', model: 'opus', web: false, files: [], job: null, poll: null, jobs: [],
     template: '', templates: [], quote: true, client: '', clients: [], brand: '', editClient: null, cfBrand: null, settings: { hourly_rate: 300, vat_pct: 18 }, editing: false };
 
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -79,6 +79,9 @@
             '<button type="button" class="st-mini" data-cf="edit-brand">✎ מותג הלקוח</button>' +
             '<button type="button" class="st-mini" data-cf="new">+ לקוח חדש</button>' +
             '<small>לקוח עם צבע ולוגו: המצגת יוצאת במיתוג שלו</small></div>' +
+          '<div class="st-extra" id="stDesignBox"><span>עיצוב המצגת</span><select id="stDesign" aria-label="עיצוב">' +
+            '<option value="classic">קלאסי (נקי, עסקי)</option><option value="vivid">חי וצבעוני (גלים, כרטיסים ממוספרים)</option></select>' +
+            '<small>העיצוב חל על קובץ ה-PowerPoint שיורד. התצוגה המקדימה כאן נשארת בעיצוב הקלאסי.</small></div>' +
           '<div class="st-extra" id="stTplBox"><span>תבנית קבועה</span><select id="stTpl" aria-label="תבנית"></select>' +
             '<button type="button" class="st-mini" id="stTplDel" title="מחק את התבנית">🗑</button>' +
             '<small id="stTplHint"></small></div>' +
@@ -149,6 +152,8 @@
     $('stAccept').textContent = '(' + t.accept.replace(/image\/\*/, 'תמונות').replace(/\./g, '').toUpperCase().replace(/,/g, ' / ') + ')';
     var isDeck = /^deck_/.test(state.kind);
     $('stBrandBox').classList.toggle('st-hide', !isDeck);
+    $('stDesignBox').classList.toggle('st-hide', !isDeck);
+    $('stDesign').value = state.design;
     $('stBrand').innerHTML = '<option value="">A.L Systems</option>' + state.clients.map(function (c) {
       return '<option value="' + c.id + '"' + (String(c.id) === String(state.brand) ? ' selected' : '') + '>' + esc(c.name) + (c.brand && c.brand.color ? ' 🎨' : '') + '</option>';
     }).join('');
@@ -218,6 +223,7 @@
   $('stQuote').addEventListener('change', function () { state.quote = this.checked; paint(); });
   $('stClient').addEventListener('change', function () { state.client = this.value; paint(); });
   $('stBrand').addEventListener('change', function () { state.brand = this.value; paint(); });
+  $('stDesign').addEventListener('change', function () { state.design = this.value; try { localStorage.setItem('st_design', this.value); } catch (e) {} });
   var CF = { cfName: 'name', cfNo: 'company_no', cfContact: 'contact', cfPhone: 'phone', cfEmail: 'email', cfAddress: 'address', cfNotes: 'notes' };
   function cfThumbs() {
     var b = state.cfBrand || {};
@@ -766,7 +772,7 @@
       await loadScript(PPTX_LIB);
       var br = brandOf(res);
       if (br) br = Object.assign({}, br, { images: await cleanPhotos(br.images) });
-      return R.buildDeck(window.PptxGenJS, res, { mark: await markData(), brand: br }).write({ outputType: 'blob' });
+      return R.buildDeck(window.PptxGenJS, res, { mark: await markData(), brand: br, design: state.design }).write({ outputType: 'blob' });
     }
     if (a === 'word') {
       await loadScript(DOCX_LIB);
