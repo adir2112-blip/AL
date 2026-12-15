@@ -196,5 +196,29 @@
   "pr": "https://github.com/adir2112-blip/ParkingCar/pull/5",
   "by": "executor",
   "rollback": "להחזיר את ה-PR (revert)"
+ },
+ {
+  "date": "2026-12-15",
+  "type": "new_free_tool",
+  "product": "callio",
+  "page": "/tamlul-hakladot-bechinam",
+  "metric": "page",
+  "what": "כלי תמלול הקלטות חינם בלי הרשמה (עד 3 דקות) בראש העמוד, כותרת/תיאור/H1 לכוונת ״חינם״, סכמת WebApplication. יעד: ״תמלול הקלטות״ (מקום 37.8 ב-15.12).",
+  "pr": "https://github.com/adir2112-blip/callio/pull/99",
+  "by": "claude",
+  "rollback": "revert ל-callio#99",
+  "id": "2026-12-15-callio-new_free_tool--tamlul-hakladot-bechinam"
+ },
+ {
+  "date": "2026-12-15",
+  "type": "cross_link",
+  "product": "callio",
+  "page": "/tamlul-sichot-telefon",
+  "metric": "page",
+  "what": "קישורים בתוך הטקסט מ-4 פוסטים ב-AL עם מילות מפתח: ״ניתוח שיחות AI״→/landing (2), ״תמלול של השיחה״→/tamlul-sichot-telefon, ״לתמלל הקלטה בעברית בחינם״→/tamlul-hakladot-bechinam, וכרטיס הכלים.",
+  "pr": "https://github.com/adir2112-blip/AL/pull/261",
+  "by": "claude",
+  "rollback": "revert ל-AL#261",
+  "id": "2026-12-15-callio-cross_link--tamlul-sichot-telefon"
  }
 ]
