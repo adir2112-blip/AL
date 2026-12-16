@@ -10,7 +10,7 @@
     "level_since": "2026-12-12",
     "level_pos": 81.2,
     "start_pos": 81.2,
-    "best_pos": 77.8,
+    "best_pos": 77.2,
     "hist": [
      {
       "d": "2026-12-12",
@@ -31,15 +31,20 @@
       "d": "2026-12-15",
       "pos": 77.8,
       "impr": 54
+     },
+     {
+      "d": "2026-12-16",
+      "pos": 77.2,
+      "impr": 53
      }
     ],
     "last": {
-     "date": "2026-12-15",
-     "pos": 77.8,
-     "impr": 54,
+     "date": "2026-12-16",
+     "pos": 77.2,
+     "impr": 53,
      "clicks": 0,
-     "prev_pos": 86.8,
-     "delta": 9,
+     "prev_pos": 88,
+     "delta": 10.8,
      "trend": "up"
     }
    },
@@ -51,7 +56,7 @@
     "level_since": "2026-12-12",
     "level_pos": 15.5,
     "start_pos": 15.5,
-    "best_pos": 12.1,
+    "best_pos": 11.7,
     "hist": [
      {
       "d": "2026-12-12",
@@ -72,15 +77,20 @@
       "d": "2026-12-15",
       "pos": 12.1,
       "impr": 28
+     },
+     {
+      "d": "2026-12-16",
+      "pos": 11.7,
+      "impr": 31
      }
     ],
     "last": {
-     "date": "2026-12-15",
-     "pos": 12.1,
-     "impr": 28,
+     "date": "2026-12-16",
+     "pos": 11.7,
+     "impr": 31,
      "clicks": 0,
      "prev_pos": 23.7,
-     "delta": 11.6,
+     "delta": 12,
      "trend": "up"
     }
    },
@@ -113,15 +123,20 @@
       "d": "2026-12-15",
       "pos": 67.7,
       "impr": 44
+     },
+     {
+      "d": "2026-12-16",
+      "pos": 68.6,
+      "impr": 49
      }
     ],
     "last": {
-     "date": "2026-12-15",
-     "pos": 67.7,
-     "impr": 44,
+     "date": "2026-12-16",
+     "pos": 68.6,
+     "impr": 49,
      "clicks": 0,
-     "prev_pos": 82.8,
-     "delta": 15.1,
+     "prev_pos": 82.4,
+     "delta": 13.8,
      "trend": "up"
     }
    },
@@ -154,16 +169,21 @@
       "d": "2026-12-15",
       "pos": 26.5,
       "impr": 13
+     },
+     {
+      "d": "2026-12-16",
+      "pos": 24.9,
+      "impr": 12
      }
     ],
     "last": {
-     "date": "2026-12-15",
-     "pos": 26.5,
-     "impr": 13,
+     "date": "2026-12-16",
+     "pos": 24.9,
+     "impr": 12,
      "clicks": 0,
-     "prev_pos": 26.8,
-     "delta": 0.3,
-     "trend": "flat"
+     "prev_pos": 25.9,
+     "delta": 1,
+     "trend": "up"
     }
    }
   ],
@@ -173,10 +193,10 @@
     "page": "/tamlul-hakladot-bechinam",
     "added": "2026-12-12",
     "level": 0,
-    "level_since": null,
-    "level_pos": null,
+    "level_since": "2026-12-16",
+    "level_pos": 36.6,
     "start_pos": 43.7,
-    "best_pos": 37.8,
+    "best_pos": 36.6,
     "hist": [
      {
       "d": "2026-12-12",
@@ -197,15 +217,20 @@
       "d": "2026-12-15",
       "pos": 37.8,
       "impr": 14
+     },
+     {
+      "d": "2026-12-16",
+      "pos": 36.6,
+      "impr": 16
      }
     ],
     "last": {
-     "date": "2026-12-15",
-     "pos": 37.8,
-     "impr": 14,
+     "date": "2026-12-16",
+     "pos": 36.6,
+     "impr": 16,
      "clicks": 0,
-     "prev_pos": 46.2,
-     "delta": 8.4,
+     "prev_pos": 47.1,
+     "delta": 10.5,
      "trend": "up"
     },
     "pinned": true
@@ -215,8 +240,8 @@
     "page": "/tamlul-sichot-telefon",
     "added": "2026-12-12",
     "level": 0,
-    "level_since": null,
-    "level_pos": null,
+    "level_since": "2026-12-16",
+    "level_pos": 6,
     "start_pos": 8.5,
     "best_pos": 6,
     "hist": [
@@ -239,10 +264,15 @@
       "d": "2026-12-15",
       "pos": 6,
       "impr": 1
+     },
+     {
+      "d": "2026-12-16",
+      "pos": 6,
+      "impr": 1
      }
     ],
     "last": {
-     "date": "2026-12-15",
+     "date": "2026-12-16",
      "pos": 6,
      "impr": 1,
      "clicks": 0,
@@ -258,19 +288,34 @@
     "pinned": true,
     "added": "2026-12-15",
     "level": 0,
-    "level_since": null,
-    "level_pos": null,
-    "start_pos": null,
-    "best_pos": null,
-    "hist": []
+    "level_since": "2026-12-16",
+    "level_pos": 40,
+    "start_pos": 40,
+    "best_pos": 40,
+    "hist": [
+     {
+      "d": "2026-12-16",
+      "pos": 40,
+      "impr": 1
+     }
+    ],
+    "last": {
+     "date": "2026-12-16",
+     "pos": 40,
+     "impr": 1,
+     "clicks": 0,
+     "prev_pos": 39,
+     "delta": -1,
+     "trend": "down"
+    }
    },
    {
     "query": "ניתוח שיחות ai",
     "page": "/landing",
     "added": "2026-12-12",
     "level": 0,
-    "level_since": null,
-    "level_pos": null,
+    "level_since": "2026-12-16",
+    "level_pos": 80.4,
     "start_pos": 79.5,
     "best_pos": 79.5,
     "hist": [
@@ -293,10 +338,15 @@
       "d": "2026-12-15",
       "pos": 80.4,
       "impr": 5
+     },
+     {
+      "d": "2026-12-16",
+      "pos": 80.4,
+      "impr": 5
      }
     ],
     "last": {
-     "date": "2026-12-15",
+     "date": "2026-12-16",
      "pos": 80.4,
      "impr": 5,
      "clicks": 0,
@@ -337,10 +387,15 @@
       "d": "2026-12-15",
       "pos": 43,
       "impr": 5
+     },
+     {
+      "d": "2026-12-16",
+      "pos": 43,
+      "impr": 5
      }
     ],
     "last": {
-     "date": "2026-12-15",
+     "date": "2026-12-16",
      "pos": 43,
      "impr": 5,
      "clicks": 0,
@@ -378,10 +433,15 @@
       "d": "2026-12-15",
       "pos": 88.5,
       "impr": 2
+     },
+     {
+      "d": "2026-12-16",
+      "pos": 88.5,
+      "impr": 2
      }
     ],
     "last": {
-     "date": "2026-12-15",
+     "date": "2026-12-16",
      "pos": 88.5,
      "impr": 2,
      "clicks": 0,
@@ -419,15 +479,20 @@
       "d": "2026-12-15",
       "pos": 19.5,
       "impr": 2
+     },
+     {
+      "d": "2026-12-16",
+      "pos": 31,
+      "impr": 1
      }
     ],
     "last": {
-     "date": "2026-12-15",
-     "pos": 19.5,
-     "impr": 2,
+     "date": "2026-12-16",
+     "pos": 31,
+     "impr": 1,
      "clicks": 0,
      "prev_pos": 8,
-     "delta": -11.5,
+     "delta": -23,
      "trend": "down"
     }
    },
@@ -439,7 +504,7 @@
     "level_since": "2026-12-12",
     "level_pos": 97.8,
     "start_pos": 97.8,
-    "best_pos": 97.5,
+    "best_pos": 97.2,
     "hist": [
      {
       "d": "2026-12-12",
@@ -460,20 +525,25 @@
       "d": "2026-12-15",
       "pos": 98,
       "impr": 5
+     },
+     {
+      "d": "2026-12-16",
+      "pos": 97.2,
+      "impr": 5
      }
     ],
     "last": {
-     "date": "2026-12-15",
-     "pos": 98,
+     "date": "2026-12-16",
+     "pos": 97.2,
      "impr": 5,
      "clicks": 0,
-     "prev_pos": 97.5,
-     "delta": -0.5,
-     "trend": "down"
+     "prev_pos": 98,
+     "delta": 0.8,
+     "trend": "up"
     }
    }
   ],
   "parkingcar": []
  },
- "updated": "2026-12-15"
+ "updated": "2026-12-16"
 }

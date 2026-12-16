@@ -1,48 +1,48 @@
 {
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "score": {
   "window": [
-   "2026-12-06",
-   "2026-12-12"
+   "2026-12-07",
+   "2026-12-13"
   ],
   "products": {
    "al": {
     "clicks": 7,
     "clicks_prev": 4,
-    "impressions": 823,
-    "impressions_prev": 455,
-    "impressions_change_pct": 81,
-    "position": 61.4,
+    "impressions": 822,
+    "impressions_prev": 492,
+    "impressions_change_pct": 67,
+    "position": 60.4,
     "baseline_weekly_impressions": 445,
     "baseline_weekly_clicks": 2.5
    },
    "callio": {
     "clicks": 2,
     "clicks_prev": 0,
-    "impressions": 109,
-    "impressions_prev": 109,
-    "impressions_change_pct": 0,
-    "position": 33.1,
+    "impressions": 118,
+    "impressions_prev": 105,
+    "impressions_change_pct": 12,
+    "position": 33.4,
     "baseline_weekly_impressions": 159,
     "baseline_weekly_clicks": 0.5
    },
    "stopzkor": {
-    "clicks": 11,
-    "clicks_prev": 3,
-    "impressions": 174,
-    "impressions_prev": 80,
-    "impressions_change_pct": 118,
-    "position": 26,
+    "clicks": 12,
+    "clicks_prev": 2,
+    "impressions": 194,
+    "impressions_prev": 98,
+    "impressions_change_pct": 98,
+    "position": 25.2,
     "baseline_weekly_impressions": 0,
     "baseline_weekly_clicks": 0
    },
    "parkingcar": {
     "clicks": 0,
     "clicks_prev": 0,
-    "impressions": 0,
+    "impressions": 3,
     "impressions_prev": 0,
-    "impressions_change_pct": 0,
-    "position": null,
+    "impressions_change_pct": 100,
+    "position": 12,
     "baseline_weekly_impressions": null,
     "baseline_weekly_clicks": null
    }
@@ -52,13 +52,13 @@
    "prev": 0
   },
   "tools": {
-   "use": 4,
-   "downloads": 3,
+   "use": 5,
+   "downloads": 4,
    "stopzkor_clicks": 0
   },
   "social_views": {
-   "callio": 936,
-   "stopzkor": 1617
+   "callio": 933,
+   "stopzkor": 1619
   },
   "notes": {
    "al": "ok",
@@ -72,22 +72,22 @@
   {
    "product": "al",
    "page": "/blog/crm-recommended-small-business-comparison.html",
-   "impressions": 730,
+   "impressions": 742,
    "clicks": 0,
    "best": [
     {
      "q": "crm לעסקים קטנים",
-     "i": 209,
-     "pos": 85.3
+     "i": 216,
+     "pos": 85.2
     },
     {
      "q": "מערכת crm לעסקים קטנים",
-     "i": 87,
+     "i": 88,
      "pos": 88.9
     },
     {
      "q": "מערכת crm מומלצת",
-     "i": 81,
+     "i": 84,
      "pos": 87.7
     },
     {
@@ -120,28 +120,28 @@
   {
    "product": "al",
    "page": "/blog/business-document-management-system-crm.html",
-   "impressions": 334,
+   "impressions": 342,
    "clicks": 2,
    "best": [
     {
      "q": "ניהול מסמכים",
-     "i": 71,
-     "pos": 71.7
+     "i": 75,
+     "pos": 71.8
     },
     {
      "q": "מערכת ניהול מסמכים",
-     "i": 65,
-     "pos": 60.2
+     "i": 67,
+     "pos": 59.9
     },
     {
      "q": "איך בוחרים מערכת ניהול מסמכים",
-     "i": 37,
-     "pos": 36.6
+     "i": 38,
+     "pos": 36.4
     },
     {
      "q": "תוכנה לניהול מסמכים",
-     "i": 30,
-     "pos": 80.1
+     "i": 31,
+     "pos": 80
     }
    ],
    "now": {
@@ -158,13 +158,13 @@
   {
    "product": "callio",
    "page": "/tamlul-hakladot-bechinam",
-   "impressions": 190,
+   "impressions": 188,
    "clicks": 0,
    "best": [
     {
      "q": "תמלול הקלטות",
-     "i": 66,
-     "pos": 62.7
+     "i": 67,
+     "pos": 60.1
     },
     {
      "q": "תמלול שיחות",
@@ -177,51 +177,52 @@
      "pos": 79.6
     },
     {
-     "q": "תמלול",
+     "q": "תמלול הקלטות בעברית",
      "i": 9,
-     "pos": 39.4
+     "pos": 55.4
     }
    ],
    "now": {
-    "title": "תמלול הקלטות בעברית: 10 דקות חינם ומחיר לפי דקה · Callio",
-    "description": "מתמלל הקלטות בעברית עם AI: מעלים קובץ ומקבלים תוך דקות תמלול מלא, מחולק לדוברים. 10 דקות חינם בלי כרטיס אשראי, ואחר כך מ-₪79 ל-150 דקות.",
-    "h1": "תמלול הקלטות בעברית - 10 דקות ראשונות בחינם",
+    "title": "תמלול הקלטות בעברית חינם - מעלים קובץ ומקבלים טקסט · Callio",
+    "description": "תמלול הקלטות בעברית בחינם ובלי הרשמה: מעלים הקלטה של עד 3 דקות ומקבלים את הטקסט כאן בדף. להקלטות ארוכות: 10 דקות חינם בחשבון, ואחר כך מ-₪79 ל-150 דקות.",
+    "h1": "תמלול הקלטות בעברית - חינם",
     "h2": [
+     "תמללו הקלטה עכשיו, בלי הרשמה",
      "איך מתמללים הקלטה בעברית",
-     "מה כלול בתמלול החינמי",
+     "מה כלול ב-10 הדקות החינמיות בחשבון",
      "כלי תמלול חינמי כללי מול Callio",
      "כמה עולה תמלול הקלטות",
      "שאלות נפוצות על תמלול הקלטות",
      "10 דקות תמלול חינם - מתחילים עכשיו"
     ],
-    "words": 580
+    "words": 668
    }
   },
   {
    "product": "al",
    "page": "/tools/vat-calculator.html",
-   "impressions": 150,
+   "impressions": 160,
    "clicks": 0,
    "best": [
     {
      "q": "הורדת מעמ",
-     "i": 22,
-     "pos": 56.4
+     "i": 23,
+     "pos": 56.5
     },
     {
      "q": "חישוב מעמ",
-     "i": 13,
-     "pos": 59.2
+     "i": 15,
+     "pos": 52.2
     },
     {
      "q": "מחשבון מעמ",
-     "i": 13,
-     "pos": 79.6
+     "i": 14,
+     "pos": 74.9
     },
     {
      "q": "חישוב סכום כולל מעמ",
-     "i": 11,
-     "pos": 69.4
+     "i": 12,
+     "pos": 69.5
     }
    ],
    "now": {
@@ -241,28 +242,28 @@
   {
    "product": "al",
    "page": "/tools/work-hours-calculator.html",
-   "impressions": 109,
+   "impressions": 130,
    "clicks": 0,
    "best": [
     {
      "q": "חישוב שעות עבודה",
-     "i": 19,
-     "pos": 77.1
+     "i": 23,
+     "pos": 77.3
     },
     {
      "q": "מחשבון שעות עבודה",
-     "i": 19,
-     "pos": 73.3
-    },
-    {
-     "q": "מחשבון שעות",
-     "i": 13,
-     "pos": 60
+     "i": 23,
+     "pos": 74
     },
     {
      "q": "מחשבון שעות נוספות",
-     "i": 13,
-     "pos": 80.1
+     "i": 17,
+     "pos": 80.9
+    },
+    {
+     "q": "שעון שעות עבודה",
+     "i": 16,
+     "pos": 73.8
     }
    ],
    "now": {
@@ -283,23 +284,23 @@
   {
    "product": "al",
    "page": "/blog/document-management-alerts.html",
-   "impressions": 79,
+   "impressions": 74,
    "clicks": 2,
    "best": [
     {
      "q": "ניהול מסמכים",
-     "i": 20,
-     "pos": 89.2
+     "i": 22,
+     "pos": 90.1
     },
     {
      "q": "איך בוחרים מערכת ניהול מסמכים",
-     "i": 17,
-     "pos": 39.9
+     "i": 16,
+     "pos": 37.8
     },
     {
      "q": "מערכת ניהול מסמכים",
-     "i": 17,
-     "pos": 77.3
+     "i": 14,
+     "pos": 85.1
     },
     {
      "q": "מערכת לניהול קריאות שירות",
@@ -331,7 +332,7 @@
   {
    "product": "al",
    "page": "/tools/merge-pdf.html",
-   "impressions": 66,
+   "impressions": 67,
    "clicks": 0,
    "best": [
     {
@@ -419,56 +420,18 @@
   },
   {
    "product": "al",
-   "page": "/blog/electronic-document-management.html",
-   "impressions": 48,
-   "clicks": 0,
-   "best": [
-    {
-     "q": "איך בוחרים מערכת ניהול מסמכים",
-     "i": 23,
-     "pos": 9
-    },
-    {
-     "q": "ניהול מסמכים אלקטרוניים",
-     "i": 5,
-     "pos": 30.6
-    },
-    {
-     "q": "מערכת ניהול מסמכים",
-     "i": 4,
-     "pos": 32
-    },
-    {
-     "q": "ניהול מסמכים",
-     "i": 4,
-     "pos": 53.3
-    }
-   ],
-   "now": {
-    "title": "ניהול מסמכים אלקטרוניים | A.L Systems",
-    "description": "",
-    "h1": "התוכן הזה עבר לעמוד מורחב",
-    "h2": [],
-    "words": 52,
-    "noindex": true,
-    "redirect_to": "document-management-alerts.html",
-    "canonical": "https://al-systems.co.il/blog/document-management-alerts.html"
-   }
-  },
-  {
-   "product": "al",
    "page": "/blog/ai-agent-for-small-business-guide.html",
-   "impressions": 47,
+   "impressions": 54,
    "clicks": 0,
    "best": [
     {
      "q": "סוכן ai לעסק",
-     "i": 30,
-     "pos": 78.6
+     "i": 36,
+     "pos": 78.2
     },
     {
      "q": "סוכן ai לעסקים",
-     "i": 8,
+     "i": 9,
      "pos": 72.1
     },
     {
@@ -501,56 +464,52 @@
   },
   {
    "product": "al",
-   "page": "/",
-   "impressions": 44,
-   "clicks": 1,
+   "page": "/blog/electronic-document-management.html",
+   "impressions": 49,
+   "clicks": 0,
    "best": [
     {
-     "q": "סוכן ai לעסק",
-     "i": 17,
-     "pos": 8.7
+     "q": "איך בוחרים מערכת ניהול מסמכים",
+     "i": 24,
+     "pos": 9
     },
     {
-     "q": "al",
+     "q": "ניהול מסמכים אלקטרוניים",
      "i": 5,
-     "pos": 16.2
+     "pos": 30.6
     },
     {
-     "q": "al systems",
+     "q": "מערכת ניהול מסמכים",
      "i": 4,
-     "pos": 23
+     "pos": 32
     },
     {
-     "q": "al system",
-     "i": 3,
-     "pos": 61
+     "q": "ניהול מסמכים",
+     "i": 4,
+     "pos": 53.3
     }
    ],
    "now": {
-    "title": "A.L Systems — מערכות AI ואוטומציה לעסקים",
-    "description": "מערכות AI ואוטומציה שנבנות לפי התהליכים האמיתיים בעסק: CRM, סידור עבודה, הקלטת שיחות, ניתוח שיחות, בוט וואטסאפ ועוד. שיחת ייעוץ ראשונית ללא עלות.",
-    "h1": "המערכות שהעסק שלכם כבר צריך — בנויות בשבילכם",
-    "h2": [
-     "מערכת לכל צוואר בקבוק בעסק",
-     "ככה זה נראה כשזה כבר רץ",
-     "מהצורך שלכם — למערכת עובדת",
-     "לפני שבוחרים מערכת — כדאי לקרוא",
-     "לקוחות מספרים",
-     "יש לכם תהליך שגוזל זמן?"
-    ],
-    "words": 781
+    "title": "ניהול מסמכים אלקטרוניים | A.L Systems",
+    "description": "",
+    "h1": "התוכן הזה עבר לעמוד מורחב",
+    "h2": [],
+    "words": 52,
+    "noindex": true,
+    "redirect_to": "document-management-alerts.html",
+    "canonical": "https://al-systems.co.il/blog/document-management-alerts.html"
    }
   },
   {
    "product": "al",
    "page": "/blog/how-to-choose-knowledge-management-system.html",
-   "impressions": 43,
+   "impressions": 46,
    "clicks": 0,
    "best": [
     {
      "q": "איך בוחרים מערכת ניהול מסמכים",
-     "i": 34,
-     "pos": 16.4
+     "i": 37,
+     "pos": 15.8
     },
     {
      "q": "מערכת ניהול ידע",
@@ -588,37 +547,87 @@
     ],
     "words": 1735
    }
+  },
+  {
+   "product": "al",
+   "page": "/",
+   "impressions": 44,
+   "clicks": 1,
+   "best": [
+    {
+     "q": "סוכן ai לעסק",
+     "i": 16,
+     "pos": 8.9
+    },
+    {
+     "q": "al",
+     "i": 6,
+     "pos": 15
+    },
+    {
+     "q": "al systems",
+     "i": 4,
+     "pos": 23
+    },
+    {
+     "q": "al system",
+     "i": 3,
+     "pos": 61
+    }
+   ],
+   "now": {
+    "title": "A.L Systems — מערכות AI ואוטומציה לעסקים",
+    "description": "מערכות AI ואוטומציה שנבנות לפי התהליכים האמיתיים בעסק: CRM, סידור עבודה, הקלטת שיחות, ניתוח שיחות, בוט וואטסאפ ועוד. שיחת ייעוץ ראשונית ללא עלות.",
+    "h1": "המערכות שהעסק שלכם כבר צריך — בנויות בשבילכם",
+    "h2": [
+     "מערכת לכל צוואר בקבוק בעסק",
+     "ככה זה נראה כשזה כבר רץ",
+     "מהצורך שלכם — למערכת עובדת",
+     "לפני שבוחרים מערכת — כדאי לקרוא",
+     "לקוחות מספרים",
+     "יש לכם תהליך שגוזל זמן?"
+    ],
+    "words": 781
+   }
   }
  ],
  "plan": {
-  "summary": "היום מטפלים בשני היעדים שירדו. הראשון הוא StopZkor, המוצר היחיד במצב אדום: 3 מתוך 4 חיפושים ירדו, והמיקום הממוצע ירד מ-58 ל-62.3. השני הוא חיפוש Callio ״ניתוח שיחות ai״, שירד ממקום 62 ל-80.4. ב-StopZkor שני העמודים שירדו (סמסונג ו״תרשום לי״) שונו לאחרונה וממתינים למדידה, ולכן לא נוגעים בהם. במקום זה מוסיפים להם סמכות מהדומיין החזק ביותר, AL, שהיו לו 823 הופעות בשבוע. ב-ParkingCar העמוד הראשון עלה ב-15.12 ועוד לא נמדד, ולכן אין היום פעולה חדשה. אין היום משימות לאדיר, כי רוב המשימות הקודמות שלו לא בוצעו.",
+  "summary": "שלושה קישורים בין האתרים, כולם מבוצעים אוטומטית ובלי משימות לאדיר. שני הראשונים מטפלים ביעדים שירדו ושעמודי היעד שלהם חסומים לעריכה עד המדידה: ״התקנת מקליט שיחות סמסונג״ ב-StopZkor ירד ממקום 35 ל-43, ו״ניתוח שיחות ai״ ב-Callio ירד ממקום 62 ל-80.4. השלישי נותן ל-ParkingCar, שהאתר שלו פתוח לגוגל רק מ-11.12, קישור מהאתר עם הכי הרבה הופעות (AL, 822 בשבוע).",
   "actions": [
-   {
-    "type": "strengthen_page",
-    "product": "callio",
-    "page": "/blog/whatsapp-business-conversation-analysis",
-    "what": "להוסיף בראש העמוד פרק קצר ״מה זה ניתוח שיחות AI״. הפרק ייפתח בהגדרה ישירה בשתי שורות שמכסה גם שיחות טלפון במוקד ולא רק וואטסאפ, וייסגר בשני דברים: קישור ל-/tamlul-sichot-telefon בעוגן ״תמלול וניתוח שיחות טלפון״, וכפתור ל-10 דקות ניתוח חינם. אם פרק הגדרה כזה כבר קיים, משפרים אותו ולא מוסיפים כפילות.",
-    "why": "החיפוש-יעד ״ניתוח שיחות ai״ במצב down: ירד ממקום 62 למקום 80.4 בשבוע. זה היעד היחיד של Callio שירד, ו-Callio כולו נסוג במיקום הממוצע מ-39.7 ל-41.4. העמוד לא שונה ב-14 הימים האחרונים. זו ההמלצה הפתוחה היחידה שחוזרת היום, כי היא עדיין החשובה ביותר.",
-    "owner_task": false
-   },
    {
     "type": "cross_link",
     "product": "stopzkor",
     "page": "/call-recording-samsung.html",
-    "what": "בעמוד הבית של al-systems.co.il, בפרק ״מערכת לכל צוואר בקבוק בעסק״, להוסיף בכרטיס ״הקלטת שיחות״ משפט עם קישור ל-stopzkor.co.il/call-recording-samsung.html, בעוגן ״התקנת מקליט שיחות סמסונג״. עמוד הסמסונג עצמו לא משתנה.",
-    "why": "StopZkor הוא המוצר היחיד במצב red: 3 מתוך 4 יעדים ירדו. החיפוש ״התקנת מקליט שיחות סמסונג״ ירד ממקום 35 למקום 43, ו״הקלטת שיחות בטלפון״ נמצא במקום 98. עמוד הסמסונג שונה ב-9.12, ולכן מחזקים אותו רק מבחוץ. דומיין AL הוא החזק ביותר (823 הופעות בשבוע, עלייה של 81%), ועמוד הבית שלו כבר מופיע במקום 8.7 לחיפוש ״סוכן ai לעסק״.",
+    "what": "בעמוד הבית של al-systems.co.il, בפרק ״מערכת לכל צוואר בקבוק בעסק״, להוסיף לכרטיס ״הקלטת שיחות״ משפט עם קישור ל-stopzkor.co.il/call-recording-samsung.html בעוגן ״התקנת מקליט שיחות סמסונג״. עמוד הסמסונג עצמו לא משתנה.",
+    "why": "היעד ״התקנת מקליט שיחות סמסונג״ ירד ממקום 35 ל-43 (מגמת down). העמוד חוזק ב-9.12 וחסום לעריכה עד המדידה, ולכן נשאר רק קישור חיצוני. עמוד הבית של AL נמצא במקום 8.9 על ״סוכן ai לעסק״ והוא העמוד החזק ביותר באתר. זו ההמלצה הפתוחה היחידה שחוזרת היום (הוצעה 3 פעמים מ-15.12), כי היעד שלה הוא היחיד שירד ואפשר עדיין לטפל בו.",
+    "owner_task": false
+   },
+   {
+    "type": "cross_link",
+    "product": "callio",
+    "page": "/landing",
+    "what": "בעמוד al-systems.co.il/ai-agent-for-business.html, בפרק ״למי סוכן AI מתאים, ומה הוא עושה בכל תחום״, להוסיף בשורה של מוקדי שירות ומכירה משפט עם קישור ל-callio-ai.com/landing בעוגן ״ניתוח שיחות AI למוקדים״.",
+    "why": "היעד ״ניתוח שיחות ai״ (/landing) ירד ממקום 62 ל-80.4, הירידה החדה ביותר מכל היעדים. Callio במצב flat (ממוצע 40.8 מול 39.8). העמוד בנושא סוכן AI מופיע ב-29 הופעות ב-28 יום, הוא רלוונטי לנושא ולא שונה ב-14 הימים האחרונים. לא נוגעים בתוכן /landing, כדי שאפשר יהיה למדוד בנפרד את הקישורים שנוספו אליו ב-15.12.",
+    "owner_task": false
+   },
+   {
+    "type": "cross_link",
+    "product": "parkingcar",
+    "page": "/",
+    "what": "להוסיף לפוטר של כל עמודי al-systems.co.il קישור לעמוד הבית של parkingcar-9mp.pages.dev בעוגן ״ParkingCar - השכרת חנייה לפי שעה בין שכנים בבניין״.",
+    "why": "ל-ParkingCar יש עד עכשיו 3 הופעות בלבד (מקום ממוצע 12), כי האתר פתוח לאינדוקס רק מ-11.12 ואין לו עדיין קישורים נכנסים. AL הוא האתר עם הכי הרבה הופעות: 822 בשבוע, עלייה של 67%. קישור בפוטר יעזור לגוגל לגלות ולסרוק את האתר מהר יותר, לקראת חיפושי ״השכרת חנייה״ ו״חנייה לפי שעה״. זה פוטר אחר מזה של StopZkor שכבר הוצע ומחכה בתור.",
     "owner_task": false
    }
   ]
  },
  "health": {
   "window_days": 14,
-  "suggested": 33,
-  "done": 11,
-  "expired": 6,
-  "open": 13,
+  "suggested": 34,
+  "done": 12,
+  "expired": 7,
+  "open": 12,
   "rejected": 3,
-  "done_auto": 11,
+  "done_auto": 12,
   "done_owner": 0,
   "owner_open": 6
  },
@@ -632,36 +641,36 @@
  "targets": {
   "al": {
    "targets": 4,
-   "green": 3,
+   "green": 4,
    "red": 0,
-   "flat": 1,
+   "flat": 0,
    "top": 0,
    "nodata": 0,
-   "avg_pos": 46,
+   "avg_pos": 45.6,
    "avg_prev": 55,
    "color": "green"
   },
   "callio": {
    "targets": 4,
    "green": 2,
-   "red": 1,
-   "flat": 0,
-   "top": 0,
-   "nodata": 1,
-   "avg_pos": 41.4,
-   "avg_prev": 39.7,
-   "color": "green"
-  },
-  "stopzkor": {
-   "targets": 4,
-   "green": 1,
-   "red": 3,
+   "red": 2,
    "flat": 0,
    "top": 0,
    "nodata": 0,
-   "avg_pos": 62.3,
-   "avg_prev": 58,
-   "color": "red"
+   "avg_pos": 40.8,
+   "avg_prev": 39.8,
+   "color": "flat"
+  },
+  "stopzkor": {
+   "targets": 4,
+   "green": 2,
+   "red": 2,
+   "flat": 0,
+   "top": 0,
+   "nodata": 0,
+   "avg_pos": 64.9,
+   "avg_prev": 58.1,
+   "color": "flat"
   },
   "parkingcar": {
    "targets": 0,

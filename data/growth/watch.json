@@ -1,6 +1,6 @@
 {
- "date": "2026-12-15",
- "data_until": "2026-12-12",
+ "date": "2026-12-16",
+ "data_until": "2026-12-13",
  "pages": [
   {
    "id": "2026-12-07-crm-products-table",
@@ -9,17 +9,17 @@
    "url": "https://al-systems.co.il/blog/crm-recommended-small-business-comparison.html",
    "since": "2026-12-07",
    "live": 200,
-   "days": 6,
+   "days": 7,
    "after": {
     "clicks": 0,
-    "impressions": 114,
-    "position": 78.4,
+    "impressions": 126,
+    "position": 79,
     "scope": "page"
    },
    "before": {
     "clicks": 0,
-    "impressions": 153,
-    "position": 81.1,
+    "impressions": 189,
+    "position": 82.5,
     "scope": "page"
    }
   },
@@ -30,7 +30,7 @@
    "url": "https://al-systems.co.il/tools/pdf-to-image.html",
    "since": "2026-12-07",
    "live": 200,
-   "days": 6,
+   "days": 7,
    "after": {
     "clicks": 0,
     "impressions": 0,
@@ -51,7 +51,7 @@
    "url": "https://al-systems.co.il/tools/digital-business-card.html",
    "since": "2026-12-07",
    "live": 200,
-   "days": 6,
+   "days": 7,
    "after": {
     "clicks": 0,
     "impressions": 0,
@@ -72,11 +72,11 @@
    "url": "https://al-systems.co.il/tools/barcode-generator.html",
    "since": "2026-12-07",
    "live": 200,
-   "days": 6,
+   "days": 7,
    "after": {
     "clicks": 0,
-    "impressions": 28,
-    "position": 74.5,
+    "impressions": 36,
+    "position": 74.4,
     "scope": "page"
    },
    "before": {
@@ -93,17 +93,17 @@
    "url": "https://al-systems.co.il/blog/document-management-alerts.html",
    "since": "2026-12-01",
    "live": 200,
-   "days": 12,
+   "days": 13,
    "after": {
     "clicks": 2,
-    "impressions": 57,
-    "position": 72.1,
+    "impressions": 59,
+    "position": 73,
     "scope": "page"
    },
    "before": {
     "clicks": 0,
-    "impressions": 10,
-    "position": 61.8,
+    "impressions": 12,
+    "position": 60.5,
     "scope": "page"
    }
   },
@@ -114,17 +114,17 @@
    "url": "https://callio-ai.com/tamlul-hakladot-bechinam",
    "since": "2026-12-08",
    "live": 200,
-   "days": 5,
+   "days": 6,
    "after": {
     "clicks": 0,
-    "impressions": 17,
-    "position": 40.8,
+    "impressions": 21,
+    "position": 39.9,
     "scope": "page"
    },
    "before": {
     "clicks": 0,
-    "impressions": 17,
-    "position": 36.8,
+    "impressions": 22,
+    "position": 38.4,
     "scope": "page"
    }
   },
@@ -135,11 +135,11 @@
    "url": "https://callio-ai.com/blog/customer-analysis-from-calls",
    "since": "2026-12-12",
    "live": 200,
-   "days": 1,
+   "days": 2,
    "after": {
     "clicks": 0,
-    "impressions": 1,
-    "position": 15,
+    "impressions": 2,
+    "position": 14,
     "scope": "page"
    },
    "before": {
@@ -190,6 +190,24 @@
    "product": "parkingcar",
    "page": "/hashkarat-chanaya-lefi-shaa",
    "url": "https://parkingcar-9mp.pages.dev/hashkarat-chanaya-lefi-shaa",
+   "since": "2026-12-15",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2026-12-15-callio-new_free_tool--tamlul-hakladot-bechinam",
+   "product": "callio",
+   "page": "/tamlul-hakladot-bechinam",
+   "url": "https://callio-ai.com/tamlul-hakladot-bechinam",
+   "since": "2026-12-15",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2026-12-15-callio-cross_link--tamlul-sichot-telefon",
+   "product": "callio",
+   "page": "/tamlul-sichot-telefon",
+   "url": "https://callio-ai.com/tamlul-sichot-telefon",
    "since": "2026-12-15",
    "live": 200,
    "days": 0

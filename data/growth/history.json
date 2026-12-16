@@ -1214,6 +1214,12 @@
     "callio": 5447,
     "stopzkor": 9131
    }
+  },
+  "2026-12-16": {
+   "social_total": {
+    "callio": 5453,
+    "stopzkor": 9180
+   }
   }
  },
  "notes": {
@@ -1223,5 +1229,5 @@
   "db": "ok",
   "parkingcar": "ok"
  },
- "updated": "2026-12-15T13:02:43.694Z"
+ "updated": "2026-12-16T00:15:56.354Z"
 }
