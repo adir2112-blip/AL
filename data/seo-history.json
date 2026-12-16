@@ -2164,7 +2164,7 @@
     "avgPosition": 59.4,
     "clicks": 0,
     "impressions": 98,
-    "provisional": true,
+    "provisional": false,
     "queries": 40,
     "top10": 6,
     "topQueries": [
@@ -2197,6 +2197,47 @@
         "clicks": 0,
         "impressions": 4,
         "position": 8.5
+      }
+    ]
+  },
+  {
+    "date": "2026-12-14",
+    "avgPosition": 61.5,
+    "clicks": 1,
+    "impressions": 86,
+    "provisional": true,
+    "queries": 39,
+    "top10": 5,
+    "topQueries": [
+      {
+        "query": "סוכן ai לעסק",
+        "clicks": 0,
+        "impressions": 12,
+        "position": 77.7
+      },
+      {
+        "query": "איך בוחרים מערכת ניהול מסמכים",
+        "clicks": 0,
+        "impressions": 8,
+        "position": 8.1
+      },
+      {
+        "query": "ניהול מסמכים",
+        "clicks": 0,
+        "impressions": 7,
+        "position": 76.7
+      },
+      {
+        "query": "crm לעסקים קטנים",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 88
+      },
+      {
+        "query": "מערכות crm מומלצות",
+        "clicks": 0,
+        "impressions": 3,
+        "position": 90.3
       }
     ]
   }
