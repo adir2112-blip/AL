@@ -220,5 +220,17 @@
   "by": "claude",
   "rollback": "revert ל-AL#261",
   "id": "2026-12-15-callio-cross_link--tamlul-sichot-telefon"
+ },
+ {
+  "id": "2026-12-16-callio-strengthen_page--landing",
+  "date": "2026-12-16",
+  "type": "strengthen_page",
+  "product": "callio",
+  "page": "/landing",
+  "metric": "page",
+  "what": "להוסיף בראש /landing פרק ״מה זה ניתוח שיחות AI למוקדים״. הפרק ייפתח בהגדרה ישירה בשתי שורות: תמלול, סיכום, ציון איכות וזיהוי התנגדויות בכל שיחה. אחריה תבוא דוגמה מספרית אחת של מוקד, והפרק ייסגר בכפתור ״10 דקות ניתוח חינם״. אם פרק הגדרה כזה כבר קיים בעמוד, משפרים את הקיים ולא מוסיפים כפילות.",
+  "pr": "https://github.com/adir2112-blip/callio/pull/100",
+  "by": "executor",
+  "rollback": "להחזיר את ה-PR (revert)"
  }
 ]
