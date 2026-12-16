@@ -6,7 +6,7 @@
       "page": "https://al-systems.co.il/blog/customer-sentiment-analysis-calls.html",
       "query": "ניתוח סנטימנט",
       "proposedAt": "2026-11-11",
-      "status": "live",
+      "status": "measured",
       "branch": "auto/loop-strengthen-customer-sentiment-analysis-calls",
       "baseline": {
         "impressions": 9,
@@ -30,7 +30,18 @@
       },
       "reason": "הפוסט דורג במיקום 13.6 עבור 'ניתוח סנטימנט' אך לא הסביר מהו המונח עצמו ואיך הטכנולוגיה עובדת מבחינה טכנית - הוספתי שני סעיפים שעונים ישירות על חיפוש אינפורמטיבי זה, וכן שתי שאלות נפוצות חדשות שמבהירות הבדלים טכניים רלוונטיים לחיפוש.",
       "pr": 131,
-      "liveAt": "2026-11-23"
+      "liveAt": "2026-11-23",
+      "result": {
+        "impressions": 0,
+        "clicks": 0,
+        "ctr": 0,
+        "position": null,
+        "perDay": 0,
+        "from": "2026-11-26",
+        "to": "2026-12-10"
+      },
+      "verdict": "no_data",
+      "measuredAt": "2026-12-16"
     },
     {
       "id": "2026-11-18-ctr-home",
@@ -76,7 +87,7 @@
       "page": "https://al-systems.co.il/blog/entrepreneur-dashboards-business-control.html",
       "query": "דשבורדים ליזמים",
       "proposedAt": "2026-12-09",
-      "status": "proposed",
+      "status": "live",
       "branch": "auto/loop-ctr-entrepreneur-dashboards-business-control",
       "baseline": {
         "impressions": 31,
@@ -94,7 +105,9 @@
         "newDescription": "מסך בקרה חי שמראה מי במשמרת, איפה חסר כוח אדם וכמה עולות השעות הנוספות - לפני שזה הופך לבעיה. דוגמה אמיתית, השוואה לחלופות ותשובות לשאלות נפוצות."
       },
       "reason": "הכותרת הנוכחית כבר מכילה את הביטוי המדויק וממוקמת ראשונה, אבל \"לראות את העסק במבט אחד\" לא מבטיחה תועלת קונקרטית ולא יוצרת סיבה ללחוץ כשהתוצאה כבר מופיעה. התיאור החדש מציג תועלת ברורה ומוחשית (מניעת בעיה לפני שהיא קורית) שמופיעה בפועל בתוכן, בלי מספרים או הבטחות שלא נכתבו.",
-      "engine": "לכתוב כותרת ותיאור מטא חדשים שמבטיחים תועלת ברורה לבעל עסק, למשל ״דשבורדים ליזמים: לראות את כל העסק במסך אחד (עם דוגמאות)״. בנוסף להוסיף בראש העמוד קריאה לפעולה לשיחת ייעוץ או לכלי החינמי."
+      "engine": "לכתוב כותרת ותיאור מטא חדשים שמבטיחים תועלת ברורה לבעל עסק, למשל ״דשבורדים ליזמים: לראות את כל העסק במסך אחד (עם דוגמאות)״. בנוסף להוסיף בראש העמוד קריאה לפעולה לשיחת ייעוץ או לכלי החינמי.",
+      "pr": 239,
+      "liveAt": "2026-12-10"
     }
   ],
   "lastOpportunities": [
@@ -102,38 +115,65 @@
       "kind": "strengthen",
       "page": "https://al-systems.co.il/blog/electronic-document-management.html",
       "query": "איך בוחרים מערכת ניהול מסמכים",
-      "position": 10.3,
-      "impressions": 19,
+      "position": 9,
+      "impressions": 24,
       "clicks": 0,
-      "score": 203
+      "score": 288
     },
     {
       "kind": "strengthen",
       "page": "https://al-systems.co.il/",
       "query": "סוכן ai לעסק",
-      "position": 9.8,
-      "impressions": 14,
+      "position": 8.7,
+      "impressions": 17,
       "clicks": 0,
-      "score": 157
+      "score": 209
+    },
+    {
+      "kind": "strengthen",
+      "page": "https://al-systems.co.il/blog/how-to-choose-knowledge-management-system.html",
+      "query": "איך בוחרים מערכת ניהול מסמכים",
+      "position": 15.8,
+      "impressions": 37,
+      "clicks": 0,
+      "score": 194
     },
     {
       "kind": "strengthen",
       "page": "https://al-systems.co.il/blog/crm-recommended-small-business-comparison.html",
       "query": "מערכת לניהול לקוחות",
-      "position": 14.9,
-      "impressions": 18,
+      "position": 17.4,
+      "impressions": 19,
       "clicks": 0,
-      "score": 110
+      "score": 68
+    },
+    {
+      "kind": "strengthen",
+      "page": "https://al-systems.co.il/blog/crm-recommended-small-business-comparison.html",
+      "query": "מערכת לניהול מכירות",
+      "position": 12.6,
+      "impressions": 7,
+      "clicks": 0,
+      "score": 59
     },
     {
       "kind": "ctr",
       "page": "https://al-systems.co.il/blog/entrepreneur-dashboards-business-control.html",
       "query": "דשבורדים ליזמים",
       "position": 10,
-      "impressions": 29,
+      "impressions": 32,
       "clicks": 0,
-      "score": 43.5
+      "score": 48
+    },
+    {
+      "kind": "strengthen",
+      "page": "https://al-systems.co.il/",
+      "query": "al",
+      "position": 15,
+      "impressions": 6,
+      "clicks": 0,
+      "score": 36
     }
   ],
-  "updatedAt": "2026-12-09T22:07:43.920Z"
+  "updatedAt": "2026-12-16T17:48:19.051Z"
 }
