@@ -28,7 +28,7 @@ const REPOS = {
   stopzkor: { repo: "azriasolutions-coder/stopzkor", dir: "stopzkor", site: "https://stopzkor.co.il", where: "אתר סטטי בתיקייה landing/ (HTML). מתפרסם לבד ל-Netlify אחרי מיזוג ל-main. לגעת רק בתוך landing/.", name: "StopZkor",
     rules: "StopZkor: אפליקציית אנדרואיד שמקליטה שיחות ובסיומן נותנת סיכום בעברית ותזכורות, בתוך האפליקציה. אסור להזכיר וואטסאפ בשום צורה. אייפון: בקרוב בלבד." },
   parkingcar: { repo: "adir2112-blip/ParkingCar", dir: "parkingcar", site: "https://parkingcar-9mp.pages.dev", where: "אתר סטטי בתיקייה site/ (HTML). לגעת רק בתוך site/. הפרסום נעשה מהמחשב אחרי מיזוג.", name: "ParkingCar",
-    rules: "ParkingCar: שכנים משכירים זה לזה חניות פנויות בחניון המשותף של הבניין לפי שעה (₪2 לשעה). אנדרואיד, בקרוב ב-Google Play." },
+    rules: "ParkingCar: שכנים משכירים זה לזה חניות פנויות בחניון המשותף של הבניין לפי שעה (החונה משלם ₪2.50 לשעה + מנוי ₪19.90 לחודש, חודש ראשון חינם; בעל החנייה מרוויח ₪2 לשעה). אנדרואיד, בקרוב ב-Google Play." },
 };
 
 fs.mkdirSync(WORK, { recursive: true });
