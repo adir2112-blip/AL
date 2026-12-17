@@ -1,0 +1,36 @@
+# A.L Systems
+
+> A.L Systems is an Israeli company in Sderot, owned and run by Adir Levi, that builds custom AI systems, AI agents and business automation for small and medium businesses and call centers: CRM, shift scheduling, call recording and call analysis, customer-request management with SLA, knowledge management, sales dashboards and WhatsApp bots. Systems are built around the business's real processes. First consultation is free.
+
+- Address: Menachem Begin Rd 1, Sderot, Israel. Online meetings are also available.
+- Phone / WhatsApp: +972-50-914-3496. Email: info@al-systems.co.il
+- Hours: Sunday-Thursday 09:00-20:00, Friday 09:00-13:00 (Israel time).
+- How a project works: map the current process, write a clear spec, build in stages with demos along the way, then deploy and support.
+
+## Products and systems
+
+- [StopZkor](https://stopzkor.co.il/): Android app (iPhone version in development) that records phone calls and right after the call produces a Hebrew transcript and summary in the app, with reminders, calendar events and a navigation link to places mentioned in the call. 60 free minutes.
+- [Callio](https://callio-ai.com/landing): web app that transcribes and analyzes business phone calls in Hebrew with AI: transcript split into agent and customer, summary, quality score, sentiment, objections and commitments. 10 free minutes, then one-time minute packs from 79 ILS.
+- [ParkingCar](https://parkingcar-9mp.pages.dev/): Android app for neighbors in Ashkelon to rent out free private parking spots by the hour. The spot owner earns 2 ILS per hour; drivers pay per hour plus a monthly subscription. Launching on Google Play.
+- [ShiftSync, shift scheduling system](https://al-systems.co.il/shift-scheduling-system.html): employees submit availability from their phone, the manager approves, and the weekly schedule goes out to everyone; multiple branches, double-booking alerts.
+- [Controller CRM](https://al-systems.co.il/systems.html): Hebrew CRM for small businesses: all customers and requests in one place, full history, statuses, follow-up reminders and a dashboard of what is open and who handles it.
+- [FileManager](https://al-systems.co.il/systems.html): customer-request management for any team: a form per request type, response-time targets (SLA), WhatsApp alerts on overdue requests and a weekly report for managers.
+- [LearnIx](https://al-systems.co.il/systems.html): knowledge management: procedures, documents and know-how organized and searchable.
+- [Sales dashboard](https://al-systems.co.il/systems.html): live view of sales and performance: targets, trends and real numbers in one place.
+- [Personal WhatsApp bot](https://al-systems.co.il/systems.html): scheduled reminders, automatic replies and lead follow-up on WhatsApp.
+- [AI agent for business](https://al-systems.co.il/ai-agent-for-business.html): custom AI agents that handle routine work in the business.
+
+## Key pages (Hebrew)
+
+- [Home](https://al-systems.co.il/)
+- [All systems](https://al-systems.co.il/systems.html)
+- [About A.L Systems](https://al-systems.co.il/about.html)
+- [Contact](https://al-systems.co.il/contact.html)
+- [Blog](https://al-systems.co.il/blog.html)
+- [Free business tools](https://al-systems.co.il/tools/): quote generator, VAT calculator, work-hours calculator, WhatsApp link generator, PDF tools, digital business card, barcode generator
+
+## Policies
+
+- [Privacy policy](https://al-systems.co.il/privacy.html)
+- [Terms of use](https://al-systems.co.il/terms.html)
+- [Accessibility](https://al-systems.co.il/accessibility.html)
