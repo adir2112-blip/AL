@@ -232,5 +232,17 @@
   "pr": "https://github.com/adir2112-blip/callio/pull/100",
   "by": "executor",
   "rollback": "להחזיר את ה-PR (revert)"
+ },
+ {
+  "id": "2026-12-17-stopzkor-strengthen_page--call-recording-apps-israel-html",
+  "date": "2026-12-17",
+  "type": "strengthen_page",
+  "product": "stopzkor",
+  "page": "/call-recording-apps-israel.html",
+  "metric": "page",
+  "what": "להוסיף לעמוד פרק ״מקליט שיחות טלפון: איך מוצאים, משמיעים ומוחקים שיחות מוקלטות באנדרואיד״ עם 3 צעדים ותשובה ישירה בפתיחה, ולסיים אותו בכפתור התקנה בגוגל פליי. בנוסף, להוסיף לשאלות הנפוצות את השאלה ״איך מוחקים שיחות מוקלטות?״ עם תשובה של שורה אחת, ולהרחיב את העמוד מעבר ל-571 מילים.",
+  "pr": "https://github.com/azriasolutions-coder/stopzkor/pull/143",
+  "by": "executor",
+  "rollback": "להחזיר את ה-PR (revert)"
  }
 ]
