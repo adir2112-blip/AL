@@ -265,7 +265,10 @@ ${opp.longTail ? `החיפוש הארוך "${opp.query}": אנשים שואלי�
 ${opp.engine ? `
 מנוע הצמיחה ביקש בדיוק את זה (אם זה כבר קיים בעמוד, בחר זווית משלימה ולא כפילות): ${opp.engine}
 ` : ""}${historyText(state.history)}${state.lastVerdict && state.lastVerdict !== "improved" && state.lastKind === "strengthen" ? "\nהניסיון הקודם להוסיף תוכן לא הזיז את הדירוג. הפעם בחר זווית אחרת לגמרי: שאלות מעשיות ספציפיות, השוואה, או צעדים, ולא הרחבה של אותו רעיון." : ""}`;
-  const refresh = await G.draftRefresh(candidate, takenTopics, extra);
+  // improvement 1 (18.12): what the pages that rank for this search have and we don't
+  let brief = "";
+  try { const { competitorBrief, briefText } = await import("../growth/serp.mjs"); brief = briefText(await competitorBrief(opp.query, G.SITE_URL + rel, G.plainText(html))); } catch (e) { console.log("competitor brief skipped:", e.message); }
+  const refresh = await G.draftRefresh(candidate, takenTopics, extra + (brief ? "\n" + brief : ""));
   if (refresh.decision !== "refresh" || (!refresh.new_sections?.length && !refresh.new_faq?.length)) { console.log("Strengthen: model declined", refresh.reason); return null; }
   const updated = G.applyRefresh(candidate, refresh);
   const added = G.countMainWords(updated) - G.countMainWords(html);
