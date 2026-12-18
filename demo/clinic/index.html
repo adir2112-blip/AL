@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>הדגמה: מערכת לקליניקה | A.L Systems</title>
+<script src="../demo-analytics.js"></script>
+<meta name="robots" content="noindex, follow">
+<meta name="description" content="הדגמה חיה של מערכת לקליניקה: פניות מאינסטגרם, וואטסאפ וטלפון במקום אחד, תורים עם אישור הגעה, מטופלים שצריכים לחזור לטיפול, ותוכניות טיפול שעוד לא נסגרו. כל הנתונים מדומים.">
+<link rel="icon" href="../crm/logo.webp">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap');
+:root{--bg:#f1f0f7;--card:#fff;--line:#e0deeb;--line2:#cbc8db;--tx:#111827;--tx2:#4b5568;--tx3:#9ca3af;
+--ac:#7c3aed;--ac-lt:#f5f3ff;--ac-dk:#6d28d9;--green:#15803d;--green-lt:#f0fdf4;--amber:#b45309;--amber-lt:#fffbeb;
+--red:#b91c1c;--red-lt:#fef2f2;--blue:#1d4ed8;--blue-lt:#eff4ff;--teal:#0f766e;--teal-lt:#f0fdfa;
+--r:12px;--sh:0 1px 3px rgba(15,23,42,.06),0 2px 8px rgba(15,23,42,.04);--sh2:0 8px 32px rgba(15,23,42,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:'Heebo',sans-serif;background:var(--bg);color:var(--tx);font-size:14px;line-height:1.5;direction:rtl}
+button{font-family:inherit;cursor:pointer}
+input,select{font-family:inherit;font-size:14px}
+.demo-bar{background:#fef3c7;color:#78350f;text-align:center;font-size:13px;padding:7px 12px;border-bottom:1px solid #fde68a}
+.top{height:58px;background:linear-gradient(135deg,#4c1d95 0%,#6d28d9 55%,#a78bfa 100%);display:flex;align-items:center;padding:0 18px;gap:4px;position:sticky;top:0;z-index:20;box-shadow:0 2px 14px rgba(76,29,149,.35);overflow-x:auto}
+.brand{color:#fff;font-weight:800;font-size:16px;margin-left:12px;padding-left:14px;border-left:1px solid rgba(255,255,255,.2);white-space:nowrap;display:flex;align-items:center;gap:8px}
+.brand i{width:8px;height:8px;border-radius:50%;background:#ddd6fe;box-shadow:0 0 6px #ddd6fe;display:inline-block}
+.nav{color:rgba(255,255,255,.82);background:none;border:0;padding:8px 12px;border-radius:8px;font-size:14px;font-weight:500;white-space:nowrap}
+.nav:hover{background:rgba(255,255,255,.1);color:#fff}
+.nav.on{background:rgba(255,255,255,.2);color:#fff;font-weight:700}
+.nav .cnt{background:#f87171;color:#fff;border-radius:9px;font-size:11px;padding:0 6px;margin-right:4px}
+.types{display:flex;gap:6px;justify-content:center;padding:10px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap;font-size:13px;align-items:center}
+.types button{border:1px solid var(--line2);background:#fff;border-radius:20px;padding:4px 14px;font-size:13px}
+.types button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{max-width:1180px;margin:0 auto;padding:22px 18px 90px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.head h1{font-size:22px;font-weight:800}
+.head .s{color:var(--tx2);font-size:13px}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-weight:600;font-size:14px}
+.btn:hover{background:var(--ac-dk)}
+.btn.g{background:#fff;color:var(--tx);border:1px solid var(--line2)}
+.btn.sm{padding:5px 10px;font-size:13px}
+.btn.wa{background:#16a34a}
+.grid{display:grid;gap:14px}
+.k4{grid-template-columns:repeat(4,1fr)}
+.k2{grid-template-columns:1.4fr 1fr}
+@media(max-width:900px){.k4{grid-template-columns:repeat(2,1fr)}.k2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:16px}
+.card h3{font-size:15px;font-weight:700;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.kpi .v{font-size:28px;font-weight:800}
+.kpi .l{color:var(--tx2);font-size:13px}
+.kpi .d{font-size:12px;margin-top:2px}
+.up{color:var(--green)}.dn{color:var(--red)}
+table{width:100%;border-collapse:collapse}
+th{text-align:right;font-size:12px;color:var(--tx3);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid #f3f2f8;vertical-align:middle}
+tr.click:hover td{background:#faf9fd;cursor:pointer}
+.tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:12px;font-weight:600;white-space:nowrap}
+.t-new{background:var(--blue-lt);color:var(--blue)}
+.t-work{background:var(--amber-lt);color:var(--amber)}
+.t-ok{background:var(--green-lt);color:var(--green)}
+.t-late{background:var(--red-lt);color:var(--red)}
+.t-ac{background:var(--ac-lt);color:var(--ac)}
+.t-src{background:#f1f5f9;color:#334155}
+.muted{color:var(--tx3);font-size:12px}
+.late{color:var(--red);font-weight:600}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid var(--line2);background:#fff;border-radius:20px;padding:4px 12px;font-size:13px}
+.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.kan{grid-template-columns:repeat(4,1fr);align-items:start}
+@media(max-width:900px){.kan{grid-template-columns:1fr}}
+.col{background:#faf9fd;border:1px solid var(--line);border-radius:var(--r);padding:10px;min-height:120px}
+.col h4{font-size:13px;margin-bottom:8px;display:flex;justify-content:space-between}
+.deal{background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px;margin-bottom:8px;font-size:13px;box-shadow:var(--sh)}
+.deal b{display:block}
+.cal .slot{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #f3f2f8;align-items:center}
+.cal .h{font-weight:800;color:var(--ac);width:48px;flex-shrink:0}
+.feed div{padding:8px 0;border-bottom:1px solid #f3f2f8;font-size:13px}
+#modal{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:14px}
+#modal.on{display:flex}
+.mbox{background:#fff;border-radius:16px;box-shadow:var(--sh2);width:min(560px,100%);max-height:90vh;overflow:auto;padding:20px}
+.mbox h2{font-size:18px;margin-bottom:12px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f label{font-size:12px;color:var(--tx2);display:block;margin-bottom:3px}
+.f input,.f select{width:100%;border:1px solid var(--line2);border-radius:8px;padding:8px}
+.wa-box{background:#e7fbe9;border:1px solid #bbf7d0;border-radius:10px;padding:12px;white-space:pre-line;font-size:13px;margin:10px 0}
+#toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%) translateY(20px);background:#111827;color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;transition:.25s;z-index:60;pointer-events:none}
+#toast.on{opacity:1;transform:translateX(-50%)}
+.cta{position:fixed;bottom:0;left:0;right:0;background:#140b26;color:#fff;display:flex;justify-content:center;align-items:center;gap:14px;padding:11px 14px;z-index:30;flex-wrap:wrap;font-size:14px}
+.cta a{background:#a78bfa;color:#1e0b44;font-weight:800;text-decoration:none;border-radius:8px;padding:7px 14px}
+.tip{background:var(--ac-lt);border:1px solid #ddd6fe;color:#4c1d95;border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:14px}
+</style>
+</head>
+<body>
+<div class="demo-bar"><b>מצב הדגמה</b> · מערכת לדוגמה לקליניקה. כל השמות והמספרים מדומים, ושום הודעה לא נשלחת באמת.</div>
+<div class="top" id="top"></div>
+<div class="types" id="types"></div>
+<main id="app"></main>
+<div id="modal"><div class="mbox" id="mbox"></div></div>
+<div id="toast"></div>
+<div class="cta">רוצים מערכת כזאת, מותאמת לקליניקה שלכם? אפיון וגרסה ראשונה בלי עלות. <a href="https://wa.me/972509143496?text=%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%93%D7%9E%D7%95%20%D7%9C%D7%A7%D7%9C%D7%99%D7%A0%D7%99%D7%A7%D7%94" target="_blank" rel="noopener">דברו איתי: 050-9143496</a></div>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var TYPES={
+ dental:{label:'מרפאת שיניים',brand:'מרפאת חיוך',who:'ד״ר',
+  tr:['ניקוי אבנית','סתימה','טיפול שורש','כתר','השתלה','הלבנה','יישור שקוף'],
+  recall:'ניקוי אבנית תקופתי (6 חודשים)',plan:'תוכנית טיפול',
+  plans:[['רונית אזולאי','2 השתלות + כתרים',14800],['משה דהן','טיפול שורש + כתר',4200],['ליאת פרץ','יישור שקוף',12500],['אבי חזן','4 סתימות',1600],['שני עמר','הלבנה',1400],['יוסף בן חמו','השתלה',6900]]},
+ aesthetic:{label:'קליניקה לאסתטיקה',brand:'קליניקת אור',who:'',
+  tr:['בוטוקס','חומצה היאלורונית','הסרת שיער בלייזר','פילינג','טיפול פנים','מיצוק עור'],
+  recall:'בוטוקס חוזר (4 חודשים)',plan:'סדרת טיפולים',
+  plans:[['רונית אזולאי','סדרת 6 הסרת שיער',2900],['מורן דהן','בוטוקס + חומצה',2400],['ליאת פרץ','סדרת פילינג',1800],['אורטל חזן','מיצוק עור × 4',3600],['שני עמר','טיפול פנים מנוי',1500],['סתיו בן חמו','הסרת שיער רגליים',2200]]},
+ physio:{label:'פיזיותרפיה',brand:'פיזיו בתנועה',who:'',
+  tr:['הערכה ראשונית','טיפול גב','שיקום ברך','שיקום אחרי ניתוח','טיפול כתף','דיקור יבש'],
+  recall:'טיפול המשך בסדרה',plan:'סדרת טיפולים',
+  plans:[['רונית אזולאי','10 טיפולי שיקום ברך',3500],['משה דהן','סדרת גב × 8',2400],['ליאת פרץ','שיקום כתף × 6',1800],['אבי חזן','דיקור יבש × 5',1250],['שני עמר','הערכה + 4 טיפולים',1400],['יוסף בן חמו','שיקום אחרי ניתוח',4200]]}
+};
+var qs=(location.search.match(/type=(\w+)/)||[])[1];
+var type=TYPES[qs]?qs:'dental';
+var SRC=['אינסטגרם','וואטסאפ','פייסבוק','טלפון','גוגל','המלצה'];
+var NAMES=[['רונית אזולאי','052-4418230'],['משה דהן','050-7712093'],['ליאת פרץ','054-3390125'],['אבי חזן','053-6620471'],['שני עמר','058-4471902'],['יוסף בן חמו','052-8803317'],['מורן אלמוג','050-2290846'],['תמר שטרית','054-7718823']];
+var LEADS,PATIENTS,APPTS,PLANS,FEED;
+function build(){var T=TYPES[type];
+ LEADS=[
+  {id:1,n:'הדס מלכה',ph:'052-6610045',src:'אינסטגרם',want:T.tr[5]||T.tr[1],msg:'היי, כמה עולה '+(T.tr[5]||T.tr[1])+'? יש תור בשבוע הבא?',st:'new',wait:'לפני 3 שעות',late:true},
+  {id:2,n:'אלון ביטון',ph:'050-3328190',src:'וואטסאפ',want:T.tr[1],msg:'אפשר לקבוע '+T.tr[1]+'? עדיף אחר הצהריים',st:'new',wait:'לפני 50 דק׳',late:false},
+  {id:3,n:'סיגל אוחנה',ph:'054-9902317',src:'טלפון',want:T.tr[3],msg:'השאירה הודעה במזכירה. רוצה מחיר ל'+T.tr[3],st:'new',wait:'אתמול 19:40',late:true},
+  {id:4,n:'גל שמעוני',ph:'053-4471822',src:'גוגל',want:T.tr[0],msg:'מילא טופס באתר',st:'work',wait:'אתמול',late:false},
+  {id:5,n:'נועה כהן',ph:'058-2210931',src:'פייסבוק',want:T.tr[4],msg:'שאלה בתגובה לפוסט על '+T.tr[4],st:'new',wait:'לפני 5 שעות',late:true}
+ ];
+ PATIENTS=NAMES.map(function(x,i){var last=['14.06','02.07','21.05','30.06','11.08','09.12','28.11','17.07'][i];var due=['14.12','02.01','21.11','30.12','11.02','09.06','28.05','17.01'][i];return {id:100+i,n:x[0],ph:x[1],last:last,tr:T.tr[i%T.tr.length],due:due,over:['14.12','21.11'].indexOf(due)>=0||i===7,visits:3+i%5}});
+ APPTS=[
+  {h:'09:00',n:'רונית אזולאי',t:T.tr[0],c:'אישרה'},
+  {h:'09:45',n:'משה דהן',t:T.tr[2],c:'אישר'},
+  {h:'10:30',n:'ליאת פרץ',t:T.tr[4]||T.tr[1],c:'לא ענתה'},
+  {h:'11:15',n:'— חלון פנוי —',t:'',c:'פנוי'},
+  {h:'12:00',n:'אבי חזן',t:T.tr[1],c:'אישר'},
+  {h:'13:30',n:'שני עמר',t:T.tr[5]||T.tr[0],c:'ביטלה'},
+  {h:'16:00',n:'יוסף בן חמו',t:T.tr[3],c:'אישר'}
+ ];
+ var P=T.plans;PLANS={'נשלחה הצעה':[P[0],P[1]],'חשבה על זה':[P[2],P[3]],'קבעה תור':[P[4]],'שולם':[P[5]]};
+ FEED=['10:12 · תזכורת לתור של מחר נשלחה ל-9 מטופלים · 7 אישרו','09:40 · ליאת פרץ לא ענתה לאישור הגעה · נשלחה תזכורת שנייה','09:05 · פנייה חדשה מאינסטגרם: הדס מלכה','08:30 · 3 מטופלים הגיע הזמן שלהם ל'+T.recall,'אתמול · שני עמר ביטלה · החלון הוצע לרשימת ההמתנה'];
+}
+var view='dash',filter='הכל';
+var ils=function(n){return n.toLocaleString('he-IL')+' ₪'};
+function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},2600)}
+function lateN(){return LEADS.filter(function(l){return l.late}).length}
+function nav(){var T=TYPES[type];var it=[['dash','לוח בקרה'],['leads','פניות חדשות'],['cal','יומן תורים'],['patients','מטופלים'],['plans',T.plan==='תוכנית טיפול'?'תוכניות טיפול':'סדרות טיפולים']];
+ $('#top').innerHTML='<div class="brand"><i></i>'+T.brand+'</div>'+it.map(function(x){return '<button class="nav'+(view===x[0]?' on':'')+'" data-v="'+x[0]+'">'+x[1]+(x[0]==='leads'&&lateN()?'<span class="cnt">'+lateN()+'</span>':'')+'</button>'}).join('');
+ $('#types').innerHTML='<span class="muted">ההדגמה מותאמת ל:</span>'+Object.keys(TYPES).map(function(k){return '<button data-t="'+k+'" class="'+(k===type?'on':'')+'">'+TYPES[k].label+'</button>'}).join('');}
+function kpi(v,l,d){return '<div class="card kpi"><div class="v">'+v+'</div><div class="l">'+l+'</div><div class="d">'+d+'</div></div>'}
+function openPlans(){var t=0;['נשלחה הצעה','חשבה על זה'].forEach(function(k){PLANS[k].forEach(function(p){t+=p[2]})});return t}
+function V_dash(){var T=TYPES[type];var over=PATIENTS.filter(function(p){return p.over}).length;
+ return '<div class="head"><div><h1>בוקר טוב, '+T.brand+'</h1><div class="s">יום שישי 18.12 · זה מה שמחכה לך היום</div></div><button class="btn" id="addL">+ פנייה חדשה</button></div>'+
+ '<div class="grid k4">'+
+ kpi(LEADS.filter(function(l){return l.st==='new'}).length,'פניות שעוד לא ענית להן','<span class="dn">'+lateN()+' מחכות יותר משעתיים</span>')+
+ kpi(APPTS.filter(function(a){return a.c!=='פנוי'}).length,'תורים היום','<span class="dn">1 לא אישרה · 1 ביטלה</span>')+
+ kpi(over,'מטופלים שהגיע הזמן שיחזרו','<span class="muted">'+T.recall+'</span>')+
+ kpi(ils(openPlans()),T.plan==='תוכנית טיפול'?'תוכניות טיפול שלא נסגרו':'סדרות שעוד לא נסגרו','<span class="up">'+ils(PLANS['שולם'].reduce(function(a,p){return a+p[2]},0))+' נסגרו השבוע</span>')+
+ '</div><div class="grid k2" style="margin-top:14px">'+
+ '<div class="card"><h3>לענות עכשיו<span class="muted">לפי זמן המתנה</span></h3><table>'+LEADS.filter(function(l){return l.st==='new'}).map(function(l){return '<tr class="click" data-l="'+l.id+'"><td><b>'+l.n+'</b><div class="muted">'+l.msg+'</div></td><td><span class="tag t-src">'+l.src+'</span></td><td class="'+(l.late?'late':'')+'">'+l.wait+'</td></tr>'}).join('')+'</table></div>'+
+ '<div class="card"><h3>מה קרה הבוקר</h3><div class="feed">'+FEED.map(function(f){return '<div>'+f+'</div>'}).join('')+'</div></div></div>';}
+function V_leads(){var fl=['הכל'].concat(SRC.slice(0,4));
+ var L=LEADS.filter(function(l){return filter==='הכל'||l.src===filter});
+ return '<div class="head"><div><h1>פניות חדשות</h1><div class="s">הודעות מאינסטגרם, וואטסאפ, פייסבוק, גוגל והטלפון, במקום אחד. שום פנייה לא נשכחת</div></div><button class="btn" id="addL">+ פנייה חדשה</button></div>'+
+ '<div class="filters">'+fl.map(function(f){return '<button class="chip'+(filter===f?' on':'')+'" data-f="'+f+'">'+f+'</button>'}).join('')+'</div>'+
+ '<div class="card" style="padding:6px 6px 0;overflow-x:auto"><table><tr><th>פונה</th><th>מה ביקש</th><th>מקור</th><th>סטטוס</th><th>מחכה</th><th></th></tr>'+
+ L.map(function(l){return '<tr class="click" data-l="'+l.id+'"><td><b>'+l.n+'</b><div class="muted">'+l.ph+'</div></td><td>'+l.want+'<div class="muted">'+l.msg+'</div></td><td><span class="tag t-src">'+l.src+'</span></td><td><span class="tag '+(l.st==='new'?'t-new':l.st==='booked'?'t-ok':'t-work')+'">'+(l.st==='new'?'חדשה':l.st==='booked'?'נקבע תור':'בטיפול')+'</span></td><td class="'+(l.late?'late':'')+'">'+l.wait+'</td><td><button class="btn sm" data-l="'+l.id+'">ענה וקבע תור</button></td></tr>'}).join('')+'</table></div>';}
+function V_cal(){
+ return '<div class="head"><div><h1>יומן תורים · 18.12</h1><div class="s">יום לפני כל תור יוצאת למטופל בקשת אישור הגעה. מי שלא אישר מקבל תזכורת שנייה</div></div><button class="btn g" id="fill">הצע את החלון הפנוי לרשימת ההמתנה</button></div>'+
+ '<div class="card cal">'+APPTS.map(function(a){var cls=a.c.indexOf('אישר')===0?'t-ok':a.c==='פנוי'?'t-ac':a.c==='ביטלה'?'t-late':'t-work';return '<div class="slot"><div class="h">'+a.h+'</div><div style="flex:1"><b>'+a.n+'</b><div class="muted">'+a.t+'</div></div><span class="tag '+cls+'">'+a.c+'</span></div>'}).join('')+'</div>';}
+function V_patients(){var T=TYPES[type];
+ return '<div class="head"><div><h1>מטופלים</h1><div class="s">המערכת יודעת מתי כל מטופל צריך לחזור ('+T.recall+'), ומזכירה לו לבד</div></div><button class="btn" id="recall">שלח תזכורת לכל מי שהגיע זמנו</button></div>'+
+ '<div class="tip">מטופלים שלא חוזרים לטיפול ההמשך הם הכסף שהכי קל לפספס. כאן רואים אותם מיד.</div>'+
+ '<div class="card" style="padding:6px 6px 0;overflow-x:auto"><table><tr><th>מטופל</th><th>טיפול אחרון</th><th>ביקורים</th><th>צריך לחזור</th><th></th></tr>'+
+ PATIENTS.map(function(p){return '<tr><td><b>'+p.n+'</b><div class="muted">'+p.ph+'</div></td><td>'+p.tr+'<div class="muted">'+p.last+'</div></td><td>'+p.visits+'</td><td>'+(p.over?'<span class="tag t-late">עבר הזמן · '+p.due+'</span>':'<span class="muted">'+p.due+'</span>')+'</td><td>'+(p.over?'<button class="btn sm wa" data-r="'+p.id+'">תזכורת בוואטסאפ</button>':'')+'</td></tr>'}).join('')+'</table></div>';}
+function V_plans(){var T=TYPES[type];
+ return '<div class="head"><div><h1>'+(T.plan==='תוכנית טיפול'?'תוכניות טיפול':'סדרות טיפולים')+'</h1><div class="s">כל הצעה שנתת ועוד לא נסגרה, עם תזכורת מתי לחזור למטופל</div></div><div class="kpi"><div class="v" style="font-size:22px">'+ils(openPlans())+'</div><div class="l">ממתינות להחלטה</div></div></div>'+
+ '<div class="grid kan">'+Object.keys(PLANS).map(function(k){return '<div class="col"><h4>'+k+'<span class="muted">'+PLANS[k].length+'</span></h4>'+PLANS[k].map(function(p){return '<div class="deal"><b>'+p[0]+'</b>'+p[1]+'<div class="muted">'+ils(p[2])+'</div>'+(k==='חשבה על זה'?'<button class="btn sm g" style="margin-top:6px" data-fu="'+p[0]+'">שלח הודעת מעקב</button>':'')+'</div>'}).join('')+'</div>'}).join('')+'</div>';}
+function openModal(h){$('#mbox').innerHTML=h;$('#modal').classList.add('on')}
+function closeModal(){$('#modal').classList.remove('on')}
+$('#modal').onclick=function(e){if(e.target.id==='modal')closeModal()};
+function leadModal(id){var l=LEADS.filter(function(x){return x.id==id})[0];var T=TYPES[type];
+ openModal('<h2>'+l.n+' <span class="tag t-src">'+l.src+'</span></h2><div class="muted" style="margin-bottom:8px">'+l.ph+' · '+l.wait+'</div><div class="card" style="box-shadow:none;margin-bottom:10px">"'+l.msg+'"</div>'+
+ '<b>תשובה מוכנה (אפשר לערוך)</b><div class="wa-box">היי '+l.n.split(' ')[0]+', תודה שפנית ל'+T.brand+' 🙂\nלגבי '+l.want+': יש תור פנוי ביום ראשון ב-11:15 או ביום שלישי ב-16:30.\nאיזה מהם נוח לך?</div>'+
+ '<div class="row"><button class="btn wa" data-book="'+l.id+'">שלח וקבע תור</button><button class="btn g" id="cl">סגור</button></div><div class="muted" style="margin-top:8px">בהדגמה ההודעה לא נשלחת באמת.</div>');}
+function addModal(){var T=TYPES[type];openModal('<h2>פנייה חדשה</h2><div class="f"><div><label>שם</label><input id="nN" value="קרן אלון"></div><div><label>טלפון</label><input id="nP" value="052-0000000"></div><div><label>מקור</label><select id="nS">'+SRC.map(function(s){return '<option>'+s+'</option>'}).join('')+'</select></div><div><label>מה ביקש</label><select id="nT">'+T.tr.map(function(s){return '<option>'+s+'</option>'}).join('')+'</select></div></div><div class="row" style="margin-top:14px"><button class="btn" id="saveL">שמור</button><button class="btn g" id="cl">ביטול</button></div>');}
+document.addEventListener('click',function(e){var t=e.target.closest('[data-v],[data-t],[data-l],[data-f],[data-book],[data-r],[data-fu],#cl,#addL,#saveL,#fill,#recall');if(!t)return;
+ if(t.dataset.v){view=t.dataset.v;return render()}
+ if(t.dataset.t){type=t.dataset.t;history.replaceState(null,'','?type='+type);build();return render()}
+ if(t.id==='cl')return closeModal();
+ if(t.id==='addL')return addModal();
+ if(t.id==='saveL'){var l={id:Date.now(),n:$('#nN').value||'פנייה חדשה',ph:$('#nP').value,src:$('#nS').value,want:$('#nT').value,msg:'נוספה עכשיו בהדגמה',st:'new',wait:'עכשיו',late:false};LEADS.unshift(l);FEED.unshift('עכשיו · פנייה חדשה: '+l.n+' ('+l.src+')');closeModal();render();return leadModal(l.id)}
+ if(t.id==='fill'){toast('החלון של 11:15 הוצע ל-3 מטופלים מרשימת ההמתנה (בהדגמה)');return}
+ if(t.id==='recall'){PATIENTS.forEach(function(p){p.over=false});render();toast('נשלחו תזכורות לכל מי שהגיע זמנו (בהדגמה)');return}
+ if(t.dataset.f){filter=t.dataset.f;return render()}
+ if(t.dataset.l)return leadModal(t.dataset.l);
+ if(t.dataset.book){var b=LEADS.filter(function(x){return x.id==t.dataset.book})[0];b.st='booked';b.late=false;b.wait='טופלה';FEED.unshift('עכשיו · '+b.n+' קיבלה הצעת תור');closeModal();render();toast('נשלח (בהדגמה). כשהמטופל יבחר, התור ייכנס ליומן');return}
+ if(t.dataset.r){var p=PATIENTS.filter(function(x){return x.id==t.dataset.r})[0];p.over=false;render();toast('תזכורת נשלחה ל'+p.n+' (בהדגמה)');return}
+ if(t.dataset.fu){toast('הודעת מעקב נשלחה ל'+t.dataset.fu+' (בהדגמה)');}
+});
+function render(){nav();$('#app').innerHTML={dash:V_dash,leads:V_leads,cal:V_cal,patients:V_patients,plans:V_plans}[view]();}
+build();render();
+})();
+</script>
+</body>
+</html>
