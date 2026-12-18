@@ -19,7 +19,7 @@ body.dash-in{
   background:#f4f5f9; color:var(--ink); font-family:'Heebo',-apple-system,sans-serif; font-size:15px; -webkit-font-smoothing:antialiased;
 }
 body.dash-in h1, body.dash-in h2, body.dash-in h3, body.dash-in h4{ font-family:'Heebo',sans-serif; letter-spacing:-.01em; color:var(--ink); }
-body.dash-in .page-hero, body.dash-in .site-footer, body.dash-in .nav-links, body.dash-in .nav-toggle{ display:none !important; }
+body.dash-in .page-hero, body.dash-in .site-footer, body.dash-in .scroll-thread, body.dash-in .nav-links, body.dash-in .nav-toggle{ display:none !important; }
 
 /* ---------- top bar ---------- */
 body.dash-in .site-header{ position:sticky !important; top:0; z-index:60; background:rgba(255,255,255,.86) !important; backdrop-filter:saturate(1.4) blur(12px); -webkit-backdrop-filter:saturate(1.4) blur(12px);
@@ -57,6 +57,7 @@ body.dash-in #dashContainer{ max-width:1560px; padding:0 22px; }
   body.dash-in .side-link.on .side-ico{ background:rgba(27,20,7,.14); border-color:transparent; color:#1b1407; }
   body.dash-in .side-badge{ background:#f04438; box-shadow:0 0 0 2px #171d30; }
   body.dash-in .side-badge.calm{ background:#475067; }
+  body.dash-in .side-badge.soft{ background:rgba(226,194,127,.18); color:#ecd29b; box-shadow:none; }
   body.dash-in .side-foot{ border-top:1px solid rgba(255,255,255,.08); }
   body.dash-in .side-foot a{ background:rgba(255,255,255,.05); border-color:rgba(255,255,255,.08); color:#cfd5e2; }
   body.dash-in .side-foot a:hover{ color:#fff; border-color:rgba(226,194,127,.5); }
@@ -83,7 +84,7 @@ body.dash-in .td-box-head h3, body.dash-in .td-h{ font-size:1rem; font-weight:80
 body.dash-in .td-h{ font-size:1.08rem; }
 
 /* ---------- KPI tiles ---------- */
-body.dash-in .td-kpis{ gap:14px; grid-template-columns:repeat(auto-fill,minmax(178px,1fr)); }
+body.dash-in .td-kpis{ gap:12px; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); }
 body.dash-in .td-kpi{ position:relative; overflow:hidden; background:#fff; border:1px solid var(--line); border-radius:14px; padding:15px 16px 13px; box-shadow:var(--crm-sh-sm); transition:transform .18s, box-shadow .18s, border-color .18s; }
 body.dash-in .td-kpi::before{ content:''; position:absolute; inset:0 0 auto 0; height:3px; background:var(--crm-grad-gold); opacity:0; transition:opacity .18s; }
 body.dash-in .td-kpi:first-child::before{ opacity:1; background:linear-gradient(90deg,#f04438,#f97066); }
