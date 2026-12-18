@@ -1,0 +1,72 @@
+name: Growth engine (weekly) - missing demand + link opportunities
+
+on:
+  schedule:
+    # Monday ~08:00 Israel time
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Run only one part: demand | links (empty = both)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: growth-weekly
+  cancel-in-progress: false
+
+jobs:
+  weekly:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install dependencies
+        working-directory: scripts/growth
+        run: npm install --no-save
+      - name: Missing demand (autocomplete minus Search Console)
+        if: inputs.only != 'links'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GOOGLE_SERVICE_ACCOUNT_KEY: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_KEY }}
+        run: node scripts/growth/demand.mjs
+      - name: Link opportunities
+        if: inputs.only != 'demand'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node scripts/growth/links.mjs
+      - name: Save
+        run: |
+          git config user.name "al-growth-weekly"
+          git config user.email "actions@users.noreply.github.com"
+          for f in data/growth/demand.json data/growth/links.json; do [ -f "$f" ] && git add "$f"; done
+          if ! git diff --cached --quiet; then
+            git commit -m "Growth engine (weekly): missing demand + link opportunities"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Notify WhatsApp
+        if: github.event_name == 'schedule'
+        env:
+          EXTERNAL_SEND_SECRET: ${{ secrets.EXTERNAL_SEND_SECRET }}
+          NOTIFY_PHONE: ${{ vars.NOTIFY_PHONE }}
+        run: |
+          NEW=$(jq '[.items[] | select(.status=="new")] | length' data/growth/links.json 2>/dev/null || echo 0)
+          LINKED=$(jq '[.items[] | select(.status=="linked")] | length' data/growth/links.json 2>/dev/null || echo 0)
+          TOP=$(jq -r '[.products | to_entries[] | "\(.key): \(.value.missing[0].q // "-")"] | join("\n")' data/growth/demand.json 2>/dev/null || echo "")
+          MESSAGE=$(printf '%s\n\n%s\n%s\n\n%s\n%s\n\n%s' \
+            "🔗 מנוע הצמיחה, סיכום שבועי" \
+            "הזדמנויות לקישורים שמחכות לאישור: $NEW (קישורים שכבר התקבלו: $LINKED)" \
+            "כל פנייה מוכנה עם טיוטה. כלום לא נשלח בלי אישור שלך." \
+            "החיפוש הכי גדול שאנחנו לא מופיעים בו, לכל מוצר:" "$TOP" \
+            "הכל בעמוד הניהול > מנוע הצמיחה")
+          curl -sS -X POST "https://whatsapp-bot-production-120a.up.railway.app/api/external-send" \
+            -H "Authorization: Bearer $EXTERNAL_SEND_SECRET" \
+            -H "Content-Type: application/json" \
+            -d "$(jq -n --arg phone "$NOTIFY_PHONE" --arg message "$MESSAGE" --arg source "al-systems growth-weekly" '{phone:$phone, message:$message, source:$source}')" \
+            || echo "WhatsApp notification failed (non-fatal)"
