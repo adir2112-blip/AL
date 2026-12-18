@@ -135,6 +135,9 @@
   .op-ok{ color:#15803d; font-weight:700; } .op-half{ color:#b45309; font-weight:700; } .op-miss{ color:#b91c1c; font-weight:700; } .op-wait{ color:var(--ink-soft); }
   .op-table td small, .op-grid td small{ display:block; color:var(--ink-soft); font-size:0.78rem; }
   .op-nav{ padding:2px 10px !important; font-size:0.85rem !important; }
+  .op-learn{ display:inline-block; margin-top:4px; font-size:0.76rem; font-weight:700; border:1px solid var(--line); border-radius:999px; padding:1px 9px; text-decoration:none; color:inherit; background:#fff; }
+  .op-learn:hover{ background:var(--paper); }
+  .op-learned{ color:#3730a3 !important; }
   .op-box{ border:1px solid var(--line); border-radius:14px; padding:12px 16px; margin:10px 0; background:var(--paper); }
   .op-box:empty{ display:none; }
   .op-box h4{ margin:0 0 6px; font-size:1rem; }
@@ -2788,6 +2791,9 @@
   let opState = { routines: [], runs: new Map(), day: null, verdicts: new Map() };
   const opClean = s => String(s || '').replace(/\s*\b[a-z]+=\d+/g, '').trim();
   const OP_V = { keep: 'שווה, ממשיכים', boost: 'שווה, להגביר', stop: 'לא שווה כרגע', early: 'מוקדם לקבוע', infra: 'תשתית', unmeasured: 'לא נמדד עדיין' };
+  // "למידה משותפת": opens the control center on this computer (localhost:3900); the window starts there.
+  const opLearnLink = r => '<a class="op-learn" href="http://localhost:3900/learn.html?r=' + encodeURIComponent(r.id) + '" target="_blank" rel="noopener" title="פותח חלון במחשב: השגרה רצה עכשיו מולך, עוצרת לפני כל שליחה, ובסוף ההערות שלך נכנסות להוראות שלה">🎓 למידה משותפת</a>';
+  const opLearned = id => { let best = null; for (const x of opState.runs.values()) if (x.routine === id && /^למידה משותפת/.test(x.summary || '') && (!best || x.run_date > best.run_date)) best = x; return best; };
   const opDaysAgo = d => Math.round((new Date(ilDay() + 'T12:00:00Z') - new Date(d + 'T12:00:00Z')) / 864e5);
   const opDays = r => r.days.length === 7 ? 'כל יום' : r.days.map(d => DOW[d]).join(' ');
   function opCell(r, d, today){
@@ -2805,7 +2811,7 @@
     document.getElementById('opDayTable').innerHTML = !due.length ? '<tbody><tr><td>אין שגרה ביום הזה.</td></tr></tbody>' :
       '<thead><tr><th>שגרה</th><th>מי</th><th>מצב</th><th>מה בוצע</th><th>התועלת</th></tr></thead><tbody>' + due.map(r => {
         const x = opState.runs.get(r.id + '|' + d), [ic, cls, txt] = opCell(r, d, today);
-        return '<tr><td><b>' + esc(r.name) + '</b><small>' + esc(r.product) + ' · ' + esc(r.time || '') + '</small></td>' +
+        return '<tr><td><b>' + esc(r.name) + '</b><small>' + esc(r.product) + ' · ' + esc(r.time || '') + '</small>' + opLearnLink(r) + '</td>' +
           '<td>' + (r.by === 'claude' ? 'Claude (סשן)' : 'אוטומטי') + '</td>' +
           '<td class="' + cls + '">' + ic + ' ' + esc(txt) + '</td>' +
           '<td>' + esc(x && x.summary || '') + (x && x.link ? '<small><a href="' + esc(x.link) + '" target="_blank" rel="noopener">קישור</a></small>' : '') + '</td>' +
@@ -2843,7 +2849,9 @@
     document.getElementById('opSum').innerHTML = '<span>היום: ' + tOk + ' מתוך ' + tDue + ' בוצעו</span><span>7 ימים: ' + ok + ' מתוך ' + due + ' (' + (due ? Math.round(ok * 100 / due) : 0) + '%)</span><span>' + opState.routines.length + ' שגרות, ' + opState.routines.filter(r => r.by === 'claude').length + ' מהן סשני Claude</span>';
     document.getElementById('opGrid').innerHTML = '<thead><tr><th>שגרה</th>' + days.map(d => '<th class="op-d" data-d="' + d + '">' + DOW[dowOf(d)] + '<br>' + d.slice(8) + '.' + d.slice(5, 7) + '</th>').join('') + '<th>ביצוע אחרון ותועלת</th><th>שווה? (28 יום)</th></tr></thead><tbody>' +
       opState.routines.map(r => { const l = last(r);
-        return '<tr><td><b>' + esc(r.name) + '</b><small>' + esc(r.product) + ' · ' + opDays(r) + ' · ' + (r.by === 'claude' ? 'סשן Claude' : 'אוטומטי') + '</small></td>' +
+        const lr = opLearned(r.id);
+        return '<tr><td><b>' + esc(r.name) + '</b><small>' + esc(r.product) + ' · ' + opDays(r) + ' · ' + (r.by === 'claude' ? 'סשן Claude' : 'אוטומטי') + '</small>' +
+          (lr ? '<small class="op-learned">נלמד לאחרונה ' + grDate(lr.run_date) + ': ' + esc(opClean(lr.benefit)) + '</small>' : '') + opLearnLink(r) + '</td>' +
           days.map(d => { const [ic, cls, txt] = opCell(r, d, today); return '<td class="' + cls + '" title="' + esc(txt) + '">' + ic + '</td>'; }).join('') +
           '<td style="white-space:normal; text-align:right; min-width:200px">' + (l ? grDate(l.run_date) + ': ' + esc(opClean(l.benefit) || l.summary || '') : '<span class="op-miss">עוד לא בוצע</span>') + '</td>' +
           (v => '<td style="white-space:normal; text-align:right; min-width:220px">' + (v ? '<span class="op-v op-v-' + v.verdict + '">' + (OP_V[v.verdict] || v.verdict) + '</span><small>' + esc(v.outcome || '') + '</small><small>' + esc(v.note || '') + '</small><small>בוצע ' + v.done + ' מתוך ' + v.runs + '</small>' : '') + '</td>')(opState.verdicts.get(r.id)) + '</tr>'; }).join('') + '</tbody>';
