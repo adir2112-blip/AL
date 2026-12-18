@@ -1,0 +1,303 @@
+{
+ "מחשבון שעות נוספות": {
+  "date": "2026-12-18",
+  "brief": {
+   "intent": "עובד (ולפעמים מעסיק) שרוצה להזין שכר לשעה או שכר חודשי ואת השעות שעבד, ולקבל מייד כמה שעות נוספות יש לו ב-125%, ב-150%, ואם עבד בשבת או בחג גם ב-175% וב-200%, כמה זה בשקלים, והאם התלוש שקיבל נכון.",
+   "top": [
+    {
+     "url": "https://simplecalc.co.il/overtime/",
+     "title": "מחשבון שעות נוספות 2026 – חישוב תשלום 125% / 150% / 175% / 200%",
+     "covers": [
+      "בחירה בין שכר שעתי לשכר חודשי (חלוקה ב-182)",
+      "תעריפי שבת וחג: 150%, 175% ו-200%",
+      "שדה לתעריף מותאם לפי הסכם או צו הרחבה",
+      "בדיקה אם 'שעות נוספות גלובליות' בתלוש מכסות את מה שמגיע לפי החוק",
+      "טבלת תעריפים",
+      "דוגמה מספרית מלאה ופירוט החישוב שלב אחר שלב",
+      "טעויות נפוצות (גלובלי בלי תיעוד שעות, סיווג שגוי כ'תפקיד הנהלה', הפסקות ארוכות)",
+      "היום המקוצר של 7.6 שעות",
+      "מגבלות: 12 שעות ביום ו-16 שעות נוספות בשבוע",
+      "הפניה לחוק שעות עבודה ומנוחה",
+      "מילון מונחים",
+      "שאלות נפוצות ארוכות",
+      "קישורים למחשבון ברוטו-נטו ולמחשבון שעות עבודה"
+     ],
+     "words": 2200,
+     "strength": "העמוד המקיף ביותר שמצאתי. מכסה כל סוג עובד וכל תעריף, יש בו מצב לבדיקת שעות נוספות גלובליות, מקורות משפטיים, תאריך עדכון ודף שמסביר איך הם מחשבים. הכותרת כוללת את כל האחוזים ואת השנה."
+    },
+    {
+     "url": "https://www.team3.co.il/מחשבון-שעות-עבודה/",
+     "title": "מחשבון שעות עבודה חינמי 2026 | חישוב שעות נוספות מדויק",
+     "covers": [
+      "איך משתמשים במחשבון",
+      "תקני שעות עבודה בישראל 2026",
+      "איך מחשבים גמול שעות נוספות, עם דוגמה",
+      "ספירה יומית מול ספירה שבועית",
+      "חישוב לפי סוג עובד: שעתי, משמרות (מאבטח, מוקדן), גלובלי",
+      "החובה החוקית לתעד שעות עבודה",
+      "שאלות נפוצות"
+     ],
+     "words": 1000,
+     "strength": "אתר של חברת כוח אדם מוכרת עם סמכות בתחום. מסביר את ההבדל בין ספירה יומית לשבועית, מחלק לפי סוגי עובדים ומתייחס לעובדי משמרות."
+    },
+    {
+     "url": "https://www.malka-law.co.il/מחשבונים/מחשבון-שעות-נוספות/",
+     "title": "מחשבון שעות נוספות 2026",
+     "covers": [
+      "הגדרה בשורה הפותחת: מעל 8 שעות ביום, 7 בלילה או 42 בשבוע",
+      "גמול עבודה במנוחה השבועית",
+      "הפניה לסעיפים בחוק ובצו ההרחבה לקיצור שבוע העבודה",
+      "דוגמה מחושבת לשבוע של 5 ימים בני 10 שעות"
+     ],
+     "words": 1200,
+     "strength": "משרד עורכי דין, כלומר סמכות משפטית. ההגדרה המלאה מופיעה כבר במשפט הראשון, כולל משמרת לילה, והכתיבה מבוססת על סעיפי החוק."
+    },
+    {
+     "url": "https://eztime.co.il/מחשבון-שעות-נוספות/",
+     "title": "מחשבון שעות נוספות 2026: 125%, 150% ושבת, חישוב מיידי | EZTime",
+     "covers": [
+      "125% ו-150% ביום רגיל",
+      "175% ו-200% במנוחה השבועית",
+      "יום של עד 7 שעות במשמרת לילה",
+      "איך בודקים שהתלוש נכון, צעד אחר צעד",
+      "דוגמאות חישוב",
+      "הפניה למערכת נוכחות למעסיקים"
+     ],
+     "words": 900,
+     "strength": "כבר בתיאור העמוד ובמשפט הראשון מופיעים שבת ולילה. הצ'קליסט לבדיקת התלוש עונה לסיבה האמיתית שבגללה אנשים מחפשים את המחשבון."
+    },
+    {
+     "url": "https://workfinder.co.il/overtime-calculator",
+     "title": "מחשבון שעות נוספות 2026: 125% ו-150%",
+     "covers": [
+      "הזנת שעות לכל יום בשבוע וספירה יומית ושבועית",
+      "טבלת תוצאה: שעות ושקלים לכל תעריף",
+      "טבלת תעריפים ליום רגיל ולמנוחה השבועית",
+      "דוגמה של משרד העבודה (40 ₪, 3 שעות נוספות = 160 ₪)",
+      "שאלות נפוצות",
+      "סכמת WebApplication"
+     ],
+     "words": 900,
+     "strength": "הכותרת עונה ישירות על השאלה: 'כמה שעות ב-125%, כמה ב-150% וכמה זה בשקלים'. הפלט מוצג בטבלה ברורה, והדוגמה מגיעה ממשרד העבודה, מקור רשמי."
+    }
+   ],
+   "must_have": [
+    "השנה (2026) והאחוזים 125%/150% בכותרת וב-H1",
+    "הביטוי המדויק 'מחשבון שעות נוספות' ב-H1",
+    "תשובה ישירה בפסקה הראשונה: שעתיים ב-125%, מהשלישית 150%, אחרי 8.6 שעות ביום או 42 בשבוע",
+    "תעריפי שבת, חג ומנוחה שבועית: 150%, 175% ו-200%",
+    "עובד חודשי: שכר חודשי ÷ 182 כדי לקבל ערך שעה",
+    "דוגמה מספרית בשקלים",
+    "טבלת תעריפים",
+    "משמרת לילה: יום עבודה של 7 שעות",
+    "הפניה לחוק שעות עבודה ומנוחה, התשי\"א-1951, ולצו ההרחבה ל-42 שעות",
+    "מגבלות חוקיות: 12 שעות ביום, 16 שעות נוספות בשבוע",
+    "שאלות נפוצות עם סכמת FAQ",
+    "הבהרה שזו הערכה ולא ייעוץ"
+   ],
+   "missing_on_ours": [
+    "ב-H1 ובכותרת חסרים 'מחשבון שעות נוספות' כביטוי עיקרי, השנה 2026 והאחוזים. כרגע 'שעות עבודה' מופיע ראשון",
+    "אין מצב חישוב לעובד חודשי (שכר ÷ 182). המחשבון עובד רק עם שכר לשעה",
+    "אין חישוב לשבת וחג (150%, 175%, 200%). אצלנו זה מופיע רק כהחרגה, ואצל כל המתחרים כחלק מהמחשבון או לפחות כטבלה",
+    "משמרת לילה לא מחושבת. חסרים סימון 'משמרת לילה' ויום של 7 שעות, כמו אצל krav-payroll ומלכה",
+    "אין התייחסות ליום המקוצר של 7.6 שעות בשבוע של 5 ימים. המחשבון מניח 8.6 שעות בכל יום, וזה לא מדויק",
+    "אין טבלת תעריפים מסכמת",
+    "אין מגבלות חוקיות: מקסימום 12 שעות ביום ו-16 שעות נוספות בשבוע",
+    "אין הסבר על שעות נוספות גלובליות, ואין כלי לבדוק אם התוספת הגלובלית בתלוש מכסה את מה שמגיע",
+    "אין מדריך לבדיקת התלוש: איך משווים את תוצאת המחשבון לשורות בתלוש",
+    "אין הפניה מפורשת לחוק שעות עבודה ומנוחה ולצו ההרחבה, ואין תאריך עדכון",
+    "יש דוגמה ליום אחד בלבד. חסרה דוגמה שבועית שמראה איך 42 השעות השבועיות הופכות שעות רגילות לנוספות",
+    "אין קישור לחישוב ברוטו-נטו אחרי שמקבלים את השכר המשוער",
+    "חלק הניהול ('למנהלים') מופיע לפני ההסבר המקצועי. אצל המתחרים התוכן לגולש בא קודם"
+   ],
+   "angle": "הזנה של שעות כניסה ויציאה אמיתיות לכל יום (כולל משמרת שעוברת את חצות), במקום להקליד מספר שעות נוספות מוכן, ובסוף דוח שבועי שאפשר להעתיק עם השוואה לתלוש: 'לפי השעות שלך הגיעו לך X שעות ב-125% ו-Y שעות ב-150%, בדוק מה כתוב בתלוש'. אצל מעסיק הדוח הזה הופך לייצוא של כל העובדים מתוך מערכת סידור העבודה. אף עמוד מוביל לא מחבר בין רישום השעות היומי לבדיקת התלוש, וגם לא נותן למנהל לראות מראש כמה שעות נוספות ייצא מהסידור לפני שהשבוע מתחיל.",
+   "length_hint": 1400,
+   "query": "מחשבון שעות נוספות",
+   "date": "2026-12-18",
+   "searches": 2
+  }
+ },
+ "הורדת מעמ": {
+  "date": "2026-12-18",
+  "brief": {
+   "intent": "הגולש מחזיק סכום שכבר כולל מע\"מ ורוצה לדעת מיד כמה ממנו הוא לפני מע\"מ וכמה הוא המע\"מ עצמו. בתוצאות יש גם כוונה משנית של חדשות: חלק מהעמודים המובילים עוסקים בוויכוח על הורדת המע\"מ על מזון, דירות ויבוא (מקור ראשון, ביזפורטל, כלכליסט).",
+   "top": [
+    {
+     "url": "https://tofes101.co.il/forms/vat-calculator/",
+     "title": "מחשבון מע\"מ - חישוב מע\"מ מכל סכום",
+     "covers": [
+      "3 מחשבונים נפרדים: הוספת מע\"מ, הורדת מע\"מ, חישוב סכום המע\"מ בלבד",
+      "תוצאה מיידית עם ערכי ברירת מחדל (100→118)",
+      "הכותרת עצמה כוללת 'הוסיפו או הורידו מע\"מ'"
+     ],
+     "words": 350,
+     "strength": "מקום ראשון במחשבונים בשני החיפושים. מחשבון ייעודי להורדת מע\"מ שעונה על הכוונה בלי טקסט מסביב, והפועל 'להוריד' מופיע כבר בכותרת."
+    },
+    {
+     "url": "https://gemel-net.co.il/vat/",
+     "title": "מחשבון מע\"מ 2026",
+     "covers": [
+      "מהו מע\"מ",
+      "הוראות שימוש ב-3 צעדים",
+      "נוסחה להוספה ולהורדה עם דוגמה",
+      "הטעות של הורדת 18% (967.6 במקום 1,000)",
+      "רכיב המע\"מ הוא כ-15.25% מהסכום הכולל",
+      "שאלות נפוצות",
+      "קישור למחשבון נטו לעצמאי"
+     ],
+     "words": 900,
+     "strength": "שנה בכותרת (2026), שימוש במילה הנרדפת 'מע\"מ הפוך', אחוז ה-15.25% שמסביר את הטעות, וקישור פנימי לנושא שהגולש צריך אחר כך (כמה נשאר לעצמאי)."
+    },
+    {
+     "url": "https://www.xn--5dbhficy4f.xn--4dbrk0ce/calculators/vat-calculator/",
+     "title": "מחשבון מע\"מ שנת 2026 (לפי 18%) כולל חילוץ המע\"מ - חישובים.ישראל",
+     "covers": [
+      "חישוב מע\"מ הפוך / חילוץ מע\"מ",
+      "טבלה גדולה של סכומים כולל עמודת 'אחרי חילוץ' עד 100,000",
+      "מהו מע\"מ",
+      "מדריך שימוש וסימולציות"
+     ],
+     "words": 1500,
+     "strength": "עמוד ארוך עם המון מילים נרדפות (חילוץ, הפוך, להוריד) וטבלה עמוקה. חלש בתוכן: הטבלה עדיין לפי 17%, כלומר הוא מדורג בזכות הדומיין והאורך ולא בזכות הדיוק."
+    },
+    {
+     "url": "https://shakoof.org.il/%D7%9E%D7%97%D7%A9%D7%91%D7%95%D7%9F-%D7%9E%D7%A2%D7%9E",
+     "title": "מחשבון מע\"מ 18% (2026) - הוספה והורדה ממחיר כולל",
+     "covers": [
+      "שני מחשבונים זה לצד זה (מסכום לפני / מסכום כולל)",
+      "התשובה כבר במשפט הראשון: מחלקים ב-1.18",
+      "3 חישובים: הוספה, הורדה, כמה מתוך המחיר הוא מע\"מ",
+      "הטעות הנפוצה"
+     ],
+     "words": 600,
+     "strength": "המילה 'הורדה' מופיעה ב-title וב-H1, והתשובה (לחלק ב-1.18, 118→100) נמצאת בשורה הראשונה, כך שהיא מתאימה ל-featured snippet."
+    },
+    {
+     "url": "https://www.calculators.co.il/calculator/Reverse-Vat-Calculator.html",
+     "title": "מחשבון מע\"מ הפוך",
+     "covers": [
+      "עמוד שמוקדש רק להוצאת מע\"מ מסכום כולל",
+      "למי זה מתאים (בעל עסק וגם לקוח)",
+      "חישוב ידני צעד-אחר-צעד",
+      "הפניה למחשבון ההוספה"
+     ],
+     "words": 500,
+     "strength": "התאמה מלאה לכוונה: יש עמוד נפרד רק להורדה, ובו המונחים 'הוצאת מע\"מ' ו'מע\"מ הפוך'. החולשה: הנוסחה עדיין לפי 17%."
+    }
+   ],
+   "must_have": [
+    "מחשבון שאפשר להשתמש בו בהורדת מע\"מ (סכום כולל ← לפני מע\"מ + רכיב המע\"מ) בלי ללחוץ על כלום קודם",
+    "'להוריד/הורדה/חילוץ' ב-title או ב-H1",
+    "הנוסחה: מחלקים ב-1.18, עם דוגמה מספרית, בפסקה הראשונה",
+    "שיעור 18% מ-1.1.2025 ושנת 2026 בכותרת",
+    "הטעות הנפוצה של הורדת 18% מהסכום הכולל",
+    "חישוב 'כמה מע\"מ יש בתוך סכום כולל' (כולל פחות לפני)",
+    "מילים נרדפות: מע\"מ הפוך, חילוץ מע\"מ, הוצאת מע\"מ",
+    "טבלת סכומים נפוצים",
+    "שאלות נפוצות"
+   ],
+   "missing_on_ours": [
+    "ה-H1 'מחשבון מע\"מ 18%' לא כולל 'הורדה'. כדאי למשל 'מחשבון מע\"מ 18% (2026) – הוספה והורדת מע\"מ'",
+    "ברירת המחדל של המחשבון היא הוספת מע\"מ, כך שמי שהגיע מ'הורדת מעמ' צריך קודם להחליף מצב. כדאי לפתוח על הורדה כשהגולש מגיע מהחיפוש הזה (פרמטר ב-URL או anchor כמו #remove), או להציג שני מחשבונים זה לצד זה כמו בשקוף ו-tofes101",
+    "אין בכלל את המונחים 'מע\"מ הפוך', 'חילוץ מע\"מ', 'הוצאת מע\"מ', ש-4 מתוך 5 עמודים מובילים משתמשים בהם",
+    "חסר שהמע\"מ הוא 15.25% מהסכום הכולל (18/118). זה מספר שגולשים מחפשים והוא מסביר למה הורדה של 18% שגויה",
+    "אין מצב שלישי: 'כמה מע\"מ יש בתוך הסכום' כתשובה עצמאית ובולטת",
+    "טבלת העזר שלנו מתחילה רק מ'לפני מע\"מ'. חסרה טבלה הפוכה שמתחילה מסכומים כוללים עגולים (100, 500, 1,000 כולל ← לפני מע\"מ ← מע\"מ)",
+    "אין טבלה היסטורית של שיעורי מע\"מ (17% עד 12/2024, 18% מ-1/2025). רק vatcalculator.co.il מציג אותה, אבל זה עוזר במיוחד למי שמחלץ מע\"מ מחשבונית ישנה",
+    "אין שנה (2026) ב-title או ב-H1",
+    "אין הוראות שימוש מסודרות בצעדים (gemel-net, chishuvim)",
+    "אין שאלות נפוצות על חשבוניות מ-2024 (לחלק ב-1.17) ועל קיזוז מע\"מ תשומות"
+   ],
+   "angle": "הורדת מע\"מ מחשבוניות הוצאה, לא רק מסכום אחד: להדביק רשימה של כמה סכומים (שורה לכל חשבונית) ולבחור לכל שורה את השיעור לפי התאריך (17% או 18%) ואת אחוז הקיזוז המוכר (מלא, או 2/3 למשל ברכב פרטי). מקבלים טבלה של לפני מע\"מ, מע\"מ ומע\"מ תשומות שמותר לקזז, ואפשר להעתיק אותה לאקסל או לרואה החשבון. שום עמוד מוביל לא מחבר בין 'הורדת מע\"מ' לבין כמה מהמע\"מ באמת חוזר לעסק, וזה מתחבר טבעי ל-CTA שלנו על מערכות שמחשבות לבד. כדאי לאמת את אחוזי הקיזוז מול רו\"ח לפני פרסום.",
+   "length_hint": 1100,
+   "query": "הורדת מעמ",
+   "date": "2026-12-18",
+   "searches": 2
+  }
+ },
+ "איך מסמנים כמה קבצים ביחד": {
+  "date": "2026-12-18",
+  "brief": {
+   "intent": "The user wants to know which key or gesture selects several files at once (on a computer or phone) so they can copy, move, send or upload them together. It's a how-to question about the operating system, not a search for a tool. Some results do show PDF merge tools (Adobe, PDF24), which tells you Google sees a secondary intent: selecting files in order to combine them.",
+   "top": [
+    {
+     "url": "https://www.technozone.co.il/how-to/windows-10-ways-to-copy-cut-and-paste/",
+     "title": "כל הדרכים להעתיק ולהעביר קבצים מסמכים ותיקיות בווינדוס 10 - Technozone",
+     "covers": [
+      "Selecting files by dragging a rectangle with the mouse",
+      "Ctrl+A to select everything in a folder",
+      "Holding Ctrl to pick individual files, and clicking again to unselect",
+      "Shift with arrows or a click to select a run of files",
+      "Opening File Explorer with Win+E",
+      "What to do after selecting: copy, cut, drag between windows"
+     ],
+     "words": 900,
+     "strength": "It has its own section (with an anchor in the table of contents) titled almost exactly like the query. It answers in short bullets with bolded keys, then goes straight to the next step (copying or moving)."
+    },
+    {
+     "url": "https://www.baba-mail.co.il/content.aspx?emailid=32191",
+     "title": "טיפים לשימוש יעיל ונכון בעכבר המחשב - בא-במייל",
+     "covers": [
+      "Shift + click to select a range of files in a folder",
+      "Ctrl + click",
+      "Selecting text with double and triple clicks",
+      "Mouse and scroll-wheel tricks"
+     ],
+     "words": 1100,
+     "strength": "Very simple language for non-technical users, with an illustration next to each tip. It also explains selecting files and text in one place."
+    },
+    {
+     "url": "https://en.soydemac.com/How-to-select-all-files-in-a-folder-on-Mac/",
+     "title": "כיצד לבחור את כל הקבצים בתיקייה ב-Mac?",
+     "covers": [
+      "Command + click for files that aren't next to each other",
+      "Shift + click for a continuous range",
+      "Command+A to select everything",
+      "Select everything, then unselect a few with Command",
+      "Common mistakes: clicking without the key wipes the whole selection",
+      "Screenshots"
+     ],
+     "words": 1100,
+     "strength": "It's the only one that splits the question into scenarios (scattered files, a continuous range, everything, everything except a few). It warns about the mistake that loses the selection and shows a screenshot for each method."
+    },
+    {
+     "url": "https://it-start.co.il/קיצורי-דרך-במקלדת/",
+     "title": "קיצורי דרך במקלדת - הטריקים שיחסכו לכם זמן | IT-START",
+     "covers": [
+      "Shift + arrow to select several items",
+      "A full list of Ctrl and Windows shortcuts",
+      "A keyboard diagram"
+     ],
+     "words": 750,
+     "strength": "Wide shortcut coverage and a picture of the keyboard showing where each key is. It's useful as a reference page, though the selection answer is only one line in a long list."
+    }
+   ],
+   "must_have": [
+    "Ctrl + click (Command on Mac) to pick individual files that aren't next to each other",
+    "Shift + click from the first file to the last to select a continuous range",
+    "Ctrl+A / Command+A to select everything",
+    "Dragging a rectangle with the mouse over the files",
+    "How to unselect one file without losing the rest (Ctrl + clicking it again)",
+    "Short numbered steps with the key names in bold",
+    "Screenshots or a visual example",
+    "The next step after selecting (copy, drag, send or upload)"
+   ],
+   "missing_on_ours": [
+    "The page says 'אפשר לבחור כמה קבצים בבת אחת' but never explains how. It doesn't mention Ctrl, Shift or Command at all.",
+    "There's no section or H2 matching the query, for example 'איך מסמנים כמה קבצים ביחד בחלון הבחירה'.",
+    "It doesn't explain Shift + click for a range or Ctrl/Command + A for everything inside the browser's file-picker window.",
+    "It doesn't cover Mac (Command) as opposed to Windows (Ctrl).",
+    "It doesn't cover phones: long-press then tap more files on Android, or 'Select' in the iPhone Files app or Photos. The FAQ answers 'זה עובד בטלפון?' only with 'כן'.",
+    "It doesn't explain how to unselect a file picked by mistake while still in the picker window.",
+    "It doesn't explain what to do when the files are in different folders. The picker only allows one folder at a time, so you click '+ הוספת קבצים' again for each folder. The button exists, but the page doesn't explain it.",
+    "There are no screenshots or GIFs of the selection process.",
+    "There's no FAQ entry like 'איך מסמנים כמה קבצים בבת אחת?' or 'למה אני מצליח לבחור רק קובץ אחד?'."
+   ],
+   "angle": "None of the leading pages explains selecting several files inside the browser's upload window, the place where users actually get stuck. We can add a short guide: Ctrl/Shift/Command in the Windows and Mac picker, long-press on Android, 'Select' on iPhone, adding files from a second folder with '+ הוספת קבצים', and why the order of selection doesn't matter (you reorder with the arrows). Then the user can try it right there in the tool on the same page.",
+   "length_hint": 1100,
+   "query": "איך מסמנים כמה קבצים ביחד",
+   "date": "2026-12-18",
+   "searches": 3
+  }
+ }
+}
