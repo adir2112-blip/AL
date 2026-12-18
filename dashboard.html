@@ -293,6 +293,10 @@
   .pj-btn{ font-family:var(--font-label); font-size:.8rem; font-weight:700; border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:10px; padding:7px 12px; cursor:pointer; }
   .pj-btn.ok{ background:var(--ink); color:#fff; border-color:var(--ink); }
   .pj-btn:disabled{ opacity:.5; cursor:wait; }
+  .pj-det{ border-top:1px dashed var(--line); padding-top:8px; }
+  .pj-det summary{ cursor:pointer; font-family:var(--font-label); font-size:.8rem; font-weight:700; color:var(--gold-deep); }
+  .pj-det-t{ white-space:pre-wrap; font-size:.86rem; line-height:1.65; color:var(--ink-soft); background:#f8f9fc; border:1px solid var(--line-soft); border-radius:10px; padding:10px 12px; margin:8px 0; max-height:320px; overflow:auto; }
+  .pj-reply{ width:100%; box-sizing:border-box; min-height:70px; border:1px solid var(--line); border-radius:10px; padding:9px; font:inherit; font-size:.88rem; margin-top:4px; }
   .pj-btn.run{ background:var(--gold-wash); border-color:var(--gold-deep); color:var(--gold-deep); }
   .pj-res{ font-family:var(--font-label); font-size:.78rem; border-radius:8px; padding:5px 9px; background:#eaf5ec; color:#245c33; }
   .pj-res.bad{ background:#fbe4e1; color:#8f2f25; } .pj-res.need{ background:#fdf1d8; color:#7a5410; }
@@ -1782,10 +1786,10 @@
   function resItems(){
     try { tdBoard.actions; } catch { return []; } // not defined yet while the script is still starting
     const ack = tdAcked(), week = Date.now() - 7 * 864e5;
-    return tdBoard.actions.filter(a => (a.kind === 'verify' || a.kind === 'run') && (a.status === 'applied' || a.status === 'failed') && !ack[a.id] && new Date(a.applied_at || a.created_at).getTime() > week)
-      .map(a => { const o = resOutcome(a), what = a.text || a.item_id;
+    return tdBoard.actions.filter(a => isClaudeJob(a.kind) && (a.status === 'applied' || a.status === 'failed') && !ack[a.id] && new Date(a.applied_at || a.created_at).getTime() > week)
+      .map(a => { const o = resOutcome(a), what = a.kind === 'reply' ? 'התשובה שלך על "' + itemTitle(a.item_id) + '"' : a.text || itemTitle(a.item_id);
         return { id: 'res-' + a.id, res: a, outcome: o, cat: 'results', notify: true, urgent: o === 'need',
-          title: (a.kind === 'verify' ? '🔍 ' : '▶ ') + RES_L[o] + ': ' + what, meta: (a.result || '') + (a.project ? ' · ' + a.project : ''),
+          title: (a.kind === 'verify' ? '🔍 ' : a.kind === 'reply' ? '💬 ' : '▶ ') + RES_L[o] + ': ' + what, meta: (a.result || '') + (a.project ? ' · ' + a.project : ''),
           at: new Date(a.applied_at || a.created_at).getTime(), href: a.project ? '#proj-' + a.project : '#today', act: 'פתח' }; });
   }
   const tdState = { filter: 'all', items: [], kpis: [], seen: null, timer: null };
@@ -1931,14 +1935,17 @@
   }
   const moneySum = (rows, kind) => rows.filter(r => r.kind === kind).reduce((t, r) => t + Number(r.amount || 0), 0);
   const BUSY_L = { 'done-pending': 'יסומן כבוצע', 'done-applied': 'יסומן כבוצע', 'verify-pending': '🔍 נשלח לבדיקה (עד 10 דק׳)', 'verify-running': '🔍 קלוד בודק עכשיו...',
-    'run-pending': '▶ נשלח לביצוע (עד 10 דק׳)', 'run-running': '▶ קלוד מבצע עכשיו...' };
+    'run-pending': '▶ נשלח לביצוע (עד 10 דק׳)', 'run-running': '▶ קלוד מבצע עכשיו...',
+    'reply-pending': '💬 התשובה נשלחה (עד 10 דק׳)', 'reply-running': '💬 קלוד מטפל בתשובה שלך...' };
+  const isClaudeJob = k => k === 'verify' || k === 'run' || k === 'reply';
+  const itemTitle = id => { for (const p of tdBoard.projects) { const i = (p.items || []).find(x => x.id === id); if (i) return i.title; } return id; };
   function itemBusy(){ const m = new Map();
     tdBoard.actions.forEach(a => { if (!a.item_id || m.has(a.item_id)) return; const age = Date.now() - new Date(a.created_at).getTime();
       if (a.kind === 'done' && a.status !== 'failed' && age < 3 * 3600e3) m.set(a.item_id, BUSY_L['done-' + (a.status === 'applied' ? 'applied' : 'pending')]);
-      else if ((a.kind === 'verify' || a.kind === 'run') && (a.status === 'pending' || a.status === 'running') && age < 6 * 3600e3) m.set(a.item_id, BUSY_L[a.kind + '-' + a.status]); });
+      else if (isClaudeJob(a.kind) && (a.status === 'pending' || a.status === 'running') && age < 6 * 3600e3) m.set(a.item_id, BUSY_L[a.kind + '-' + a.status]); });
     return m; }
   function itemResult(){ const m = new Map();
-    tdBoard.actions.forEach(a => { if (a.item_id && !m.has(a.item_id) && (a.kind === 'verify' || a.kind === 'run') && (a.status === 'applied' || a.status === 'failed') && Date.now() - new Date(a.applied_at || a.created_at).getTime() < 24 * 3600e3) m.set(a.item_id, a); });
+    tdBoard.actions.forEach(a => { if (a.item_id && !m.has(a.item_id) && isClaudeJob(a.kind) && (a.status === 'applied' || a.status === 'failed') && Date.now() - new Date(a.applied_at || a.created_at).getTime() < 24 * 3600e3) m.set(a.item_id, a); });
     return m; }
   const pendingDone = () => new Set(tdBoard.actions.filter(a => a.kind === 'done' && a.status !== 'failed' && Date.now() - new Date(a.created_at).getTime() < 3 * 3600e3).map(a => a.item_id));
 
@@ -2019,7 +2026,7 @@
     if (error) { alert('לא נשמר: ' + error.message); return null; }
     tdBoard.actions.unshift(data); return data;
   }
-  const ACT_L = { done: 'סימון כבוצע', snooze: 'דחייה', note: 'הערה', ask: 'הוראה לקלוד', verify: 'בדיקה אם בוצע', run: 'ביצוע עכשיו' };
+  const ACT_L = { done: 'סימון כבוצע', snooze: 'דחייה', note: 'הערה', ask: 'הוראה לקלוד', verify: 'בדיקה אם בוצע', run: 'ביצוע עכשיו', reply: 'תשובה לקלוד' };
   const ACT_ST = { pending: 'ממתין למחשב (עד 10 דק׳)', running: 'קלוד עובד על זה', applied: 'הסתיים', failed: 'נכשל' };
   function openProject(id, keep){
     const p = tdBoard.projects.find(x => x.id === id); if (!p) return false;
@@ -2036,10 +2043,15 @@
       '<h4 class="pj-h">משימות פתוחות (' + p.open_items + ')</h4>' +
       (p.items.length ? p.items.map(i => { const late = i.due && i.due < ilDay(), bz = busy.get(i.id), pd = !!bz, rs = res.get(i.id);
         return '<div class="pj-item' + (pd ? ' pend' : '') + '" data-item="' + esc(i.id) + '"><div class="pj-item-t"><b>' + esc(i.title) + '</b><small>' + (OWNER_L[i.owner] || i.owner || '') + (i.due ? ' · <span class="' + (late ? 'late' : '') + '">' + (i.type === 'check' ? 'בדיקה ' : 'עד ') + ddmm(i.due) + '</span>' : '') + ' · ' + esc(i.id) + '</small></div>' +
-          (rs && !bz ? '<small class="pj-res ' + resOutcome(rs) + '">' + (rs.kind === 'verify' ? 'תוצאת הבדיקה: ' : 'תוצאת הביצוע: ') + esc(rs.result || '') + '</small>' : '') +
-          (pd ? '<span class="pj-pend">' + bz + '</span>' : '<div class="pj-item-a"><button type="button" class="pj-btn ok" data-act="done">✓ בוצע</button>' +
+          (rs && !bz ? '<small class="pj-res ' + resOutcome(rs) + '">' + (rs.kind === 'verify' ? 'תוצאת הבדיקה: ' : rs.kind === 'reply' ? 'הטיפול בתשובה: ' : 'תוצאת הביצוע: ') + esc(rs.result || '') + '</small>' : '') +
+          (pd ? '<span class="pj-pend">' + bz + '</span>' : '<div class="pj-item-a">' + (i.owner === 'adir' && /^לאישורך/.test(i.title) ? '<button type="button" class="pj-btn run" data-act="approve" title="קלוד יבצע את מה שהציע">✓ מאשר</button><button type="button" class="pj-btn" data-act="reject" title="קלוד ישאיר את זה כמו שזה">✗ לא מאשר</button>' : '') +
+            '<button type="button" class="pj-btn ok" data-act="done">✓ בוצע</button>' +
             '<button type="button" class="pj-btn" data-act="verify" title="קלוד בודק במחשב אם זה באמת בוצע: אם כן, סוגר; אם לא, מסמן לא בוצע">🔍 תבדוק אם בוצע</button>' +
-            (i.owner === 'claude' ? '<button type="button" class="pj-btn run" data-act="run" title="קלוד מבצע את המשימה עכשיו ועוצר לפני כל דבר שיוצא החוצה">▶ בצע עכשיו</button>' : '') + '<input type="date" value="' + tom + '" min="' + tom + '" aria-label="לדחות עד"><button type="button" class="pj-btn" data-act="snooze">דחה</button></div>') + '</div>'; }).join('')
+            (i.owner === 'claude' ? '<button type="button" class="pj-btn run" data-act="run" title="קלוד מבצע את המשימה עכשיו ועוצר לפני כל דבר שיוצא החוצה">▶ בצע עכשיו</button>' : '') + '<input type="date" value="' + tom + '" min="' + tom + '" aria-label="לדחות עד"><button type="button" class="pj-btn" data-act="snooze">דחה</button></div>') +
+          (i.detail || i.owner === 'adir' ? '<details class="pj-det"' + (i.owner === 'adir' && i.detail && !pd ? ' open' : '') + '><summary>' + (i.detail ? 'פרטים ותשובה לקלוד' : 'לענות לקלוד') + '</summary>' +
+            (i.detail ? '<div class="pj-det-t">' + esc(i.detail) + '</div>' : '') +
+            (pd ? '' : '<textarea class="pj-reply" maxlength="1000" placeholder="התשובה שלך, למשל: 1 סגור, 3 בצע, 7 השאר"></textarea><div class="pj-send"><button type="button" class="pj-btn ok" data-act="reply">שלח תשובה לקלוד</button></div>') + '</details>' : '') +
+          '</div>'; }).join('')
         : '<div class="td-empty">אין משימות פתוחות.</div>') +
       '<h4 class="pj-h">לכתוב לקלוד על ' + esc(p.name) + '</h4>' +
       '<textarea class="pj-text" maxlength="1000" placeholder="למשל: תבדוק למה הטופס לא שולח מייל, או: החלטתי שלא ממשיכים עם ספק X"></textarea>' +
@@ -2052,6 +2064,21 @@
       if (e.target.closest('[data-pclose]')) { closeProject(); return; }
       const b = e.target.closest('[data-act]'); if (!b) return;
       const kind = b.dataset.act, row = b.closest('[data-item]');
+      if (kind === 'approve' || kind === 'reject') {
+        const extra = ((row.querySelector('.pj-reply') || {}).value || '').trim();
+        const text = (kind === 'approve' ? 'מאשר. בצע את מה שהצעת.' : 'לא מאשר. להשאיר כמו שזה, בלי לבצע.') + (extra ? ' הערה שלי: ' + extra : '');
+        b.disabled = true;
+        if (await addAction({ kind: 'reply', item_id: row.dataset.item, project: p.id, text })) { tdToast({ title: kind === 'approve' ? 'אישרת. קלוד יתחיל תוך 10 דקות' : 'נשלח: לא לבצע' }, 1); openProject(id, true); tdRender(); pollActions(); }
+        else b.disabled = false;
+        return;
+      }
+      if (kind === 'reply') {
+        const ta = row.querySelector('.pj-reply'), text = ta.value.trim(); if (!text) { ta.focus(); return; }
+        b.disabled = true;
+        if (await addAction({ kind, item_id: row.dataset.item, project: p.id, text })) { tdToast({ title: 'התשובה נשלחה. קלוד יטפל בה תוך 10 דקות' }, 1); openProject(id, true); tdRender(); pollActions(); }
+        else b.disabled = false;
+        return;
+      }
       if (kind === 'verify' || kind === 'run') {
         if (kind === 'run' && !confirm('קלוד יתחיל לבצע את המשימה עכשיו במחשב, ויעצור לפני כל דבר שיוצא החוצה (פרסום, שליחה, מיזוג). להמשיך?')) return;
         b.disabled = true;
