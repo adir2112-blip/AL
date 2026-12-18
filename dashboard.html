@@ -2044,7 +2044,8 @@
       (p.items.length ? p.items.map(i => { const late = i.due && i.due < ilDay(), bz = busy.get(i.id), pd = !!bz, rs = res.get(i.id);
         return '<div class="pj-item' + (pd ? ' pend' : '') + '" data-item="' + esc(i.id) + '"><div class="pj-item-t"><b>' + esc(i.title) + '</b><small>' + (OWNER_L[i.owner] || i.owner || '') + (i.due ? ' · <span class="' + (late ? 'late' : '') + '">' + (i.type === 'check' ? 'בדיקה ' : 'עד ') + ddmm(i.due) + '</span>' : '') + ' · ' + esc(i.id) + '</small></div>' +
           (rs && !bz ? '<small class="pj-res ' + resOutcome(rs) + '">' + (rs.kind === 'verify' ? 'תוצאת הבדיקה: ' : rs.kind === 'reply' ? 'הטיפול בתשובה: ' : 'תוצאת הביצוע: ') + esc(rs.result || '') + '</small>' : '') +
-          (pd ? '<span class="pj-pend">' + bz + '</span>' : '<div class="pj-item-a"><button type="button" class="pj-btn ok" data-act="done">✓ בוצע</button>' +
+          (pd ? '<span class="pj-pend">' + bz + '</span>' : '<div class="pj-item-a">' + (i.owner === 'adir' && /^לאישורך/.test(i.title) ? '<button type="button" class="pj-btn run" data-act="approve" title="קלוד יבצע את מה שהציע">✓ מאשר</button><button type="button" class="pj-btn" data-act="reject" title="קלוד ישאיר את זה כמו שזה">✗ לא מאשר</button>' : '') +
+            '<button type="button" class="pj-btn ok" data-act="done">✓ בוצע</button>' +
             '<button type="button" class="pj-btn" data-act="verify" title="קלוד בודק במחשב אם זה באמת בוצע: אם כן, סוגר; אם לא, מסמן לא בוצע">🔍 תבדוק אם בוצע</button>' +
             (i.owner === 'claude' ? '<button type="button" class="pj-btn run" data-act="run" title="קלוד מבצע את המשימה עכשיו ועוצר לפני כל דבר שיוצא החוצה">▶ בצע עכשיו</button>' : '') + '<input type="date" value="' + tom + '" min="' + tom + '" aria-label="לדחות עד"><button type="button" class="pj-btn" data-act="snooze">דחה</button></div>') +
           (i.detail || i.owner === 'adir' ? '<details class="pj-det"' + (i.owner === 'adir' && i.detail && !pd ? ' open' : '') + '><summary>' + (i.detail ? 'פרטים ותשובה לקלוד' : 'לענות לקלוד') + '</summary>' +
@@ -2063,6 +2064,14 @@
       if (e.target.closest('[data-pclose]')) { closeProject(); return; }
       const b = e.target.closest('[data-act]'); if (!b) return;
       const kind = b.dataset.act, row = b.closest('[data-item]');
+      if (kind === 'approve' || kind === 'reject') {
+        const extra = ((row.querySelector('.pj-reply') || {}).value || '').trim();
+        const text = (kind === 'approve' ? 'מאשר. בצע את מה שהצעת.' : 'לא מאשר. להשאיר כמו שזה, בלי לבצע.') + (extra ? ' הערה שלי: ' + extra : '');
+        b.disabled = true;
+        if (await addAction({ kind: 'reply', item_id: row.dataset.item, project: p.id, text })) { tdToast({ title: kind === 'approve' ? 'אישרת. קלוד יתחיל תוך 10 דקות' : 'נשלח: לא לבצע' }, 1); openProject(id, true); tdRender(); pollActions(); }
+        else b.disabled = false;
+        return;
+      }
       if (kind === 'reply') {
         const ta = row.querySelector('.pj-reply'), text = ta.value.trim(); if (!text) { ta.focus(); return; }
         b.disabled = true;
