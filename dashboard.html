@@ -1586,6 +1586,8 @@
   });
 
   async function loadData(){
+    // the bell and menu counts come from the home screen's data, whichever tab opened first
+    if (!document.getElementById('today').classList.contains('on')) loadToday();
     await Promise.all([loadLeads(), loadPRs(), loadSocial(), loadOpps()]);
   }
 
@@ -3365,11 +3367,11 @@
     const bg = document.createElement('div'); bg.className = 'lead-drawer-bg'; bg.addEventListener('click', () => closeDrawer());
     const d = document.createElement('div'); d.className = 'lead-drawer'; d.id = 'leadDrawer'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'פרטי ליד');
     d.innerHTML = '<div class="lead-drawer-top"><b>' + LEAD_STATUS[l.status] + '</b><button type="button" data-close aria-label="סגור">✕</button></div>' + leadCardHtml(l);
-    document.getElementById('leads').append(bg, d);
+    document.body.append(bg, d);
     d.querySelector('[data-close]').focus();
     return true;
   }
-  function closeDrawer(keepId){ document.querySelectorAll('#leads .lead-drawer, #leads .lead-drawer-bg').forEach(x => x.remove()); if (!keepId) drawerId = null; }
+  function closeDrawer(keepId){ document.querySelectorAll('.lead-drawer, .lead-drawer-bg').forEach(x => x.remove()); if (!keepId) drawerId = null; }
   function refreshLeadsUI(){ renderLeads(); if (drawerId && document.getElementById('leadDrawer')) openLead(drawerId); }
   addEventListener('keydown', e => { if (e.key === 'Escape' && drawerId) closeDrawer(); });
   async function updateLead(id, patch, card){
@@ -3380,6 +3382,8 @@
     return true;
   }
   const leadsPanel = document.getElementById('leads');
+  // the side panel sits on <body> (a fixed panel inside the tab is offset by the layout), so events are caught on the document
+  const leadsOn = (type, fn) => document.addEventListener(type, e => { if (e.target.closest && e.target.closest('#leads, .lead-drawer')) fn(e); });
   async function setStatus(id, st, card){
     const l = leads.find(x => x.id === id); if (!l || l.status === st) return;
     const patch = withAct(l, 'הועבר ל"' + LEAD_STATUS[st] + '"', { status: st });
@@ -3391,14 +3395,14 @@
     const patch = withAct(l, at ? 'נקבעה תזכורת ל' + remFmt(at) : 'בוטלה התזכורת', { remind_at: at });
     if (await updateLead(id, patch, card)) { setTimeout(refreshLeadsUI, 500); if (typeof loadToday === 'function') loadToday(); }
   }
-  leadsPanel.addEventListener('change', async (e) => {
+  leadsOn('change', async (e) => {
     const card = e.target.closest('.lead-card'); if (!card) return;
     const id = Number(card.dataset.id), l = leads.find(x => x.id === id);
     if (e.target.matches('[data-status]')) setStatus(id, e.target.value, card);
     else if (e.target.matches('[data-notes]')) await updateLead(id, withAct(l, 'עודכנו ההערות', { notes: e.target.value.slice(0, 4000) }), card);
     else if (e.target.matches('[data-remind-at]') && e.target.value) setReminder(id, new Date(e.target.value).toISOString(), card);
   });
-  leadsPanel.addEventListener('click', (e) => {
+  leadsOn('click', (e) => {
     if (e.target.closest('[data-close]')) { closeDrawer(); return; }
     const rb = e.target.closest('[data-remind]');
     if (rb) { const card = rb.closest('.lead-card'), id = Number(card.dataset.id), d = new Date(), k = rb.dataset.remind;
@@ -3415,10 +3419,10 @@
     updateLead(id, patch, card).then(ok => ok && setTimeout(refreshLeadsUI, 700));
   });
   // drag a card between stages
-  leadsPanel.addEventListener('dragstart', e => { const c = e.target.closest('.lb-card'); if (!c) return; e.dataTransfer.setData('text/plain', c.dataset.lead); e.dataTransfer.effectAllowed = 'move'; c.classList.add('dragging'); });
-  leadsPanel.addEventListener('dragend', e => { const c = e.target.closest('.lb-card'); if (c) c.classList.remove('dragging'); document.querySelectorAll('.lb-col.over').forEach(x => x.classList.remove('over')); });
-  leadsPanel.addEventListener('dragover', e => { const col = e.target.closest('.lb-col'); if (!col) return; e.preventDefault(); document.querySelectorAll('.lb-col.over').forEach(x => x !== col && x.classList.remove('over')); col.classList.add('over'); });
-  leadsPanel.addEventListener('drop', e => { const col = e.target.closest('.lb-col'); if (!col) return; e.preventDefault(); col.classList.remove('over');
+  leadsOn('dragstart', e => { const c = e.target.closest('.lb-card'); if (!c) return; e.dataTransfer.setData('text/plain', c.dataset.lead); e.dataTransfer.effectAllowed = 'move'; c.classList.add('dragging'); });
+  leadsOn('dragend', e => { const c = e.target.closest('.lb-card'); if (c) c.classList.remove('dragging'); document.querySelectorAll('.lb-col.over').forEach(x => x.classList.remove('over')); });
+  leadsOn('dragover', e => { const col = e.target.closest('.lb-col'); if (!col) return; e.preventDefault(); document.querySelectorAll('.lb-col.over').forEach(x => x !== col && x.classList.remove('over')); col.classList.add('over'); });
+  leadsOn('drop', e => { const col = e.target.closest('.lb-col'); if (!col) return; e.preventDefault(); col.classList.remove('over');
     const id = Number(e.dataTransfer.getData('text/plain')); if (id) setStatus(id, col.dataset.col, null); });
   let leadView = localStorage.getItem('leadView') || 'board';
   function setLeadView(v){ leadView = v; localStorage.setItem('leadView', v);
