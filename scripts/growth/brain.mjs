@@ -507,7 +507,9 @@ async function main() {
     L.push(cp.rollback.length ? `לחזרה אחורה (${cp.rollback.length}): ${cp.rollback.map((x) => x.what).join(" | ")}` : "אין שינוי שהזיק, אין מה להחזיר.");
   }
   if (health.suggested) L.push("", `ביצוע ההמלצות (14 יום): ${health.done} מתוך ${health.suggested} בוצעו, ${health.expired} פגו${health.owner_open ? `, ${health.owner_open} משימות שלך פתוחות` : ""}.`);
-  L.push("", "הפירוט בדשבורד, לשונית צמיחה.");
+  // routine table (owner 18.12): yesterday's routines, done / not done (dashboard tab "שגרה")
+  try { const { opsLines } = await import("../ops/ops.mjs"); const o = await opsLines(addDays(today, -1)); if (o.length) L.push("", ...o); } catch (e) { console.warn("ops line:", e.message); }
+  L.push("", "הפירוט בדשבורד, לשונית צמיחה (והשגרה בלשונית שגרה).");
   fs.writeFileSync(path.join(ROOT, ".growth-message.txt"), L.join("\n"));
   console.log(L.join("\n"));
 }

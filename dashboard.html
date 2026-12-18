@@ -129,6 +129,12 @@
   .gr-row b{ color:var(--ink); font-variant-numeric:tabular-nums; }
   .gr-up{ color:#2f7a45; } .gr-down{ color:#b3453a; }
   /* targets (data/growth/targets.json): 12 searches per product + tools track */
+  .op-grid td, .op-grid th{ text-align:center; padding:6px 5px; font-size:0.82rem; white-space:nowrap; }
+  .op-grid td:first-child, .op-grid th:first-child{ text-align:right; white-space:normal; min-width:220px; }
+  .op-grid th.op-d{ cursor:pointer; } .op-grid th.op-sel{ background:var(--paper); }
+  .op-ok{ color:#15803d; font-weight:700; } .op-half{ color:#b45309; font-weight:700; } .op-miss{ color:#b91c1c; font-weight:700; } .op-wait{ color:var(--ink-soft); }
+  .op-table td small, .op-grid td small{ display:block; color:var(--ink-soft); font-size:0.78rem; }
+  .op-nav{ padding:2px 10px !important; font-size:0.85rem !important; }
   .tg-sum{ display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 10px; font-family:var(--font-label); font-size:0.84rem; }
   .tg-sum span{ background:var(--paper); border:1px solid var(--line); border-radius:999px; padding:4px 12px; }
   .tg-table td small{ display:block; color:var(--ink-soft); font-size:0.78rem; }
@@ -704,6 +710,10 @@
               <span class="side-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span>
               <span class="side-txt"><b>צמיחה</b><small>כל המוצרים, תוכנית יומית</small></span>
             </a>
+            <a href="#routine" class="side-link" data-panel="routine">
+              <span class="side-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 15l2.5 2.5L16 13"/></svg></span>
+              <span class="side-txt"><b>שגרה</b><small>מה בוצע היום ומה הביא</small></span>
+            </a>
             <a href="#tools" class="side-link" data-panel="tools">
               <span class="side-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9l-3.8 3.8z"/></svg></span>
               <span class="side-txt"><b>כלים חינמיים</b><small>שימושים, הורדות ו-StopZkor</small></span>
@@ -1124,6 +1134,24 @@
         </div>
 
         <!-- PANEL: FREE TOOLS usage -->
+        <!-- PANEL: ROUTINE (data/ops/routines.json + Supabase ops_runs; owner 18.12.2026) -->
+        <div id="routine" class="dash-panel" data-panel="routine">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">שגרה</p>
+              <h2>כל מה שאמור לרוץ, מה בוצע ומה לא</h2>
+              <p>כל שגרה של Claude ושל המערכות האוטומטיות, לפי ימים. ירוק = בוצע, אדום = לא בוצע או נכשל. לכל ביצוע: מה נעשה ומה התועלת שהוא הביא.</p>
+            </div>
+            <button id="opRefresh" class="btn btn-ghost" type="button" style="padding:7px 16px; font-size:0.85rem;">↻ רענון</button>
+          </div>
+          <div class="tg-sum" id="opSum"></div>
+          <h3 style="margin:18px 0 6px; font-size:1.05rem;">יום: <button class="btn btn-ghost op-nav" id="opPrev" type="button">→</button> <span id="opDay"></span> <button class="btn btn-ghost op-nav" id="opNext" type="button">←</button></h3>
+          <div style="overflow-x:auto"><table class="dash-table op-table" id="opDayTable"></table></div>
+          <h3 style="margin:22px 0 6px; font-size:1.05rem;">14 הימים האחרונים</h3>
+          <p class="tu-detail" style="margin:0 0 6px">✓ בוצע · ½ בוצע חלקית · ✗ לא בוצע / נכשל · ריק = לא אמור לרוץ באותו יום. לחיצה על יום בכותרת פותחת אותו למעלה.</p>
+          <div style="overflow-x:auto"><table class="dash-table op-grid" id="opGrid"></table></div>
+        </div>
+
         <div id="tools" class="dash-panel" data-panel="tools">
           <div class="panel-head">
             <div>
@@ -1285,7 +1313,8 @@
   const logoutBtn = document.getElementById('logoutBtn');
 
   function showPanel(name){
-    if (!['seo', 'settings', 'social', 'consult', 'opps', 'studio', 'sales', 'tools', 'growth', 'partners', 'partnersTom'].includes(name)) name = 'leads';
+    if (!['seo', 'settings', 'social', 'consult', 'opps', 'studio', 'sales', 'tools', 'growth', 'routine', 'partners', 'partnersTom'].includes(name)) name = 'leads';
+    if (name === 'routine') loadRoutine();
     if (name === 'growth') { loadGrowth(); loadWeekly(); loadTargets(['al', 'tools', 'callio', 'stopzkor', 'parkingcar'], 'tgAllSum', 'tgAll'); }
     if (name === 'seo') loadRank();
     if (name === 'tools') { loadTools(); loadTargets(['tools'], 'tgToolsSum', 'tgTools'); }
@@ -2714,7 +2743,7 @@
   }
 
   // ---------- weekly: missing demand + link opportunities (data/growth/demand.json, links.json) ----------
-  const LK_STATUS = { new: 'מחכה לאישור', sent: 'נשלח', linked: '<span class="gr-up">קיבלנו קישור</span>', rejected: 'נדחה', no_reply: 'לא ענו' };
+  const LK_STATUS = { new: 'מחכה לשליחה', sent: 'נשלח', replied: '<b>ענו</b>', linked: '<span class="gr-up">קיבלנו קישור</span>', rejected: 'נדחה', no_reply: 'לא ענו' };
   async function loadWeekly(){
     const get = f => fetch('data/growth/' + f + '?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null);
     const [dm, lk] = await Promise.all([get('demand.json'), get('links.json')]);
@@ -2727,8 +2756,8 @@
     const items = lk ? lk.items || [] : [];
     if (!items.length) { ls.innerHTML = ''; lt.innerHTML = '<tbody><tr><td>החיפוש הראשון ירוץ ביום שני הקרוב.</td></tr></tbody>'; return; }
     const c = st => items.filter(x => x.status === st).length;
-    ls.innerHTML = '<span>מחכות לאישור: ' + c('new') + '</span><span>נשלחו: ' + c('sent') + '</span><span class="gr-up">קישורים שהתקבלו: ' + c('linked') + '</span>';
-    const order = { new: 0, sent: 1, linked: 2, no_reply: 3, rejected: 4 };
+    ls.innerHTML = '<span>מחכות לשליחה: ' + c('new') + '</span><span>נשלחו: ' + c('sent') + '</span><span class="gr-up">קישורים שהתקבלו: ' + c('linked') + '</span>';
+    const order = { new: 0, replied: 1, sent: 2, linked: 3, no_reply: 4, rejected: 5 };
     lt.innerHTML = '<thead><tr><th>אתר</th><th>לעמוד שלנו</th><th>למה מתאים</th><th>טיוטת פנייה</th><th>מצב</th></tr></thead><tbody>' +
       items.slice().sort((a, b) => (order[a.status] ?? 9) - (order[b.status] ?? 9) || b.date.localeCompare(a.date)).map(x =>
         '<tr><td><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.site || x.domain) + '</a><small>' + esc(x.kind || '') + (x.contact ? ' · ' + esc(x.contact) : ' · אין פרטי קשר גלויים') + '</small></td>' +
@@ -2736,6 +2765,63 @@
         '<td>' + esc(x.why || '') + '</td>' +
         '<td><b>' + esc(x.subject || '') + '</b><small style="white-space:pre-wrap">' + esc(x.draft || '') + '</small></td>' +
         '<td>' + (LK_STATUS[x.status] || esc(x.status)) + '</td></tr>').join('') + '</tbody>';
+  }
+
+  // ---------- routine table (data/ops/routines.json + Supabase ops_runs, owner 18.12.2026) ----------
+  const ilDay = (d = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem' }).format(d);
+  const dayAdd = (s, n) => { const d = new Date(s + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+  const dowOf = s => new Date(s + 'T12:00:00Z').getUTCDay();
+  const DOW = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'];
+  const OP_ST = { done: ['✓', 'op-ok', 'בוצע'], partial: ['½', 'op-half', 'בוצע חלקית'], failed: ['✗', 'op-miss', 'נכשל'], skipped: ['✗', 'op-miss', 'דולג'] };
+  let opState = { routines: [], runs: new Map(), day: null };
+  const opDays = r => r.days.length === 7 ? 'כל יום' : r.days.map(d => DOW[d]).join(' ');
+  function opCell(r, d, today){
+    if (!r.days.includes(dowOf(d))) return ['', '', ''];
+    const x = opState.runs.get(r.id + '|' + d);
+    if (x) return OP_ST[x.status] || ['?', '', x.status];
+    if (d === today) return ['…', 'op-wait', 'עוד לא רץ היום' + (r.time ? ' (מתוכנן ' + r.time + ')' : '')];
+    return ['✗', 'op-miss', 'לא בוצע'];
+  }
+  function drawRoutineDay(){
+    const today = ilDay(), d = opState.day;
+    document.getElementById('opDay').textContent = (d === today ? 'היום, ' : '') + 'יום ' + DOW[dowOf(d)] + ' ' + grDate(d);
+    document.getElementById('opNext').disabled = d >= today;
+    const due = opState.routines.filter(r => r.days.includes(dowOf(d)));
+    document.getElementById('opDayTable').innerHTML = !due.length ? '<tbody><tr><td>אין שגרה ביום הזה.</td></tr></tbody>' :
+      '<thead><tr><th>שגרה</th><th>מי</th><th>מצב</th><th>מה בוצע</th><th>התועלת</th></tr></thead><tbody>' + due.map(r => {
+        const x = opState.runs.get(r.id + '|' + d), [ic, cls, txt] = opCell(r, d, today);
+        return '<tr><td><b>' + esc(r.name) + '</b><small>' + esc(r.product) + ' · ' + esc(r.time || '') + '</small></td>' +
+          '<td>' + (r.by === 'claude' ? 'Claude (סשן)' : 'אוטומטי') + '</td>' +
+          '<td class="' + cls + '">' + ic + ' ' + esc(txt) + '</td>' +
+          '<td>' + esc(x && x.summary || '') + (x && x.link ? '<small><a href="' + esc(x.link) + '" target="_blank" rel="noopener">קישור</a></small>' : '') + '</td>' +
+          '<td>' + esc(x && x.benefit || '') + '<small>נמדד: ' + esc(r.benefit || '') + '</small></td></tr>';
+      }).join('') + '</tbody>';
+    document.querySelectorAll('#opGrid th.op-d').forEach(th => th.classList.toggle('op-sel', th.dataset.d === d));
+  }
+  document.getElementById('opPrev').addEventListener('click', () => { opState.day = dayAdd(opState.day, -1); drawRoutineDay(); });
+  document.getElementById('opNext').addEventListener('click', () => { opState.day = dayAdd(opState.day, 1); drawRoutineDay(); });
+  document.getElementById('opRefresh').addEventListener('click', () => loadRoutine());
+  async function loadRoutine(){
+    const today = ilDay(), from = dayAdd(today, -13);
+    const [reg, runs] = await Promise.all([
+      fetch('data/ops/routines.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null),
+      sb.from('ops_runs').select('*').gte('run_date', dayAdd(today, -40)).then(r => r.data || []).catch(() => [])]);
+    if (!reg) { document.getElementById('opDayTable').innerHTML = '<tbody><tr><td>רשימת השגרה לא נטענה.</td></tr></tbody>'; return; }
+    opState.routines = reg.routines;
+    opState.runs = new Map(runs.map(x => [x.routine + '|' + x.run_date, x]));
+    if (!opState.day) opState.day = today;
+    const days = []; for (let d = from; d <= today; d = dayAdd(d, 1)) days.push(d);
+    let due = 0, ok = 0, tDue = 0, tOk = 0;
+    for (const d of days) for (const r of opState.routines) { const [ic] = opCell(r, d, today); if (!ic || ic === '…') { if (ic === '…') tDue++; continue; } if (d >= dayAdd(today, -6)) { due++; if (ic === '✓' || ic === '½') ok++; } if (d === today) { tDue++; if (ic === '✓' || ic === '½') tOk++; } }
+    const last = r => { const x = runs.filter(y => y.routine === r.id && ['done', 'partial'].includes(y.status)).sort((a, b) => b.run_date.localeCompare(a.run_date))[0]; return x; };
+    document.getElementById('opSum').innerHTML = '<span>היום: ' + tOk + ' מתוך ' + tDue + ' בוצעו</span><span>7 ימים: ' + ok + ' מתוך ' + due + ' (' + (due ? Math.round(ok * 100 / due) : 0) + '%)</span><span>' + opState.routines.length + ' שגרות, ' + opState.routines.filter(r => r.by === 'claude').length + ' מהן סשני Claude</span>';
+    document.getElementById('opGrid').innerHTML = '<thead><tr><th>שגרה</th>' + days.map(d => '<th class="op-d" data-d="' + d + '">' + DOW[dowOf(d)] + '<br>' + d.slice(8) + '.' + d.slice(5, 7) + '</th>').join('') + '<th>ביצוע אחרון ותועלת</th></tr></thead><tbody>' +
+      opState.routines.map(r => { const l = last(r);
+        return '<tr><td><b>' + esc(r.name) + '</b><small>' + esc(r.product) + ' · ' + opDays(r) + ' · ' + (r.by === 'claude' ? 'סשן Claude' : 'אוטומטי') + '</small></td>' +
+          days.map(d => { const [ic, cls, txt] = opCell(r, d, today); return '<td class="' + cls + '" title="' + esc(txt) + '">' + ic + '</td>'; }).join('') +
+          '<td style="white-space:normal; text-align:right; min-width:200px">' + (l ? grDate(l.run_date) + ': ' + esc(l.benefit || l.summary || '') : '<span class="op-miss">עוד לא בוצע</span>') + '</td></tr>'; }).join('') + '</tbody>';
+    document.querySelectorAll('#opGrid th.op-d').forEach(th => th.addEventListener('click', () => { opState.day = th.dataset.d; drawRoutineDay(); }));
+    drawRoutineDay();
   }
 
   document.getElementById('grRefresh').addEventListener('click', () => loadGrowth());

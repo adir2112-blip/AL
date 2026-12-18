@@ -1,10 +1,11 @@
 // Link opportunities (owner 18.12.2026, improvement 5): links from other sites are what moves a page
-// from page 3 to page 1, and so far this was fully manual. Once a week, for the main target searches of
-// every product, Claude searches the web for Israeli pages where a link to OUR page truly fits: lists of
+// from page 3 to page 1, and so far this was fully manual. Every day (owner 18.12: "ברמה היומית"), for
+// the main target searches of every product, Claude searches the web for Israeli pages where a link to OUR page truly fits: lists of
 // recommended tools/apps, roundups that list competitors, resource pages, directories, guides that
 // answer the search without a tool. For each it drafts a short, honest Hebrew outreach message.
-// NOTHING is sent automatically: the owner approves each message, then it is sent from
-// al.systems.service@gmail.com (owner rule), one message per site, ever (data/growth/links.json).
+// Sending: owner 18.12 approved a daily routine without per-message approval: the scheduled Claude
+// session "link-send" (C:\ClaudeHub\ops) sends at most 3 a day from al.systems.service@gmail.com
+// (owner rule), one message per site, ever (data/growth/links.json), and logs it in the routine table.
 // The same run checks earlier "sent" opportunities: if the page now links to us -> "linked".
 import fs from "node:fs";
 import path from "node:path";
@@ -14,7 +15,7 @@ const DIR = path.resolve(import.meta.dirname, "..", "..", "data", "growth");
 const FILE = path.join(DIR, "links.json");
 const SITE = { al: "https://al-systems.co.il", tools: "https://al-systems.co.il", callio: "https://callio-ai.com", stopzkor: "https://stopzkor.co.il", parkingcar: "https://parkingcar-9mp.pages.dev" };
 const OUR_DOMAINS = ["al-systems.co.il", "callio-ai.com", "stopzkor.co.il", "parkingcar"];
-const PER_RUN = 5; // target searches per run, round-robin across products
+const PER_RUN = Number(process.env.LINKS_PER_RUN || 3); // target searches per daily run, round-robin across products
 const today = () => new Date().toISOString().slice(0, 10);
 const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch { return d; } };
 const domainOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
@@ -27,10 +28,13 @@ async function find(client, product, target, knownDomains) {
 חפש ברשת (בעברית) עמודים שבהם קישור לעמוד שלנו באמת מתאים ומועיל לקוראים שלהם:
 - רשימות של כלים / אפליקציות / שירותים מומלצים בנושא (במיוחד כאלה שכבר מונות מתחרים)
 - עמודי משאבים, מדריכים ובלוגים שעונים על החיפוש בלי כלי, אינדקסים ומדריכי עסקים
+- עמודי "קישורים שימושיים" / "כלים לסטודנטים" / "מידע לעסקים" של מוסדות: מכללות, בתי ספר, ספריות, עמותות,
+  רשויות מקומיות, מרכזי מעוף ומרכזי עסקים, לשכות ואיגודים, משרדי רואי חשבון ויועצי שכר (למחשבונים ולכלים)
 - לא: רשתות חברתיות, פורומים עם חשבון חובה, אתרי מתחרים ישירים, אתרי ספאם או "פרסם מאמר בתשלום"
 דלג על הדומיינים האלה (כבר פנינו או אצלנו): ${[...knownDomains, ...OUR_DOMAINS].join(", ") || "אין"}
 
-לכל הזדמנות (עד 4, רק טובות באמת): קרא את העמוד, ומצא דרך פנייה גלויה באתר (אימייל או טופס צור קשר), אם יש.
+לכל הזדמנות (עד 4, רק טובות באמת): קרא את העמוד, ומצא דרך פנייה גלויה באתר: אימייל שהאתר פרסם (עדיף), או טופס צור קשר כללי.
+לא טופס הרשמה / לידים / הזמנת שירות (למשל "השאירו פרטים ונחזור" של מכללה): פנייה כזו נכנסת כליד מזויף, אז contact ריק.
 כתוב טיוטת פנייה קצרה בעברית (3-5 משפטים) מ-A.L Systems: מה ראינו בעמוד שלהם, למה העמוד שלנו מוסיף לקוראים שלהם (ספציפי), בקשה פשוטה. בלי חנפנות, בלי הבטחות, בלי הצעת תשלום.
 
 החזר JSON בלבד:
