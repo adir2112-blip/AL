@@ -128,6 +128,11 @@
   .gr-row{ display:flex; justify-content:space-between; gap:8px; font-family:var(--font-label); font-size:0.84rem; color:var(--ink-soft); padding:3px 0; }
   .gr-row b{ color:var(--ink); font-variant-numeric:tabular-nums; }
   .gr-up{ color:#2f7a45; } .gr-down{ color:#b3453a; }
+  /* targets (data/growth/targets.json): 12 searches per product + tools track */
+  .tg-sum{ display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 10px; font-family:var(--font-label); font-size:0.84rem; }
+  .tg-sum span{ background:var(--paper); border:1px solid var(--line); border-radius:999px; padding:4px 12px; }
+  .tg-table td small{ display:block; color:var(--ink-soft); font-size:0.78rem; }
+  .tg-lvl{ font-family:var(--font-label); font-size:0.78rem; background:#f3ecdf; border-radius:6px; padding:2px 8px; white-space:nowrap; }
   /* "where are we in Google" (data/growth/rank.json) */
   .rk-meta{ font-size:0.85rem; color:var(--muted, #667); margin:0 0 14px; }
   .rk-moves{ display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px; margin-bottom:26px; }
@@ -1098,6 +1103,10 @@
           <div class="gr-check" id="grCheck"></div>
           <div class="gr-cards" id="grCards"></div>
           <div class="gr-plan" id="grPlan"></div>
+          <h3 style="margin:22px 0 6px; font-size:1.05rem;">יעדים בגוגל: 12 חיפושים לכל מוצר</h3>
+          <p class="tu-detail" style="margin:0 0 6px">המיקום הממוצע ב-7 ימים מול 7 הקודמים. כל יעד חייב לעלות לפחות מקום אחד ב-14 יום, אחרת עובר לשלב הבא: חיזוק העמוד ← עמוד ייעודי ← קישורים פנימיים ← קישורים מאתרים אחרים.</p>
+          <div class="tg-sum" id="tgAllSum"></div>
+          <div style="overflow-x:auto"><table class="dash-table tg-table" id="tgAll"></table></div>
           <h3 style="margin:22px 0 6px; font-size:1.05rem;">ניתוח העמודים</h3>
           <p class="tu-detail" style="margin:0 0 6px">העמודים עם הכי הרבה הופעות בגוגל ב-28 יום, מה מחפשים כדי להגיע אליהם, ומה כתוב בהם היום באתר. זה מה שהמנוע קורא לפני שהוא מחליט.</p>
           <div style="overflow-x:auto"><table class="dash-table gr-pages" id="grPages"></table></div>
@@ -1137,6 +1146,10 @@
           <div class="tu-dev" id="tuDev"></div>
           <div style="overflow-x:auto"><table class="dash-table" id="tuTable"></table></div>
           <p class="tu-detail" id="tuNote" style="margin-top:10px"></p>
+          <h3 style="margin:26px 0 4px; font-size:1.05rem;">קידום הכלים בגוגל</h3>
+          <p class="tu-detail" style="margin:0 0 6px">מנוע נפרד לכלים: עד 12 חיפושים שגוגל עונה עליהם בעמוד של כלי. כל יום נמדד המיקום. פעמיים בשבוע (א׳ וד׳) המנוע מחזק את עמודי הכלים שעוד לא בטופ ופותח שינוי לאישור. כלי שלא עלה ב-14 יום עובר לשלב חזק יותר.</p>
+          <div class="tg-sum" id="tgToolsSum"></div>
+          <div style="overflow-x:auto"><table class="dash-table tg-table" id="tgTools"></table></div>
         </div>
 
         <!-- PANEL: SEO -->
@@ -1266,9 +1279,9 @@
 
   function showPanel(name){
     if (!['seo', 'settings', 'social', 'consult', 'opps', 'studio', 'sales', 'tools', 'growth', 'partners', 'partnersTom'].includes(name)) name = 'leads';
-    if (name === 'growth') loadGrowth();
+    if (name === 'growth') { loadGrowth(); loadTargets(['al', 'tools', 'callio', 'stopzkor', 'parkingcar'], 'tgAllSum', 'tgAll'); }
     if (name === 'seo') loadRank();
-    if (name === 'tools') loadTools();
+    if (name === 'tools') { loadTools(); loadTargets(['tools'], 'tgToolsSum', 'tgTools'); }
     document.querySelectorAll('.side-link').forEach(a => a.classList.toggle('on', a.dataset.panel === name));
     document.querySelectorAll('.dash-panel').forEach(p => p.classList.toggle('on', p.dataset.panel === name));
     if (name === 'consult') csShowMap();
@@ -2667,6 +2680,32 @@
   const GR_VERDICT = { better: '<span class="gr-up">עזר</span>', worse: '<span class="gr-down">הזיק</span>', flat: 'בלי שינוי' };
   const grDate = d => d ? d.split('-').reverse().join('.') : '';
   const grArrow = (a, b) => a > b ? '<span class="gr-up">↑</span>' : a < b ? '<span class="gr-down">↓</span>' : '';
+  // ---------- targets (data/growth/targets.json, daily) ----------
+  const TG_NAMES = { al: 'A.L Systems', callio: 'Callio', stopzkor: 'StopZkor', parkingcar: 'ParkingCar', tools: 'כלים חינמיים' };
+  const TG_SITE = { al: 'https://al-systems.co.il', tools: 'https://al-systems.co.il', callio: 'https://callio-ai.com', stopzkor: 'https://stopzkor.co.il', parkingcar: 'https://parkingcar-9mp.pages.dev' };
+  const TG_LVL = ['חיזוק העמוד', 'עמוד ייעודי', 'קישורים פנימיים', 'קישורים מבחוץ'];
+  const TG_TREND = { up: '<span class="gr-up">↑ עלה</span>', new: '<span class="gr-up">חדש</span>', top: '🏆 טופ 3', down: '<span class="gr-down">↓ ירד</span>', flat: 'יציב', nodata: 'אין נתונים עדיין' };
+  async function loadTargets(keys, sumId, tableId){
+    let t = null;
+    try { const r = await fetch('data/growth/targets.json?t=' + Date.now()); if (r.ok) t = await r.json(); } catch (e) {}
+    const tb = document.getElementById(tableId), sum = document.getElementById(sumId);
+    if (!t) { tb.innerHTML = '<tbody><tr><td>עוד אין נתונים.</td></tr></tbody>'; return; }
+    const rows = keys.flatMap(k => ((t.products || {})[k] || []).map(x => ({ k, x })));
+    if (!rows.length) { sum.innerHTML = ''; tb.innerHTML = '<tbody><tr><td>היעדים ייבחרו בריצה הבאה של המנוע (כל בוקר).</td></tr></tbody>'; return; }
+    const cnt = tr => rows.filter(r => (r.x.last || {}).trend === tr).length;
+    sum.innerHTML = '<span>' + rows.length + ' יעדים</span><span class="gr-up">עלו ' + (cnt('up') + cnt('new')) + '</span><span class="gr-down">ירדו ' + cnt('down') + '</span><span>בטופ 3: ' + cnt('top') + '</span>' + (t.updated ? '<span>עודכן ' + grDate(t.updated) + '</span>' : '');
+    rows.sort((a, b) => keys.indexOf(a.k) - keys.indexOf(b.k) || (((a.x.last || {}).pos ?? 999) - ((b.x.last || {}).pos ?? 999)));
+    tb.innerHTML = '<thead><tr>' + (keys.length > 1 ? '<th>מוצר</th>' : '') + '<th>חיפוש</th><th>מקום עכשיו</th><th>מגמה</th><th>מאז שהתחלנו</th><th>שלב</th><th>הופעות (7 ימים)</th></tr></thead><tbody>' +
+      rows.map(({ k, x }) => { const l = x.last || {};
+        return '<tr>' + (keys.length > 1 ? '<td>' + esc(TG_NAMES[k] || k) + '</td>' : '') +
+          '<td><b>' + esc(x.query) + '</b><small><a href="' + esc((TG_SITE[k] || '') + x.page) + '" target="_blank" rel="noopener">' + esc(x.page) + '</a></small></td>' +
+          '<td>' + (l.pos ?? '—') + (l.prev_pos != null ? '<small>היה ' + l.prev_pos + '</small>' : '') + '</td>' +
+          '<td>' + (TG_TREND[l.trend] || '—') + '</td>' +
+          '<td>' + (x.start_pos ?? '—') + ' ← ' + (l.pos ?? '—') + (x.best_pos != null ? '<small>הכי טוב ' + x.best_pos + '</small>' : '') + '<small>מ-' + grDate(x.added) + '</small></td>' +
+          '<td><span class="tg-lvl">' + TG_LVL[x.level || 0] + '</span></td>' +
+          '<td>' + (l.impr ?? 0) + '</td></tr>'; }).join('') + '</tbody>';
+  }
+
   document.getElementById('grRefresh').addEventListener('click', () => loadGrowth());
   async function loadGrowth(){
     const get = f => fetch('data/growth/' + f + '?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null);

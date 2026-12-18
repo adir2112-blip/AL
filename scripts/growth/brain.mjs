@@ -12,13 +12,15 @@ import Anthropic from "@anthropic-ai/sdk";
 import fs from "node:fs";
 import path from "node:path";
 import { SITES, loadHistory } from "./snapshot.mjs";
-import { runTargets, escalationAction, LEVEL_HE, ARROW } from "./targets.mjs";
+import { runTargets, escalationAction, LEVEL_HE, ARROW, TRACKS } from "./targets.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..", "..");
 const DIR = path.join(ROOT, "data", "growth");
 const CHECKPOINT_DATE = "2026-12-18";
 const BASELINE_DATE = "2026-12-04";
 const PRODUCTS = { al: "A.L Systems", callio: "Callio", stopzkor: "StopZkor", parkingcar: "ParkingCar" };
+// names for target lists, including tracks (tools on the AL site)
+const NAMES = { ...PRODUCTS, ...Object.fromEntries(Object.entries(TRACKS).map(([k, t]) => [k, t.name])) };
 const LAG = 3; // Search Console days are final after ~3 days
 
 const fmt = (d) => d.toISOString().slice(0, 10);
@@ -421,7 +423,7 @@ async function main() {
   const blocked = closedKeys.map((k) => { const s = sugs.find((x) => x.key === k); const reason = blockedReason(sugs, s); return reason ? { type: s.type, product: s.product, page: s.page, reason } : null; }).filter(Boolean);
   const learn = { works, health: engineHealth(sugs), open: sugs.filter((s) => s.status === "open"), blocked, isBlocked: (a) => blockedReason(sugs, a) };
   let p = null;
-  const escActions = (tg.escalations || []).map((e) => escalationAction(e, PRODUCTS[e.product]));
+  const escActions = (tg.escalations || []).map((e) => escalationAction(e, NAMES[e.product]));
   recordSuggestions(sugs, escActions);
   try { p = await plan(score, opps, lessons, recent, past, existingTools(), learn, tg); } catch (e) { console.warn("plan failed:", e.message); }
   if (p) recordSuggestions(sugs, p.actions);
@@ -460,20 +462,22 @@ async function main() {
   L.push(`• לידים באתר AL: ${week.leads} (היו ${prev.leads}) · כלים: ${week.tool_use} שימושים, ${week.tool_download} הורדות`);
   try { if (Object.keys(tg.status || {}).length) {
     L.push("", "🎯 יעדים בגוגל (מיקום ממוצע, 7 ימים מול 7 קודמים):");
-    for (const [k, n] of Object.entries(PRODUCTS)) {
+    for (const [k, n] of Object.entries(NAMES)) {
       const st = tg.status[k]; if (!st || !st.targets) continue;
       const dot = { green: "🟢", red: "🔴", flat: "⚪" }[st.color];
       L.push(`${dot} ${n}: ${st.avg_prev ?? "?"}→${st.avg_pos ?? "?"} · עלו ${st.green}, ירדו ${st.red}, בטופ 3 ${st.top}${st.nodata ? `, בלי נתונים ${st.nodata}` : ""}`);
     }
     const t = tg.targets || {}, fullTable = (tg.escalations || []).length || (t.started && Math.round((new Date(today) - new Date(t.started)) / 864e5) % 14 === 0);
     if (fullTable) {
-      L.push("", "📋 כל היעדים:");
+      L.push("", "📋 יעדים שזזו (הטבלה המלאה בעמוד הניהול):");
+      // 12 targets per list: the message lists what moved (up/down/top); the full table is in the dashboard
       for (const [k, list] of Object.entries(t.products || {})) for (const x of list) {
         const l = x.last || {};
-        L.push(`${ARROW[l.trend] || "…"} ${PRODUCTS[k]} · ״${x.query}״: ${x.start_pos ?? "?"}→${l.pos ?? "?"} · עכשיו: ${LEVEL_HE[["strengthen_page", "new_page", "cross_link", "outreach"][x.level]]}`);
+        if (!["up", "down", "top"].includes(l.trend)) continue;
+        L.push(`${ARROW[l.trend] || "…"} ${NAMES[k]} · ״${x.query}״: ${x.start_pos ?? "?"}→${l.pos ?? "?"} · עכשיו: ${LEVEL_HE[["strengthen_page", "new_page", "cross_link", "outreach"][x.level]]}`);
       }
     }
-    for (const e of tg.escalations || []) L.push(`⏫ ${PRODUCTS[e.product]} ״${e.query}״ לא עלה ב-14 יום (מקום ${e.pos}): עובר ל${LEVEL_HE[e.type]}`);
+    for (const e of tg.escalations || []) L.push(`⏫ ${NAMES[e.product]} ״${e.query}״ לא עלה ב-14 יום (מקום ${e.pos}): עובר ל${LEVEL_HE[e.type]}`);
   } } catch (e) { console.warn("targets message:", e.message); }
   if (watch.length) {
     L.push("", `👀 מעקב צמוד, שינויים שעלו לאוויר (נתוני גוגל עד ${end.slice(5).split("-").reverse().join(".")}):`);
