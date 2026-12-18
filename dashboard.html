@@ -292,6 +292,10 @@
   .pj-btn{ font-family:var(--font-label); font-size:.8rem; font-weight:700; border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:10px; padding:7px 12px; cursor:pointer; }
   .pj-btn.ok{ background:var(--ink); color:#fff; border-color:var(--ink); }
   .pj-btn:disabled{ opacity:.5; cursor:wait; }
+  .pj-btn.run{ background:var(--gold-wash); border-color:var(--gold-deep); color:var(--gold-deep); }
+  .pj-res{ font-family:var(--font-label); font-size:.78rem; border-radius:8px; padding:5px 9px; background:#eaf5ec; color:#245c33; }
+  .pj-res.st-failed{ background:#fbe4e1; color:#8f2f25; }
+  .td-item .pj-pend{ white-space:nowrap; }
   .pj-pend{ font-family:var(--font-label); font-size:.76rem; color:var(--gold-deep); font-weight:700; }
   .pj-text{ width:100%; box-sizing:border-box; min-height:80px; border:1px solid var(--line); border-radius:12px; padding:10px; font:inherit; font-size:.9rem; }
   .pj-send{ display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
@@ -1847,7 +1851,7 @@
     tdRender();
   }
   function tdRender(){
-    const pd = typeof pendingDone === 'function' ? pendingDone() : new Set();
+    const pd = typeof pendingDone === 'function' ? pendingDone() : new Set(), busy = typeof itemBusy === 'function' ? itemBusy() : new Map();
     const sn = tdSnoozed(), open = tdState.items.filter(i => !sn[i.id] && !(i.hub && pd.has(i.hub)));
     const urgent = open.filter(i => i.urgent).length;
     const f = tdState.filter, shown = open.filter(i => f === 'all' || (f === 'urgent' ? i.urgent : i.cat === f));
@@ -1857,7 +1861,9 @@
     document.getElementById('tdList').innerHTML = shown.length ? shown.map(i => { const old = Date.now() - i.at > 2 * 864e5;
       return '<div class="td-item"><span class="td-dot ' + i.cat + '"></span><div class="td-body"><b>' + esc(i.title) + '</b><small>' + TD_CAT[i.cat] + ' · ' + esc(i.meta) + '</small></div>' +
         '<span class="td-age' + (old ? ' old' : '') + '">' + (i.ageText || tdAge(i.at)) + '</span>' +
-        (i.hub ? '<button type="button" class="td-hubdone" data-hubdone="' + esc(i.hub) + '" data-proj="' + esc(i.project || '') + '" title="סמן כבוצע במרכז השליטה" aria-label="סמן כבוצע">✓</button>' : '') +
+        (i.hub && busy.has(i.hub) ? '<span class="pj-pend">' + busy.get(i.hub) + '</span>'
+          : i.hub ? '<button type="button" class="td-hubdone" data-hubverify="' + esc(i.hub) + '" data-proj="' + esc(i.project || '') + '" title="קלוד יבדוק אם זה כבר בוצע" aria-label="תבדוק אם בוצע">🔍</button>' +
+            '<button type="button" class="td-hubdone" data-hubdone="' + esc(i.hub) + '" data-proj="' + esc(i.project || '') + '" title="סמן כבוצע במרכז השליטה" aria-label="סמן כבוצע">✓</button>' : '') +
         '<a class="td-go" href="' + (i.hub && i.project ? '#proj-' + esc(i.project) : esc(i.href)) + '"' + (i.ext && !i.hub ? ' target="_blank" rel="noopener"' : '') + '>' + i.act + '</a>' +
         '<button type="button" class="td-snooze" data-snooze="' + esc(i.id) + '" title="הסתר עד מחר" aria-label="הסתר עד מחר">✕</button></div>'; }).join('')
       : '<div class="td-empty">' + (open.length ? 'אין כאן כלום בסינון הזה.' : 'אין כלום שמחכה לך. הכל מטופל.') + '</div>';
@@ -1899,6 +1905,16 @@
     return rows.filter(r => r.recurring ? (r.since || '0000') <= m && (!r.until || r.until >= m) : r.month === m);
   }
   const moneySum = (rows, kind) => rows.filter(r => r.kind === kind).reduce((t, r) => t + Number(r.amount || 0), 0);
+  const BUSY_L = { 'done-pending': 'יסומן כבוצע', 'done-applied': 'יסומן כבוצע', 'verify-pending': '🔍 נשלח לבדיקה (עד 10 דק׳)', 'verify-running': '🔍 קלוד בודק עכשיו...',
+    'run-pending': '▶ נשלח לביצוע (עד 10 דק׳)', 'run-running': '▶ קלוד מבצע עכשיו...' };
+  function itemBusy(){ const m = new Map();
+    tdBoard.actions.forEach(a => { if (!a.item_id || m.has(a.item_id)) return; const age = Date.now() - new Date(a.created_at).getTime();
+      if (a.kind === 'done' && a.status !== 'failed' && age < 3 * 3600e3) m.set(a.item_id, BUSY_L['done-' + (a.status === 'applied' ? 'applied' : 'pending')]);
+      else if ((a.kind === 'verify' || a.kind === 'run') && (a.status === 'pending' || a.status === 'running') && age < 6 * 3600e3) m.set(a.item_id, BUSY_L[a.kind + '-' + a.status]); });
+    return m; }
+  function itemResult(){ const m = new Map();
+    tdBoard.actions.forEach(a => { if (a.item_id && !m.has(a.item_id) && (a.kind === 'verify' || a.kind === 'run') && (a.status === 'applied' || a.status === 'failed') && Date.now() - new Date(a.applied_at || a.created_at).getTime() < 24 * 3600e3) m.set(a.item_id, a); });
+    return m; }
   const pendingDone = () => new Set(tdBoard.actions.filter(a => a.kind === 'done' && a.status !== 'failed' && Date.now() - new Date(a.created_at).getTime() < 3 * 3600e3).map(a => a.item_id));
 
   async function loadBoard(){
@@ -1971,14 +1987,14 @@
     if (error) { alert('לא נשמר: ' + error.message); return null; }
     tdBoard.actions.unshift(data); return data;
   }
-  const ACT_L = { done: 'סימון כבוצע', snooze: 'דחייה', note: 'הערה', ask: 'הוראה לקלוד' };
-  const ACT_ST = { pending: 'ממתין למחשב (עד 10 דק׳)', applied: 'בוצע', failed: 'נכשל' };
+  const ACT_L = { done: 'סימון כבוצע', snooze: 'דחייה', note: 'הערה', ask: 'הוראה לקלוד', verify: 'בדיקה אם בוצע', run: 'ביצוע עכשיו' };
+  const ACT_ST = { pending: 'ממתין למחשב (עד 10 דק׳)', running: 'קלוד עובד על זה', applied: 'הסתיים', failed: 'נכשל' };
   function openProject(id, keep){
     const p = tdBoard.projects.find(x => x.id === id); if (!p) return false;
     if (!keep) closeDrawer();
     document.querySelectorAll('.pj-drawer, .pj-drawer-bg').forEach(x => x.remove());
     tdBoard.openProj = id;
-    const pend = pendingDone(), tom = dayAdd(ilDay(), 1);
+    const busy = itemBusy(), res = itemResult(), tom = dayAdd(ilDay(), 1);
     const acts = tdBoard.actions.filter(a => a.project === id || p.items.some(i => i.id === a.item_id)).slice(0, 8);
     const bg = document.createElement('div'); bg.className = 'lead-drawer-bg pj-drawer-bg'; bg.addEventListener('click', closeProject);
     const d = document.createElement('div'); d.className = 'lead-drawer pj-drawer'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', p.name);
@@ -1986,21 +2002,31 @@
       '<p class="pj-dwhy pj-' + p.light + '">' + LIGHT[p.light] + ' · ' + esc(p.why || '') + '</p>' +
       (p.url ? '<p class="pj-link"><a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.url.replace(/^https?:\/\//, '')) + ' ↗</a></p>' : '') +
       '<h4 class="pj-h">משימות פתוחות (' + p.open_items + ')</h4>' +
-      (p.items.length ? p.items.map(i => { const late = i.due && i.due < ilDay(), pd = pend.has(i.id);
+      (p.items.length ? p.items.map(i => { const late = i.due && i.due < ilDay(), bz = busy.get(i.id), pd = !!bz, rs = res.get(i.id);
         return '<div class="pj-item' + (pd ? ' pend' : '') + '" data-item="' + esc(i.id) + '"><div class="pj-item-t"><b>' + esc(i.title) + '</b><small>' + (OWNER_L[i.owner] || i.owner || '') + (i.due ? ' · <span class="' + (late ? 'late' : '') + '">' + (i.type === 'check' ? 'בדיקה ' : 'עד ') + ddmm(i.due) + '</span>' : '') + ' · ' + esc(i.id) + '</small></div>' +
-          (pd ? '<span class="pj-pend">יסומן כבוצע</span>' : '<div class="pj-item-a"><button type="button" class="pj-btn ok" data-act="done">✓ בוצע</button><input type="date" value="' + tom + '" min="' + tom + '" aria-label="לדחות עד"><button type="button" class="pj-btn" data-act="snooze">דחה</button></div>') + '</div>'; }).join('')
+          (rs && !bz ? '<small class="pj-res st-' + rs.status + '">' + (rs.kind === 'verify' ? 'תוצאת הבדיקה: ' : 'תוצאת הביצוע: ') + esc(rs.result || '') + '</small>' : '') +
+          (pd ? '<span class="pj-pend">' + bz + '</span>' : '<div class="pj-item-a"><button type="button" class="pj-btn ok" data-act="done">✓ בוצע</button>' +
+            '<button type="button" class="pj-btn" data-act="verify" title="קלוד בודק במחשב אם זה באמת בוצע: אם כן, סוגר; אם לא, מסמן לא בוצע">🔍 תבדוק אם בוצע</button>' +
+            (i.owner === 'claude' ? '<button type="button" class="pj-btn run" data-act="run" title="קלוד מבצע את המשימה עכשיו ועוצר לפני כל דבר שיוצא החוצה">▶ בצע עכשיו</button>' : '') + '<input type="date" value="' + tom + '" min="' + tom + '" aria-label="לדחות עד"><button type="button" class="pj-btn" data-act="snooze">דחה</button></div>') + '</div>'; }).join('')
         : '<div class="td-empty">אין משימות פתוחות.</div>') +
       '<h4 class="pj-h">לכתוב לקלוד על ' + esc(p.name) + '</h4>' +
       '<textarea class="pj-text" maxlength="1000" placeholder="למשל: תבדוק למה הטופס לא שולח מייל, או: החלטתי שלא ממשיכים עם ספק X"></textarea>' +
       '<div class="pj-send"><button type="button" class="pj-btn ok" data-act="ask">שלח כהוראה לקלוד</button><button type="button" class="pj-btn" data-act="note">שמור כהערה ביומן</button></div>' +
       '<p class="pj-hint">ההוראה נכנסת כמשימה של קלוד בפרויקט; הסשן הבא שעובד עליו יבצע אותה. הכל מגיע למחשב תוך 10 דקות.</p>' +
-      (acts.length ? '<h4 class="pj-h">בקשות אחרונות</h4>' + acts.map(a => '<div class="pj-act"><span>' + ACT_L[a.kind] + (a.text ? ': ' + esc(a.text.slice(0, 80)) : a.item_id ? ' · ' + esc(a.item_id) : '') + '</span><small class="st-' + a.status + '">' + ACT_ST[a.status] + (a.status === 'failed' && a.result ? ' · ' + esc(a.result) : '') + '</small></div>').join('') : '');
+      (acts.length ? '<h4 class="pj-h">בקשות אחרונות</h4>' + acts.map(a => '<div class="pj-act"><span>' + ACT_L[a.kind] + (a.text ? ': ' + esc(a.text.slice(0, 80)) : a.item_id ? ' · ' + esc(a.item_id) : '') + '</span><small class="st-' + a.status + '">' + ACT_ST[a.status] + ((a.status === 'failed' || a.kind === 'verify' || a.kind === 'run') && a.result && a.status !== 'pending' ? ' · ' + esc(a.result) : '') + '</small></div>').join('') : '');
     document.body.append(bg, d);
     if (!keep) d.querySelector('[data-pclose]').focus();
     d.addEventListener('click', async e => {
       if (e.target.closest('[data-pclose]')) { closeProject(); return; }
       const b = e.target.closest('[data-act]'); if (!b) return;
       const kind = b.dataset.act, row = b.closest('[data-item]');
+      if (kind === 'verify' || kind === 'run') {
+        if (kind === 'run' && !confirm('קלוד יתחיל לבצע את המשימה עכשיו במחשב, ויעצור לפני כל דבר שיוצא החוצה (פרסום, שליחה, מיזוג). להמשיך?')) return;
+        b.disabled = true;
+        if (await addAction({ kind, item_id: row.dataset.item, project: p.id })) { tdToast({ title: kind === 'verify' ? 'קלוד יבדוק אם זה בוצע (מתחיל תוך 10 דקות)' : 'קלוד יתחיל לבצע תוך 10 דקות' }, 1); openProject(id, true); tdRender(); }
+        else b.disabled = false;
+        return;
+      }
       if (kind === 'done' || kind === 'snooze') {
         const item = row.dataset.item, due = row.querySelector('input[type=date]').value;
         if (kind === 'snooze' && !due) return;
@@ -2020,9 +2046,10 @@
   addEventListener('keydown', e => { if (e.key === 'Escape' && tdBoard.openProj) closeProject(); });
 
   // "✓" on a control-centre task in the inbox
-  document.getElementById('tdList').addEventListener('click', async e => { const b = e.target.closest('[data-hubdone]'); if (!b) return;
-    b.disabled = true;
-    if (await addAction({ kind: 'done', item_id: b.dataset.hubdone, project: b.dataset.proj || null })) { tdToast({ title: 'יסומן כבוצע במרכז השליטה תוך 10 דקות' }, 1); tdRender(); } else b.disabled = false; });
+  document.getElementById('tdList').addEventListener('click', async e => { const b = e.target.closest('[data-hubdone], [data-hubverify]'); if (!b) return;
+    const verify = 'hubverify' in b.dataset; b.disabled = true;
+    if (await addAction({ kind: verify ? 'verify' : 'done', item_id: verify ? b.dataset.hubverify : b.dataset.hubdone, project: b.dataset.proj || null })) {
+      tdToast({ title: verify ? 'קלוד יבדוק אם זה בוצע (מתחיל תוך 10 דקות)' : 'יסומן כבוצע במרכז השליטה תוך 10 דקות' }, 1); tdRender(); } else b.disabled = false; });
 
   // ---------------- MONEY ----------------
   const PRODUCTS = ['A.L Systems', 'Callio', 'StopZkor', 'ParkingCar', 'קנינו+', 'כללי'];
