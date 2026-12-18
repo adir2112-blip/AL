@@ -135,6 +135,16 @@
   .op-ok{ color:#15803d; font-weight:700; } .op-half{ color:#b45309; font-weight:700; } .op-miss{ color:#b91c1c; font-weight:700; } .op-wait{ color:var(--ink-soft); }
   .op-table td small, .op-grid td small{ display:block; color:var(--ink-soft); font-size:0.78rem; }
   .op-nav{ padding:2px 10px !important; font-size:0.85rem !important; }
+  .op-box{ border:1px solid var(--line); border-radius:14px; padding:12px 16px; margin:10px 0; background:var(--paper); }
+  .op-box:empty{ display:none; }
+  .op-box h4{ margin:0 0 6px; font-size:1rem; }
+  .op-box ul{ margin:0; padding:0 18px 0 0; } .op-box li{ margin:4px 0; font-size:0.9rem; }
+  .op-box li small{ color:var(--ink-soft); margin-inline-start:6px; }
+  .op-old{ color:#b91c1c; font-weight:700; }
+  .op-fail-box{ border-color:#fca5a5; background:#fef2f2; }
+  .op-v{ display:inline-block; border-radius:999px; padding:2px 10px; font-size:0.78rem; font-weight:700; white-space:nowrap; }
+  .op-v-keep{ background:#dcfce7; color:#166534; } .op-v-boost{ background:#bbf7d0; color:#14532d; } .op-v-stop{ background:#fee2e2; color:#991b1b; }
+  .op-v-early, .op-v-unmeasured{ background:#f1f5f9; color:#475569; } .op-v-infra{ background:#e0e7ff; color:#3730a3; }
   .tg-sum{ display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 10px; font-family:var(--font-label); font-size:0.84rem; }
   .tg-sum span{ background:var(--paper); border:1px solid var(--line); border-radius:999px; padding:4px 12px; }
   .tg-table td small{ display:block; color:var(--ink-soft); font-size:0.78rem; }
@@ -1144,6 +1154,8 @@
             </div>
             <button id="opRefresh" class="btn btn-ghost" type="button" style="padding:7px 16px; font-size:0.85rem;">↻ רענון</button>
           </div>
+          <div class="op-box op-wait-box" id="opWaiting"></div>
+          <div class="op-box op-fail-box" id="opFails"></div>
           <div class="tg-sum" id="opSum"></div>
           <h3 style="margin:18px 0 6px; font-size:1.05rem;">יום: <button class="btn btn-ghost op-nav" id="opPrev" type="button">→</button> <span id="opDay"></span> <button class="btn btn-ghost op-nav" id="opNext" type="button">←</button></h3>
           <div style="overflow-x:auto"><table class="dash-table op-table" id="opDayTable"></table></div>
@@ -2773,7 +2785,10 @@
   const dowOf = s => new Date(s + 'T12:00:00Z').getUTCDay();
   const DOW = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'];
   const OP_ST = { done: ['✓', 'op-ok', 'בוצע'], partial: ['½', 'op-half', 'בוצע חלקית'], failed: ['✗', 'op-miss', 'נכשל'], skipped: ['✗', 'op-miss', 'דולג'] };
-  let opState = { routines: [], runs: new Map(), day: null };
+  let opState = { routines: [], runs: new Map(), day: null, verdicts: new Map() };
+  const opClean = s => String(s || '').replace(/\s*\b[a-z]+=\d+/g, '').trim();
+  const OP_V = { keep: 'שווה, ממשיכים', boost: 'שווה, להגביר', stop: 'לא שווה כרגע', early: 'מוקדם לקבוע', infra: 'תשתית', unmeasured: 'לא נמדד עדיין' };
+  const opDaysAgo = d => Math.round((new Date(ilDay() + 'T12:00:00Z') - new Date(d + 'T12:00:00Z')) / 864e5);
   const opDays = r => r.days.length === 7 ? 'כל יום' : r.days.map(d => DOW[d]).join(' ');
   function opCell(r, d, today){
     if (!r.days.includes(dowOf(d))) return ['', '', ''];
@@ -2794,7 +2809,7 @@
           '<td>' + (r.by === 'claude' ? 'Claude (סשן)' : 'אוטומטי') + '</td>' +
           '<td class="' + cls + '">' + ic + ' ' + esc(txt) + '</td>' +
           '<td>' + esc(x && x.summary || '') + (x && x.link ? '<small><a href="' + esc(x.link) + '" target="_blank" rel="noopener">קישור</a></small>' : '') + '</td>' +
-          '<td>' + esc(x && x.benefit || '') + '<small>נמדד: ' + esc(r.benefit || '') + '</small></td></tr>';
+          '<td>' + esc(opClean(x && x.benefit)) + '<small>נמדד: ' + esc(r.benefit || '') + '</small></td></tr>';
       }).join('') + '</tbody>';
     document.querySelectorAll('#opGrid th.op-d').forEach(th => th.classList.toggle('op-sel', th.dataset.d === d));
   }
@@ -2806,6 +2821,17 @@
     const [reg, runs] = await Promise.all([
       fetch('data/ops/routines.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null),
       sb.from('ops_runs').select('*').gte('run_date', dayAdd(today, -40)).then(r => r.data || []).catch(() => [])]);
+    const [verd, wait] = await Promise.all([
+      sb.from('ops_verdicts').select('*').then(r => r.data || []).catch(() => []),
+      sb.from('ops_waiting').select('*').then(r => r.data || []).catch(() => [])]);
+    opState.verdicts = new Map(verd.map(v => [v.routine, v]));
+    const wEl = document.getElementById('opWaiting');
+    const ws = wait.slice().sort((a, b) => String(a.since).localeCompare(String(b.since)));
+    wEl.innerHTML = !ws.length ? '' : '<h4>מחכה לך (' + ws.length + ')</h4><ul>' + ws.map(w => { const n = w.since ? opDaysAgo(w.since) : 0;
+      return '<li' + (n >= 2 ? ' class="op-old"' : '') + '>' + esc(w.title) + '<small>' + (n ? 'מחכה ' + n + ' ימים' : 'מהיום') + (w.project ? ' · ' + esc(w.project) : '') + '</small></li>'; }).join('') + '</ul>';
+    const fails = runs.filter(x => x.status === 'failed' && x.run_date >= dayAdd(today, -1)).filter(x => { const r = reg.routines.find(y => y.id === x.routine); return r; });
+    document.getElementById('opFails').innerHTML = !fails.length ? '' : '<h4>נכשל (היום ואתמול)</h4><ul>' + fails.map(x => { const r = reg.routines.find(y => y.id === x.routine);
+      return '<li><b>' + esc(r.name) + '</b> · ' + grDate(x.run_date) + '<small>' + esc(x.summary || '') + '</small>' + (x.link ? ' <a href="' + esc(x.link) + '" target="_blank" rel="noopener">פרטים</a>' : '') + '</li>'; }).join('') + '</ul>';
     if (!reg) { document.getElementById('opDayTable').innerHTML = '<tbody><tr><td>רשימת השגרה לא נטענה.</td></tr></tbody>'; return; }
     opState.routines = reg.routines;
     opState.runs = new Map(runs.map(x => [x.routine + '|' + x.run_date, x]));
@@ -2815,11 +2841,12 @@
     for (const d of days) for (const r of opState.routines) { const [ic] = opCell(r, d, today); if (!ic || ic === '…') { if (ic === '…') tDue++; continue; } if (d >= dayAdd(today, -6)) { due++; if (ic === '✓' || ic === '½') ok++; } if (d === today) { tDue++; if (ic === '✓' || ic === '½') tOk++; } }
     const last = r => { const x = runs.filter(y => y.routine === r.id && ['done', 'partial'].includes(y.status)).sort((a, b) => b.run_date.localeCompare(a.run_date))[0]; return x; };
     document.getElementById('opSum').innerHTML = '<span>היום: ' + tOk + ' מתוך ' + tDue + ' בוצעו</span><span>7 ימים: ' + ok + ' מתוך ' + due + ' (' + (due ? Math.round(ok * 100 / due) : 0) + '%)</span><span>' + opState.routines.length + ' שגרות, ' + opState.routines.filter(r => r.by === 'claude').length + ' מהן סשני Claude</span>';
-    document.getElementById('opGrid').innerHTML = '<thead><tr><th>שגרה</th>' + days.map(d => '<th class="op-d" data-d="' + d + '">' + DOW[dowOf(d)] + '<br>' + d.slice(8) + '.' + d.slice(5, 7) + '</th>').join('') + '<th>ביצוע אחרון ותועלת</th></tr></thead><tbody>' +
+    document.getElementById('opGrid').innerHTML = '<thead><tr><th>שגרה</th>' + days.map(d => '<th class="op-d" data-d="' + d + '">' + DOW[dowOf(d)] + '<br>' + d.slice(8) + '.' + d.slice(5, 7) + '</th>').join('') + '<th>ביצוע אחרון ותועלת</th><th>שווה? (28 יום)</th></tr></thead><tbody>' +
       opState.routines.map(r => { const l = last(r);
         return '<tr><td><b>' + esc(r.name) + '</b><small>' + esc(r.product) + ' · ' + opDays(r) + ' · ' + (r.by === 'claude' ? 'סשן Claude' : 'אוטומטי') + '</small></td>' +
           days.map(d => { const [ic, cls, txt] = opCell(r, d, today); return '<td class="' + cls + '" title="' + esc(txt) + '">' + ic + '</td>'; }).join('') +
-          '<td style="white-space:normal; text-align:right; min-width:200px">' + (l ? grDate(l.run_date) + ': ' + esc(l.benefit || l.summary || '') : '<span class="op-miss">עוד לא בוצע</span>') + '</td></tr>'; }).join('') + '</tbody>';
+          '<td style="white-space:normal; text-align:right; min-width:200px">' + (l ? grDate(l.run_date) + ': ' + esc(opClean(l.benefit) || l.summary || '') : '<span class="op-miss">עוד לא בוצע</span>') + '</td>' +
+          (v => '<td style="white-space:normal; text-align:right; min-width:220px">' + (v ? '<span class="op-v op-v-' + v.verdict + '">' + (OP_V[v.verdict] || v.verdict) + '</span><small>' + esc(v.outcome || '') + '</small><small>' + esc(v.note || '') + '</small><small>בוצע ' + v.done + ' מתוך ' + v.runs + '</small>' : '') + '</td>')(opState.verdicts.get(r.id)) + '</tr>'; }).join('') + '</tbody>';
     document.querySelectorAll('#opGrid th.op-d').forEach(th => th.addEventListener('click', () => { opState.day = th.dataset.d; drawRoutineDay(); }));
     drawRoutineDay();
   }
