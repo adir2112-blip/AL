@@ -248,6 +248,70 @@
   .cmdk-none{ padding:18px; text-align:center; color:var(--ink-faint); font-family:var(--font-label); }
   .cmdk-hint{ border-top:1px solid var(--line); padding:8px 14px; font-family:var(--font-label); font-size:.72rem; color:var(--ink-faint); }
   @media (max-width:900px){ .cmdk{ padding-top:70px; } .cmdk-hint{ display:none; } }
+  /* projects board, health, week, money (18.12.2026) */
+  .td-health{ border-radius:14px; padding:10px 16px; margin:-6px 0 18px; font-family:var(--font-label); font-size:.86rem; display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; }
+  .td-health.ok{ background:#eaf5ec; color:#245c33; }
+  .td-health.gray{ background:var(--gold-wash); color:var(--ink-faint); }
+  .td-health.red{ background:#fbe4e1; color:#8f2f25; border:1px solid #f0b8b0; }
+  .td-health span{ background:#fff; border-radius:20px; padding:2px 10px; }
+  .td-sec-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:10px; flex-wrap:wrap; margin:26px 0 12px; }
+  .td-sec-head .td-h{ margin:0; }
+  .td-h small{ font-family:var(--font-label); font-size:.76rem; font-weight:400; color:var(--ink-faint); margin-inline-start:8px; }
+  .td-proj{ display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:12px; }
+  .pj-card{ display:flex; flex-direction:column; gap:5px; text-align:right; background:var(--paper); border:1px solid var(--line); border-top:4px solid var(--line); border-radius:14px; padding:12px 14px; cursor:pointer; font:inherit; color:var(--ink); transition:transform .15s, box-shadow .15s; }
+  .pj-card:hover{ transform:translateY(-1px); box-shadow:0 8px 20px -12px rgba(0,0,0,.3); }
+  .pj-card.pj-red{ border-top-color:#c2453a; } .pj-card.pj-yellow{ border-top-color:#d9a23a; } .pj-card.pj-green{ border-top-color:#3c9a57; } .pj-card.pj-gray{ border-top-color:#c9c3b8; opacity:.85; }
+  .pj-top{ display:flex; align-items:center; gap:8px; }
+  .pj-top b{ font-size:1rem; }
+  .pj-dot{ display:inline-block; width:11px; height:11px; border-radius:50%; flex:none; background:#c9c3b8; vertical-align:middle; }
+  .pj-red .pj-dot, .pj-dot.pj-red{ background:#c2453a; } .pj-yellow .pj-dot, .pj-dot.pj-yellow{ background:#d9a23a; } .pj-green .pj-dot, .pj-dot.pj-green{ background:#3c9a57; }
+  .pj-card small{ font-family:var(--font-label); font-size:.76rem; color:var(--ink-faint); overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+  .pj-card .pj-why{ color:var(--ink-soft); }
+  .pj-red .pj-why{ color:#a3372d; }
+  .pj-nums{ display:flex; gap:10px; font-family:var(--font-label); font-size:.78rem; color:var(--ink-faint); }
+  .pj-nums b{ color:var(--ink); } .pj-nums .late b, .pj-nums .late{ color:#b3453a; }
+  .td-week-wrap{ overflow-x:auto; background:var(--paper); border:1px solid var(--line); border-radius:16px; }
+  .td-week{ width:100%; border-collapse:collapse; font-size:.9rem; }
+  .td-week th{ text-align:right; font-family:var(--font-label); font-size:.76rem; color:var(--ink-faint); font-weight:600; padding:10px 14px; border-bottom:1px solid var(--line); }
+  .td-week td{ padding:9px 14px; border-bottom:1px solid var(--gold-wash); font-variant-numeric:tabular-nums; }
+  .td-week tr:last-child td{ border-bottom:0; }
+  .td-week td a{ color:var(--ink); text-decoration:none; } .td-week td a:hover{ color:var(--gold-deep); }
+  .td-week td.up{ color:#2f7a45; font-weight:700; } .td-week td.down{ color:#b3453a; font-weight:700; }
+  .td-hubdone{ border:1px solid var(--line); background:#fff; color:#2f7a45; font-weight:800; border-radius:10px; padding:6px 10px; cursor:pointer; }
+  .td-hubdone:hover{ border-color:#2f7a45; }
+  .pj-dwhy{ font-family:var(--font-label); font-size:.84rem; margin:4px 0; color:var(--ink-soft); }
+  .pj-dwhy.pj-red{ color:#a3372d; }
+  .pj-link{ margin:0 0 6px; font-family:var(--font-label); font-size:.84rem; } .pj-link a{ color:var(--gold-deep); }
+  .pj-h{ margin:16px 0 8px; font-size:.95rem; }
+  .pj-item{ background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin-bottom:8px; display:flex; flex-direction:column; gap:8px; }
+  .pj-item.pend{ opacity:.6; }
+  .pj-item-t b{ display:block; font-size:.9rem; font-weight:600; }
+  .pj-item-t small{ font-family:var(--font-label); font-size:.74rem; color:var(--ink-faint); } .pj-item-t .late{ color:#b3453a; font-weight:700; }
+  .pj-item-a{ display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+  .pj-item-a input{ font-size:.8rem; padding:5px 6px; border:1px solid var(--line); border-radius:8px; }
+  .pj-btn{ font-family:var(--font-label); font-size:.8rem; font-weight:700; border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:10px; padding:7px 12px; cursor:pointer; }
+  .pj-btn.ok{ background:var(--ink); color:#fff; border-color:var(--ink); }
+  .pj-btn:disabled{ opacity:.5; cursor:wait; }
+  .pj-pend{ font-family:var(--font-label); font-size:.76rem; color:var(--gold-deep); font-weight:700; }
+  .pj-text{ width:100%; box-sizing:border-box; min-height:80px; border:1px solid var(--line); border-radius:12px; padding:10px; font:inherit; font-size:.9rem; }
+  .pj-send{ display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+  .pj-hint{ font-family:var(--font-label); font-size:.74rem; color:var(--ink-faint); margin:6px 0 0; }
+  .pj-act{ display:flex; justify-content:space-between; gap:8px; font-size:.82rem; padding:6px 0; border-bottom:1px dashed var(--line); }
+  .pj-act small{ font-family:var(--font-label); white-space:nowrap; } .pj-act .st-applied{ color:#2f7a45; } .pj-act .st-failed{ color:#b3453a; } .pj-act .st-pending{ color:var(--gold-deep); }
+  .mn-month{ display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+  .mn-month b{ font-size:1.1rem; min-width:140px; text-align:center; }
+  .mn-month button{ border:1px solid var(--line); background:#fff; border-radius:10px; width:40px; height:40px; cursor:pointer; font-size:1rem; }
+  .mn-form{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; padding:14px 18px; }
+  .mn-form label{ display:flex; flex-direction:column; gap:4px; font-family:var(--font-label); font-size:.78rem; color:var(--ink-faint); }
+  .mn-form input, .mn-form select{ font:inherit; font-size:.9rem; padding:8px 10px; border:1px solid var(--line); border-radius:10px; background:#fff; }
+  .mn-form .mn-check{ flex-direction:row; align-items:center; gap:8px; grid-column:1/-1; }
+  .mn-form button{ grid-column:1/-1; }
+  .mn-row{ display:flex; align-items:center; gap:10px; padding:10px 18px; border-bottom:1px solid var(--gold-wash); flex-wrap:wrap; }
+  .mn-row b{ font-weight:600; } .mn-row small{ font-family:var(--font-label); font-size:.76rem; color:var(--ink-faint); flex:1; }
+  .mn-k{ font-family:var(--font-label); font-size:.72rem; font-weight:700; border-radius:20px; padding:2px 9px; }
+  .mn-row.income .mn-k{ background:#eaf5ec; color:#245c33; } .mn-row.expense .mn-k{ background:#fbe4e1; color:#8f2f25; }
+  .mn-amt{ font-weight:800; font-variant-numeric:tabular-nums; }
+  @media (max-width:900px){ .td-proj{ grid-template-columns:minmax(0,1fr); } .mn-form{ grid-template-columns:minmax(0,1fr); } }
   /* leads */
   .lead-top{ display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
   .lead-badge{ display:inline-block; background:#b3453a; color:#fff; border-radius:20px; font-size:0.78rem; padding:1px 10px; margin-right:8px; vertical-align:middle; font-family:var(--font-label); }
@@ -927,6 +991,10 @@
               <span class="side-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
               <span class="side-txt"><b>שותפות - תום</b><small>הוצאות, הכנסות וקיזוז 50/50</small></span>
             </a>
+            <a href="#money" class="side-link" data-panel="money">
+              <span class="side-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.5"/><path d="M6 10v5M18 10v5"/></svg></span>
+              <span class="side-txt"><b>הכנסות והוצאות</b><small>כל המוצרים, כל חודש</small></span>
+            </a>
             <div class="side-group">מערכת</div>
             <a href="#settings" class="side-link" data-panel="settings">
               <span class="side-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span>
@@ -952,6 +1020,7 @@
             <button type="button" class="btn btn-ghost" id="tdRefresh">↻ רענון</button>
           </div>
           <div class="td-kpis" id="tdKpis"></div>
+          <div class="td-health gray" id="tdHealth">בודק תקינות...</div>
           <div class="td-cols">
             <section class="td-box">
               <div class="td-box-head"><h3>מחכה לך</h3><div class="td-chips" id="tdChips"></div></div>
@@ -963,6 +1032,10 @@
               <a href="#routine" class="td-more">לטבלת השגרה המלאה ←</a>
             </section>
           </div>
+          <div class="td-sec-head"><h3 class="td-h">הפרויקטים</h3><div class="td-chips" id="tdProjChips"></div></div>
+          <div class="td-proj" id="tdProjects"><div class="td-empty">טוען...</div></div>
+          <h3 class="td-h">השבוע במספרים <small id="tdWeekRange"></small></h3>
+          <div class="td-week-wrap"><table class="td-week" id="tdWeek"></table></div>
           <h3 class="td-h">כל האזורים במבט אחד</h3>
           <div class="td-areas" id="tdAreas"></div>
         </div>
@@ -1288,6 +1361,33 @@
           <div id="partnersTomApp"></div>
         </div>
 
+        <!-- PANEL: MONEY (income / expenses per product and month) -->
+        <div id="money" class="dash-panel" data-panel="money">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">כספים</p>
+              <h2>הכנסות והוצאות</h2>
+              <p>כל ההכנסות וההוצאות של כל המוצרים. הוצאה קבועה (שרת, מנוי, דומיין) נרשמת פעם אחת ונספרת כל חודש עד שמפסיקים אותה.</p>
+            </div>
+          </div>
+          <div class="mn-month"><button type="button" id="mnPrev" aria-label="חודש קודם">→</button><b id="mnMonthLbl"></b><button type="button" id="mnNext" aria-label="חודש הבא">←</button></div>
+          <div class="td-kpis" id="mnSum"></div>
+          <div class="td-cols">
+            <section class="td-box"><div class="td-box-head"><h3>לפי מוצר</h3></div><div id="mnByProduct"></div></section>
+            <section class="td-box"><div class="td-box-head"><h3>הוספה</h3></div>
+              <form id="mnForm" class="mn-form">
+                <label>סוג<select name="mnKind"><option value="expense">הוצאה</option><option value="income">הכנסה</option></select></label>
+                <label>מוצר<select name="mnProduct" id="mnProduct"></select></label>
+                <label>על מה<input name="mnLabel" maxlength="200" required placeholder="למשל: Supabase Pro, לקוח X"></label>
+                <label>סכום (₪)<input name="mnAmount" type="number" min="0" step="0.01" required inputmode="decimal"></label>
+                <label class="mn-check"><input type="checkbox" name="mnRec"> קבוע כל חודש (מהחודש המוצג)</label>
+                <button type="submit" class="btn btn-gold">הוסף לחודש המוצג</button>
+              </form>
+            </section>
+          </div>
+          <section class="td-box" style="margin-top:18px"><div class="td-box-head"><h3>הרשומות של החודש</h3></div><div id="mnList"></div></section>
+        </div>
+
         <!-- PANEL: STUDIO (js/studio.js, js/studio-render.js) -->
         <div id="studio" class="dash-panel" data-panel="studio">
           <div class="panel-head">
@@ -1551,7 +1651,9 @@
   function showPanel(name){
     const lm = /^lead-(\d+)$/.exec(name || '');
     if (lm) { name = 'leads'; const id = +lm[1]; let n = 0; (function tryOpen(){ if (!openLead(id) && ++n < 20) setTimeout(tryOpen, 300); })(); }
-    if (!['today', 'leads', 'seo', 'settings', 'social', 'consult', 'opps', 'studio', 'sales', 'tools', 'growth', 'routine', 'partners', 'partnersTom'].includes(name)) name = 'today';
+    const pm = /^proj-([a-z0-9-]+)$/.exec(name || '');
+    if (pm) { name = 'today'; const id = pm[1]; let n = 0; (function tryOpen(){ if (!(typeof openProject === 'function' && openProject(id)) && ++n < 20) setTimeout(tryOpen, 400); })(); }
+    if (!['today', 'leads', 'seo', 'settings', 'social', 'consult', 'opps', 'studio', 'sales', 'tools', 'growth', 'routine', 'partners', 'partnersTom', 'money'].includes(name)) name = 'today';
     if (dashOn) { lazyLoad(name); if (name === 'today') loadToday(); }
     if (name === 'routine') loadRoutine();
     if (name === 'growth') { loadGrowth(); loadWeekly(); loadTargets(['al', 'tools', 'callio', 'stopzkor', 'parkingcar'], 'tgAllSum', 'tgAll'); }
@@ -1588,6 +1690,7 @@
     sales: () => [window.ALSales && window.ALSales.load()],
     partners: () => [window.ALPartners && window.ALPartners.load()],
     partnersTom: () => [window.ALTom && window.ALTom.load()],
+    money: () => [loadMoney()],
   };
   function lazyLoad(name){
     if (!LAZY[name] || lazyDone.has(name)) return;
@@ -1684,7 +1787,7 @@
       fetch('data/seo-status.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null),
       fetch('https://api.github.com/repos/' + REPO + '/pulls?base=main&state=open&per_page=50').then(r => r.ok ? r.json() : []).then(a => a.filter(pr => /^auto\/(post|refresh)-/.test(pr.head.ref))).catch(() => []),
       Promise.resolve(sb.from('consulting_prospects').select('id', { count: 'exact', head: true })).then(r => r.count || 0).catch(() => 0)]);
-    const routines = (reg && reg.routines) || []; tdState.routines = routines; const rname = id => (routines.find(r => r.id === id) || {}).name || id;
+    const routines = (reg && reg.routines) || []; tdState.routines = routines; tdState.ls = ls; tdState.seo = seo; const rname = id => (routines.find(r => r.id === id) || {}).name || id;
     const items = [];
     const newLeads = ls.filter(l => l.status === 'new');
     newLeads.forEach(l => items.push({ id: 'lead-' + l.id, cat: 'leads', urgent: true, title: 'ליד חדש: ' + l.name, meta: sourceLabel(l), at: new Date(l.created_at).getTime(), href: '#leads', act: 'לטיפול' }));
@@ -1696,10 +1799,10 @@
     posts.filter(p => p.status === 'review').forEach(p => items.push({ id: 'soc-' + p.id, cat: 'approve', title: 'סרטון מחכה לאישור שלך: ' + (p.title || OP_BRAND[p.brand] || p.brand), meta: 'פרסומים · ' + (OP_BRAND[p.brand] || p.brand || ''), at: new Date(p.created_at).getTime(), href: '#social', act: 'לאישור' }));
     if (prs.length) items.push({ id: 'prs-' + prs.length, cat: 'approve', title: prs.length + ' טיוטות פוסט לבלוג מחכות לבדיקה', meta: 'ניתוח SEO', at: Math.min(...prs.map(p => new Date(p.created_at).getTime())), href: '#seo', act: 'פתח' });
     const latest = new Map(); runs.forEach(x => { if (!latest.has(x.routine) || x.run_date > latest.get(x.routine).run_date) latest.set(x.routine, x); });
-    const failed = [...latest.values()].filter(x => x.status === 'failed');
+    const failed = [...latest.values()].filter(x => x.status === 'failed' && x.run_date >= yest);
     failed.forEach(x => items.push({ id: 'fail-' + x.routine + '-' + x.run_date, cat: 'routine', urgent: true, title: 'נכשל: ' + rname(x.routine), meta: opClean(x.summary) || 'שגרה', at: new Date(x.updated_at || (x.run_date + 'T12:00:00Z')).getTime(), href: '#routine', act: 'פרטים' }));
     wait.forEach(w => { const d = w.since ? opDaysAgo(w.since) : 0, series = w.kind === 'series';
-      items.push({ id: 'w-' + w.id, cat: series ? 'approve' : 'decide', urgent: d >= 3, title: w.title, meta: series ? 'סדרות' : 'משימה במרכז השליטה' + (w.project ? ' · ' + w.project : ''), at: new Date((w.since || today) + 'T09:00:00').getTime(), href: series ? 'http://localhost:3123/weekly' : 'http://localhost:3900', ext: true, act: 'פתח' }); });
+      items.push({ hub: series ? null : w.id, project: w.project, id: 'w-' + w.id, cat: series ? 'approve' : 'decide', urgent: d >= 3, title: w.title, meta: series ? 'סדרות' : 'משימה במרכז השליטה' + (w.project ? ' · ' + w.project : ''), at: new Date((w.since || today) + 'T09:00:00').getTime(), href: series ? 'http://localhost:3123/weekly' : 'http://localhost:3900', ext: true, act: 'פתח' }); });
     tdState.items = items.sort((a, b) => (b.urgent ? 1 : 0) - (a.urgent ? 1 : 0) || a.at - b.at);
 
     // today's routines, in time order
@@ -1725,6 +1828,7 @@
     const sched = posts.filter(p => p.status === 'scheduled' || p.status === 'publishing').length;
     const review = posts.filter(p => p.status === 'review').length;
     const diff = (a, b) => (b ? (a >= b ? '+' : '') + Math.round((a - b) * 100 / b) + '% משבוע קודם' : 'אין השוואה עדיין');
+    loadBoard();
     tdState.kpis = [
       ['#leads', 'לידים חדשים', newLeads.length, weekLeads + ' השבוע', ''],
       ['#routine', 'שגרה היום', tOk + '/' + due.length, tFail ? tFail + ' נכשלו' : 'אין כשלונות', tFail ? 'down' : 'up'],
@@ -1743,7 +1847,8 @@
     tdRender();
   }
   function tdRender(){
-    const sn = tdSnoozed(), open = tdState.items.filter(i => !sn[i.id]);
+    const pd = typeof pendingDone === 'function' ? pendingDone() : new Set();
+    const sn = tdSnoozed(), open = tdState.items.filter(i => !sn[i.id] && !(i.hub && pd.has(i.hub)));
     const urgent = open.filter(i => i.urgent).length;
     const f = tdState.filter, shown = open.filter(i => f === 'all' || (f === 'urgent' ? i.urgent : i.cat === f));
     const cnt = k => open.filter(i => (k === 'urgent' ? i.urgent : i.cat === k)).length;
@@ -1752,10 +1857,11 @@
     document.getElementById('tdList').innerHTML = shown.length ? shown.map(i => { const old = Date.now() - i.at > 2 * 864e5;
       return '<div class="td-item"><span class="td-dot ' + i.cat + '"></span><div class="td-body"><b>' + esc(i.title) + '</b><small>' + TD_CAT[i.cat] + ' · ' + esc(i.meta) + '</small></div>' +
         '<span class="td-age' + (old ? ' old' : '') + '">' + (i.ageText || tdAge(i.at)) + '</span>' +
-        '<a class="td-go" href="' + esc(i.href) + '"' + (i.ext ? ' target="_blank" rel="noopener"' : '') + '>' + i.act + '</a>' +
+        (i.hub ? '<button type="button" class="td-hubdone" data-hubdone="' + esc(i.hub) + '" data-proj="' + esc(i.project || '') + '" title="סמן כבוצע במרכז השליטה" aria-label="סמן כבוצע">✓</button>' : '') +
+        '<a class="td-go" href="' + (i.hub && i.project ? '#proj-' + esc(i.project) : esc(i.href)) + '"' + (i.ext && !i.hub ? ' target="_blank" rel="noopener"' : '') + '>' + i.act + '</a>' +
         '<button type="button" class="td-snooze" data-snooze="' + esc(i.id) + '" title="הסתר עד מחר" aria-label="הסתר עד מחר">✕</button></div>'; }).join('')
       : '<div class="td-empty">' + (open.length ? 'אין כאן כלום בסינון הזה.' : 'אין כלום שמחכה לך. הכל מטופל.') + '</div>';
-    document.getElementById('tdKpis').innerHTML = [['#today', 'מחכה לך', open.length, urgent ? urgent + ' דחופים' : 'שום דבר דחוף', urgent ? 'down' : 'up'], ...tdState.kpis]
+    document.getElementById('tdKpis').innerHTML = [['#today', 'מחכה לך', open.length, urgent ? urgent + ' דחופים' : 'שום דבר דחוף', urgent ? 'down' : 'up'], ...tdState.kpis, ...(tdState.kpiExtra || [])]
       .map(([h, l, v, sub, cls]) => '<a class="td-kpi" href="' + h + '"><span>' + l + '</span><b>' + esc(v) + '</b><small class="' + cls + '">' + esc(sub) + '</small></a>').join('');
     const hr = +new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jerusalem', hour: 'numeric', hourCycle: 'h23' }).format(new Date());
     document.getElementById('tdHello').textContent = (hr < 12 ? 'בוקר טוב' : hr < 18 ? 'צהריים טובים' : 'ערב טוב') + ' אדיר';
@@ -1777,6 +1883,191 @@
   document.getElementById('tdList').addEventListener('click', e => { const b = e.target.closest('[data-snooze]'); if (!b) return;
     const m = tdSnoozed(), until = new Date(); until.setHours(24, 0, 0, 0); m[b.dataset.snooze] = until.getTime(); localStorage.setItem('tdSnooze', JSON.stringify(m)); tdRender(); });
   document.getElementById('tdRefresh').addEventListener('click', () => loadToday());
+  // ---------------- ONE SCREEN FOR EVERY PROJECT (18.12.2026) ----------------
+  // projects + health come from the owner's computer every 10 minutes (C:\ClaudeHub\ops\pulse.mjs);
+  // what Adir asks here goes to ops_actions and the computer applies it to the control centre.
+  const tdBoard = { projects: [], health: [], actions: [], money: [], filter: 'attention' };
+  const LIGHT = { red: 'דורש טיפול', yellow: 'מחכה למשהו', green: 'תקין', gray: 'מושהה' };
+  const OWNER_L = { adir: 'אדיר', claude: 'קלוד' };
+  const ddmm = d => d ? d.slice(8, 10) + '.' + d.slice(5, 7) : '';
+  const ymOf = (d = new Date()) => ilDay(d).slice(0, 7);
+  const ymAdd = (ym, n) => { const [y, m] = ym.split('-').map(Number), d = new Date(Date.UTC(y, m - 1 + n, 1)); return d.toISOString().slice(0, 7); };
+  const YM_NAME = ym => new Date(ym + '-15T12:00:00Z').toLocaleDateString('he-IL', { month: 'long', year: 'numeric' });
+  const money = n => '₪' + Math.round(n).toLocaleString('he-IL');
+  function moneyFor(rows, ym){
+    const m = ym + '-01';
+    return rows.filter(r => r.recurring ? (r.since || '0000') <= m && (!r.until || r.until >= m) : r.month === m);
+  }
+  const moneySum = (rows, kind) => rows.filter(r => r.kind === kind).reduce((t, r) => t + Number(r.amount || 0), 0);
+  const pendingDone = () => new Set(tdBoard.actions.filter(a => a.kind === 'done' && a.status !== 'failed' && Date.now() - new Date(a.created_at).getTime() < 3 * 3600e3).map(a => a.item_id));
+
+  async function loadBoard(){
+    const q = (pr) => Promise.resolve(pr).then(r => (r && r.data) || []).catch(() => []);
+    const today = ilDay(), from14 = dayAdd(today, -14), iso14 = new Date(Date.now() - 14 * 864e5).toISOString();
+    const [projects, health, actions, mon, targets, runs14] = await Promise.all([
+      q(sb.from('ops_projects').select('*')), q(sb.from('ops_health').select('*')),
+      q(sb.from('ops_actions').select('*').order('id', { ascending: false }).limit(80)), q(sb.from('ops_money').select('*')),
+      q(sb.from('social_targets').select('views,published_at').gte('published_at', iso14)),
+      q(sb.from('ops_runs').select('routine,run_date,status').gte('run_date', from14))]);
+    Object.assign(tdBoard, { projects, health, actions, money: mon });
+    const ORDER = { red: 0, yellow: 1, green: 2, gray: 3 };
+    tdBoard.projects.sort((a, b) => ORDER[a.light] - ORDER[b.light] || b.open_items - a.open_items || a.name.localeCompare(b.name));
+    // money on the home screen
+    const ym = ymOf(), cur = moneyFor(mon, ym), inc = moneySum(cur, 'income'), exp = moneySum(cur, 'expense');
+    tdState.kpiExtra = mon.length ? [['#money', 'נשאר החודש', money(inc - exp), money(inc) + ' הכנסות · ' + money(exp) + ' הוצאות', inc - exp >= 0 ? 'up' : 'down']] : [['#money', 'כספים', '—', 'עוד לא הוזנו הכנסות והוצאות', '']];
+    // this week vs last week
+    const now = Date.now(), w = 7 * 864e5, inW = (t, k) => t > now - (k + 1) * w && t <= now - k * w;
+    const ls = tdState.ls || [], days = (tdState.seo && tdState.seo.dailyBreakdown) || [];
+    const sumD = (a, k) => a.reduce((t, x) => t + (x[k] || 0), 0);
+    const routines = tdState.routines || [], start = runs14.reduce((m, x) => (!m || x.run_date < m ? x.run_date : m), null);
+    const runOf = new Map(runs14.map(x => [x.routine + '|' + x.run_date, x]));
+    const routinePct = k => { let due = 0, ok = 0; for (let i = 7 * k + 1; i <= 7 * k + 7; i++) { const d = dayAdd(today, -i); if (start && d < start) continue;
+      for (const r of routines) if (r.days.includes(dowOf(d))) { due++; const x = runOf.get(r.id + '|' + d); if (x && (x.status === 'done' || x.status === 'partial')) ok++; } }
+      return due ? Math.round(ok * 100 / due) : null; };
+    const views = k => targets.filter(t => t.published_at && inW(new Date(t.published_at).getTime(), k)).reduce((s, t) => s + (t.views || 0), 0);
+    tdBoard.week = [
+      ['לידים חדשים', ls.filter(l => inW(new Date(l.created_at).getTime(), 0)).length, ls.filter(l => inW(new Date(l.created_at).getTime(), 1)).length, '#leads'],
+      ['קליקים מגוגל (AL)', sumD(days.slice(-7), 'clicks'), sumD(days.slice(-14, -7), 'clicks'), '#seo'],
+      ['הופעות בגוגל (AL)', sumD(days.slice(-7), 'impressions'), sumD(days.slice(-14, -7), 'impressions'), '#seo'],
+      ['צפיות בסרטונים שעלו', views(0), views(1), '#social'],
+      ['שגרה שבוצעה', routinePct(0), routinePct(1), '#routine', '%'],
+      ['משימות שנסגרו בפרויקטים', projects.reduce((t, p) => t + p.done7, 0), projects.reduce((t, p) => t + p.done_prev7, 0), '#today'],
+    ];
+    renderBoard(); tdRender();
+    if (tdBoard.openProj) openProject(tdBoard.openProj, true);
+  }
+  function renderBoard(){
+    // is everything up
+    const hEl = document.getElementById('tdHealth'), h = tdBoard.health, bad = h.filter(x => !x.ok);
+    const last = h.reduce((m, x) => Math.max(m, new Date(x.checked_at).getTime()), 0), stale = last && Date.now() - last > 40 * 60000;
+    hEl.className = 'td-health ' + (!h.length ? 'gray' : bad.length ? 'red' : stale ? 'gray' : 'ok');
+    hEl.innerHTML = !h.length ? 'בדיקת התקינות עוד לא רצה.'
+      : bad.length ? '<b>' + bad.length + ' מתוך ' + h.length + ' לא עובדים:</b> ' + bad.map(x => '<span>' + esc(x.name) + ' · ' + esc(x.detail || '') + '</span>').join('')
+      : '✓ כל ' + h.length + ' האתרים ומסדי הנתונים עובדים · נבדק ' + tdAge(last) + (stale ? ' (המחשב כבוי? הבדיקה רצה ממנו כל 10 דקות)' : '');
+    // projects
+    const P = tdBoard.projects, att = P.filter(p => p.light === 'red' || p.light === 'yellow'), act = P.filter(p => p.status === 'active');
+    const f = tdBoard.filter, shown = f === 'attention' ? att : f === 'active' ? act : P;
+    document.getElementById('tdProjChips').innerHTML = [['attention', 'דורשים תשומת לב', att.length], ['active', 'פעילים', act.length], ['all', 'הכל', P.length]]
+      .map(([k, n, c]) => '<button type="button" data-pf="' + k + '" class="' + (f === k ? 'on' : '') + '">' + n + ' ' + c + '</button>').join('');
+    document.getElementById('tdProjects').innerHTML = !P.length ? '<div class="td-empty">הפרויקטים עוד לא נטענו מהמחשב.</div>'
+      : !shown.length ? '<div class="td-empty">אין פרויקטים שדורשים תשומת לב. הכל ירוק.</div>'
+      : shown.map(p => '<button type="button" class="pj-card pj-' + p.light + '" data-proj="' + esc(p.id) + '"><div class="pj-top"><span class="pj-dot" title="' + LIGHT[p.light] + '"></span><b>' + esc(p.name) + '</b></div>' +
+        '<small class="pj-why">' + esc(p.why || LIGHT[p.light]) + '</small>' +
+        '<div class="pj-nums"><span>פתוחות <b>' + p.open_items + '</b></span><span>אצלך <b>' + p.adir_items + '</b></span>' + (p.overdue ? '<span class="late">באיחור <b>' + p.overdue + '</b></span>' : '') + '</div>' +
+        (p.next_due ? '<small>הבא: ' + ddmm(p.next_due) + ' · ' + esc(p.next_title || '') + '</small>' : '') +
+        (p.last_note ? '<small class="pj-last">' + tdAge(new Date(p.last_at).getTime()) + ': ' + esc(p.last_note) + '</small>' : '') + '</button>').join('');
+    // this week
+    if (tdBoard.week) document.getElementById('tdWeek').innerHTML = '<thead><tr><th>מדד</th><th>השבוע</th><th>שבוע קודם</th><th>שינוי</th></tr></thead><tbody>' +
+      tdBoard.week.map(([name, a, b, href, unit]) => { const has = a != null && b != null, d = has ? a - b : 0, pct = has && b ? Math.round(d * 100 / b) : null;
+        return '<tr><td><a href="' + href + '">' + name + '</a></td><td><b>' + (a == null ? '—' : a.toLocaleString('he-IL') + (unit || '')) + '</b></td><td>' + (b == null ? '—' : b.toLocaleString('he-IL') + (unit || '')) + '</td>' +
+          '<td class="' + (!has || !d ? '' : d > 0 ? 'up' : 'down') + '">' + (!has ? '—' : !d ? 'ללא שינוי' : (d > 0 ? '▲ ' : '▼ ') + (unit ? Math.abs(d) + ' נק׳' : pct != null ? Math.abs(pct) + '%' : Math.abs(d))) + '</td></tr>'; }).join('') + '</tbody>';
+    document.getElementById('tdWeekRange').textContent = ddmm(dayAdd(ilDay(), -6)) + '–' + ddmm(ilDay()) + ' מול 7 הימים שלפני';
+  }
+  document.getElementById('tdProjChips').addEventListener('click', e => { const b = e.target.closest('[data-pf]'); if (b) { tdBoard.filter = b.dataset.pf; renderBoard(); } });
+  document.getElementById('tdProjects').addEventListener('click', e => { const b = e.target.closest('[data-proj]'); if (b) openProject(b.dataset.proj); });
+
+  async function addAction(row){
+    const { data, error } = await sb.from('ops_actions').insert(row).select().single();
+    if (error) { alert('לא נשמר: ' + error.message); return null; }
+    tdBoard.actions.unshift(data); return data;
+  }
+  const ACT_L = { done: 'סימון כבוצע', snooze: 'דחייה', note: 'הערה', ask: 'הוראה לקלוד' };
+  const ACT_ST = { pending: 'ממתין למחשב (עד 10 דק׳)', applied: 'בוצע', failed: 'נכשל' };
+  function openProject(id, keep){
+    const p = tdBoard.projects.find(x => x.id === id); if (!p) return false;
+    if (!keep) closeDrawer();
+    document.querySelectorAll('.pj-drawer, .pj-drawer-bg').forEach(x => x.remove());
+    tdBoard.openProj = id;
+    const pend = pendingDone(), tom = dayAdd(ilDay(), 1);
+    const acts = tdBoard.actions.filter(a => a.project === id || p.items.some(i => i.id === a.item_id)).slice(0, 8);
+    const bg = document.createElement('div'); bg.className = 'lead-drawer-bg pj-drawer-bg'; bg.addEventListener('click', closeProject);
+    const d = document.createElement('div'); d.className = 'lead-drawer pj-drawer'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', p.name);
+    d.innerHTML = '<div class="lead-drawer-top"><div><span class="pj-dot pj-' + p.light + '"></span> <b style="font-size:1.15rem">' + esc(p.name) + '</b></div><button type="button" data-pclose aria-label="סגור">✕</button></div>' +
+      '<p class="pj-dwhy pj-' + p.light + '">' + LIGHT[p.light] + ' · ' + esc(p.why || '') + '</p>' +
+      (p.url ? '<p class="pj-link"><a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.url.replace(/^https?:\/\//, '')) + ' ↗</a></p>' : '') +
+      '<h4 class="pj-h">משימות פתוחות (' + p.open_items + ')</h4>' +
+      (p.items.length ? p.items.map(i => { const late = i.due && i.due < ilDay(), pd = pend.has(i.id);
+        return '<div class="pj-item' + (pd ? ' pend' : '') + '" data-item="' + esc(i.id) + '"><div class="pj-item-t"><b>' + esc(i.title) + '</b><small>' + (OWNER_L[i.owner] || i.owner || '') + (i.due ? ' · <span class="' + (late ? 'late' : '') + '">' + (i.type === 'check' ? 'בדיקה ' : 'עד ') + ddmm(i.due) + '</span>' : '') + ' · ' + esc(i.id) + '</small></div>' +
+          (pd ? '<span class="pj-pend">יסומן כבוצע</span>' : '<div class="pj-item-a"><button type="button" class="pj-btn ok" data-act="done">✓ בוצע</button><input type="date" value="' + tom + '" min="' + tom + '" aria-label="לדחות עד"><button type="button" class="pj-btn" data-act="snooze">דחה</button></div>') + '</div>'; }).join('')
+        : '<div class="td-empty">אין משימות פתוחות.</div>') +
+      '<h4 class="pj-h">לכתוב לקלוד על ' + esc(p.name) + '</h4>' +
+      '<textarea class="pj-text" maxlength="1000" placeholder="למשל: תבדוק למה הטופס לא שולח מייל, או: החלטתי שלא ממשיכים עם ספק X"></textarea>' +
+      '<div class="pj-send"><button type="button" class="pj-btn ok" data-act="ask">שלח כהוראה לקלוד</button><button type="button" class="pj-btn" data-act="note">שמור כהערה ביומן</button></div>' +
+      '<p class="pj-hint">ההוראה נכנסת כמשימה של קלוד בפרויקט; הסשן הבא שעובד עליו יבצע אותה. הכל מגיע למחשב תוך 10 דקות.</p>' +
+      (acts.length ? '<h4 class="pj-h">בקשות אחרונות</h4>' + acts.map(a => '<div class="pj-act"><span>' + ACT_L[a.kind] + (a.text ? ': ' + esc(a.text.slice(0, 80)) : a.item_id ? ' · ' + esc(a.item_id) : '') + '</span><small class="st-' + a.status + '">' + ACT_ST[a.status] + (a.status === 'failed' && a.result ? ' · ' + esc(a.result) : '') + '</small></div>').join('') : '');
+    document.body.append(bg, d);
+    if (!keep) d.querySelector('[data-pclose]').focus();
+    d.addEventListener('click', async e => {
+      if (e.target.closest('[data-pclose]')) { closeProject(); return; }
+      const b = e.target.closest('[data-act]'); if (!b) return;
+      const kind = b.dataset.act, row = b.closest('[data-item]');
+      if (kind === 'done' || kind === 'snooze') {
+        const item = row.dataset.item, due = row.querySelector('input[type=date]').value;
+        if (kind === 'snooze' && !due) return;
+        b.disabled = true;
+        if (await addAction({ kind, item_id: item, project: p.id, due: kind === 'snooze' ? due : null })) { tdToast({ title: (kind === 'done' ? 'יסומן כבוצע' : 'יידחה ל-' + ddmm(due)) + ' במרכז השליטה תוך 10 דקות' }, 1); openProject(id, true); tdRender(); }
+        else b.disabled = false;
+      } else {
+        const ta = d.querySelector('.pj-text'), text = ta.value.trim(); if (!text) { ta.focus(); return; }
+        b.disabled = true;
+        if (await addAction({ kind, project: p.id, text })) { tdToast({ title: kind === 'ask' ? 'ההוראה נשלחה לקלוד' : 'ההערה נשמרה' }, 1); openProject(id, true); }
+        else b.disabled = false;
+      }
+    });
+    return true;
+  }
+  function closeProject(){ tdBoard.openProj = null; document.querySelectorAll('.pj-drawer, .pj-drawer-bg').forEach(x => x.remove()); }
+  addEventListener('keydown', e => { if (e.key === 'Escape' && tdBoard.openProj) closeProject(); });
+
+  // "✓" on a control-centre task in the inbox
+  document.getElementById('tdList').addEventListener('click', async e => { const b = e.target.closest('[data-hubdone]'); if (!b) return;
+    b.disabled = true;
+    if (await addAction({ kind: 'done', item_id: b.dataset.hubdone, project: b.dataset.proj || null })) { tdToast({ title: 'יסומן כבוצע במרכז השליטה תוך 10 דקות' }, 1); tdRender(); } else b.disabled = false; });
+
+  // ---------------- MONEY ----------------
+  const PRODUCTS = ['A.L Systems', 'Callio', 'StopZkor', 'ParkingCar', 'קנינו+', 'כללי'];
+  let mnMonth = ymOf();
+  async function loadMoney(){
+    const { data, error } = await sb.from('ops_money').select('*').order('id');
+    if (error) { document.getElementById('mnList').innerHTML = '<p class="dash-error">לא נטען: ' + esc(error.message) + '</p>'; return; }
+    tdBoard.money = data || []; renderMoney();
+  }
+  function renderMoney(){
+    const rows = moneyFor(tdBoard.money, mnMonth), prev = moneyFor(tdBoard.money, ymAdd(mnMonth, -1));
+    const inc = moneySum(rows, 'income'), exp = moneySum(rows, 'expense'), pInc = moneySum(prev, 'income'), pExp = moneySum(prev, 'expense');
+    document.getElementById('mnMonthLbl').textContent = YM_NAME(mnMonth);
+    const vs = (a, b) => b ? (a >= b ? '+' : '') + Math.round((a - b) * 100 / b) + '% מהחודש הקודם' : 'אין חודש קודם להשוואה';
+    document.getElementById('mnSum').innerHTML = [['הכנסות', money(inc), vs(inc, pInc), inc >= pInc ? 'up' : 'down'], ['הוצאות', money(exp), vs(exp, pExp), exp <= pExp ? 'up' : 'down'], ['נשאר', money(inc - exp), inc - exp >= 0 ? 'רווח' : 'הפסד', inc - exp >= 0 ? 'up' : 'down'],
+      ['הוצאות קבועות', money(moneySum(rows.filter(r => r.recurring), 'expense')), rows.filter(r => r.recurring && r.kind === 'expense').length + ' מנויים ושירותים', '']]
+      .map(([l, v, s, c]) => '<div class="td-kpi"><span>' + l + '</span><b>' + v + '</b><small class="' + c + '">' + s + '</small></div>').join('');
+    const prods = [...new Set(rows.map(r => r.product || 'כללי'))];
+    document.getElementById('mnByProduct').innerHTML = prods.length ? '<table class="td-week"><thead><tr><th>מוצר</th><th>הכנסות</th><th>הוצאות</th><th>נשאר</th></tr></thead><tbody>' +
+      prods.map(p => { const rs = rows.filter(r => (r.product || 'כללי') === p), a = moneySum(rs, 'income'), b = moneySum(rs, 'expense');
+        return '<tr><td>' + esc(p) + '</td><td>' + money(a) + '</td><td>' + money(b) + '</td><td class="' + (a - b >= 0 ? 'up' : 'down') + '">' + money(a - b) + '</td></tr>'; }).join('') + '</tbody></table>'
+      : '<div class="td-empty">אין רשומות לחודש הזה.</div>';
+    document.getElementById('mnList').innerHTML = rows.length ? rows.slice().sort((a, b) => a.kind.localeCompare(b.kind) || Number(b.amount) - Number(a.amount)).map(r =>
+      '<div class="mn-row ' + r.kind + '"><span class="mn-k">' + (r.kind === 'income' ? 'הכנסה' : 'הוצאה') + '</span><b>' + esc(r.label) + '</b><small>' + esc(r.product || 'כללי') + (r.recurring ? ' · קבוע כל חודש' + (r.until ? ' עד ' + YM_NAME(r.until.slice(0, 7)) : '') : '') + '</small>' +
+      '<span class="mn-amt">' + money(r.amount) + '</span>' + (r.recurring && !r.until ? '<button type="button" class="pj-btn" data-mstop="' + r.id + '" title="נספר בחודש הזה ולא בחודשים הבאים">הפסק מהחודש הבא</button>' : '') +
+      '<button type="button" class="td-snooze" data-mdel="' + r.id + '" aria-label="מחק">✕</button></div>').join('')
+      : '<div class="td-empty">אין רשומות לחודש הזה. הוסף הכנסה או הוצאה בטופס.</div>';
+  }
+  document.getElementById('mnPrev').addEventListener('click', () => { mnMonth = ymAdd(mnMonth, -1); renderMoney(); });
+  document.getElementById('mnNext').addEventListener('click', () => { mnMonth = ymAdd(mnMonth, 1); renderMoney(); });
+  document.getElementById('mnProduct').innerHTML = PRODUCTS.map(p => '<option>' + p + '</option>').join('');
+  document.getElementById('mnForm').addEventListener('submit', async e => { e.preventDefault();
+    const f = e.target, rec = f.mnRec.checked, row = { kind: f.mnKind.value, product: f.mnProduct.value, label: f.mnLabel.value.trim(), amount: Number(f.mnAmount.value), recurring: rec,
+      month: rec ? null : mnMonth + '-01', since: rec ? mnMonth + '-01' : null };
+    if (!row.label || !(row.amount >= 0)) return;
+    const { error } = await sb.from('ops_money').insert(row);
+    if (error) { alert('לא נשמר: ' + error.message); return; }
+    f.mnLabel.value = ''; f.mnAmount.value = ''; f.mnRec.checked = false; loadMoney(); });
+  document.getElementById('mnList').addEventListener('click', async e => {
+    const del = e.target.closest('[data-mdel]'), stop = e.target.closest('[data-mstop]');
+    if (del) { if (!confirm('למחוק את הרשומה? אם היא קבועה, היא תימחק מכל החודשים.')) return;
+      const { error } = await sb.from('ops_money').delete().eq('id', +del.dataset.mdel); if (error) alert(error.message); else loadMoney(); }
+    if (stop) { const { error } = await sb.from('ops_money').update({ until: mnMonth + '-01' }).eq('id', +stop.dataset.mstop); if (error) alert(error.message); else loadMoney(); }
+  });
+
   // ---------------- phone: tab bar + "more" sheet ----------------
   const mSheetEl = document.createElement('div'); mSheetEl.className = 'm-sheet'; mSheetEl.setAttribute('role', 'dialog'); mSheetEl.setAttribute('aria-label', 'כל הלשוניות');
   document.body.append(document.querySelector('.m-tabbar'), document.getElementById('mSheetBg'), mSheetEl, document.getElementById('cmdk'));
@@ -1801,6 +2092,7 @@
     leads.forEach(l => out.push({ t: l.name, sub: (l.phone || '') + ' · ' + (LEAD_STATUS[l.status] || ''), kind: 'ליד', href: '#lead-' + l.id, phone: String(l.phone || '').replace(/\D/g, '') }));
     tdState.items.forEach(i => out.push({ t: i.title, sub: i.meta, kind: 'מחכה לך', href: i.href, ext: i.ext }));
     (tdState.routines || []).forEach(r => out.push({ t: r.name, sub: r.product + ' · ' + (r.time || ''), kind: 'שגרה', href: '#routine' }));
+    tdBoard.projects.forEach(p => out.push({ t: p.name, sub: (LIGHT[p.light] || '') + ' · ' + p.open_items + ' פתוחות', kind: 'פרויקט', href: '#proj-' + p.id }));
     (typeof csRows !== 'undefined' ? csRows : []).forEach(r => r.name && out.push({ t: r.name, sub: (r.area || '') + (r.city ? ' · ' + r.city : ''), kind: 'ייעוץ', href: '#consult' }));
     return out;
   }
