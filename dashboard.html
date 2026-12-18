@@ -80,6 +80,85 @@
   .side-txt b{ display:block; font-size:.98rem; font-weight:700; color:var(--ink); }
   .side-txt small{ display:block; font-family:var(--font-label); font-size:.74rem; color:var(--ink-faint); margin-top:1px; }
   .side-badge{ font-family:var(--font-label); font-size:.72rem; font-weight:700; min-width:22px; text-align:center; border-radius:20px; padding:2px 7px; background:#b3453a; color:#fff; }
+  /* grouped, compact menu (18.12.2026: one management centre) */
+  .side-group{ font-family:var(--font-label); font-size:.7rem; font-weight:700; color:var(--gold-deep); letter-spacing:.06em; padding:10px 12px 2px; }
+  .side-group:first-child{ padding-top:0; }
+  @media (min-width:901px){
+    .dash-side{ max-height:calc(100vh - 116px); overflow-y:auto; scrollbar-width:thin; }
+    .side-nav{ gap:2px; }
+    .side-link{ padding:7px 10px; gap:10px; }
+    .side-ico{ width:32px; height:32px; border-radius:9px; }
+    .side-ico svg{ width:17px; height:17px; }
+    .side-txt b{ font-size:.93rem; }
+  }
+  /* signed in: a slim hero, so the home screen starts at the top */
+  body.dash-in .page-hero{ padding-bottom:18px !important; min-height:0 !important; }
+  body.dash-in .page-hero h1{ font-size:clamp(1.6rem,2.6vw,2.1rem); margin-bottom:0; }
+  body.dash-in .page-hero p:not(.eyebrow){ display:none; }
+  body.dash-in main > section:not(.page-hero){ padding-top:28px; }
+  /* today */
+  .td-kpis{ display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; margin-bottom:20px; }
+  .td-kpi{ background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:14px 16px; text-decoration:none; color:inherit; transition:border-color .15s, transform .15s; }
+  .td-kpi:hover{ border-color:var(--gold); transform:translateY(-1px); }
+  .td-kpi span{ display:block; font-family:var(--font-label); font-size:.8rem; color:var(--ink-faint); }
+  .td-kpi b{ display:block; font-size:1.9rem; font-weight:800; color:var(--ink); line-height:1.25; font-variant-numeric:tabular-nums; }
+  .td-kpi small{ display:block; font-family:var(--font-label); font-size:.78rem; color:var(--ink-faint); }
+  .td-kpi small.up{ color:#2f7a45; } .td-kpi small.down{ color:#b3453a; }
+  .td-cols{ display:grid; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); gap:18px; align-items:start; }
+  .td-box{ background:var(--paper); border:1px solid var(--line); border-radius:18px; overflow:hidden; padding:0; margin:0; }
+  .td-box-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding:14px 18px; border-bottom:1px solid var(--line); }
+  .td-box-head h3{ margin:0; font-size:1.1rem; }
+  .td-box-head > span{ font-family:var(--font-label); font-size:.82rem; font-weight:700; color:#2f7a45; }
+  .td-chips{ display:flex; gap:6px; flex-wrap:wrap; }
+  .td-chips button{ font-family:var(--font-label); font-size:.8rem; font-weight:600; border:1px solid var(--line); background:var(--paper); color:var(--ink-soft); border-radius:20px; padding:5px 12px; cursor:pointer; }
+  .td-chips button.on{ background:var(--ink); color:#fff; border-color:var(--ink); }
+  .td-item{ display:flex; align-items:center; gap:12px; padding:12px 18px; border-bottom:1px solid var(--gold-wash); }
+  .td-item:hover{ background:#fdfbf6; }
+  .td-dot{ width:10px; height:10px; border-radius:50%; flex:none; }
+  .td-dot.leads{ background:#2563eb; } .td-dot.routine{ background:#b3453a; } .td-dot.approve{ background:#c9952f; } .td-dot.decide{ background:#7c3aed; }
+  .td-body{ flex:1; min-width:0; }
+  .td-body b{ display:block; font-size:.95rem; font-weight:600; color:var(--ink); overflow-wrap:anywhere; }
+  .td-body small{ display:block; font-family:var(--font-label); font-size:.78rem; color:var(--ink-faint); margin-top:2px; }
+  .td-age{ font-family:var(--font-label); font-size:.76rem; font-weight:700; color:var(--ink-faint); white-space:nowrap; }
+  .td-age.old{ color:#b3453a; }
+  .td-go{ font-family:var(--font-label); font-size:.8rem; font-weight:700; background:var(--ink); color:#fff !important; border-radius:10px; padding:7px 13px; text-decoration:none; white-space:nowrap; }
+  .td-go:hover{ background:var(--gold-deep); }
+  .td-snooze{ border:0; background:none; color:var(--ink-faint); font-size:1rem; cursor:pointer; padding:4px 6px; border-radius:8px; }
+  .td-snooze:hover{ background:var(--gold-wash); color:var(--ink); }
+  .td-empty{ padding:26px 18px; text-align:center; color:var(--ink-faint); font-family:var(--font-label); }
+  .td-tl{ padding:4px 18px 6px; }
+  .td-tl-row{ display:flex; gap:10px; padding:8px 0; border-bottom:1px dashed var(--line); }
+  .td-tl-row:last-child{ border-bottom:0; }
+  .td-tl-row time{ width:42px; flex:none; font-family:var(--font-label); font-size:.8rem; font-weight:700; color:var(--ink-faint); }
+  .td-tl-row div{ flex:1; min-width:0; }
+  .td-tl-row b{ display:block; font-size:.88rem; font-weight:600; }
+  .td-tl-row small{ display:block; font-family:var(--font-label); font-size:.76rem; color:var(--ink-faint); }
+  .td-st{ font-family:var(--font-label); font-size:.76rem; font-weight:700; white-space:nowrap; }
+  .td-st.ok{ color:#2f7a45; } .td-st.bad{ color:#b3453a; } .td-st.wait{ color:var(--ink-faint); }
+  .td-more{ display:block; padding:10px 18px 14px; font-family:var(--font-label); font-size:.82rem; font-weight:700; color:var(--gold-deep); text-decoration:none; }
+  .td-h{ margin:26px 0 12px; font-size:1.15rem; }
+  .td-areas{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
+  .td-area{ background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:14px 16px; }
+  .td-area h4{ margin:0 0 6px; font-size:1rem; display:flex; justify-content:space-between; align-items:center; }
+  .td-area h4 a{ font-family:var(--font-label); font-size:.8rem; color:var(--gold-deep); text-decoration:none; }
+  .td-area .gr-row{ border-top:1px solid var(--gold-wash); padding:6px 0; }
+  .td-area .gr-row b.hot{ color:#b3453a; }
+  .td-tabs{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .td-tabs a{ font-family:var(--font-label); font-size:.76rem; color:var(--ink-soft); text-decoration:none; background:var(--gold-wash); border-radius:20px; padding:3px 10px; }
+  .td-tabs a:hover{ color:var(--ink); background:var(--gold-pale); }
+  .bell{ position:relative; display:inline-flex; align-items:center; justify-content:center; width:42px; height:42px; border-radius:12px; border:1px solid var(--line); background:var(--paper); color:var(--ink); margin-left:8px; text-decoration:none; vertical-align:middle; }
+  .bell:hover{ border-color:var(--gold); }
+  .bell svg{ width:20px; height:20px; }
+  .bell span{ position:absolute; top:-6px; left:-6px; min-width:20px; height:20px; padding:0 5px; box-sizing:border-box; border-radius:10px; background:#b3453a; color:#fff; font-family:var(--font-label); font-size:.72rem; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .bell span.calm, .side-badge.calm{ background:var(--gold-deep); }
+  .td-toast{ position:fixed; bottom:22px; left:22px; z-index:90; max-width:340px; background:var(--ink); color:#fff; border-radius:14px; padding:12px 16px; box-shadow:0 12px 30px rgba(0,0,0,.25); font-size:.9rem; cursor:pointer; animation:panelIn .3s ease; }
+  .td-toast small{ display:block; opacity:.75; font-family:var(--font-label); font-size:.76rem; margin-bottom:2px; }
+  @media (max-width:900px){
+    .side-group{ display:none; }
+    .td-cols{ grid-template-columns:minmax(0,1fr); }
+    .td-item{ flex-wrap:wrap; }
+    .td-body{ flex-basis:calc(100% - 30px); }
+  }
   .side-badge.soft{ background:var(--gold-pale); color:var(--gold-deep); }
   .side-foot{ display:flex; gap:8px; margin-top:16px; padding-top:12px; border-top:1px solid var(--line); }
   .side-foot a{ flex:1; text-align:center; font-family:var(--font-label); font-size:.76rem; color:var(--ink-soft); text-decoration:none; background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:6px 4px; }
@@ -643,6 +722,7 @@
       <li><a href="contact.html">צור קשר</a></li>
     </ul>
     <div class="nav-cta">
+      <a id="bellBtn" href="#today" class="bell dash-hidden" aria-label="מחכה לך"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span id="bellCount" class="dash-hidden"></span></a>
       <button id="logoutBtn" class="btn btn-ghost dash-hidden" type="button">התנתקות</button>
     </div>
     <button class="nav-toggle" aria-label="תפריט" aria-expanded="false">
@@ -657,7 +737,7 @@
     <div class="container">
       <p class="eyebrow">ניהול דף</p>
       <h1>מרכז הניהול</h1>
-      <p>לידים מהאתר ומהדמואים, וניתוח SEO: איך האתר מתקדם בגוגל.</p>
+      <p>כל העסק ממקום אחד: מה מחכה לך, לידים, פרסומים, צמיחה ושגרה.</p>
     </div>
   </section>
 
@@ -692,6 +772,13 @@
             <div><b>A.L Systems</b><span>מרכז הניהול</span></div>
           </div>
           <nav class="side-nav">
+            <div class="side-group">ראשי</div>
+            <a href="#today" class="side-link" data-panel="today">
+              <span class="side-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>
+              <span class="side-txt"><b>היום</b><small>כל מה שמחכה לך, ממקום אחד</small></span>
+              <span id="sideTodayBadge" class="side-badge dash-hidden"></span>
+            </a>
+            <div class="side-group">לקוחות ומכירות</div>
             <a href="#leads" class="side-link" data-panel="leads">
               <span class="side-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
               <span class="side-txt"><b>ניהול לידים</b><small>פניות מהאתר ומהדמואים</small></span>
@@ -701,24 +788,31 @@
               <span class="side-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
               <span class="side-txt"><b>ייעוץ עסקי</b><small>מסלולי ביקור ומפה</small></span>
             </a>
-            <a href="#social" class="side-link" data-panel="social">
-              <span class="side-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3"/></svg></span>
-              <span class="side-txt"><b>פרסומים</b><small>סרטון אחד לכל הרשתות</small></span>
-              <span id="sideSocialBadge" class="side-badge soft dash-hidden"></span>
+            <a href="#sales" class="side-link" data-panel="sales">
+              <span class="side-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>
+              <span class="side-txt"><b>מוקד מכירות</b><small>נציגים, שיחות ופגישות</small></span>
             </a>
             <a href="#opps" class="side-link" data-panel="opps">
               <span class="side-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 21l1.9-5.1A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg></span>
               <span class="side-txt"><b>הזדמנויות</b><small>פוסטים שכדאי להגיב עליהם</small></span>
               <span id="sideOppsBadge" class="side-badge dash-hidden"></span>
             </a>
+            <div class="side-group">שיווק ותוכן</div>
+            <a href="#social" class="side-link" data-panel="social">
+              <span class="side-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3"/></svg></span>
+              <span class="side-txt"><b>פרסומים</b><small>סרטון אחד לכל הרשתות</small></span>
+              <span id="sideSocialBadge" class="side-badge soft dash-hidden"></span>
+            </a>
             <a href="#studio" class="side-link" data-panel="studio">
               <span class="side-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>
               <span class="side-txt"><b>סטודיו AL</b><small>מצגות, מסמכים ומחקר</small></span>
             </a>
-            <a href="#sales" class="side-link" data-panel="sales">
-              <span class="side-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>
-              <span class="side-txt"><b>מוקד מכירות</b><small>נציגים, שיחות ופגישות</small></span>
+            <a href="#seo" class="side-link" data-panel="seo">
+              <span class="side-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>
+              <span class="side-txt"><b>ניתוח SEO</b><small>גוגל, דירוגים ופוסטים</small></span>
+              <span id="sidePrBadge" class="side-badge soft dash-hidden"></span>
             </a>
+            <div class="side-group">צמיחה ושגרה</div>
             <a href="#growth" class="side-link" data-panel="growth">
               <span class="side-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span>
               <span class="side-txt"><b>צמיחה</b><small>כל המוצרים, תוכנית יומית</small></span>
@@ -731,6 +825,7 @@
               <span class="side-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9l-3.8 3.8z"/></svg></span>
               <span class="side-txt"><b>כלים חינמיים</b><small>שימושים, הורדות ו-StopZkor</small></span>
             </a>
+            <div class="side-group">כספים</div>
             <a href="#partners" class="side-link" data-panel="partners">
               <span class="side-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
               <span class="side-txt"><b>חלוקת רווחים - אורי</b><small>אדיר ואורי, 50/50</small></span>
@@ -739,11 +834,7 @@
               <span class="side-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
               <span class="side-txt"><b>שותפות - תום</b><small>הוצאות, הכנסות וקיזוז 50/50</small></span>
             </a>
-            <a href="#seo" class="side-link" data-panel="seo">
-              <span class="side-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>
-              <span class="side-txt"><b>ניתוח SEO</b><small>גוגל, דירוגים ופוסטים</small></span>
-              <span id="sidePrBadge" class="side-badge soft dash-hidden"></span>
-            </a>
+            <div class="side-group">מערכת</div>
             <a href="#settings" class="side-link" data-panel="settings">
               <span class="side-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span>
               <span class="side-txt"><b>התראות</b><small>וואטסאפ ודוח שבועי</small></span>
@@ -756,6 +847,32 @@
         </aside>
 
         <div class="dash-main">
+
+        <!-- PANEL: TODAY (home) -->
+        <div id="today" class="dash-panel" data-panel="today">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">מסך הבית</p>
+              <h2 id="tdHello">שלום אדיר</h2>
+              <p id="tdLine">טוען את מה שמחכה לך...</p>
+            </div>
+            <button type="button" class="btn btn-ghost" id="tdRefresh">↻ רענון</button>
+          </div>
+          <div class="td-kpis" id="tdKpis"></div>
+          <div class="td-cols">
+            <section class="td-box">
+              <div class="td-box-head"><h3>מחכה לך</h3><div class="td-chips" id="tdChips"></div></div>
+              <div id="tdList"></div>
+            </section>
+            <section class="td-box">
+              <div class="td-box-head"><h3>השגרה היום</h3><span id="tdRoutineSum"></span></div>
+              <div class="td-tl" id="tdTimeline"></div>
+              <a href="#routine" class="td-more">לטבלת השגרה המלאה ←</a>
+            </section>
+          </div>
+          <h3 class="td-h">כל האזורים במבט אחד</h3>
+          <div class="td-areas" id="tdAreas"></div>
+        </div>
 
         <!-- PANEL: LEADS -->
         <div id="leads" class="dash-panel" data-panel="leads">
@@ -1328,7 +1445,8 @@
   const logoutBtn = document.getElementById('logoutBtn');
 
   function showPanel(name){
-    if (!['seo', 'settings', 'social', 'consult', 'opps', 'studio', 'sales', 'tools', 'growth', 'routine', 'partners', 'partnersTom'].includes(name)) name = 'leads';
+    if (!['today', 'leads', 'seo', 'settings', 'social', 'consult', 'opps', 'studio', 'sales', 'tools', 'growth', 'routine', 'partners', 'partnersTom'].includes(name)) name = 'today';
+    if (dashOn) { lazyLoad(name); if (name === 'today') loadToday(); }
     if (name === 'routine') loadRoutine();
     if (name === 'growth') { loadGrowth(); loadWeekly(); loadTargets(['al', 'tools', 'callio', 'stopzkor', 'parkingcar'], 'tgAllSum', 'tgAll'); }
     if (name === 'seo') loadRank();
@@ -1350,7 +1468,28 @@
   }));
   addEventListener('hashchange', () => showPanel(location.hash.slice(1)));
 
+  // Speed (18.12.2026): only the home screen and the menu counts load at sign-in; every other
+  // tab loads the first time it is opened.
+  let dashOn = false;
+  const lazyDone = new Set();
+  const LAZY = {
+    consult: () => [loadConsult()],
+    seo: () => [loadSnapshot(), loadIndexWatch(), loadHistory(), loadWeekBars(), loadLoop()],
+    settings: () => [loadSettings()],
+    studio: () => [window.ALStudio && window.ALStudio.load()],
+    sales: () => [window.ALSales && window.ALSales.load()],
+    partners: () => [window.ALPartners && window.ALPartners.load()],
+    partnersTom: () => [window.ALTom && window.ALTom.load()],
+  };
+  function lazyLoad(name){
+    if (!LAZY[name] || lazyDone.has(name)) return;
+    lazyDone.add(name);
+    Promise.all(LAZY[name]()).catch(e => console.error(name, e));
+  }
   function showDashboard(){
+    dashOn = true;
+    document.body.classList.add('dash-in');
+    document.getElementById('bellBtn').classList.remove('dash-hidden');
     document.getElementById('dashContainer').classList.add('dash-wide');
     showPanel(location.hash.slice(1));
     loginView.classList.add('dash-hidden');
@@ -1364,6 +1503,9 @@
     loginView.classList.remove('dash-hidden');
     dashView.classList.add('dash-hidden');
     logoutBtn.classList.add('dash-hidden');
+    document.getElementById('bellBtn').classList.add('dash-hidden');
+    dashOn = false;
+    document.body.classList.remove('dash-in');
   }
 
   loginForm.addEventListener('submit', async (e) => {
@@ -1402,8 +1544,124 @@
   });
 
   async function loadData(){
-    await Promise.all([loadLeads(), loadConsult(), loadSnapshot(), loadIndexWatch(), loadPRs(), loadHistory(), loadWeekBars(), loadSettings(), loadLoop(), loadSocial(), loadOpps(), window.ALStudio ? window.ALStudio.load() : null, window.ALSales ? window.ALSales.load() : null, window.ALPartners ? window.ALPartners.load() : null, window.ALTom ? window.ALTom.load() : null]);
+    await Promise.all([loadLeads(), loadPRs(), loadSocial(), loadOpps()]);
   }
+
+  // ---------------- TODAY: one inbox for everything that waits for Adir (18.12.2026) ----------------
+  const TD_CAT = { leads: 'לידים', approve: 'אישורים', routine: 'שגרה', decide: 'החלטות שלך' };
+  const tdState = { filter: 'all', items: [], kpis: [], seen: null, timer: null };
+  const tdSnoozed = () => { try { const m = JSON.parse(localStorage.getItem('tdSnooze') || '{}'), now = Date.now(); for (const k in m) if (m[k] < now) delete m[k]; return m; } catch { return {}; } };
+  function tdAge(ms){
+    const m = Math.round((Date.now() - ms) / 60000);
+    if (m < 60) return m <= 1 ? 'עכשיו' : 'לפני ' + m + ' דק׳';
+    const h = Math.round(m / 60); if (h < 24) return 'לפני ' + h + ' שע׳';
+    const d = Math.round(h / 24); return d === 1 ? 'אתמול' : 'לפני ' + d + ' ימים';
+  }
+  async function loadToday(){
+    clearTimeout(tdState.timer);
+    tdState.timer = setTimeout(function again(){ if (document.visibilityState === 'visible') loadToday(); else tdState.timer = setTimeout(again, 60000); }, 5 * 60000);
+    const today = ilDay(), yest = dayAdd(today, -1), weekAgo = Date.now() - 7 * 864e5;
+    const q = (pr) => Promise.resolve(pr).then(r => (r && r.data) || []).catch(() => []);
+    const [ls, posts, opps, reg, runs, wait, seo, prs, cons] = await Promise.all([
+      q(sb.from('leads').select('id,name,status,created_at,source,demo_name').order('created_at', { ascending: false }).limit(500)),
+      q(sb.from('social_posts').select('id,brand,title,status,scheduled_at,created_at').in('status', ['review', 'scheduled', 'publishing']).limit(100)),
+      q(sb.from('social_opportunities').select('id,brand,created_at').eq('status', 'new').limit(300)),
+      fetch('data/ops/routines.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null),
+      q(sb.from('ops_runs').select('*').gte('run_date', yest)),
+      q(sb.from('ops_waiting').select('*')),
+      fetch('data/seo-status.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch('https://api.github.com/repos/' + REPO + '/pulls?base=main&state=open&per_page=50').then(r => r.ok ? r.json() : []).then(a => a.filter(pr => /^auto\/(post|refresh)-/.test(pr.head.ref))).catch(() => []),
+      Promise.resolve(sb.from('consulting_prospects').select('id', { count: 'exact', head: true })).then(r => r.count || 0).catch(() => 0)]);
+    const routines = (reg && reg.routines) || [], rname = id => (routines.find(r => r.id === id) || {}).name || id;
+    const items = [];
+    const newLeads = ls.filter(l => l.status === 'new');
+    newLeads.forEach(l => items.push({ id: 'lead-' + l.id, cat: 'leads', urgent: true, title: 'ליד חדש: ' + l.name, meta: sourceLabel(l), at: new Date(l.created_at).getTime(), href: '#leads', act: 'לטיפול' }));
+    if (opps.length) items.push({ id: 'opps-' + opps.length, cat: 'leads', title: opps.length + ' פוסטים ברשתות שכדאי להגיב עליהם', meta: 'טיוטות תגובה מוכנות', at: Math.min(...opps.map(o => new Date(o.created_at).getTime())), href: '#opps', act: 'פתח' });
+    posts.filter(p => p.status === 'review').forEach(p => items.push({ id: 'soc-' + p.id, cat: 'approve', title: 'סרטון מחכה לאישור שלך: ' + (p.title || OP_BRAND[p.brand] || p.brand), meta: 'פרסומים · ' + (OP_BRAND[p.brand] || p.brand || ''), at: new Date(p.created_at).getTime(), href: '#social', act: 'לאישור' }));
+    if (prs.length) items.push({ id: 'prs-' + prs.length, cat: 'approve', title: prs.length + ' טיוטות פוסט לבלוג מחכות לבדיקה', meta: 'ניתוח SEO', at: Math.min(...prs.map(p => new Date(p.created_at).getTime())), href: '#seo', act: 'פתח' });
+    const latest = new Map(); runs.forEach(x => { if (!latest.has(x.routine) || x.run_date > latest.get(x.routine).run_date) latest.set(x.routine, x); });
+    const failed = [...latest.values()].filter(x => x.status === 'failed');
+    failed.forEach(x => items.push({ id: 'fail-' + x.routine + '-' + x.run_date, cat: 'routine', urgent: true, title: 'נכשל: ' + rname(x.routine), meta: opClean(x.summary) || 'שגרה', at: new Date(x.updated_at || (x.run_date + 'T12:00:00Z')).getTime(), href: '#routine', act: 'פרטים' }));
+    wait.forEach(w => { const d = w.since ? opDaysAgo(w.since) : 0, series = w.kind === 'series';
+      items.push({ id: 'w-' + w.id, cat: series ? 'approve' : 'decide', urgent: d >= 3, title: w.title, meta: series ? 'סדרות' : 'משימה במרכז השליטה' + (w.project ? ' · ' + w.project : ''), at: new Date((w.since || today) + 'T09:00:00').getTime(), href: series ? 'http://localhost:3123/weekly' : 'http://localhost:3900', ext: true, act: 'פתח' }); });
+    tdState.items = items.sort((a, b) => (b.urgent ? 1 : 0) - (a.urgent ? 1 : 0) || a.at - b.at);
+
+    // today's routines, in time order
+    const dow = dowOf(today), nowHM = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jerusalem', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date());
+    const due = routines.filter(r => r.days.includes(dow)).sort((a, b) => String(a.time).localeCompare(String(b.time)));
+    let tOk = 0, tFail = 0;
+    const tl = due.map(r => { const x = runs.find(y => y.routine === r.id && y.run_date === today);
+      let st = ['בהמשך', 'wait'];
+      if (x && (x.status === 'done' || x.status === 'partial')) { st = [x.status === 'done' ? 'בוצע' : 'חלקי', 'ok']; tOk++; }
+      else if (x && x.status === 'failed') { st = ['נכשל', 'bad']; tFail++; }
+      else if (x && x.status === 'skipped') st = ['דולג', 'wait'];
+      else if (String(r.time) < nowHM) st = ['עוד לא דווח', 'wait'];
+      return '<div class="td-tl-row"><time>' + esc(r.time || '') + '</time><div><b>' + esc(r.name) + '</b><small>' + esc(x ? (opClean(x.benefit) || x.summary || '') : r.product) + '</small></div><span class="td-st ' + st[1] + '">' + st[0] + '</span></div>'; });
+    document.getElementById('tdTimeline').innerHTML = tl.join('') || '<div class="td-empty">אין שגרות להיום.</div>';
+    document.getElementById('tdRoutineSum').textContent = tOk + ' מתוך ' + due.length + ' בוצעו';
+
+    // numbers
+    const weekLeads = ls.filter(l => new Date(l.created_at).getTime() > weekAgo).length;
+    const won30 = ls.filter(l => l.status === 'won' && new Date(l.created_at).getTime() > Date.now() - 30 * 864e5).length;
+    const days = (seo && seo.dailyBreakdown) || [], last7 = days.slice(-7), prev7 = days.slice(-14, -7);
+    const sum = (a, k) => a.reduce((t, x) => t + (x[k] || 0), 0);
+    const clicks = sum(last7, 'clicks'), clicksPrev = sum(prev7, 'clicks'), impr = sum(last7, 'impressions');
+    const sched = posts.filter(p => p.status === 'scheduled' || p.status === 'publishing').length;
+    const review = posts.filter(p => p.status === 'review').length;
+    const diff = (a, b) => (b ? (a >= b ? '+' : '') + Math.round((a - b) * 100 / b) + '% משבוע קודם' : 'אין השוואה עדיין');
+    tdState.kpis = [
+      ['#leads', 'לידים חדשים', newLeads.length, weekLeads + ' השבוע', ''],
+      ['#routine', 'שגרה היום', tOk + '/' + due.length, tFail ? tFail + ' נכשלו' : 'אין כשלונות', tFail ? 'down' : 'up'],
+      ['#seo', 'קליקים מגוגל, 7 ימים', clicks, impr + ' הופעות · ' + diff(clicks, clicksPrev), clicksPrev && clicks < clicksPrev ? 'down' : 'up'],
+      ['#social', 'סרטונים בתור', sched, review ? review + ' מחכים לאישור' : 'אין ממתינים לאישור', ''],
+      ['#opps', 'הזדמנויות ברשתות', opps.length, 'פוסטים שכדאי להגיב', ''],
+    ];
+    document.getElementById('tdAreas').innerHTML = [
+      ['לקוחות ומכירות', '#leads', [['לידים חדשים', newLeads.length, newLeads.length], ['לידים השבוע', weekLeads], ['נסגרו (30 יום)', won30], ['עסקים במסלולי ייעוץ', cons]], [['#leads', 'לידים'], ['#consult', 'ייעוץ עסקי'], ['#sales', 'מוקד מכירות'], ['#opps', 'הזדמנויות']]],
+      ['שיווק ותוכן', '#social', [['סרטונים לאישור', review, review], ['מתוזמנים לפרסום', sched], ['הזדמנויות פתוחות', opps.length, opps.length], ['טיוטות בלוג', prs.length, prs.length]], [['#social', 'פרסומים'], ['#studio', 'סטודיו AL'], ['#seo', 'ניתוח SEO']]],
+      ['צמיחה ושגרה', '#routine', [['שגרה היום', tOk + ' מתוך ' + due.length], ['נכשלו (היום ואתמול)', failed.length, failed.length], ['מחכה להחלטה שלך', wait.length, wait.length], ['קליקים מגוגל, 7 ימים', clicks]], [['#growth', 'מנוע צמיחה'], ['#routine', 'שגרה'], ['#tools', 'כלים חינמיים']]],
+      ['כספים ומערכת', '#partners', [['חלוקת רווחים - אורי', '50/50'], ['שותפות - תום', 'קיזוז 50/50'], ['התראות ודוח שבועי', 'הגדרות']], [['#partners', 'אורי'], ['#partnersTom', 'תום'], ['#settings', 'התראות']]],
+    ].map(([t, href, rows, tabs]) => '<div class="td-area"><h4>' + t + '<a href="' + href + '">פתח ←</a></h4>' +
+      rows.map(([k, v, hot]) => '<div class="gr-row"><span>' + k + '</span><b' + (hot ? ' class="hot"' : '') + '>' + esc(v) + '</b></div>').join('') +
+      '<div class="td-tabs">' + tabs.map(([h, n]) => '<a href="' + h + '">' + n + '</a>').join('') + '</div></div>').join('');
+    tdRender();
+  }
+  function tdRender(){
+    const sn = tdSnoozed(), open = tdState.items.filter(i => !sn[i.id]);
+    const urgent = open.filter(i => i.urgent).length;
+    const f = tdState.filter, shown = open.filter(i => f === 'all' || (f === 'urgent' ? i.urgent : i.cat === f));
+    const cnt = k => open.filter(i => (k === 'urgent' ? i.urgent : i.cat === k)).length;
+    document.getElementById('tdChips').innerHTML = [['all', 'הכל', open.length], ['urgent', 'דחוף', cnt('urgent')], ...Object.entries(TD_CAT).map(([k, n]) => [k, n, cnt(k)])]
+      .filter(([k, , c]) => k === 'all' || c || k === f).map(([k, n, c]) => '<button type="button" data-f="' + k + '" class="' + (f === k ? 'on' : '') + '">' + n + ' ' + c + '</button>').join('');
+    document.getElementById('tdList').innerHTML = shown.length ? shown.map(i => { const old = Date.now() - i.at > 2 * 864e5;
+      return '<div class="td-item"><span class="td-dot ' + i.cat + '"></span><div class="td-body"><b>' + esc(i.title) + '</b><small>' + TD_CAT[i.cat] + ' · ' + esc(i.meta) + '</small></div>' +
+        '<span class="td-age' + (old ? ' old' : '') + '">' + tdAge(i.at) + '</span>' +
+        '<a class="td-go" href="' + esc(i.href) + '"' + (i.ext ? ' target="_blank" rel="noopener"' : '') + '>' + i.act + '</a>' +
+        '<button type="button" class="td-snooze" data-snooze="' + esc(i.id) + '" title="הסתר עד מחר" aria-label="הסתר עד מחר">✕</button></div>'; }).join('')
+      : '<div class="td-empty">' + (open.length ? 'אין כאן כלום בסינון הזה.' : 'אין כלום שמחכה לך. הכל מטופל.') + '</div>';
+    document.getElementById('tdKpis').innerHTML = [['#today', 'מחכה לך', open.length, urgent ? urgent + ' דחופים' : 'שום דבר דחוף', urgent ? 'down' : 'up'], ...tdState.kpis]
+      .map(([h, l, v, sub, cls]) => '<a class="td-kpi" href="' + h + '"><span>' + l + '</span><b>' + esc(v) + '</b><small class="' + cls + '">' + esc(sub) + '</small></a>').join('');
+    const hr = +new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jerusalem', hour: 'numeric', hourCycle: 'h23' }).format(new Date());
+    document.getElementById('tdHello').textContent = (hr < 12 ? 'בוקר טוב' : hr < 18 ? 'צהריים טובים' : 'ערב טוב') + ' אדיר';
+    document.getElementById('tdLine').textContent = open.length ? open.length + ' דברים מחכים לך' + (urgent ? ', ' + urgent + ' מהם דחופים.' : '.') + ' ✕ מסתיר פריט עד מחר.' : 'אין כלום שמחכה לך. הכל מטופל.';
+    for (const id of ['sideTodayBadge', 'bellCount']) { const el = document.getElementById(id); el.textContent = open.length; el.classList.toggle('dash-hidden', !open.length); el.classList.toggle('calm', !urgent); }
+    document.title = (open.length ? '(' + open.length + ') ' : '') + 'ניהול דף | A.L Systems';
+    // a small pop-up when something new and urgent arrives while the page is open
+    if (tdState.seen) { const fresh = open.filter(i => i.urgent && !tdState.seen.has(i.id)); if (fresh.length) tdToast(fresh[0], fresh.length); }
+    tdState.seen = new Set(tdState.items.map(i => i.id));
+  }
+  function tdToast(i, n){
+    document.querySelectorAll('.td-toast').forEach(t => t.remove());
+    const t = document.createElement('div'); t.className = 'td-toast'; t.setAttribute('role', 'status');
+    t.innerHTML = '<small>חדש' + (n > 1 ? ' (' + n + ')' : '') + '</small>' + esc(i.title);
+    t.addEventListener('click', () => { t.remove(); showPanel('today'); });
+    document.body.appendChild(t); setTimeout(() => t.remove(), 12000);
+  }
+  document.getElementById('tdChips').addEventListener('click', e => { const b = e.target.closest('button[data-f]'); if (b) { tdState.filter = b.dataset.f; tdRender(); } });
+  document.getElementById('tdList').addEventListener('click', e => { const b = e.target.closest('[data-snooze]'); if (!b) return;
+    const m = tdSnoozed(), until = new Date(); until.setHours(24, 0, 0, 0); m[b.dataset.snooze] = until.getTime(); localStorage.setItem('tdSnooze', JSON.stringify(m)); tdRender(); });
+  document.getElementById('tdRefresh').addEventListener('click', () => loadToday());
+
 
   // ---------------- OPPORTUNITIES (posts worth a reply) ----------------
   // Rows come from the social-opportunities function (Gmail feed or a paste).
