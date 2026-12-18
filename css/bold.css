@@ -378,7 +378,8 @@
 
 /* footer: midnight, continuous with header */
 .v2 .site-footer{ background: var(--mid); margin-top: 0; border-top: 1px solid var(--mid-line); }
-.v2 .site-footer h4{ color: var(--gold-bright); }
+.v2 .site-footer h4, .v2 .site-footer h3{ color: var(--gold-bright); }
+.v2 .site-footer h3{ font-family: var(--font-label); letter-spacing: 0.05em; text-wrap: wrap; }
 
 /* 404 */
 .v2 .error-page .error-num{ background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; font-family: 'Heebo', sans-serif; font-weight: 900; }
