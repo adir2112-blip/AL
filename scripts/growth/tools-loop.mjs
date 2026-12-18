@@ -10,6 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 import Anthropic from "@anthropic-ai/sdk";
 import { google } from "googleapis";
+import { competitorBrief, briefText } from "./serp.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..", "..");
 const DIR = path.join(ROOT, "data", "growth");
@@ -98,6 +99,9 @@ function choose(ledger) {
 
 // 3. ask Claude for the additions
 async function draft(page, html, targets, queries, otherTools) {
+  // improvement 1: look at the pages that rank before writing (main target = most impressions)
+  const main = [...targets].sort((a, b) => b.impr - a.impr)[0];
+  let brief = null; try { brief = await competitorBrief(main.q, "https://al-systems.co.il" + page, plain(html)); } catch (e) { console.warn("brief:", e.message); }
   const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
   const title = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1]?.replace(/<[^>]+>/g, "").trim() || page;
   const prompt = `אתה מחזק עמוד של כלי חינמי באתר A.L Systems (al-systems.co.il). הכלי עצמו עובד; אתה מוסיף רק טקסט הסבר ושאלות נפוצות, כדי שהעמוד יעלה בגוגל בחיפושים שבהם הוא כבר מופיע.
@@ -110,6 +114,8 @@ ${targets.map((t) => `- "${t.q}" · מקום ${t.pos ?? "לא ידוע"} · ${t.
 
 ## כל החיפושים שבהם גוגל מציג את העמוד (28 ימים)
 ${queries.slice(0, 25).map((q) => `- "${q.q}" · ${q.impr} הופעות · מקום ${q.pos}`).join("\n") || "(אין נתונים)"}
+
+${briefText(brief)}
 
 ## מה לכתוב
 - 1 עד 3 סעיפים חדשים (כותרת H2 ופסקה של 70-140 מילים כל אחד) שעונים ישירות על חיפוש מהרשימה שהעמוד עוד לא עונה עליו היטב. כותרת הסעיף כוללת את ניסוח החיפוש או ניסוח קרוב. דוגמת חישוב או צעדים מעשיים עדיפים על הסבר כללי.

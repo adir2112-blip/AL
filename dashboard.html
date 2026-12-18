@@ -1107,6 +1107,13 @@
           <p class="tu-detail" style="margin:0 0 6px">המיקום הממוצע ב-7 ימים מול 7 הקודמים. כל יעד חייב לעלות לפחות מקום אחד ב-14 יום, אחרת עובר לשלב הבא: חיזוק העמוד ← עמוד ייעודי ← קישורים פנימיים ← קישורים מאתרים אחרים.</p>
           <div class="tg-sum" id="tgAllSum"></div>
           <div style="overflow-x:auto"><table class="dash-table tg-table" id="tgAll"></table></div>
+          <h3 style="margin:22px 0 6px; font-size:1.05rem;">חיפושים שאנחנו לא מופיעים בהם</h3>
+          <p class="tu-detail" style="margin:0 0 6px">פעם בשבוע: מה אנשים מקלידים בגוגל בתחום של כל מוצר (לפי ההשלמה האוטומטית), פחות כל מה שאנחנו כבר מופיעים בו. הציון הוא סדר ולא נפח חיפוש: מוצע גבוה ובהרבה וריאציות. המנוע יכול להפוך חיפוש כזה לעמוד או כלי חדש.</p>
+          <div style="overflow-x:auto"><table class="dash-table tg-table" id="dmTable"></table></div>
+          <h3 style="margin:22px 0 6px; font-size:1.05rem;">הזדמנויות לקישורים מאתרים אחרים</h3>
+          <p class="tu-detail" style="margin:0 0 6px">פעם בשבוע המנוע מחפש אתרים ישראליים שבהם קישור לעמוד שלנו באמת מתאים, ומכין טיוטת פנייה. שום דבר לא נשלח בלי אישור שלך. פונים לכל אתר פעם אחת בלבד, מ-al.systems.service@gmail.com.</p>
+          <div class="tg-sum" id="lkSum"></div>
+          <div style="overflow-x:auto"><table class="dash-table tg-table" id="lkTable"></table></div>
           <h3 style="margin:22px 0 6px; font-size:1.05rem;">ניתוח העמודים</h3>
           <p class="tu-detail" style="margin:0 0 6px">העמודים עם הכי הרבה הופעות בגוגל ב-28 יום, מה מחפשים כדי להגיע אליהם, ומה כתוב בהם היום באתר. זה מה שהמנוע קורא לפני שהוא מחליט.</p>
           <div style="overflow-x:auto"><table class="dash-table gr-pages" id="grPages"></table></div>
@@ -1279,7 +1286,7 @@
 
   function showPanel(name){
     if (!['seo', 'settings', 'social', 'consult', 'opps', 'studio', 'sales', 'tools', 'growth', 'partners', 'partnersTom'].includes(name)) name = 'leads';
-    if (name === 'growth') { loadGrowth(); loadTargets(['al', 'tools', 'callio', 'stopzkor', 'parkingcar'], 'tgAllSum', 'tgAll'); }
+    if (name === 'growth') { loadGrowth(); loadWeekly(); loadTargets(['al', 'tools', 'callio', 'stopzkor', 'parkingcar'], 'tgAllSum', 'tgAll'); }
     if (name === 'seo') loadRank();
     if (name === 'tools') { loadTools(); loadTargets(['tools'], 'tgToolsSum', 'tgTools'); }
     document.querySelectorAll('.side-link').forEach(a => a.classList.toggle('on', a.dataset.panel === name));
@@ -2704,6 +2711,31 @@
           '<td>' + (x.start_pos ?? '—') + ' ← ' + (l.pos ?? '—') + (x.best_pos != null ? '<small>הכי טוב ' + x.best_pos + '</small>' : '') + '<small>מ-' + grDate(x.added) + '</small></td>' +
           '<td><span class="tg-lvl">' + TG_LVL[x.level || 0] + '</span></td>' +
           '<td>' + (l.impr ?? 0) + '</td></tr>'; }).join('') + '</tbody>';
+  }
+
+  // ---------- weekly: missing demand + link opportunities (data/growth/demand.json, links.json) ----------
+  const LK_STATUS = { new: 'מחכה לאישור', sent: 'נשלח', linked: '<span class="gr-up">קיבלנו קישור</span>', rejected: 'נדחה', no_reply: 'לא ענו' };
+  async function loadWeekly(){
+    const get = f => fetch('data/growth/' + f + '?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null);
+    const [dm, lk] = await Promise.all([get('demand.json'), get('links.json')]);
+    const dt = document.getElementById('dmTable');
+    if (!dm) dt.innerHTML = '<tbody><tr><td>הבדיקה הראשונה תרוץ ביום שני הקרוב.</td></tr></tbody>';
+    else dt.innerHTML = '<thead><tr><th>מוצר</th><th>חיפוש</th><th>ציון</th><th>רעיון</th></tr></thead><tbody>' +
+      Object.entries(dm.products).flatMap(([k, v]) => (v.missing || []).slice(0, 8).map(r => '<tr><td>' + esc(TG_NAMES[k] || k) + '</td><td><b>' + esc(r.q) + '</b></td><td>' + r.score + '</td><td>' + esc(r.idea || '') + '</td></tr>')).join('') +
+      '</tbody><caption style="caption-side:bottom; text-align:right; font-size:.8rem; padding-top:6px">נבדק ' + grDate(dm.date) + '</caption>';
+    const lt = document.getElementById('lkTable'), ls = document.getElementById('lkSum');
+    const items = lk ? lk.items || [] : [];
+    if (!items.length) { ls.innerHTML = ''; lt.innerHTML = '<tbody><tr><td>החיפוש הראשון ירוץ ביום שני הקרוב.</td></tr></tbody>'; return; }
+    const c = st => items.filter(x => x.status === st).length;
+    ls.innerHTML = '<span>מחכות לאישור: ' + c('new') + '</span><span>נשלחו: ' + c('sent') + '</span><span class="gr-up">קישורים שהתקבלו: ' + c('linked') + '</span>';
+    const order = { new: 0, sent: 1, linked: 2, no_reply: 3, rejected: 4 };
+    lt.innerHTML = '<thead><tr><th>אתר</th><th>לעמוד שלנו</th><th>למה מתאים</th><th>טיוטת פנייה</th><th>מצב</th></tr></thead><tbody>' +
+      items.slice().sort((a, b) => (order[a.status] ?? 9) - (order[b.status] ?? 9) || b.date.localeCompare(a.date)).map(x =>
+        '<tr><td><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.site || x.domain) + '</a><small>' + esc(x.kind || '') + (x.contact ? ' · ' + esc(x.contact) : ' · אין פרטי קשר גלויים') + '</small></td>' +
+        '<td>' + esc(TG_NAMES[x.product] || x.product) + '<small>' + esc(x.page) + '</small><small>״' + esc(x.query) + '״</small></td>' +
+        '<td>' + esc(x.why || '') + '</td>' +
+        '<td><b>' + esc(x.subject || '') + '</b><small style="white-space:pre-wrap">' + esc(x.draft || '') + '</small></td>' +
+        '<td>' + (LK_STATUS[x.status] || esc(x.status)) + '</td></tr>').join('') + '</tbody>';
   }
 
   document.getElementById('grRefresh').addEventListener('click', () => loadGrowth());

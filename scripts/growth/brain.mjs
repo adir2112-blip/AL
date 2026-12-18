@@ -282,6 +282,8 @@ ${JSON.stringify(score, null, 1)}
 ${JSON.stringify(Object.fromEntries(Object.entries((tg.targets || {}).products || {}).map(([p, l]) => [p, l.map((x) => ({ query: x.query, page: x.page, pos: x.last?.pos, prev_pos: x.last?.prev_pos, trend: x.last?.trend, level: x.level, since: x.level_since }))])), null, 1)}
 מצב לפי מוצר: ${JSON.stringify(tg.status || {})}
 הסלמות של היום (כבר נרשמו כמשימות, אל תציע אותן שוב): ${(tg.escalations || []).length ? tg.escalations.map((e) => `${e.product} ״${e.query}״ → ${e.type}`).join("; ") : "אין"}
+חיפושים גדולים שאנחנו לא מופיעים בהם בכלל (data/growth/demand.json, לפי ההשלמה האוטומטית של גוגל, נבדק פעם בשבוע). מותר להציע new_page / new_free_tool לאחד מהם כשאין לו עמוד מתאים, עדיפות לציון גבוה:
+${(() => { try { const d = readJson("demand.json", null); if (!d) return "(עוד אין)"; return Object.entries(d.products).map(([k, v]) => `- ${k}: ${(v.missing || []).slice(0, 6).map((r) => `״${r.q}״ (${r.score}${r.idea ? "; " + r.idea : ""})`).join(", ")}`).join("\n"); } catch { return "(אין)"; } })()}
 
 ## עמודים עם הכי הרבה הופעות ב-28 יום (הזדמנויות)
 לכל עמוד, בשדה now: מה כתוב בו היום באתר החי (כותרת, תיאור, H1, כותרות הפרקים, מספר מילים).

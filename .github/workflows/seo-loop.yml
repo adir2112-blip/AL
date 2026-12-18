@@ -30,6 +30,10 @@ jobs:
         working-directory: scripts/weekly-content
         run: npm install --no-save
 
+      - name: Install growth dependencies (competitor brief)
+        working-directory: scripts/growth
+        run: npm install --no-save
+
       - name: Sync, measure, learn, act
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -72,7 +76,7 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           # page edits wait aside while the ledger goes to main
           if [ "$ACT" = "true" ]; then git stash push -- $FILES; fi
-          git add data/seo-actions.json
+          git add data/seo-actions.json data/growth/serp-cache.json 2>/dev/null || git add data/seo-actions.json
           if ! git diff --cached --quiet; then
             git commit -m "SEO loop: update actions ledger"
             git pull --rebase origin main

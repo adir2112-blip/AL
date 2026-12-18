@@ -4,7 +4,12 @@ on:
   schedule:
     # Sunday and Wednesday ~09:30 Israel time, after the daily growth run refreshed targets.json
     - cron: "30 6 * * 0,3"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      brief_query:
+        description: "Test only: print the competitor brief for this search (no page changes, no PR)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -30,7 +35,14 @@ jobs:
         working-directory: scripts/growth
         run: npm install --no-save
 
+      - name: Competitor brief test
+        if: inputs.brief_query != ''
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node scripts/growth/serp.mjs "${{ inputs.brief_query }}" "https://al-systems.co.il/tools/vat-calculator.html"
+
       - name: Sync, pick tool pages, draft additions
+        if: inputs.brief_query == ''
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GOOGLE_SERVICE_ACCOUNT_KEY: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_KEY }}
@@ -38,6 +50,7 @@ jobs:
         run: node scripts/growth/tools-loop.mjs
 
       - name: Save the ledger to main, then open the change for review
+        if: inputs.brief_query == ''
         id: pr
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -49,6 +62,7 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           if [ "$ACT" = "true" ]; then git stash push -- $FILES; fi
           git add data/growth/tools-loop.json data/growth/actions.json
+          [ -f data/growth/serp-cache.json ] && git add data/growth/serp-cache.json
           if ! git diff --cached --quiet; then
             git commit -m "Tools loop: update ledger"
             git pull --rebase origin main
