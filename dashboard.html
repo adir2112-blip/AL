@@ -2026,13 +2026,14 @@
 
   // ---------------- MONEY ----------------
   const PRODUCTS = ['A.L Systems', 'Callio', 'StopZkor', 'ParkingCar', 'קנינו+', 'כללי'];
-  let mnMonth = ymOf();
+  let mnMonth = null; // set on first use: ilDay is defined further down the script
   async function loadMoney(){
     const { data, error } = await sb.from('ops_money').select('*').order('id');
     if (error) { document.getElementById('mnList').innerHTML = '<p class="dash-error">לא נטען: ' + esc(error.message) + '</p>'; return; }
     tdBoard.money = data || []; renderMoney();
   }
   function renderMoney(){
+    mnMonth = mnMonth || ymOf();
     const rows = moneyFor(tdBoard.money, mnMonth), prev = moneyFor(tdBoard.money, ymAdd(mnMonth, -1));
     const inc = moneySum(rows, 'income'), exp = moneySum(rows, 'expense'), pInc = moneySum(prev, 'income'), pExp = moneySum(prev, 'expense');
     document.getElementById('mnMonthLbl').textContent = YM_NAME(mnMonth);
@@ -2051,8 +2052,8 @@
       '<button type="button" class="td-snooze" data-mdel="' + r.id + '" aria-label="מחק">✕</button></div>').join('')
       : '<div class="td-empty">אין רשומות לחודש הזה. הוסף הכנסה או הוצאה בטופס.</div>';
   }
-  document.getElementById('mnPrev').addEventListener('click', () => { mnMonth = ymAdd(mnMonth, -1); renderMoney(); });
-  document.getElementById('mnNext').addEventListener('click', () => { mnMonth = ymAdd(mnMonth, 1); renderMoney(); });
+  document.getElementById('mnPrev').addEventListener('click', () => { mnMonth = ymAdd(mnMonth || ymOf(), -1); renderMoney(); });
+  document.getElementById('mnNext').addEventListener('click', () => { mnMonth = ymAdd(mnMonth || ymOf(), 1); renderMoney(); });
   document.getElementById('mnProduct').innerHTML = PRODUCTS.map(p => '<option>' + p + '</option>').join('');
   document.getElementById('mnForm').addEventListener('submit', async e => { e.preventDefault();
     const f = e.target, rec = f.mnRec.checked, row = { kind: f.mnKind.value, product: f.mnProduct.value, label: f.mnLabel.value.trim(), amount: Number(f.mnAmount.value), recurring: rec,
