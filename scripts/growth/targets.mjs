@@ -18,15 +18,20 @@ const days = (a, b) => Math.round((new Date(b) - new Date(a)) / 864e5);
 
 export const LEVELS = ["strengthen_page", "new_page", "cross_link", "outreach"];
 export const LEVEL_HE = { strengthen_page: "חיזוק העמוד", new_page: "עמוד ייעודי חדש", cross_link: "קישורים פנימיים מכל האתרים", outreach: "קישורים מאתרים אחרים" };
-const PER_PRODUCT = 12, STEP_DAYS = 14, MIN_IMPR = 3;
+const PER_PRODUCT = 12, PER_PAGE = 3, STEP_DAYS = 14, MIN_IMPR = 3;
 // Extra tracks that live on a product's site but are promoted on their own (owner 18.12.2026):
 // "tools" = the free tools on al-systems.co.il (/tools/*.html). Their searches never take an AL slot.
 export const TRACKS = { tools: { site: "al", name: "כלים חינמיים", prefix: "/tools/" } };
 const TOOL_GROUP = (SYSTEMS.al || []).find((g) => g.name.startsWith("כלים חינמיים"));
+// owner focus (data/growth/focus.json): a listed product only gets targets on its money pages
+const FOCUS = (() => { try { return JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, "..", "..", "data", "growth", "focus.json"), "utf8")); } catch { return {}; } })();
+const normPg = (pg) => pg.replace(/\/$/, "").replace(/\.html$/, "") || "/";
+const focusOk = (p, pg) => !Array.isArray(FOCUS[p]?.pages) || FOCUS[p].pages.map(normPg).includes(normPg(pg));
 const isToolPage = (pg) => /^\/tools\/[a-z0-9-]+\.html$/.test(pg);
 // customer-intent groups per product (same as the dashboard), without the brand-name group
 const intentOf = (p, q) => {
-  if (p === "tools") return TOOL_GROUP && TOOL_GROUP.re.test(q) ? TOOL_GROUP : null;
+  // tools: any search Google answers with a tool page (the page filter in pickNew decides)
+  if (p === "tools") return TOOL_GROUP || { name: "כלים חינמיים" };
   return (SYSTEMS[p] || []).filter((g) => !g.name.startsWith("השם")).find((g) => g.re.test(q));
 };
 const BRAND = /callio|קליו|stop ?zkor|סטופ ?זכור|סטופזכור|parking ?car|פרקינג|a\.?l ?systems|al-systems|אדיר|controller|קונטרולר/i;
@@ -68,7 +73,9 @@ async function pickNew(p, site, have, n, today, lag) {
     const ranked = Object.entries(x.pages).sort((a, b) => b[1] - a[1]).map(([pg]) => pg.replace(/^https?:\/\/[^/]+/, "") || "/");
     // tools track: only searches Google answers with one of our tool pages; AL track: never a tool page
     const page = p === "tools" ? ranked.find(isToolPage) : ranked[0];
-    if (!page || (p === "al" && isToolPage(page))) continue;
+    if (!page || (p === "al" && isToolPage(page)) || !focusOk(p, page)) continue;
+    // spread: at most PER_PAGE searches per page, so the work covers many pages, not one page's variants
+    if ([...have, ...out].filter((t) => t.page === (p === "al" || p === "tools" ? livePage(page) : page)).length >= PER_PAGE) continue;
     out.push({ query: x.q, page: p === "al" || p === "tools" ? livePage(page) : page });
   }
   return out;
@@ -95,7 +102,10 @@ export async function runTargets({ dir, sites, products, today, lag }) {
   for (const p of keys) {
     const site = sites[TRACKS[p]?.site || p]; if (!site) continue;
     // targets that are not a customer search for this product are dropped, unless the owner pinned them
-    const list = (t.products[p] = (t.products[p] || []).filter((x) => x.pinned || intentOf(p, x.query)));
+    const perPage = {};
+    const list = (t.products[p] = (t.products[p] || []).filter((x) => x.pinned || intentOf(p, x.query))
+      // owner 18.12: spread the work. Keep the oldest PER_PAGE targets of a page and only focus pages (pinned always stay)
+      .filter((x) => x.pinned || (focusOk(p, x.page) && (perPage[x.page] = (perPage[x.page] || 0) + 1) <= PER_PAGE)));
     if (list.length < PER_PRODUCT) {
       for (const n of await pickNew(p, site, list, PER_PRODUCT - list.length, today, lag)) list.push({ ...n, added: today, level: 0, level_since: null, level_pos: null, start_pos: null, best_pos: null, hist: [] });
     }
