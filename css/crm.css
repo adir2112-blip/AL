@@ -195,3 +195,8 @@ body.dash-in .dash-panel{ animation:crmIn .22s ease-out; }
   body.dash-in .td-kpis{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
   body.dash-in .td-kpi b{ font-size:1.45rem; }
 }
+
+/* recent requests in the project panel: long results wrap under the request instead of squeezing it */
+body.dash-in .pj-act{ flex-direction:column; align-items:stretch; gap:3px; }
+body.dash-in .pj-act span{ font-weight:600; color:var(--ink); }
+body.dash-in .pj-act small{ white-space:normal; line-height:1.5; }
