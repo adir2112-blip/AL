@@ -1933,10 +1933,10 @@
       ['שגרה שבוצעה', routinePct(0), routinePct(1), '#routine', '%'],
       ['משימות שנסגרו בפרויקטים', projects.reduce((t, p) => t + p.done7, 0), projects.reduce((t, p) => t + p.done_prev7, 0), '#today'],
     ];
-    renderBoard(); tdRender();
+    renderProjBoard(); tdRender();
     if (tdBoard.openProj) openProject(tdBoard.openProj, true);
   }
-  function renderBoard(){
+  function renderProjBoard(){
     // is everything up
     const hEl = document.getElementById('tdHealth'), h = tdBoard.health, bad = h.filter(x => !x.ok);
     const last = h.reduce((m, x) => Math.max(m, new Date(x.checked_at).getTime()), 0), stale = last && Date.now() - last > 40 * 60000;
@@ -1963,7 +1963,7 @@
           '<td class="' + (!has || !d ? '' : d > 0 ? 'up' : 'down') + '">' + (!has ? '—' : !d ? 'ללא שינוי' : (d > 0 ? '▲ ' : '▼ ') + (unit ? Math.abs(d) + ' נק׳' : pct != null ? Math.abs(pct) + '%' : Math.abs(d))) + '</td></tr>'; }).join('') + '</tbody>';
     document.getElementById('tdWeekRange').textContent = ddmm(dayAdd(ilDay(), -6)) + '–' + ddmm(ilDay()) + ' מול 7 הימים שלפני';
   }
-  document.getElementById('tdProjChips').addEventListener('click', e => { const b = e.target.closest('[data-pf]'); if (b) { tdBoard.filter = b.dataset.pf; renderBoard(); } });
+  document.getElementById('tdProjChips').addEventListener('click', e => { const b = e.target.closest('[data-pf]'); if (b) { tdBoard.filter = b.dataset.pf; renderProjBoard(); } });
   document.getElementById('tdProjects').addEventListener('click', e => { const b = e.target.closest('[data-proj]'); if (b) openProject(b.dataset.proj); });
 
   async function addAction(row){
