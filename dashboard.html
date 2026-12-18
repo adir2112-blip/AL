@@ -9,6 +9,7 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="assets/logo-mark-transparent.png">
 <link rel="preload" href="assets/fonts/frank-ruhl-libre-hebrew.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/assistant-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/heebo-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css?v=14">
 <link rel="stylesheet" href="css/studio.css?v=10">
 <link rel="stylesheet" href="css/sales-admin.css?v=6">
@@ -294,7 +295,12 @@
   .pj-btn:disabled{ opacity:.5; cursor:wait; }
   .pj-btn.run{ background:var(--gold-wash); border-color:var(--gold-deep); color:var(--gold-deep); }
   .pj-res{ font-family:var(--font-label); font-size:.78rem; border-radius:8px; padding:5px 9px; background:#eaf5ec; color:#245c33; }
-  .pj-res.st-failed{ background:#fbe4e1; color:#8f2f25; }
+  .pj-res.bad{ background:#fbe4e1; color:#8f2f25; } .pj-res.need{ background:#fdf1d8; color:#7a5410; }
+  .td-dot.ok{ background:#3c9a57; } .td-dot.bad{ background:#c2453a; } .td-dot.need{ background:#d9a23a; } .td-dot.results{ background:#6d5bd0; }
+  .td-item.td-res{ border-inline-start:3px solid #3c9a57; } .td-item.td-res.bad{ border-inline-start-color:#c2453a; } .td-item.td-res.need{ border-inline-start-color:#d9a23a; }
+  .td-act{ font-family:var(--font-label); font-size:.78rem; font-weight:700; border:1px solid var(--line); background:#fff; border-radius:10px; padding:6px 10px; cursor:pointer; white-space:nowrap; }
+  .td-act.run{ background:var(--gold-wash); border-color:var(--gold-deep); color:var(--gold-deep); }
+  .td-toast.ok{ border-inline-start:4px solid #3c9a57; } .td-toast.bad{ border-inline-start:4px solid #c2453a; } .td-toast.need{ border-inline-start:4px solid #d9a23a; }
   .td-item .pj-pend{ white-space:nowrap; }
   .pj-pend{ font-family:var(--font-label); font-size:.76rem; color:var(--gold-deep); font-weight:700; }
   .pj-text{ width:100%; box-sizing:border-box; min-height:80px; border:1px solid var(--line); border-radius:12px; padding:10px; font:inherit; font-size:.9rem; }
@@ -861,6 +867,7 @@
   .pt-row-act button{ margin-inline-start:4px; }
   @media (max-width:900px){ .pt-grid, .pt-exp-cols, .pt-row3{ grid-template-columns:1fr; } }
 </style>
+<link rel="stylesheet" href="css/crm.css?v=1">
 </head>
 <body>
 
@@ -1767,7 +1774,20 @@
   }
 
   // ---------------- TODAY: one inbox for everything that waits for Adir (18.12.2026) ----------------
-  const TD_CAT = { leads: 'לידים', approve: 'אישורים', routine: 'שגרה', decide: 'החלטות שלך' };
+  const TD_CAT = { results: 'תוצאות מקלוד', leads: 'לידים', approve: 'אישורים', routine: 'שגרה', decide: 'החלטות שלך' };
+  // what came back from "check if done" / "do it now": ok = done, bad = not done or failed, need = waits for Adir
+  const resOutcome = a => a.status === 'failed' ? 'bad' : /^(צריך אותך|מוכן, מחכה)/.test(a.result || '') ? 'need' : /^לא בוצע/.test(a.result || '') ? 'bad' : 'ok';
+  const RES_L = { ok: 'בוצע', bad: 'לא בוצע', need: 'צריך אותך' };
+  const tdAcked = () => { try { return JSON.parse(localStorage.getItem('tdAck') || '{}'); } catch { return {}; } };
+  function resItems(){
+    try { tdBoard.actions; } catch { return []; } // not defined yet while the script is still starting
+    const ack = tdAcked(), week = Date.now() - 7 * 864e5;
+    return tdBoard.actions.filter(a => (a.kind === 'verify' || a.kind === 'run') && (a.status === 'applied' || a.status === 'failed') && !ack[a.id] && new Date(a.applied_at || a.created_at).getTime() > week)
+      .map(a => { const o = resOutcome(a), what = a.text || a.item_id;
+        return { id: 'res-' + a.id, res: a, outcome: o, cat: 'results', notify: true, urgent: o === 'need',
+          title: (a.kind === 'verify' ? '🔍 ' : '▶ ') + RES_L[o] + ': ' + what, meta: (a.result || '') + (a.project ? ' · ' + a.project : ''),
+          at: new Date(a.applied_at || a.created_at).getTime(), href: a.project ? '#proj-' + a.project : '#today', act: 'פתח' }; });
+  }
   const tdState = { filter: 'all', items: [], kpis: [], seen: null, timer: null };
   const tdSnoozed = () => { try { const m = JSON.parse(localStorage.getItem('tdSnooze') || '{}'), now = Date.now(); for (const k in m) if (m[k] < now) delete m[k]; return m; } catch { return {}; } };
   function tdAge(ms){
@@ -1852,13 +1872,17 @@
   }
   function tdRender(){
     const pd = typeof pendingDone === 'function' ? pendingDone() : new Set(), busy = typeof itemBusy === 'function' ? itemBusy() : new Map();
-    const sn = tdSnoozed(), open = tdState.items.filter(i => !sn[i.id] && !(i.hub && pd.has(i.hub)));
+    const sn = tdSnoozed(), open = [...resItems(), ...tdState.items.filter(i => !sn[i.id] && !(i.hub && pd.has(i.hub)))];
     const urgent = open.filter(i => i.urgent).length;
     const f = tdState.filter, shown = open.filter(i => f === 'all' || (f === 'urgent' ? i.urgent : i.cat === f));
     const cnt = k => open.filter(i => (k === 'urgent' ? i.urgent : i.cat === k)).length;
     document.getElementById('tdChips').innerHTML = [['all', 'הכל', open.length], ['urgent', 'דחוף', cnt('urgent')], ...Object.entries(TD_CAT).map(([k, n]) => [k, n, cnt(k)])]
       .filter(([k, , c]) => k === 'all' || c || k === f).map(([k, n, c]) => '<button type="button" data-f="' + k + '" class="' + (f === k ? 'on' : '') + '">' + n + ' ' + c + '</button>').join('');
     document.getElementById('tdList').innerHTML = shown.length ? shown.map(i => { const old = Date.now() - i.at > 2 * 864e5;
+      if (i.res) return '<div class="td-item td-res ' + i.outcome + '"><span class="td-dot ' + i.outcome + '"></span><div class="td-body"><b>' + esc(i.title) + '</b><small>' + esc(i.meta) + '</small></div>' +
+        '<span class="td-age">' + tdAge(i.at) + '</span>' +
+        (i.res.kind === 'verify' && i.outcome === 'bad' && i.res.item_id ? '<button type="button" class="td-act run" data-hubrun="' + esc(i.res.item_id) + '" data-proj="' + esc(i.res.project || '') + '" data-text="' + esc(i.res.text || '') + '" data-ackid="' + i.res.id + '">▶ בצע עכשיו</button>' : '') +
+        '<a class="td-go" href="' + esc(i.href) + '">פתח</a><button type="button" class="td-act" data-ack="' + i.res.id + '" title="ראיתי, להוריד מהרשימה">הבנתי</button></div>';
       return '<div class="td-item"><span class="td-dot ' + i.cat + '"></span><div class="td-body"><b>' + esc(i.title) + '</b><small>' + TD_CAT[i.cat] + ' · ' + esc(i.meta) + '</small></div>' +
         '<span class="td-age' + (old ? ' old' : '') + '">' + (i.ageText || tdAge(i.at)) + '</span>' +
         (i.hub && busy.has(i.hub) ? '<span class="pj-pend">' + busy.get(i.hub) + '</span>'
@@ -1875,14 +1899,15 @@
     for (const id of ['sideTodayBadge', 'bellCount', 'mTodayBadge']) { const el = document.getElementById(id); el.textContent = open.length; el.classList.toggle('dash-hidden', !open.length); el.classList.toggle('calm', !urgent); }
     document.title = (open.length ? '(' + open.length + ') ' : '') + 'ניהול דף | A.L Systems';
     // a small pop-up when something new and urgent arrives while the page is open
-    if (tdState.seen) { const fresh = open.filter(i => i.urgent && !tdState.seen.has(i.id)); if (fresh.length) tdToast(fresh[0], fresh.length); }
-    tdState.seen = new Set(tdState.items.map(i => i.id));
+    if (tdState.seen) { const fresh = open.filter(i => (i.urgent || i.notify) && !tdState.seen.has(i.id)); if (fresh.length) tdToast(fresh[0], fresh.length); }
+    tdState.seen = new Set(open.map(i => i.id));
   }
   function tdToast(i, n){
     document.querySelectorAll('.td-toast').forEach(t => t.remove());
     const t = document.createElement('div'); t.className = 'td-toast'; t.setAttribute('role', 'status');
-    t.innerHTML = '<small>חדש' + (n > 1 ? ' (' + n + ')' : '') + '</small>' + esc(i.title);
-    t.addEventListener('click', () => { t.remove(); showPanel('today'); });
+    if (i.outcome) t.classList.add(i.outcome);
+    t.innerHTML = '<small>' + (i.res ? 'תוצאה מקלוד' : 'חדש') + (n > 1 ? ' (' + n + ')' : '') + '</small>' + esc(i.title);
+    t.addEventListener('click', () => { t.remove(); if (i.href && i.href.startsWith('#proj-')) location.hash = i.href; else showPanel('today'); });
     document.body.appendChild(t); setTimeout(() => t.remove(), 12000);
   }
   document.getElementById('tdChips').addEventListener('click', e => { const b = e.target.closest('button[data-f]'); if (b) { tdState.filter = b.dataset.f; tdRender(); } });
@@ -1950,6 +1975,7 @@
       ['משימות שנסגרו בפרויקטים', projects.reduce((t, p) => t + p.done7, 0), projects.reduce((t, p) => t + p.done_prev7, 0), '#today'],
     ];
     renderProjBoard(); tdRender();
+    if (actions.some(a => a.status === 'pending' || a.status === 'running')) pollActions();
     if (tdBoard.openProj) openProject(tdBoard.openProj, true);
   }
   function renderProjBoard(){
@@ -1982,6 +2008,12 @@
   document.getElementById('tdProjChips').addEventListener('click', e => { const b = e.target.closest('[data-pf]'); if (b) { tdBoard.filter = b.dataset.pf; renderProjBoard(); } });
   document.getElementById('tdProjects').addEventListener('click', e => { const b = e.target.closest('[data-proj]'); if (b) openProject(b.dataset.proj); });
 
+  let pollT = null;
+  function pollActions(){ clearTimeout(pollT); pollT = setTimeout(async () => {
+    const { data } = await sb.from('ops_actions').select('*').order('id', { ascending: false }).limit(80);
+    if (data) { const before = tdBoard.actions.map(a => a.id + a.status).join(); tdBoard.actions = data;
+      if (data.map(a => a.id + a.status).join() !== before) { tdRender(); if (tdBoard.openProj) openProject(tdBoard.openProj, true); } }
+    if ((data || []).some(a => a.status === 'pending' || a.status === 'running')) pollActions(); }, 60000); }
   async function addAction(row){
     const { data, error } = await sb.from('ops_actions').insert(row).select().single();
     if (error) { alert('לא נשמר: ' + error.message); return null; }
@@ -2004,7 +2036,7 @@
       '<h4 class="pj-h">משימות פתוחות (' + p.open_items + ')</h4>' +
       (p.items.length ? p.items.map(i => { const late = i.due && i.due < ilDay(), bz = busy.get(i.id), pd = !!bz, rs = res.get(i.id);
         return '<div class="pj-item' + (pd ? ' pend' : '') + '" data-item="' + esc(i.id) + '"><div class="pj-item-t"><b>' + esc(i.title) + '</b><small>' + (OWNER_L[i.owner] || i.owner || '') + (i.due ? ' · <span class="' + (late ? 'late' : '') + '">' + (i.type === 'check' ? 'בדיקה ' : 'עד ') + ddmm(i.due) + '</span>' : '') + ' · ' + esc(i.id) + '</small></div>' +
-          (rs && !bz ? '<small class="pj-res st-' + rs.status + '">' + (rs.kind === 'verify' ? 'תוצאת הבדיקה: ' : 'תוצאת הביצוע: ') + esc(rs.result || '') + '</small>' : '') +
+          (rs && !bz ? '<small class="pj-res ' + resOutcome(rs) + '">' + (rs.kind === 'verify' ? 'תוצאת הבדיקה: ' : 'תוצאת הביצוע: ') + esc(rs.result || '') + '</small>' : '') +
           (pd ? '<span class="pj-pend">' + bz + '</span>' : '<div class="pj-item-a"><button type="button" class="pj-btn ok" data-act="done">✓ בוצע</button>' +
             '<button type="button" class="pj-btn" data-act="verify" title="קלוד בודק במחשב אם זה באמת בוצע: אם כן, סוגר; אם לא, מסמן לא בוצע">🔍 תבדוק אם בוצע</button>' +
             (i.owner === 'claude' ? '<button type="button" class="pj-btn run" data-act="run" title="קלוד מבצע את המשימה עכשיו ועוצר לפני כל דבר שיוצא החוצה">▶ בצע עכשיו</button>' : '') + '<input type="date" value="' + tom + '" min="' + tom + '" aria-label="לדחות עד"><button type="button" class="pj-btn" data-act="snooze">דחה</button></div>') + '</div>'; }).join('')
@@ -2023,7 +2055,8 @@
       if (kind === 'verify' || kind === 'run') {
         if (kind === 'run' && !confirm('קלוד יתחיל לבצע את המשימה עכשיו במחשב, ויעצור לפני כל דבר שיוצא החוצה (פרסום, שליחה, מיזוג). להמשיך?')) return;
         b.disabled = true;
-        if (await addAction({ kind, item_id: row.dataset.item, project: p.id })) { tdToast({ title: kind === 'verify' ? 'קלוד יבדוק אם זה בוצע (מתחיל תוך 10 דקות)' : 'קלוד יתחיל לבצע תוך 10 דקות' }, 1); openProject(id, true); tdRender(); }
+        const it = p.items.find(x => x.id === row.dataset.item);
+        if (await addAction({ kind, item_id: row.dataset.item, project: p.id, text: it ? it.title : null })) { pollActions(); tdToast({ title: kind === 'verify' ? 'קלוד יבדוק אם זה בוצע (מתחיל תוך 10 דקות)' : 'קלוד יתחיל לבצע תוך 10 דקות' }, 1); openProject(id, true); tdRender(); }
         else b.disabled = false;
         return;
       }
@@ -2046,9 +2079,18 @@
   addEventListener('keydown', e => { if (e.key === 'Escape' && tdBoard.openProj) closeProject(); });
 
   // "✓" on a control-centre task in the inbox
+  document.getElementById('tdList').addEventListener('click', async e => {
+    const ack = e.target.closest('[data-ack]'), run = e.target.closest('[data-hubrun]');
+    if (ack) { const m = tdAcked(); m[ack.dataset.ack] = Date.now(); localStorage.setItem('tdAck', JSON.stringify(m)); tdRender(); return; }
+    if (run) { if (!confirm('קלוד יתחיל לבצע את המשימה עכשיו במחשב, ויעצור לפני כל דבר שיוצא החוצה (פרסום, שליחה, מיזוג). להמשיך?')) return;
+      run.disabled = true;
+      if (await addAction({ kind: 'run', item_id: run.dataset.hubrun, project: run.dataset.proj || null, text: run.dataset.text || null })) {
+        const m = tdAcked(); m[run.dataset.ackid] = Date.now(); localStorage.setItem('tdAck', JSON.stringify(m)); tdToast({ title: 'קלוד יתחיל לבצע תוך 10 דקות' }, 1); tdRender(); pollActions(); } else run.disabled = false; return; }
+  });
   document.getElementById('tdList').addEventListener('click', async e => { const b = e.target.closest('[data-hubdone], [data-hubverify]'); if (!b) return;
     const verify = 'hubverify' in b.dataset; b.disabled = true;
-    if (await addAction({ kind: verify ? 'verify' : 'done', item_id: verify ? b.dataset.hubverify : b.dataset.hubdone, project: b.dataset.proj || null })) {
+    const title = (b.closest('.td-item').querySelector('.td-body b') || {}).textContent || null;
+    if (await addAction({ kind: verify ? 'verify' : 'done', item_id: verify ? b.dataset.hubverify : b.dataset.hubdone, project: b.dataset.proj || null, text: verify ? title : null })) { if (verify) pollActions();
       tdToast({ title: verify ? 'קלוד יבדוק אם זה בוצע (מתחיל תוך 10 דקות)' : 'יסומן כבוצע במרכז השליטה תוך 10 דקות' }, 1); tdRender(); } else b.disabled = false; });
 
   // ---------------- MONEY ----------------
