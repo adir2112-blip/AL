@@ -1,9 +1,11 @@
-name: Growth engine (weekly) - missing demand + link opportunities
+name: Growth engine - link opportunities (daily) + missing demand (Monday)
 
+# Owner 18.12.2026: link outreach became a daily routine. Link search runs every day (3 target searches);
+# missing demand stays weekly (Monday). Sending is done by the scheduled Claude session "link-send".
 on:
   schedule:
-    # Monday ~08:00 Israel time
-    - cron: "0 5 * * 1"
+    # every day ~08:00 Israel time (off the hour: GitHub drops many :00 runs)
+    - cron: "11 5 * * *"
   workflow_dispatch:
     inputs:
       only:
@@ -29,8 +31,11 @@ jobs:
       - name: Install dependencies
         working-directory: scripts/growth
         run: npm install --no-save
+      - name: Day of week (Israel)
+        id: dow
+        run: echo "dow=$(TZ=Asia/Jerusalem date +%u)" >> "$GITHUB_OUTPUT"
       - name: Missing demand (autocomplete minus Search Console)
-        if: inputs.only != 'links'
+        if: inputs.only == 'demand' || (inputs.only != 'links' && (github.event_name != 'schedule' || steps.dow.outputs.dow == '1'))
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GOOGLE_SERVICE_ACCOUNT_KEY: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_KEY }}
@@ -46,12 +51,12 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           for f in data/growth/demand.json data/growth/links.json; do [ -f "$f" ] && git add "$f"; done
           if ! git diff --cached --quiet; then
-            git commit -m "Growth engine (weekly): missing demand + link opportunities"
+            git commit -m "Growth engine: link opportunities (daily) + missing demand"
             git pull --rebase origin main
             git push origin HEAD:main
           fi
-      - name: Notify WhatsApp
-        if: github.event_name == 'schedule'
+      - name: Notify WhatsApp (weekly summary, Monday only)
+        if: github.event_name == 'schedule' && steps.dow.outputs.dow == '1'
         env:
           EXTERNAL_SEND_SECRET: ${{ secrets.EXTERNAL_SEND_SECRET }}
           NOTIFY_PHONE: ${{ vars.NOTIFY_PHONE }}
@@ -61,8 +66,8 @@ jobs:
           TOP=$(jq -r '[.products | to_entries[] | "\(.key): \(.value.missing[0].q // "-")"] | join("\n")' data/growth/demand.json 2>/dev/null || echo "")
           MESSAGE=$(printf '%s\n\n%s\n%s\n\n%s\n%s\n\n%s' \
             "🔗 מנוע הצמיחה, סיכום שבועי" \
-            "הזדמנויות לקישורים שמחכות לאישור: $NEW (קישורים שכבר התקבלו: $LINKED)" \
-            "כל פנייה מוכנה עם טיוטה. כלום לא נשלח בלי אישור שלך." \
+            "הזדמנויות לקישורים שמחכות לשליחה: $NEW (קישורים שכבר התקבלו: $LINKED)" \
+            "הפניות נשלחות בשגרה היומית, עד 3 ביום (טבלת שגרה בעמוד הניהול)." \
             "החיפוש הכי גדול שאנחנו לא מופיעים בו, לכל מוצר:" "$TOP" \
             "הכל בעמוד הניהול > מנוע הצמיחה")
           curl -sS -X POST "https://whatsapp-bot-production-120a.up.railway.app/api/external-send" \

@@ -75,6 +75,7 @@ jobs:
         env:
           GOOGLE_SERVICE_ACCOUNT_KEY: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GROWTH_KEY: ${{ secrets.GROWTH_KEY }}
         run: node scripts/growth/brain.mjs
 
       - name: Open revert PRs for changes measured worse
