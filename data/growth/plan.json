@@ -1,18 +1,18 @@
 {
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "score": {
   "window": [
-   "2026-12-08",
-   "2026-12-14"
+   "2026-12-09",
+   "2026-12-15"
   ],
   "products": {
    "al": {
     "clicks": 8,
-    "clicks_prev": 4,
-    "impressions": 776,
-    "impressions_prev": 565,
-    "impressions_change_pct": 37,
-    "position": 60.5,
+    "clicks_prev": 2,
+    "impressions": 713,
+    "impressions_prev": 609,
+    "impressions_change_pct": 17,
+    "position": 61,
     "baseline_weekly_impressions": 445,
     "baseline_weekly_clicks": 2.5
    },
@@ -20,29 +20,29 @@
     "clicks": 1,
     "clicks_prev": 1,
     "impressions": 116,
-    "impressions_prev": 106,
-    "impressions_change_pct": 9,
-    "position": 32,
+    "impressions_prev": 96,
+    "impressions_change_pct": 21,
+    "position": 31.4,
     "baseline_weekly_impressions": 159,
     "baseline_weekly_clicks": 0.5
    },
    "stopzkor": {
     "clicks": 14,
-    "clicks_prev": 3,
-    "impressions": 195,
-    "impressions_prev": 122,
-    "impressions_change_pct": 60,
-    "position": 23.8,
+    "clicks_prev": 2,
+    "impressions": 213,
+    "impressions_prev": 136,
+    "impressions_change_pct": 57,
+    "position": 22.6,
     "baseline_weekly_impressions": 0,
     "baseline_weekly_clicks": 0
    },
    "parkingcar": {
     "clicks": 0,
     "clicks_prev": 0,
-    "impressions": 6,
+    "impressions": 9,
     "impressions_prev": 0,
     "impressions_change_pct": 100,
-    "position": 12,
+    "position": 11.9,
     "baseline_weekly_impressions": null,
     "baseline_weekly_clicks": null
    }
@@ -57,8 +57,8 @@
    "stopzkor_clicks": 0
   },
   "social_views": {
-   "callio": 911,
-   "stopzkor": 1637
+   "callio": 431,
+   "stopzkor": 1215
   },
   "notes": {
    "al": "ok",
@@ -72,28 +72,28 @@
   {
    "product": "al",
    "page": "/blog/crm-recommended-small-business-comparison.html",
-   "impressions": 756,
+   "impressions": 754,
    "clicks": 0,
    "best": [
     {
      "q": "crm לעסקים קטנים",
-     "i": 220,
-     "pos": 85.3
+     "i": 224,
+     "pos": 85.7
     },
     {
      "q": "מערכת crm לעסקים קטנים",
-     "i": 89,
-     "pos": 88.9
+     "i": 90,
+     "pos": 89
     },
     {
      "q": "מערכת crm מומלצת",
-     "i": 85,
-     "pos": 87.7
+     "i": 87,
+     "pos": 88.7
     },
     {
      "q": "מערכת crm",
-     "i": 55,
-     "pos": 22.6
+     "i": 51,
+     "pos": 20.6
     }
    ],
    "now": {
@@ -120,18 +120,18 @@
   {
    "product": "al",
    "page": "/blog/business-document-management-system-crm.html",
-   "impressions": 355,
+   "impressions": 358,
    "clicks": 2,
    "best": [
     {
      "q": "ניהול מסמכים",
-     "i": 80,
-     "pos": 71.7
+     "i": 81,
+     "pos": 71.8
     },
     {
      "q": "מערכת ניהול מסמכים",
-     "i": 70,
-     "pos": 60.1
+     "i": 72,
+     "pos": 60.6
     },
     {
      "q": "איך בוחרים מערכת ניהול מסמכים",
@@ -140,7 +140,7 @@
     },
     {
      "q": "תוכנה לניהול מסמכים",
-     "i": 33,
+     "i": 34,
      "pos": 80.9
     }
    ],
@@ -156,15 +156,56 @@
    }
   },
   {
+   "product": "al",
+   "page": "/tools/vat-calculator.html",
+   "impressions": 173,
+   "clicks": 0,
+   "best": [
+    {
+     "q": "הורדת מעמ",
+     "i": 28,
+     "pos": 56.6
+    },
+    {
+     "q": "חישוב מעמ",
+     "i": 16,
+     "pos": 49.5
+    },
+    {
+     "q": "חישוב סכום כולל מעמ",
+     "i": 15,
+     "pos": 68.3
+    },
+    {
+     "q": "מחשבון מעמ",
+     "i": 15,
+     "pos": 75.7
+    }
+   ],
+   "now": {
+    "title": "מחשבון מע\"מ 18% - הוספה והורדה של מע\"מ | A.L Systems",
+    "description": "מחשבון מע\"מ חינמי לפי שיעור 18%: מוסיפים מע\"מ למחיר או מורידים מע\"מ מסכום כולל, ורואים את הפירוט המלא. כולל הסבר על הנוסחה ועל עוסק פטור.",
+    "h1": "מחשבון מע\"מ 18%",
+    "h2": [
+     "איך מחשבים מע\"מ?",
+     "מתי מוסיפים מע\"מ ומתי לא?",
+     "טבלת עזר: סכומים נפוצים",
+     "שאלות על חישוב מע\"מ",
+     "כלים חינמיים נוספים לעסק"
+    ],
+    "words": 696
+   }
+  },
+  {
    "product": "callio",
    "page": "/tamlul-hakladot-bechinam",
-   "impressions": 189,
+   "impressions": 159,
    "clicks": 0,
    "best": [
     {
      "q": "תמלול הקלטות",
-     "i": 68,
-     "pos": 60.6
+     "i": 63,
+     "pos": 59.7
     },
     {
      "q": "תמלול שיחות",
@@ -173,13 +214,13 @@
     },
     {
      "q": "תוכנה לתמלול חינם",
-     "i": 11,
-     "pos": 79.6
+     "i": 10,
+     "pos": 82.3
     },
     {
      "q": "תמלול הקלטות בעברית",
-     "i": 9,
-     "pos": 55.4
+     "i": 8,
+     "pos": 51.6
     }
    ],
    "now": {
@@ -200,54 +241,13 @@
   },
   {
    "product": "al",
-   "page": "/tools/vat-calculator.html",
-   "impressions": 165,
-   "clicks": 0,
-   "best": [
-    {
-     "q": "הורדת מעמ",
-     "i": 24,
-     "pos": 57.2
-    },
-    {
-     "q": "חישוב מעמ",
-     "i": 16,
-     "pos": 49.5
-    },
-    {
-     "q": "מחשבון מעמ",
-     "i": 14,
-     "pos": 74.9
-    },
-    {
-     "q": "חישוב סכום כולל מעמ",
-     "i": 13,
-     "pos": 69.1
-    }
-   ],
-   "now": {
-    "title": "מחשבון מע\"מ 18% - הוספה והורדה של מע\"מ | A.L Systems",
-    "description": "מחשבון מע\"מ חינמי לפי שיעור 18%: מוסיפים מע\"מ למחיר או מורידים מע\"מ מסכום כולל, ורואים את הפירוט המלא. כולל הסבר על הנוסחה ועל עוסק פטור.",
-    "h1": "מחשבון מע\"מ 18%",
-    "h2": [
-     "איך מחשבים מע\"מ?",
-     "מתי מוסיפים מע\"מ ומתי לא?",
-     "טבלת עזר: סכומים נפוצים",
-     "שאלות על חישוב מע\"מ",
-     "כלים חינמיים נוספים לעסק"
-    ],
-    "words": 696
-   }
-  },
-  {
-   "product": "al",
    "page": "/tools/work-hours-calculator.html",
-   "impressions": 140,
+   "impressions": 151,
    "clicks": 1,
    "best": [
     {
      "q": "מחשבון שעות עבודה",
-     "i": 25,
+     "i": 26,
      "pos": 75
     },
     {
@@ -257,13 +257,13 @@
     },
     {
      "q": "מחשבון שעות נוספות",
-     "i": 18,
-     "pos": 80.9
+     "i": 23,
+     "pos": 81.3
     },
     {
      "q": "שעון שעות עבודה",
-     "i": 18,
-     "pos": 74.3
+     "i": 20,
+     "pos": 75.1
     }
    ],
    "now": {
@@ -284,7 +284,7 @@
   {
    "product": "al",
    "page": "/blog/document-management-alerts.html",
-   "impressions": 74,
+   "impressions": 73,
    "clicks": 2,
    "best": [
     {
@@ -304,8 +304,8 @@
     },
     {
      "q": "מערכת לניהול קריאות שירות",
-     "i": 5,
-     "pos": 56.8
+     "i": 4,
+     "pos": 57
     }
    ],
    "now": {
@@ -324,15 +324,15 @@
      "דוגמה: מוקד שמשרת כמה לקוחות עסקיים",
      "זמן טיפול (SLA) עובד רק כשמישהו מקבל התראה",
      "למה Drive או אקסל משותף לא מספיקים",
-     "שאלות נפוצות"
+     "ניהול מסמכים בארגון: מה שונה כשיש כמה מחלקות וסניפים"
     ],
-    "words": 2195
+    "words": 2507
    }
   },
   {
    "product": "al",
    "page": "/tools/merge-pdf.html",
-   "impressions": 70,
+   "impressions": 72,
    "clicks": 0,
    "best": [
     {
@@ -374,18 +374,18 @@
   {
    "product": "al",
    "page": "/blog/ai-agent-for-small-business-guide.html",
-   "impressions": 60,
+   "impressions": 65,
    "clicks": 0,
    "best": [
     {
      "q": "סוכן ai לעסק",
-     "i": 41,
-     "pos": 78.2
+     "i": 43,
+     "pos": 78.1
     },
     {
      "q": "סוכן ai לעסקים",
-     "i": 10,
-     "pos": 72.5
+     "i": 11,
+     "pos": 73
     },
     {
      "q": "סוכני ai לעסקים",
@@ -393,9 +393,9 @@
      "pos": 64.3
     },
     {
-     "q": "סוכן ai",
+     "q": "ניהול עסק עם ai",
      "i": 2,
-     "pos": 48
+     "pos": 4
     }
    ],
    "now": {
@@ -418,13 +418,13 @@
   {
    "product": "callio",
    "page": "/tamlul-sichot-telefon",
-   "impressions": 60,
+   "impressions": 59,
    "clicks": 0,
    "best": [
     {
      "q": "שירותי תמלול",
-     "i": 11,
-     "pos": 79.9
+     "i": 12,
+     "pos": 80.3
     },
     {
      "q": "שירותי תמלול מקצועיים",
@@ -465,18 +465,18 @@
   {
    "product": "al",
    "page": "/blog/how-to-choose-knowledge-management-system.html",
-   "impressions": 53,
+   "impressions": 55,
    "clicks": 0,
    "best": [
     {
      "q": "איך בוחרים מערכת ניהול מסמכים",
-     "i": 44,
-     "pos": 14.6
+     "i": 45,
+     "pos": 14.5
     },
     {
      "q": "מערכת ניהול ידע",
-     "i": 6,
-     "pos": 60.3
+     "i": 7,
+     "pos": 53.6
     },
     {
      "q": "מערכות ניהול ידע",
@@ -551,18 +551,18 @@
   {
    "product": "al",
    "page": "/",
-   "impressions": 46,
+   "impressions": 45,
    "clicks": 1,
    "best": [
     {
      "q": "סוכן ai לעסק",
-     "i": 16,
-     "pos": 8.9
+     "i": 15,
+     "pos": 8.8
     },
     {
      "q": "al",
-     "i": 6,
-     "pos": 15
+     "i": 7,
+     "pos": 14.1
     },
     {
      "q": "al systems",
@@ -587,51 +587,48 @@
      "לקוחות מספרים",
      "יש לכם תהליך שגוזל זמן?"
     ],
-    "words": 781
+    "words": 796
    }
   }
  ],
  "plan": {
-  "summary": "Callio במצב אדום: ״ניתוח שיחות ai״ ירד מ-73 ל-80.4, ו״עלות תמלול הקלטות״ ירד מ-39 ל-40. שלושת עמודי המיקוד שלה שיש עליהם נתונים (/landing, /tamlul-sichot-telefon, /tamlul-hakladot-bechinam) שונו בין 15.12 ל-17.12 וממתינים למדידה. לעמוד המיקוד הרביעי, /nituach-sichot-mechira, אין נתונים בלוח, ולכן אין היום פעולה מבוססת מספרים ב-Callio. אותו הדבר ב-StopZkor: ״תרשום לי״ ירד ממקום 8 ל-31, אבל העמוד שלו חוזק ב-15.12 וממתין למדידה. לכן הפעולות של היום: קישורי סמכות ל-ParkingCar, עמוד הלא-חסום הבא של StopZkor (להתקנות), וכלי ב-AL שמוביל לליד. אין היום משימות לאדיר.",
+  "summary": "כמעט כל העמודים הרלוונטיים שונו ב-14 הימים האחרונים וממתינים למדידה. זה כולל את שלושה מעמודי המיקוד של Callio, עמודי היעד של StopZkor, עמוד ה-CRM וכל הכלים החינמיים ב-AL. לכן היום יש רק שתי פעולות סמכות, בלי לגעת בעמודים שבמדידה. הראשונה: קישור מ-AL ל-ParkingCar, שהאתר שלו חדש ועדיין בלי קישורים נכנסים. השנייה: קישור ל-Callio (מוצר במצב אדום) דרך העמוד היחיד ברשימת המיקוד שעוד לא שונה, /nituach-sichot-mechira. שתיהן אוטומטיות, ואין היום משימה לאדיר.",
   "actions": [
    {
     "type": "cross_link",
     "product": "parkingcar",
     "page": "/",
     "what": "להוסיף לפוטר של כל עמודי al-systems.co.il קישור לעמוד הבית של parkingcar-9mp.pages.dev בעוגן ״ParkingCar - השכרת חנייה לפי שעה בין שכנים בבניין״.",
-    "why": "ל-ParkingCar יש רק 6 הופעות בשבוע (מקום 12) ואפס קליקים, והאתר פתוח לגוגל רק מ-11.12. אתר AL הוא החזק ביותר בקבוצה (776 הופעות בשבוע, עלייה של 37%), וקישורים מאתר חזק הם המנוף העיקרי לאתר חדש. ההמלצה הוצעה כבר 3 פעמים, והיא עדיין הצעד הכי חשוב למוצר.",
+    "why": "ParkingCar פתוח לגוגל רק מ-11.12. יש לו 9 הופעות במקום ממוצע 11.9 ו-0 קליקים, ולא ידוע לנו על קישורים נכנסים. אתר AL הוא החזק מבין האתרים: 713 הופעות בשבוע מול 609 בשבוע הקודם, ו-8 קליקים. קישור אתרי כזה מעביר סמכות ועוזר לגוגל לסרוק את האתר החדש. זו ההמלצה הפתוחה היחידה שנבחרה היום.",
     "owner_task": false
    },
    {
-    "type": "strengthen_page",
-    "product": "stopzkor",
-    "page": "/call-recording-apps-israel.html",
-    "what": "להוסיף לעמוד פרק ״מקליט שיחות טלפון: איך מוצאים, משמיעים ומוחקים שיחות מוקלטות באנדרואיד״ עם 3 צעדים ותשובה ישירה בפתיחה, ולסיים אותו בכפתור התקנה בגוגל פליי. בנוסף, להוסיף לשאלות הנפוצות את השאלה ״איך מוחקים שיחות מוקלטות?״ עם תשובה של שורה אחת, ולהרחיב את העמוד מעבר ל-571 מילים.",
-    "why": "בעמוד 23 הופעות ב-28 יום ואפס קליקים. החיפושים שלו: ״מחיקת שיחות מוקלטות״ במקום 58.7, ״מקליט שיחות טלפון״ במקום 69.5, ״מקליט שיחות״ במקום 78.8. העמוד קצר (571 מילים), ואין בו פרק על מחיקה או ניהול הקלטות. StopZkor מראה תנועה (14 קליקים מול 3, עלייה של 60% בהופעות), והעמוד לא שונה ב-14 הימים האחרונים.",
-    "owner_task": false
-   },
-   {
-    "type": "strengthen_page",
-    "product": "al",
-    "page": "/tools/work-hours-calculator.html",
-    "what": "להוסיף לעמוד מחשבון שעות העבודה פרק ״שעון שעות עבודה: איך מתעדים כניסה ויציאה לכל העובדים״. הפרק ייפתח בהגדרה ישירה של שתי שורות, ויסתיים בהזמנה לשיחת ייעוץ על מערכת סידור עבודה ונוכחות (ShiftSync) למי שמנהל יותר מכמה עובדים.",
-    "why": "לעמוד 140 הופעות ב-28 יום וקליק אחד בלבד. ״שעון שעות עבודה״ (18 הופעות) נמצא במקום 74.3 ואין לו פרק ייעודי בין כותרות הפרקים. ״מחשבון שעות נוספות״ (18 הופעות) נמצא במקום 80.9. הלידים עומדים על 0 השבוע ו-0 בשבוע הקודם, ולכן הפרק מחבר את המחשבון החינמי למוצר בתשלום של AL.",
+    "type": "cross_link",
+    "product": "callio",
+    "page": "/nituach-sichot-mechira",
+    "what": "באתר AL, בעמוד /ai-agent-for-business.html, להוסיף לפרק ״סוכני AI שכבר עובדים בעסקים״ משפט עם קישור ל-callio-ai.com/nituach-sichot-mechira בעוגן ״ניתוח שיחות מכירה ב-AI״.",
+    "why": "Callio במצב אדום: מיקום ממוצע של 54.3 מול 51.9 שבוע קודם. היעד ״ניתוח שיחות ai״ ירד ממקום 73 למקום 80.4, ו״עלות תמלול הקלטות״ ירד ממקום 39 למקום 40. שלושה מעמודי המיקוד (/landing, /tamlul-sichot-telefon, /tamlul-hakladot-bechinam) שונו ב-15-17.12 וממתינים למדידה. לכן /nituach-sichot-mechira הוא העמוד היחיד ברשימת המיקוד שאפשר לחזק היום בלי לשבש מדידה. העמוד שממנו מקשרים, /ai-agent-for-business.html, קיבל 37 הופעות ב-28 יום, ונושא העמוד (AI בתהליכי עסק) קרוב לניתוח שיחות.",
     "owner_task": false
    }
   ]
  },
  "health": {
   "window_days": 14,
-  "suggested": 38,
-  "done": 14,
-  "expired": 8,
-  "open": 13,
+  "suggested": 39,
+  "done": 15,
+  "expired": 9,
+  "open": 12,
   "rejected": 3,
-  "done_auto": 14,
+  "done_auto": 15,
   "done_owner": 0,
   "owner_open": 6
  },
  "works": {
+  "strengthen_page": {
+   "better": 1,
+   "worse": 0,
+   "flat": 0
+  },
   "ctr_fix": {
    "better": 1,
    "worse": 0,
@@ -641,13 +638,13 @@
  "targets": {
   "al": {
    "targets": 4,
-   "green": 4,
+   "green": 3,
    "red": 0,
-   "flat": 0,
+   "flat": 1,
    "top": 0,
    "nodata": 0,
-   "avg_pos": 45.2,
-   "avg_prev": 54.8,
+   "avg_pos": 44.8,
+   "avg_prev": 49.8,
    "color": "green"
   },
   "callio": {
@@ -657,20 +654,20 @@
    "flat": 0,
    "top": 0,
    "nodata": 1,
-   "avg_pos": 53.3,
-   "avg_prev": 53.4,
+   "avg_pos": 54.3,
+   "avg_prev": 51.9,
    "color": "red"
   },
   "stopzkor": {
    "targets": 4,
-   "green": 3,
+   "green": 1,
    "red": 1,
-   "flat": 0,
+   "flat": 1,
    "top": 0,
-   "nodata": 0,
-   "avg_pos": 63.7,
-   "avg_prev": 60.7,
-   "color": "green"
+   "nodata": 1,
+   "avg_pos": 72.4,
+   "avg_prev": 65.8,
+   "color": "flat"
   },
   "parkingcar": {
    "targets": 0,
@@ -685,5 +682,12 @@
   }
  },
  "escalations": [],
- "evaluated": []
+ "evaluated": [
+  {
+   "id": "2026-12-01-merge-document-management",
+   "days": 14,
+   "verdict": "better",
+   "what": "איחוד שני עמודי ניהול מסמכים (electronic-document-management, business-document-management-system-crm) לעמוד המורחב document-management-alerts: הפניה מיידית + canonical"
+  }
+ ]
 }

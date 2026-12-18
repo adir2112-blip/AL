@@ -302,7 +302,8 @@
   "first": "2026-12-11",
   "last": "2026-12-11",
   "times": 1,
-  "status": "open"
+  "status": "expired",
+  "closed": "2026-12-18"
  },
  {
   "key": "parkingcar|/|cross_link",
@@ -313,8 +314,8 @@
   "what": "להוסיף לפוטר של כל עמודי al-systems.co.il קישור לעמוד הבית של parkingcar-9mp.pages.dev בעוגן ״ParkingCar - השכרת חנייה לפי שעה בין שכנים בבניין״.",
   "why": "ל-ParkingCar יש 0 הופעות ו-0 קליקים מאז ההשקה, ואין אליו אף קישור חיצוני. אתר AL הוא החזק מבין האתרים: 721 הופעות השבוע (עלייה של 66%), כך שגוגל סורק אותו לעיתים קרובות. קישור מכל עמודיו הוא הדרך המהירה ביותר לגרום לגוגל לגלות את ParkingCar ולאנדקס אותו.",
   "first": "2026-12-12",
-  "last": "2026-12-17",
-  "times": 4,
+  "last": "2026-12-18",
+  "times": 5,
   "status": "open"
  },
  {
@@ -520,7 +521,9 @@
   "first": "2026-12-17",
   "last": "2026-12-17",
   "times": 1,
-  "status": "open"
+  "status": "done",
+  "closed": "2026-12-18",
+  "by": "https://github.com/azriasolutions-coder/stopzkor/pull/143"
  },
  {
   "key": "al|/tools/work-hours-calculator.html|strengthen_page",
@@ -532,6 +535,19 @@
   "why": "לעמוד 140 הופעות ב-28 יום וקליק אחד בלבד. ״שעון שעות עבודה״ (18 הופעות) נמצא במקום 74.3 ואין לו פרק ייעודי בין כותרות הפרקים. ״מחשבון שעות נוספות״ (18 הופעות) נמצא במקום 80.9. הלידים עומדים על 0 השבוע ו-0 בשבוע הקודם, ולכן הפרק מחבר את המחשבון החינמי למוצר בתשלום של AL.",
   "first": "2026-12-17",
   "last": "2026-12-17",
+  "times": 1,
+  "status": "open"
+ },
+ {
+  "key": "callio|/nituach-sichot-mechira|cross_link",
+  "product": "callio",
+  "page": "/nituach-sichot-mechira",
+  "type": "cross_link",
+  "owner_task": false,
+  "what": "באתר AL, בעמוד /ai-agent-for-business.html, להוסיף לפרק ״סוכני AI שכבר עובדים בעסקים״ משפט עם קישור ל-callio-ai.com/nituach-sichot-mechira בעוגן ״ניתוח שיחות מכירה ב-AI״.",
+  "why": "Callio במצב אדום: מיקום ממוצע של 54.3 מול 51.9 שבוע קודם. היעד ״ניתוח שיחות ai״ ירד ממקום 73 למקום 80.4, ו״עלות תמלול הקלטות״ ירד ממקום 39 למקום 40. שלושה מעמודי המיקוד (/landing, /tamlul-sichot-telefon, /tamlul-hakladot-bechinam) שונו ב-15-17.12 וממתינים למדידה. לכן /nituach-sichot-mechira הוא העמוד היחיד ברשימת המיקוד שאפשר לחזק היום בלי לשבש מדידה. העמוד שממנו מקשרים, /ai-agent-for-business.html, קיבל 37 הופעות ב-28 יום, ונושא העמוד (AI בתהליכי עסק) קרוב לניתוח שיחות.",
+  "first": "2026-12-18",
+  "last": "2026-12-18",
   "times": 1,
   "status": "open"
  }

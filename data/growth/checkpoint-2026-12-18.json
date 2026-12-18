@@ -1,0 +1,66 @@
+{
+ "date": "2026-12-18",
+ "window": [
+  "2026-12-02",
+  "2026-12-15"
+ ],
+ "baselineWindow": [
+  "2026-11-18",
+  "2026-12-01"
+ ],
+ "products": [
+  {
+   "product": "al",
+   "before": {
+    "clicks": 5,
+    "impressions": 889,
+    "days": 14,
+    "position": 63.5
+   },
+   "now": {
+    "clicks": 10,
+    "impressions": 1322,
+    "days": 14,
+    "position": 62
+   },
+   "verdict": "better"
+  },
+  {
+   "product": "callio",
+   "before": {
+    "clicks": 1,
+    "impressions": 317,
+    "days": 14,
+    "position": 44.8
+   },
+   "now": {
+    "clicks": 2,
+    "impressions": 212,
+    "days": 14,
+    "position": 30.8
+   },
+   "verdict": "better"
+  },
+  {
+   "product": "stopzkor",
+   "before": {
+    "clicks": 0,
+    "impressions": 0,
+    "days": 0,
+    "position": null
+   },
+   "now": {
+    "clicks": 16,
+    "impressions": 349,
+    "days": 14,
+    "position": 22.2
+   },
+   "verdict": "better"
+  }
+ ],
+ "leads": {
+  "before": 0,
+  "now": 0
+ },
+ "rollback": []
+}
