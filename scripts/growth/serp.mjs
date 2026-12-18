@@ -39,7 +39,7 @@ ${ourText ? `\nהטקסט של העמוד שלנו:\n${ourText.slice(0, 6000)}\n
 "angle":"זווית אחת שאף עמוד מוביל לא נותן ואנחנו יכולים לתת","length_hint":מספר מילים מומלץ}`;
 
   const tools = [
-    { type: "web_search_20260318", name: "web_search", max_uses: 3, user_location: { type: "approximate", country: "IL" } },
+    { type: "web_search_20260318", name: "web_search", max_uses: 3 },
     { type: "web_fetch_20260318", name: "web_fetch", max_uses: 5, max_content_tokens: 12000 },
   ];
   const messages = [{ role: "user", content: prompt }];
