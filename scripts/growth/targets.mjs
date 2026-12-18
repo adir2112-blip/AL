@@ -1,5 +1,5 @@
 // Growth engine: per-product targets (owner rule 12.12.2026).
-// Every product has up to 4 main Google searches ("targets"). Each day:
+// Every product has up to 12 main Google searches ("targets"; owner 18.12: work wide, was 4). Each day:
 //   - trend: average position over the last 7 final days vs the 7 before -> green / red / flat
 //   - every 14 days a target must have climbed at least 1 place since its last check, or it escalates
 //     to a stronger kind of action: strengthen_page -> new_page -> cross_link -> outreach
@@ -18,9 +18,17 @@ const days = (a, b) => Math.round((new Date(b) - new Date(a)) / 864e5);
 
 export const LEVELS = ["strengthen_page", "new_page", "cross_link", "outreach"];
 export const LEVEL_HE = { strengthen_page: "חיזוק העמוד", new_page: "עמוד ייעודי חדש", cross_link: "קישורים פנימיים מכל האתרים", outreach: "קישורים מאתרים אחרים" };
-const PER_PRODUCT = 4, STEP_DAYS = 14, MIN_IMPR = 3;
+const PER_PRODUCT = 12, STEP_DAYS = 14, MIN_IMPR = 3;
+// Extra tracks that live on a product's site but are promoted on their own (owner 18.12.2026):
+// "tools" = the free tools on al-systems.co.il (/tools/*.html). Their searches never take an AL slot.
+export const TRACKS = { tools: { site: "al", name: "כלים חינמיים", prefix: "/tools/" } };
+const TOOL_GROUP = (SYSTEMS.al || []).find((g) => g.name.startsWith("כלים חינמיים"));
+const isToolPage = (pg) => /^\/tools\/[a-z0-9-]+\.html$/.test(pg);
 // customer-intent groups per product (same as the dashboard), without the brand-name group
-const intentOf = (p, q) => (SYSTEMS[p] || []).filter((g) => !g.name.startsWith("השם")).find((g) => g.re.test(q));
+const intentOf = (p, q) => {
+  if (p === "tools") return TOOL_GROUP && TOOL_GROUP.re.test(q) ? TOOL_GROUP : null;
+  return (SYSTEMS[p] || []).filter((g) => !g.name.startsWith("השם")).find((g) => g.re.test(q));
+};
 const BRAND = /callio|קליו|stop ?zkor|סטופ ?זכור|סטופזכור|parking ?car|פרקינג|a\.?l ?systems|al-systems|אדיר|controller|קונטרולר/i;
 
 let sc = null;
@@ -57,8 +65,11 @@ async function pickNew(p, site, have, n, today, lag) {
     if (out.length >= n) break;
     if ([...have, ...out].some((t) => similar(t.query, x.q))) continue;
     if (pass === 1 && [...have, ...out].some((t) => intentOf(p, t.query) === intentOf(p, x.q))) continue;
-    const page = Object.entries(x.pages).sort((a, b) => b[1] - a[1])[0][0].replace(/^https?:\/\/[^/]+/, "") || "/";
-    out.push({ query: x.q, page: p === "al" ? livePage(page) : page });
+    const ranked = Object.entries(x.pages).sort((a, b) => b[1] - a[1]).map(([pg]) => pg.replace(/^https?:\/\/[^/]+/, "") || "/");
+    // tools track: only searches Google answers with one of our tool pages; AL track: never a tool page
+    const page = p === "tools" ? ranked.find(isToolPage) : ranked[0];
+    if (!page || (p === "al" && isToolPage(page))) continue;
+    out.push({ query: x.q, page: p === "al" || p === "tools" ? livePage(page) : page });
   }
   return out;
 }
@@ -80,8 +91,9 @@ export async function runTargets({ dir, sites, products, today, lag }) {
   if (!gsc()) return { targets: t, status: {}, escalations: [] };
   const end = addDays(today, -lag), start = addDays(end, -6), pEnd = addDays(start, -1), pStart = addDays(pEnd, -6);
   const status = {}, escalations = [];
-  for (const p of Object.keys(products)) {
-    const site = sites[p]; if (!site) continue;
+  const keys = [...Object.keys(products), ...Object.keys(TRACKS).filter((k) => products[TRACKS[k].site])];
+  for (const p of keys) {
+    const site = sites[TRACKS[p]?.site || p]; if (!site) continue;
     // targets that are not a customer search for this product are dropped, unless the owner pinned them
     const list = (t.products[p] = (t.products[p] || []).filter((x) => x.pinned || intentOf(p, x.query)));
     if (list.length < PER_PRODUCT) {
@@ -124,6 +136,9 @@ export async function runTargets({ dir, sites, products, today, lag }) {
 
 // Escalation -> a suggestion the rest of the engine understands (suggestions.json / loop-priority.json)
 export function escalationAction(e, productName) {
+  // a track's work is done on its site's product (tools -> the AL site and its automatic pipeline)
+  const track = TRACKS[e.product];
+  if (track) return { ...escalationAction({ ...e, product: track.site }, productName), track: e.product };
   const auto = e.product === "al" && e.type !== "outreach";
   const what = {
     strengthen_page: `לחזק את ${e.page} לחיפוש ״${e.query}״: להרחיב את התשובה, לענות על השאלות של החיפוש ולהוסיף קישורים פנימיים אליו`,

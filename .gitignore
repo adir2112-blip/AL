@@ -4,3 +4,6 @@ supabase/.temp/
 node_modules/
 .growth-message.txt
 .env*
+.seo-loop-summary
+.tools-loop-summary
+.tools-loop-body

@@ -1,0 +1,85 @@
+name: Free tools SEO loop
+
+on:
+  schedule:
+    # Sunday and Wednesday ~09:30 Israel time, after the daily growth run refreshed targets.json
+    - cron: "30 6 * * 0,3"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: tools-loop
+  cancel-in-progress: false
+
+jobs:
+  loop:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        working-directory: scripts/growth
+        run: npm install --no-save
+
+      - name: Sync, pick tool pages, draft additions
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GOOGLE_SERVICE_ACCOUNT_KEY: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_KEY }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/growth/tools-loop.mjs
+
+      - name: Save the ledger to main, then open the change for review
+        id: pr
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ACT=$(jq -r '.act' .tools-loop-summary)
+          BRANCH=$(jq -r '.branch // ""' .tools-loop-summary)
+          FILES=$(jq -r '(.files // []) | join(" ")' .tools-loop-summary)
+          git config user.name "al-tools-loop"
+          git config user.email "actions@users.noreply.github.com"
+          if [ "$ACT" = "true" ]; then git stash push -- $FILES; fi
+          git add data/growth/tools-loop.json data/growth/actions.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Tools loop: update ledger"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+          echo "act=$ACT" >> "$GITHUB_OUTPUT"
+          if [ "$ACT" != "true" ]; then exit 0; fi
+          git checkout -b "$BRANCH"
+          git stash pop
+          git add $FILES
+          git commit -m "Tools loop: strengthen tool pages for their Google searches"
+          git push origin "$BRANCH"
+          PR_URL=$(gh pr create --base main --head "$BRANCH" --title "מנוע הכלים: חיזוק עמודי כלים ($(date +%d.%m))" --body-file .tools-loop-body)
+          echo "url=$PR_URL" >> "$GITHUB_OUTPUT"
+          echo "pages=$(jq -r '[.pages[].page] | join(", ")' .tools-loop-summary)" >> "$GITHUB_OUTPUT"
+
+      - name: Notify WhatsApp
+        if: steps.pr.outputs.act == 'true'
+        env:
+          EXTERNAL_SEND_SECRET: ${{ secrets.EXTERNAL_SEND_SECRET }}
+          NOTIFY_PHONE: ${{ vars.NOTIFY_PHONE }}
+          PAGES: ${{ steps.pr.outputs.pages }}
+          PR_URL: ${{ steps.pr.outputs.url }}
+        run: |
+          MESSAGE=$(printf '%s\n\n%s\n\n%s\n%s' \
+            "🧰 מנוע הכלים הכין חיזוק לאישור" \
+            "עמודים: $PAGES" \
+            "מה לעשות: לבדוק ולאשר:" \
+            "$PR_URL")
+          curl -sS -X POST "https://whatsapp-bot-production-120a.up.railway.app/api/external-send" \
+            -H "Authorization: Bearer $EXTERNAL_SEND_SECRET" \
+            -H "Content-Type: application/json" \
+            -d "$(jq -n --arg phone "$NOTIFY_PHONE" --arg message "$MESSAGE" --arg source "al-systems tools-loop" '{phone:$phone, message:$message, source:$source}')" \
+            || echo "WhatsApp notification failed (non-fatal)"
