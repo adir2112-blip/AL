@@ -225,6 +225,214 @@
      "delta": 8.5,
      "trend": "up"
     }
+   },
+   {
+    "query": "כמה עולה אוטומציה",
+    "page": "/blog/hidden-cost-of-no-automation.html",
+    "added": "2026-12-18",
+    "level": 0,
+    "level_since": "2026-12-18",
+    "level_pos": 38,
+    "start_pos": 38,
+    "best_pos": 38,
+    "hist": [
+     {
+      "d": "2026-12-18",
+      "pos": 38,
+      "impr": 1
+     }
+    ],
+    "last": {
+     "date": "2026-12-18",
+     "pos": 38,
+     "impr": 1,
+     "clicks": 0,
+     "prev_pos": null,
+     "delta": null,
+     "trend": "new"
+    }
+   },
+   {
+    "query": "האם מותר להקליט שיחה",
+    "page": "/blog/is-recording-business-calls-legal-israel.html",
+    "added": "2026-12-18",
+    "level": 0,
+    "level_since": "2026-12-18",
+    "level_pos": 82,
+    "start_pos": 82,
+    "best_pos": 82,
+    "hist": [
+     {
+      "d": "2026-12-18",
+      "pos": 82,
+      "impr": 5
+     }
+    ],
+    "last": {
+     "date": "2026-12-18",
+     "pos": 82,
+     "impr": 5,
+     "clicks": 0,
+     "prev_pos": null,
+     "delta": null,
+     "trend": "new"
+    }
+   },
+   {
+    "query": "מערכת crm מומלצת",
+    "page": "/blog/crm-recommended-small-business-comparison.html",
+    "added": "2026-12-18",
+    "level": 0,
+    "level_since": "2026-12-18",
+    "level_pos": 82.9,
+    "start_pos": 82.9,
+    "best_pos": 82.9,
+    "hist": [
+     {
+      "d": "2026-12-18",
+      "pos": 82.9,
+      "impr": 15
+     }
+    ],
+    "last": {
+     "date": "2026-12-18",
+     "pos": 82.9,
+     "impr": 15,
+     "clicks": 0,
+     "prev_pos": 89.4,
+     "delta": 6.5,
+     "trend": "up"
+    }
+   },
+   {
+    "query": "תוכנת crm לעסק קטן",
+    "page": "/blog/crm-recommended-small-business-comparison.html",
+    "added": "2026-12-18",
+    "level": 0,
+    "level_since": "2026-12-18",
+    "level_pos": 89,
+    "start_pos": 89,
+    "best_pos": 89,
+    "hist": [
+     {
+      "d": "2026-12-18",
+      "pos": 89,
+      "impr": 5
+     }
+    ],
+    "last": {
+     "date": "2026-12-18",
+     "pos": 89,
+     "impr": 5,
+     "clicks": 0,
+     "prev_pos": 92.3,
+     "delta": 3.3,
+     "trend": "up"
+    }
+   },
+   {
+    "query": "תוכנה לניהול מסמכים",
+    "page": "/blog/document-management-alerts.html",
+    "added": "2026-12-18",
+    "level": 0,
+    "level_since": "2026-12-18",
+    "level_pos": 79.1,
+    "start_pos": 79.1,
+    "best_pos": 79.1,
+    "hist": [
+     {
+      "d": "2026-12-18",
+      "pos": 79.1,
+      "impr": 12
+     }
+    ],
+    "last": {
+     "date": "2026-12-18",
+     "pos": 79.1,
+     "impr": 12,
+     "clicks": 0,
+     "prev_pos": 83.9,
+     "delta": 4.8,
+     "trend": "up"
+    }
+   },
+   {
+    "query": "מערכות crm מומלצות",
+    "page": "/blog/crm-recommended-small-business-comparison.html",
+    "added": "2026-12-18",
+    "level": 0,
+    "level_since": "2026-12-18",
+    "level_pos": 84.9,
+    "start_pos": 84.9,
+    "best_pos": 84.9,
+    "hist": [
+     {
+      "d": "2026-12-18",
+      "pos": 84.9,
+      "impr": 11
+     }
+    ],
+    "last": {
+     "date": "2026-12-18",
+     "pos": 84.9,
+     "impr": 11,
+     "clicks": 0,
+     "prev_pos": 94.4,
+     "delta": 9.5,
+     "trend": "up"
+    }
+   },
+   {
+    "query": "מערכת crm לעסקים",
+    "page": "/blog/crm-recommended-small-business-comparison.html",
+    "added": "2026-12-18",
+    "level": 0,
+    "level_since": "2026-12-18",
+    "level_pos": 93.2,
+    "start_pos": 93.2,
+    "best_pos": 93.2,
+    "hist": [
+     {
+      "d": "2026-12-18",
+      "pos": 93.2,
+      "impr": 10
+     }
+    ],
+    "last": {
+     "date": "2026-12-18",
+     "pos": 93.2,
+     "impr": 10,
+     "clicks": 0,
+     "prev_pos": 97.1,
+     "delta": 3.9,
+     "trend": "up"
+    }
+   },
+   {
+    "query": "מערכת ניהול מסמכים עסקיים",
+    "page": "/blog/document-management-alerts.html",
+    "added": "2026-12-18",
+    "level": 0,
+    "level_since": null,
+    "level_pos": null,
+    "start_pos": null,
+    "best_pos": null,
+    "hist": [
+     {
+      "d": "2026-12-18",
+      "pos": null,
+      "impr": 0
+     }
+    ],
+    "last": {
+     "date": "2026-12-18",
+     "pos": null,
+     "impr": 0,
+     "clicks": 0,
+     "prev_pos": null,
+     "delta": null,
+     "trend": "nodata"
+    }
    }
   ],
   "callio": [
@@ -435,6 +643,214 @@
      "trend": "down"
     },
     "pinned": true
+   },
+   {
+    "query": "תהליך שיפור מוקד",
+    "page": "/blog/call-center-improvement-process-90-days",
+    "added": "2026-12-18",
+    "level": 0,
+    "level_since": "2026-12-18",
+    "level_pos": 4,
+    "start_pos": 4,
+    "best_pos": 4,
+    "hist": [
+     {
+      "d": "2026-12-18",
+      "pos": 4,
+      "impr": 1
+     }
+    ],
+    "last": {
+     "date": "2026-12-18",
+     "pos": 4,
+     "impr": 1,
+     "clicks": 0,
+     "prev_pos": null,
+     "delta": null,
+     "trend": "new"
+    }
+   },
+   {
+    "query": "ניתוח לקוחות",
+    "page": "/blog/customer-analysis-from-calls",
+    "added": "2026-12-18",
+    "level": 0,
+    "level_since": "2026-12-18",
+    "level_pos": 15,
+    "start_pos": 15,
+    "best_pos": 15,
+    "hist": [
+     {
+      "d": "2026-12-18",
+      "pos": 15,
+      "impr": 3
+     }
+    ],
+    "last": {
+     "date": "2026-12-18",
+     "pos": 15,
+     "impr": 3,
+     "clicks": 0,
+     "prev_pos": 12,
+     "delta": -3,
+     "trend": "down"
+    }
+   },
+   {
+    "query": "שירותי תמלול",
+    "page": "/tamlul-sichot-telefon",
+    "added": "2026-12-18",
+    "level": 0,
+    "level_since": "2026-12-18",
+    "level_pos": 84,
+    "start_pos": 84,
+    "best_pos": 84,
+    "hist": [
+     {
+      "d": "2026-12-18",
+      "pos": 84,
+      "impr": 1
+     }
+    ],
+    "last": {
+     "date": "2026-12-18",
+     "pos": 84,
+     "impr": 1,
+     "clicks": 0,
+     "prev_pos": 43,
+     "delta": -41,
+     "trend": "down"
+    }
+   },
+   {
+    "query": "תמלול שיחה",
+    "page": "/tamlul-hakladot-bechinam",
+    "added": "2026-12-18",
+    "level": 0,
+    "level_since": "2026-12-18",
+    "level_pos": 68,
+    "start_pos": 68,
+    "best_pos": 68,
+    "hist": [
+     {
+      "d": "2026-12-18",
+      "pos": 68,
+      "impr": 1
+     }
+    ],
+    "last": {
+     "date": "2026-12-18",
+     "pos": 68,
+     "impr": 1,
+     "clicks": 0,
+     "prev_pos": null,
+     "delta": null,
+     "trend": "new"
+    }
+   },
+   {
+    "query": "תוכנה לתמלול חינם",
+    "page": "/tamlul-hakladot-bechinam",
+    "added": "2026-12-18",
+    "level": 0,
+    "level_since": null,
+    "level_pos": null,
+    "start_pos": null,
+    "best_pos": null,
+    "hist": [
+     {
+      "d": "2026-12-18",
+      "pos": null,
+      "impr": 0
+     }
+    ],
+    "last": {
+     "date": "2026-12-18",
+     "pos": null,
+     "impr": 0,
+     "clicks": 0,
+     "prev_pos": null,
+     "delta": null,
+     "trend": "nodata"
+    }
+   },
+   {
+    "query": "ניתוח תמלולי שיחות",
+    "page": "/blog/call-transcript-analysis-guide",
+    "added": "2026-12-18",
+    "level": 0,
+    "level_since": null,
+    "level_pos": null,
+    "start_pos": null,
+    "best_pos": null,
+    "hist": [
+     {
+      "d": "2026-12-18",
+      "pos": null,
+      "impr": 0
+     }
+    ],
+    "last": {
+     "date": "2026-12-18",
+     "pos": null,
+     "impr": 0,
+     "clicks": 0,
+     "prev_pos": null,
+     "delta": null,
+     "trend": "nodata"
+    }
+   },
+   {
+    "query": "תמלול הקלטה",
+    "page": "/tamlul-hakladot-bechinam",
+    "added": "2026-12-18",
+    "level": 0,
+    "level_since": null,
+    "level_pos": null,
+    "start_pos": null,
+    "best_pos": null,
+    "hist": [
+     {
+      "d": "2026-12-18",
+      "pos": null,
+      "impr": 0
+     }
+    ],
+    "last": {
+     "date": "2026-12-18",
+     "pos": null,
+     "impr": 0,
+     "clicks": 0,
+     "prev_pos": 48,
+     "delta": null,
+     "trend": "nodata"
+    }
+   },
+   {
+    "query": "איך לנהל מוקד",
+    "page": "/blog/new-agent-onboarding-real-calls",
+    "added": "2026-12-18",
+    "level": 0,
+    "level_since": null,
+    "level_pos": null,
+    "start_pos": null,
+    "best_pos": null,
+    "hist": [
+     {
+      "d": "2026-12-18",
+      "pos": null,
+      "impr": 0
+     }
+    ],
+    "last": {
+     "date": "2026-12-18",
+     "pos": null,
+     "impr": 0,
+     "clicks": 0,
+     "prev_pos": null,
+     "delta": null,
+     "trend": "nodata"
+    }
    }
   ],
   "stopzkor": [
@@ -661,9 +1077,401 @@
      "delta": 0.2,
      "trend": "flat"
     }
+   },
+   {
+    "query": "מקליט שיחות טלפון",
+    "page": "/call-recording-apps-israel",
+    "added": "2026-12-18",
+    "level": 0,
+    "level_since": "2026-12-18",
+    "level_pos": 69.6,
+    "start_pos": 69.6,
+    "best_pos": 69.6,
+    "hist": [
+     {
+      "d": "2026-12-18",
+      "pos": 69.6,
+      "impr": 5
+     }
+    ],
+    "last": {
+     "date": "2026-12-18",
+     "pos": 69.6,
+     "impr": 5,
+     "clicks": 0,
+     "prev_pos": null,
+     "delta": null,
+     "trend": "new"
+    }
+   },
+   {
+    "query": "הקלטות שיחות",
+    "page": "/call-recording-apps-israel",
+    "added": "2026-12-18",
+    "level": 0,
+    "level_since": "2026-12-18",
+    "level_pos": 81.5,
+    "start_pos": 81.5,
+    "best_pos": 81.5,
+    "hist": [
+     {
+      "d": "2026-12-18",
+      "pos": 81.5,
+      "impr": 4
+     }
+    ],
+    "last": {
+     "date": "2026-12-18",
+     "pos": 81.5,
+     "impr": 4,
+     "clicks": 0,
+     "prev_pos": null,
+     "delta": null,
+     "trend": "new"
+    }
+   },
+   {
+    "query": "הקלטת שיחות טלפון",
+    "page": "/call-recording-apps-israel",
+    "added": "2026-12-18",
+    "level": 0,
+    "level_since": "2026-12-18",
+    "level_pos": 94,
+    "start_pos": 94,
+    "best_pos": 94,
+    "hist": [
+     {
+      "d": "2026-12-18",
+      "pos": 94,
+      "impr": 2
+     }
+    ],
+    "last": {
+     "date": "2026-12-18",
+     "pos": 94,
+     "impr": 2,
+     "clicks": 0,
+     "prev_pos": 66,
+     "delta": -28,
+     "trend": "down"
+    }
    }
   ],
-  "parkingcar": []
+  "parkingcar": [],
+  "tools": [
+   {
+    "query": "ייצור ברקוד",
+    "page": "/tools/barcode-generator.html",
+    "added": "2026-12-18",
+    "level": 0,
+    "level_since": "2026-12-18",
+    "level_pos": 78.7,
+    "start_pos": 78.7,
+    "best_pos": 78.7,
+    "hist": [
+     {
+      "d": "2026-12-18",
+      "pos": 78.7,
+      "impr": 29
+     }
+    ],
+    "last": {
+     "date": "2026-12-18",
+     "pos": 78.7,
+     "impr": 29,
+     "clicks": 0,
+     "prev_pos": null,
+     "delta": null,
+     "trend": "new"
+    }
+   },
+   {
+    "query": "הורדת מעמ",
+    "page": "/tools/vat-calculator.html",
+    "added": "2026-12-18",
+    "level": 0,
+    "level_since": "2026-12-18",
+    "level_pos": 55.3,
+    "start_pos": 55.3,
+    "best_pos": 55.3,
+    "hist": [
+     {
+      "d": "2026-12-18",
+      "pos": 55.3,
+      "impr": 16
+     }
+    ],
+    "last": {
+     "date": "2026-12-18",
+     "pos": 55.3,
+     "impr": 16,
+     "clicks": 0,
+     "prev_pos": 58.3,
+     "delta": 3,
+     "trend": "up"
+    }
+   },
+   {
+    "query": "חישוב מעמ",
+    "page": "/tools/vat-calculator.html",
+    "added": "2026-12-18",
+    "level": 0,
+    "level_since": "2026-12-18",
+    "level_pos": 44.3,
+    "start_pos": 44.3,
+    "best_pos": 44.3,
+    "hist": [
+     {
+      "d": "2026-12-18",
+      "pos": 44.3,
+      "impr": 11
+     }
+    ],
+    "last": {
+     "date": "2026-12-18",
+     "pos": 44.3,
+     "impr": 11,
+     "clicks": 0,
+     "prev_pos": 61,
+     "delta": 16.7,
+     "trend": "up"
+    }
+   },
+   {
+    "query": "חישוב סכום כולל מעמ",
+    "page": "/tools/vat-calculator.html",
+    "added": "2026-12-18",
+    "level": 0,
+    "level_since": "2026-12-18",
+    "level_pos": 67,
+    "start_pos": 67,
+    "best_pos": 67,
+    "hist": [
+     {
+      "d": "2026-12-18",
+      "pos": 67,
+      "impr": 8
+     }
+    ],
+    "last": {
+     "date": "2026-12-18",
+     "pos": 67,
+     "impr": 8,
+     "clicks": 0,
+     "prev_pos": 69.9,
+     "delta": 2.9,
+     "trend": "up"
+    }
+   },
+   {
+    "query": "מחשבון מעמ",
+    "page": "/tools/vat-calculator.html",
+    "added": "2026-12-18",
+    "level": 0,
+    "level_since": "2026-12-18",
+    "level_pos": 63.6,
+    "start_pos": 63.6,
+    "best_pos": 63.6,
+    "hist": [
+     {
+      "d": "2026-12-18",
+      "pos": 63.6,
+      "impr": 8
+     }
+    ],
+    "last": {
+     "date": "2026-12-18",
+     "pos": 63.6,
+     "impr": 8,
+     "clicks": 0,
+     "prev_pos": 89.6,
+     "delta": 26,
+     "trend": "up"
+    }
+   },
+   {
+    "query": "חישוב מע\"מ",
+    "page": "/tools/vat-calculator.html",
+    "added": "2026-12-18",
+    "level": 0,
+    "level_since": "2026-12-18",
+    "level_pos": 54.3,
+    "start_pos": 54.3,
+    "best_pos": 54.3,
+    "hist": [
+     {
+      "d": "2026-12-18",
+      "pos": 54.3,
+      "impr": 4
+     }
+    ],
+    "last": {
+     "date": "2026-12-18",
+     "pos": 54.3,
+     "impr": 4,
+     "clicks": 0,
+     "prev_pos": 77.3,
+     "delta": 23,
+     "trend": "up"
+    }
+   },
+   {
+    "query": "חישוב סכום לפני מעמ",
+    "page": "/tools/vat-calculator.html",
+    "added": "2026-12-18",
+    "level": 0,
+    "level_since": "2026-12-18",
+    "level_pos": 72,
+    "start_pos": 72,
+    "best_pos": 72,
+    "hist": [
+     {
+      "d": "2026-12-18",
+      "pos": 72,
+      "impr": 1
+     }
+    ],
+    "last": {
+     "date": "2026-12-18",
+     "pos": 72,
+     "impr": 1,
+     "clicks": 0,
+     "prev_pos": 72,
+     "delta": 0,
+     "trend": "flat"
+    }
+   },
+   {
+    "query": "מחיר כולל מע מ",
+    "page": "/tools/vat-calculator.html",
+    "added": "2026-12-18",
+    "level": 0,
+    "level_since": "2026-12-18",
+    "level_pos": 26.3,
+    "start_pos": 26.3,
+    "best_pos": 26.3,
+    "hist": [
+     {
+      "d": "2026-12-18",
+      "pos": 26.3,
+      "impr": 7
+     }
+    ],
+    "last": {
+     "date": "2026-12-18",
+     "pos": 26.3,
+     "impr": 7,
+     "clicks": 0,
+     "prev_pos": null,
+     "delta": null,
+     "trend": "new"
+    }
+   },
+   {
+    "query": "הוספת מעמ",
+    "page": "/tools/vat-calculator.html",
+    "added": "2026-12-18",
+    "level": 0,
+    "level_since": "2026-12-18",
+    "level_pos": 70,
+    "start_pos": 70,
+    "best_pos": 70,
+    "hist": [
+     {
+      "d": "2026-12-18",
+      "pos": 70,
+      "impr": 1
+     }
+    ],
+    "last": {
+     "date": "2026-12-18",
+     "pos": 70,
+     "impr": 1,
+     "clicks": 0,
+     "prev_pos": 65,
+     "delta": -5,
+     "trend": "down"
+    }
+   },
+   {
+    "query": "מחיר כולל מעמ",
+    "page": "/tools/vat-calculator.html",
+    "added": "2026-12-18",
+    "level": 0,
+    "level_since": "2026-12-18",
+    "level_pos": 24,
+    "start_pos": 24,
+    "best_pos": 24,
+    "hist": [
+     {
+      "d": "2026-12-18",
+      "pos": 24,
+      "impr": 3
+     }
+    ],
+    "last": {
+     "date": "2026-12-18",
+     "pos": 24,
+     "impr": 3,
+     "clicks": 0,
+     "prev_pos": 27.3,
+     "delta": 3.3,
+     "trend": "up"
+    }
+   },
+   {
+    "query": "חישוב מחיר לפני מעמ",
+    "page": "/tools/vat-calculator.html",
+    "added": "2026-12-18",
+    "level": 0,
+    "level_since": null,
+    "level_pos": null,
+    "start_pos": null,
+    "best_pos": null,
+    "hist": [
+     {
+      "d": "2026-12-18",
+      "pos": null,
+      "impr": 0
+     }
+    ],
+    "last": {
+     "date": "2026-12-18",
+     "pos": null,
+     "impr": 0,
+     "clicks": 0,
+     "prev_pos": 74.2,
+     "delta": null,
+     "trend": "nodata"
+    }
+   },
+   {
+    "query": "מיזוג pdf",
+    "page": "/tools/merge-pdf.html",
+    "added": "2026-12-18",
+    "level": 0,
+    "level_since": null,
+    "level_pos": null,
+    "start_pos": null,
+    "best_pos": null,
+    "hist": [
+     {
+      "d": "2026-12-18",
+      "pos": null,
+      "impr": 0
+     }
+    ],
+    "last": {
+     "date": "2026-12-18",
+     "pos": null,
+     "impr": 0,
+     "clicks": 0,
+     "prev_pos": 57.4,
+     "delta": null,
+     "trend": "nodata"
+    }
+   }
+  ]
  },
  "updated": "2026-12-18"
 }
