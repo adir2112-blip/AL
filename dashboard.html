@@ -2798,6 +2798,8 @@
   const opDays = r => r.days.length === 7 ? 'כל יום' : r.days.map(d => DOW[d]).join(' ');
   function opCell(r, d, today){
     if (!r.days.includes(dowOf(d))) return ['', '', ''];
+    // days before the table started (first logged day) were not tracked: not "missed"
+    if (opState.start && d < opState.start) return ['', '', 'לפני שהטבלה התחילה'];
     const x = opState.runs.get(r.id + '|' + d);
     if (x) return OP_ST[x.status] || ['?', '', x.status];
     if (d === today) return ['…', 'op-wait', 'עוד לא רץ היום' + (r.time ? ' (מתוכנן ' + r.time + ')' : '')];
@@ -2841,6 +2843,7 @@
     if (!reg) { document.getElementById('opDayTable').innerHTML = '<tbody><tr><td>רשימת השגרה לא נטענה.</td></tr></tbody>'; return; }
     opState.routines = reg.routines;
     opState.runs = new Map(runs.map(x => [x.routine + '|' + x.run_date, x]));
+    opState.start = runs.reduce((m, x) => (!m || x.run_date < m ? x.run_date : m), null);
     if (!opState.day) opState.day = today;
     const days = []; for (let d = from; d <= today; d = dayAdd(d, 1)) days.push(d);
     let due = 0, ok = 0, tDue = 0, tOk = 0;
