@@ -332,6 +332,44 @@
   .lead-actions a{ font-family:var(--font-label); font-size:0.84rem; text-decoration:none; border-radius:8px; padding:6px 12px; font-weight:700; }
   .lead-actions .call{ background:var(--gold-deep); color:#fff; }
   .lead-actions .wa{ background:#25D366; color:#fff; }
+  /* CRM board (18.12.2026) */
+  .lead-view{ display:inline-flex; border:1px solid var(--line); border-radius:20px; overflow:hidden; margin-top:14px; }
+  .lead-view button{ font-family:var(--font-label); font-size:.82rem; font-weight:700; border:0; background:var(--paper); color:var(--ink-soft); padding:6px 16px; cursor:pointer; }
+  .lead-view button.on{ background:var(--ink); color:#fff; }
+  #leads.board-on #leadFilters button[data-st]{ display:none; }
+  .lb-board{ display:grid; grid-template-columns:repeat(6,minmax(175px,1fr)); gap:10px; overflow-x:auto; padding-bottom:6px; margin-top:12px; }
+  .lb-col{ background:var(--gold-wash); border:1px solid var(--line); border-radius:14px; padding:8px; min-height:320px; transition:outline-color .15s; outline:2px dashed transparent; outline-offset:-4px; }
+  .lb-col.over{ outline-color:var(--gold); background:#f7ecd5; }
+  .lb-col.lost{ opacity:.8; }
+  .lb-head{ display:flex; justify-content:space-between; align-items:center; padding:2px 4px 4px; font-weight:700; font-size:.9rem; }
+  .lb-head span{ font-family:var(--font-label); font-size:.76rem; color:var(--ink-faint); }
+  .lb-card{ display:block; width:100%; text-align:right; background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:8px 10px; margin-top:8px; cursor:grab; font:inherit; color:var(--ink); }
+  .lb-card:hover{ border-color:var(--gold); }
+  .lb-card.is-new{ border-color:#C69A4E; box-shadow:0 0 0 2px rgba(198,154,78,.18); }
+  .lb-card.dragging{ opacity:.45; }
+  .lb-card b{ display:block; font-size:.92rem; }
+  .lb-card small{ display:block; font-family:var(--font-label); font-size:.74rem; color:var(--ink-faint); margin-top:2px; }
+  .lb-rem{ display:inline-block; margin-top:5px; font-family:var(--font-label); font-size:.72rem; font-weight:700; border-radius:20px; padding:1px 8px; background:var(--gold-pale); color:var(--gold-deep); }
+  .lb-rem.late{ background:#fbe4e1; color:#b3453a; }
+  .lb-empty{ font-family:var(--font-label); font-size:.76rem; color:var(--ink-faint); text-align:center; padding:18px 4px; }
+  .lead-crm{ grid-column:1/-1; display:flex; flex-direction:column; gap:8px; border-top:1px dashed var(--line); padding-top:10px; }
+  .lead-rem{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-family:var(--font-label); font-size:.8rem; color:var(--ink-soft); }
+  .lead-rem b{ color:var(--ink); }
+  .lead-rem b.late{ color:#b3453a; }
+  .lead-rem button{ font-family:var(--font-label); font-size:.78rem; border:1px solid var(--line); background:#fff; border-radius:20px; padding:3px 10px; cursor:pointer; color:var(--ink-soft); }
+  .lead-rem button:hover{ border-color:var(--gold); color:var(--ink); }
+  .lead-rem input{ font-size:.8rem; padding:3px 6px; border:1px solid var(--line); border-radius:8px; }
+  .lead-hist summary{ cursor:pointer; font-family:var(--font-label); font-size:.8rem; color:var(--gold-deep); font-weight:700; }
+  .lead-hist ul{ margin:6px 0 0; padding:0 18px 0 0; font-family:var(--font-label); font-size:.78rem; color:var(--ink-soft); }
+  .lead-hist li small{ color:var(--ink-faint); margin-left:6px; }
+  .lead-drawer-bg{ position:fixed; inset:0; background:rgba(20,16,10,.35); z-index:80; }
+  .lead-drawer{ position:fixed; top:0; bottom:0; left:0; width:min(560px,100vw); background:var(--ivory,#fbf8f2); z-index:81; overflow-y:auto; padding:18px 18px 40px; box-shadow:12px 0 40px rgba(0,0,0,.2); animation:drawerIn .22s ease; }
+  @keyframes drawerIn{ from{ transform:translateX(-30px); opacity:0; } to{ transform:none; opacity:1; } }
+  .lead-drawer-top{ display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; }
+  .lead-drawer-top button{ border:1px solid var(--line); background:#fff; border-radius:10px; width:40px; height:40px; font-size:1.1rem; cursor:pointer; }
+  .lead-drawer .lead-card{ grid-template-columns:minmax(0,1fr); margin-top:6px; }
+  .lead-drawer .lead-actions{ justify-content:flex-start; }
+  @media (prefers-reduced-motion: reduce){ .lead-drawer{ animation:none; } }
   .lead-actions select{ font-size:0.85rem; padding:5px 8px; border:1px solid var(--line); border-radius:8px; background:#fff; }
   .lead-notes{ grid-column:1/-1; }
   .lead-notes textarea{ width:100%; min-height:44px; font-size:0.88rem; padding:7px 10px; border:1px solid var(--line); border-radius:8px; resize:vertical; font-family:inherit; }
@@ -880,7 +918,7 @@
             <div>
               <p class="eyebrow">ניהול לידים</p>
               <h2>הלידים שלך <span id="leadsNewBadge" class="lead-badge dash-hidden"></span></h2>
-              <p>כל מי שהשאיר פרטים באתר: בטופס יצירת הקשר או בסוף אחת ההדגמות. חוזרים בלחיצה ומעדכנים סטטוס.</p>
+              <p>כל מי שהשאיר פרטים באתר או בהדגמות. גוררים כרטיס בין שלבים, לוחצים עליו לפרטים, הערות ותזכורת חזרה.</p>
             </div>
             <button id="leadsRefresh" class="btn btn-ghost" type="button" style="padding:7px 16px; font-size:0.85rem;">↻ רענון</button>
           </div>
@@ -891,11 +929,13 @@
             <div><b id="lsWon">—</b><span>נסגרו כלקוח</span></div>
           </div>
           <div class="chan-row" id="chanRow"></div>
+          <div class="lead-view" id="leadView"><button type="button" data-view="board">לוח שלבים</button><button type="button" data-view="list">רשימה</button></div>
           <div class="lead-filters" id="leadFilters">
             <button data-st="open" class="on">פתוחים</button>
             <button data-st="new">חדש</button>
             <button data-st="contacted">חזרתי אליו</button>
             <button data-st="meeting">נקבעה פגישה</button>
+            <button data-st="proposal">נשלחה הצעה</button>
             <button data-st="won">נסגר כלקוח</button>
             <button data-st="lost">לא רלוונטי</button>
             <button data-st="all">הכל</button>
@@ -1445,6 +1485,8 @@
   const logoutBtn = document.getElementById('logoutBtn');
 
   function showPanel(name){
+    const lm = /^lead-(\d+)$/.exec(name || '');
+    if (lm) { name = 'leads'; const id = +lm[1]; let n = 0; (function tryOpen(){ if (!openLead(id) && ++n < 20) setTimeout(tryOpen, 300); })(); }
     if (!['today', 'leads', 'seo', 'settings', 'social', 'consult', 'opps', 'studio', 'sales', 'tools', 'growth', 'routine', 'partners', 'partnersTom'].includes(name)) name = 'today';
     if (dashOn) { lazyLoad(name); if (name === 'today') loadToday(); }
     if (name === 'routine') loadRoutine();
@@ -1563,7 +1605,7 @@
     const today = ilDay(), yest = dayAdd(today, -1), weekAgo = Date.now() - 7 * 864e5;
     const q = (pr) => Promise.resolve(pr).then(r => (r && r.data) || []).catch(() => []);
     const [ls, posts, opps, reg, runs, wait, seo, prs, cons] = await Promise.all([
-      q(sb.from('leads').select('id,name,status,created_at,source,demo_name').order('created_at', { ascending: false }).limit(500)),
+      q(sb.from('leads').select('id,name,status,created_at,source,demo_name,remind_at').order('created_at', { ascending: false }).limit(500)),
       q(sb.from('social_posts').select('id,brand,title,status,scheduled_at,created_at').in('status', ['review', 'scheduled', 'publishing']).limit(100)),
       q(sb.from('social_opportunities').select('id,brand,created_at').eq('status', 'new').limit(300)),
       fetch('data/ops/routines.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null),
@@ -1576,6 +1618,10 @@
     const items = [];
     const newLeads = ls.filter(l => l.status === 'new');
     newLeads.forEach(l => items.push({ id: 'lead-' + l.id, cat: 'leads', urgent: true, title: 'ליד חדש: ' + l.name, meta: sourceLabel(l), at: new Date(l.created_at).getTime(), href: '#leads', act: 'לטיפול' }));
+    const endToday = new Date(today + 'T23:59:59+02:00').getTime();
+    ls.filter(l => l.remind_at && !['won', 'lost'].includes(l.status) && new Date(l.remind_at).getTime() <= endToday).forEach(l => { const t = new Date(l.remind_at).getTime();
+      items.push({ id: 'rem-' + l.id + '-' + l.remind_at + (t <= Date.now() ? '-due' : ''), cat: 'leads', urgent: t <= Date.now(), title: 'תזכורת: לחזור ל' + l.name, meta: LEAD_STATUS[l.status] + ' · ' + remFmt(l.remind_at), at: t,
+        ageText: t > Date.now() ? 'היום ' + new Date(t).toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' }) : '', href: '#lead-' + l.id, act: 'פתח' }); });
     if (opps.length) items.push({ id: 'opps-' + opps.length, cat: 'leads', title: opps.length + ' פוסטים ברשתות שכדאי להגיב עליהם', meta: 'טיוטות תגובה מוכנות', at: Math.min(...opps.map(o => new Date(o.created_at).getTime())), href: '#opps', act: 'פתח' });
     posts.filter(p => p.status === 'review').forEach(p => items.push({ id: 'soc-' + p.id, cat: 'approve', title: 'סרטון מחכה לאישור שלך: ' + (p.title || OP_BRAND[p.brand] || p.brand), meta: 'פרסומים · ' + (OP_BRAND[p.brand] || p.brand || ''), at: new Date(p.created_at).getTime(), href: '#social', act: 'לאישור' }));
     if (prs.length) items.push({ id: 'prs-' + prs.length, cat: 'approve', title: prs.length + ' טיוטות פוסט לבלוג מחכות לבדיקה', meta: 'ניתוח SEO', at: Math.min(...prs.map(p => new Date(p.created_at).getTime())), href: '#seo', act: 'פתח' });
@@ -1635,7 +1681,7 @@
       .filter(([k, , c]) => k === 'all' || c || k === f).map(([k, n, c]) => '<button type="button" data-f="' + k + '" class="' + (f === k ? 'on' : '') + '">' + n + ' ' + c + '</button>').join('');
     document.getElementById('tdList').innerHTML = shown.length ? shown.map(i => { const old = Date.now() - i.at > 2 * 864e5;
       return '<div class="td-item"><span class="td-dot ' + i.cat + '"></span><div class="td-body"><b>' + esc(i.title) + '</b><small>' + TD_CAT[i.cat] + ' · ' + esc(i.meta) + '</small></div>' +
-        '<span class="td-age' + (old ? ' old' : '') + '">' + tdAge(i.at) + '</span>' +
+        '<span class="td-age' + (old ? ' old' : '') + '">' + (i.ageText || tdAge(i.at)) + '</span>' +
         '<a class="td-go" href="' + esc(i.href) + '"' + (i.ext ? ' target="_blank" rel="noopener"' : '') + '>' + i.act + '</a>' +
         '<button type="button" class="td-snooze" data-snooze="' + esc(i.id) + '" title="הסתר עד מחר" aria-label="הסתר עד מחר">✕</button></div>'; }).join('')
       : '<div class="td-empty">' + (open.length ? 'אין כאן כלום בסינון הזה.' : 'אין כלום שמחכה לך. הכל מטופל.') + '</div>';
@@ -2960,7 +3006,7 @@
   });
 
   // ---------------- LEADS ----------------
-  const LEAD_STATUS = { new: 'חדש', contacted: 'חזרתי אליו', meeting: 'נקבעה פגישה', won: 'נסגר כלקוח', lost: 'לא רלוונטי' };
+  const LEAD_STATUS = { new: 'חדש', contacted: 'חזרתי אליו', meeting: 'נקבעה פגישה', proposal: 'נשלחה הצעה', won: 'נסגר כלקוח', lost: 'לא רלוונטי' };
   const DEMO_LABEL = { shiftsync: 'ShiftSync', stopzkor: 'StopZkor', callio: 'Callio', filemanager: 'FileManager', crm: 'CRM', learnix: 'LearnIx' };
   let leads = [], leadFilter = 'open', leadQuery = '';
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -3270,6 +3316,7 @@
 
     const q = leadQuery.trim().toLowerCase(), qd = q.replace(/\D/g, '');
     const shown = leads.filter(l => {
+      if (leadView === 'board') return !q || String(l.name).toLowerCase().includes(q) || (qd && String(l.phone).replace(/\D/g, '').includes(qd));
       if (leadFilter === 'open' && (l.status === 'won' || l.status === 'lost')) return false;
       if (leadFilter !== 'open' && leadFilter !== 'all' && l.status !== leadFilter) return false;
       if (q && !(String(l.name).toLowerCase().includes(q) || (qd && String(l.phone).replace(/\D/g, '').includes(qd)))) return false;
@@ -3277,7 +3324,10 @@
     });
     const list = document.getElementById('leadList');
     if (!shown.length) { list.innerHTML = '<p class="dash-empty">' + (leads.length ? 'אין לידים בסינון הזה.' : 'עוד אין לידים. ברגע שמישהו ישאיר פרטים באתר או בדמו, הוא יופיע כאן.') + '</p>'; return; }
-    list.innerHTML = shown.map(l => {
+    if (leadView === 'board') { renderBoard(shown); return; }
+    list.innerHTML = shown.map(leadCardHtml).join('');
+  }
+  function leadCardHtml(l){
       const wa = 'https://wa.me/' + intlPhone(l.phone) + '?text=' + encodeURIComponent('היי ' + String(l.name).split(' ')[0] + ', כאן אדיר מ-A.L Systems. ראיתי שהשארת פרטים ' + (l.source === 'demo' ? 'אחרי ההדגמה של ' + (DEMO_LABEL[l.demo_name] || 'המערכת') : 'באתר') + '. מתי נוח לדבר?');
       return '<div class="lead-card' + (l.status === 'new' ? ' is-new' : '') + '" data-id="' + l.id + '">' +
         '<div><h4>' + esc(l.name) + '</h4><div class="lead-meta">' + (l.channel ? '<span class="lead-chan">' + esc(CHANNEL_LABEL[l.channel] || l.channel) + '</span>' : '') + '<span class="lead-src">' + esc(sourceLabel(l)) + '</span><bdi dir="ltr">' + esc(l.phone) + '</bdi>' + (l.email ? ' · <bdi dir="ltr">' + esc(l.email) + '</bdi>' : '') + ' · ' + ago(l.created_at) +
@@ -3286,9 +3336,42 @@
         '<select data-status>' + Object.keys(LEAD_STATUS).map(k => '<option value="' + k + '"' + (k === l.status ? ' selected' : '') + '>' + LEAD_STATUS[k] + '</option>').join('') + '</select></div>' +
         (l.message ? '<div class="lead-msg">' + esc(l.message) + '</div>' : '') +
         '<div class="lead-notes"><textarea data-notes placeholder="הערות: מה דיברנו, מתי לחזור...">' + esc(l.notes || '') + '</textarea></div>' +
+        leadCrmHtml(l) +
         '</div>';
-    }).join('');
   }
+  // ---- CRM: reminder + history on every lead card ----
+  const remFmt = iso => new Date(iso).toLocaleString('he-IL', { weekday: 'short', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' });
+  function leadCrmHtml(l){
+    const late = l.remind_at && new Date(l.remind_at) < new Date(), hist = (l.activity || []).slice().reverse();
+    const local = l.remind_at ? new Date(new Date(l.remind_at).getTime() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16) : '';
+    return '<div class="lead-crm"><div class="lead-rem">תזכורת חזרה: ' + (l.remind_at ? '<b class="' + (late ? 'late' : '') + '">' + remFmt(l.remind_at) + (late ? ' (עבר הזמן)' : '') + '</b>' : '<b>אין</b>') +
+      '<button type="button" data-remind="1h">בעוד שעה</button><button type="button" data-remind="today17">היום 17:00</button><button type="button" data-remind="tom10">מחר 10:00</button>' +
+      '<input type="datetime-local" data-remind-at value="' + local + '" aria-label="תזכורת בתאריך ושעה">' + (l.remind_at ? '<button type="button" data-remind="clear">בטל</button>' : '') + '</div>' +
+      (hist.length ? '<details class="lead-hist"><summary>היסטוריה (' + hist.length + ')</summary><ul>' + hist.map(h => '<li><small>' + esc(remFmt(h.at)) + '</small>' + esc(h.t) + '</li>').join('') + '</ul></details>' : '') + '</div>';
+  }
+  const withAct = (l, t, patch) => ({ ...patch, activity: [...((l && l.activity) || []), { at: new Date().toISOString(), t }].slice(-200) });
+  const BOARD_COLS = ['new', 'contacted', 'meeting', 'proposal', 'won', 'lost'];
+  function renderBoard(shown){
+    const now = new Date();
+    document.getElementById('leadList').innerHTML = '<div class="lb-board">' + BOARD_COLS.map(st => { const cs = shown.filter(l => l.status === st);
+      return '<div class="lb-col' + (st === 'lost' ? ' lost' : '') + '" data-col="' + st + '"><div class="lb-head">' + LEAD_STATUS[st] + '<span>' + cs.length + '</span></div>' +
+        (cs.length ? cs.map(l => '<button type="button" class="lb-card' + (l.status === 'new' ? ' is-new' : '') + '" draggable="true" data-lead="' + l.id + '"><b>' + esc(l.name) + '</b><small>' + esc(sourceLabel(l)) + ' · ' + ago(l.created_at) + '</small>' +
+          (l.remind_at ? '<span class="lb-rem' + (new Date(l.remind_at) < now ? ' late' : '') + '">⏰ ' + remFmt(l.remind_at) + '</span>' : '') + '</button>').join('') : '<div class="lb-empty">גררו לכאן</div>') + '</div>'; }).join('') + '</div>';
+  }
+  let drawerId = null;
+  function openLead(id){
+    const l = leads.find(x => x.id === id); if (!l) return false;
+    drawerId = id; closeDrawer(true);
+    const bg = document.createElement('div'); bg.className = 'lead-drawer-bg'; bg.addEventListener('click', () => closeDrawer());
+    const d = document.createElement('div'); d.className = 'lead-drawer'; d.id = 'leadDrawer'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'פרטי ליד');
+    d.innerHTML = '<div class="lead-drawer-top"><b>' + LEAD_STATUS[l.status] + '</b><button type="button" data-close aria-label="סגור">✕</button></div>' + leadCardHtml(l);
+    document.getElementById('leads').append(bg, d);
+    d.querySelector('[data-close]').focus();
+    return true;
+  }
+  function closeDrawer(keepId){ document.querySelectorAll('#leads .lead-drawer, #leads .lead-drawer-bg').forEach(x => x.remove()); if (!keepId) drawerId = null; }
+  function refreshLeadsUI(){ renderLeads(); if (drawerId && document.getElementById('leadDrawer')) openLead(drawerId); }
+  addEventListener('keydown', e => { if (e.key === 'Escape' && drawerId) closeDrawer(); });
   async function updateLead(id, patch, card){
     const { error } = await sb.from('leads').update(patch).eq('id', id);
     if (error) { alert('השמירה נכשלה: ' + error.message); return false; }
@@ -3296,24 +3379,53 @@
     if (card) { const s = document.createElement('span'); s.className = 'lead-saved'; s.textContent = '✓ נשמר'; card.querySelector('.lead-actions').appendChild(s); setTimeout(() => s.remove(), 1600); }
     return true;
   }
-  document.getElementById('leadList').addEventListener('change', async (e) => {
+  const leadsPanel = document.getElementById('leads');
+  async function setStatus(id, st, card){
+    const l = leads.find(x => x.id === id); if (!l || l.status === st) return;
+    const patch = withAct(l, 'הועבר ל"' + LEAD_STATUS[st] + '"', { status: st });
+    if (st !== 'new' && !l.contacted_at) patch.contacted_at = new Date().toISOString();
+    if (await updateLead(id, patch, card)) setTimeout(refreshLeadsUI, card ? 700 : 0);
+  }
+  async function setReminder(id, at, card){
+    const l = leads.find(x => x.id === id); if (!l) return;
+    const patch = withAct(l, at ? 'נקבעה תזכורת ל' + remFmt(at) : 'בוטלה התזכורת', { remind_at: at });
+    if (await updateLead(id, patch, card)) { setTimeout(refreshLeadsUI, 500); if (typeof loadToday === 'function') loadToday(); }
+  }
+  leadsPanel.addEventListener('change', async (e) => {
     const card = e.target.closest('.lead-card'); if (!card) return;
-    const id = Number(card.dataset.id);
-    if (e.target.matches('[data-status]')) {
-      const st = e.target.value, patch = { status: st };
-      const l = leads.find(x => x.id === id);
-      if (st !== 'new' && l && !l.contacted_at) patch.contacted_at = new Date().toISOString();
-      if (await updateLead(id, patch, card)) setTimeout(renderLeads, 700);
-    } else if (e.target.matches('[data-notes]')) {
-      await updateLead(id, { notes: e.target.value.slice(0, 4000) }, card);
-    }
+    const id = Number(card.dataset.id), l = leads.find(x => x.id === id);
+    if (e.target.matches('[data-status]')) setStatus(id, e.target.value, card);
+    else if (e.target.matches('[data-notes]')) await updateLead(id, withAct(l, 'עודכנו ההערות', { notes: e.target.value.slice(0, 4000) }), card);
+    else if (e.target.matches('[data-remind-at]') && e.target.value) setReminder(id, new Date(e.target.value).toISOString(), card);
   });
-  // first call/WhatsApp on a new lead marks it "חזרתי אליו"
-  document.getElementById('leadList').addEventListener('click', (e) => {
+  leadsPanel.addEventListener('click', (e) => {
+    if (e.target.closest('[data-close]')) { closeDrawer(); return; }
+    const rb = e.target.closest('[data-remind]');
+    if (rb) { const card = rb.closest('.lead-card'), id = Number(card.dataset.id), d = new Date(), k = rb.dataset.remind;
+      if (k === '1h') d.setHours(d.getHours() + 1);
+      else if (k === 'today17') { d.setHours(17, 0, 0, 0); if (d < new Date()) d.setDate(d.getDate() + 1); }
+      else if (k === 'tom10') { d.setDate(d.getDate() + 1); d.setHours(10, 0, 0, 0); }
+      setReminder(id, k === 'clear' ? null : d.toISOString(), card); return; }
+    const bc = e.target.closest('.lb-card'); if (bc) { openLead(Number(bc.dataset.lead)); return; }
+    // a call or WhatsApp goes into the history; the first one on a new lead marks it "חזרתי אליו"
     const a = e.target.closest('.lead-actions a'); if (!a) return;
-    const card = a.closest('.lead-card'), id = Number(card.dataset.id), l = leads.find(x => x.id === id);
-    if (l && l.status === 'new') updateLead(id, { status: 'contacted', contacted_at: new Date().toISOString() }, card).then(ok => ok && setTimeout(renderLeads, 700));
+    const card = a.closest('.lead-card'), id = Number(card.dataset.id), l = leads.find(x => x.id === id); if (!l) return;
+    const what = a.classList.contains('wa') ? 'נשלח וואטסאפ' : 'חיוג';
+    const patch = withAct(l, what, l.status === 'new' ? { status: 'contacted', contacted_at: new Date().toISOString() } : {});
+    updateLead(id, patch, card).then(ok => ok && setTimeout(refreshLeadsUI, 700));
   });
+  // drag a card between stages
+  leadsPanel.addEventListener('dragstart', e => { const c = e.target.closest('.lb-card'); if (!c) return; e.dataTransfer.setData('text/plain', c.dataset.lead); e.dataTransfer.effectAllowed = 'move'; c.classList.add('dragging'); });
+  leadsPanel.addEventListener('dragend', e => { const c = e.target.closest('.lb-card'); if (c) c.classList.remove('dragging'); document.querySelectorAll('.lb-col.over').forEach(x => x.classList.remove('over')); });
+  leadsPanel.addEventListener('dragover', e => { const col = e.target.closest('.lb-col'); if (!col) return; e.preventDefault(); document.querySelectorAll('.lb-col.over').forEach(x => x !== col && x.classList.remove('over')); col.classList.add('over'); });
+  leadsPanel.addEventListener('drop', e => { const col = e.target.closest('.lb-col'); if (!col) return; e.preventDefault(); col.classList.remove('over');
+    const id = Number(e.dataTransfer.getData('text/plain')); if (id) setStatus(id, col.dataset.col, null); });
+  let leadView = localStorage.getItem('leadView') || 'board';
+  function setLeadView(v){ leadView = v; localStorage.setItem('leadView', v);
+    document.querySelectorAll('#leadView button').forEach(b => b.classList.toggle('on', b.dataset.view === v));
+    leadsPanel.classList.toggle('board-on', v === 'board'); }
+  setLeadView(leadView);
+  document.getElementById('leadView').addEventListener('click', e => { const b = e.target.closest('button[data-view]'); if (b) { setLeadView(b.dataset.view); renderLeads(); } });
   document.getElementById('leadFilters').addEventListener('click', (e) => {
     const b = e.target.closest('button[data-st]'); if (!b) return;
     leadFilter = b.dataset.st;
