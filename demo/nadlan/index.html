@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>הדגמה: מערכת למשרד תיווך | A.L Systems</title>
+<script src="../demo-analytics.js"></script>
+<meta name="robots" content="noindex, follow">
+<meta name="description" content="הדגמה חיה של מערכת למשרד תיווך: לידים מיד2 ופייסבוק, נכסים ובלעדיות, התאמה אוטומטית בין נכס לקונה, ביקורים ועמלות. כל הנתונים מדומים.">
+<link rel="icon" href="../crm/logo.webp">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap');
+:root{--bg:#eef0f5;--card:#fff;--line:#dde1eb;--line2:#c8cedd;--tx:#111827;--tx2:#4b5568;--tx3:#9ca3af;
+--ac:#0f766e;--ac-lt:#f0fdfa;--ac-dk:#115e59;--green:#15803d;--green-lt:#f0fdf4;--amber:#b45309;--amber-lt:#fffbeb;
+--red:#b91c1c;--red-lt:#fef2f2;--blue:#1d4ed8;--blue-lt:#eff4ff;--purple:#6d28d9;--purple-lt:#f5f3ff;
+--r:12px;--sh:0 1px 3px rgba(15,23,42,.06),0 2px 8px rgba(15,23,42,.04);--sh2:0 8px 32px rgba(15,23,42,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:'Heebo',sans-serif;background:var(--bg);color:var(--tx);font-size:14px;line-height:1.5;direction:rtl}
+button{font-family:inherit;cursor:pointer}
+input,select{font-family:inherit;font-size:14px}
+.demo-bar{background:#fef3c7;color:#78350f;text-align:center;font-size:13px;padding:7px 12px;border-bottom:1px solid #fde68a}
+.demo-bar b{font-weight:700}
+.top{height:58px;background:linear-gradient(135deg,#134e4a 0%,#0f766e 60%,#14b8a6 100%);display:flex;align-items:center;padding:0 18px;gap:4px;position:sticky;top:0;z-index:20;box-shadow:0 2px 14px rgba(19,78,74,.35);overflow-x:auto}
+.brand{color:#fff;font-weight:800;font-size:16px;margin-left:12px;padding-left:14px;border-left:1px solid rgba(255,255,255,.2);white-space:nowrap;display:flex;align-items:center;gap:8px}
+.brand i{width:8px;height:8px;border-radius:50%;background:#5eead4;box-shadow:0 0 6px #5eead4;display:inline-block}
+.nav{color:rgba(255,255,255,.8);background:none;border:0;padding:8px 12px;border-radius:8px;font-size:14px;font-weight:500;white-space:nowrap}
+.nav:hover{background:rgba(255,255,255,.1);color:#fff}
+.nav.on{background:rgba(255,255,255,.18);color:#fff;font-weight:700}
+.nav .cnt{background:#f87171;color:#fff;border-radius:9px;font-size:11px;padding:0 6px;margin-right:4px}
+main{max-width:1180px;margin:0 auto;padding:22px 18px 90px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.head h1{font-size:22px;font-weight:800}
+.head .s{color:var(--tx2);font-size:13px}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-weight:600;font-size:14px}
+.btn:hover{background:var(--ac-dk)}
+.btn.g{background:#fff;color:var(--tx);border:1px solid var(--line2)}
+.btn.g:hover{background:#f8fafc}
+.btn.sm{padding:5px 10px;font-size:13px}
+.btn.wa{background:#16a34a}
+.grid{display:grid;gap:14px}
+.k4{grid-template-columns:repeat(4,1fr)}
+.k2{grid-template-columns:1.4fr 1fr}
+@media(max-width:900px){.k4{grid-template-columns:repeat(2,1fr)}.k2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:16px}
+.card h3{font-size:15px;font-weight:700;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.kpi .v{font-size:28px;font-weight:800}
+.kpi .l{color:var(--tx2);font-size:13px}
+.kpi .d{font-size:12px;margin-top:2px}
+.up{color:var(--green)}.dn{color:var(--red)}
+table{width:100%;border-collapse:collapse}
+th{text-align:right;font-size:12px;color:var(--tx3);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid #f1f3f8;vertical-align:middle}
+tr.click:hover td{background:#f8fafc;cursor:pointer}
+.tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:12px;font-weight:600;white-space:nowrap}
+.t-new{background:var(--blue-lt);color:var(--blue)}
+.t-work{background:var(--amber-lt);color:var(--amber)}
+.t-visit{background:var(--purple-lt);color:var(--purple)}
+.t-offer{background:var(--ac-lt);color:var(--ac)}
+.t-won{background:var(--green-lt);color:var(--green)}
+.t-late{background:var(--red-lt);color:var(--red)}
+.t-src{background:#f1f5f9;color:#334155}
+.muted{color:var(--tx3);font-size:12px}
+.late{color:var(--red);font-weight:600}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid var(--line2);background:#fff;border-radius:20px;padding:4px 12px;font-size:13px}
+.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.props{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.props{grid-template-columns:1fr}}
+.prop .img{height:110px;border-radius:9px;margin:-4px -4px 10px;display:flex;align-items:flex-end;padding:8px;color:#fff;font-weight:700;font-size:13px;background-size:cover}
+.prop .pr{font-size:18px;font-weight:800}
+.prop .meta{color:var(--tx2);font-size:13px;margin:4px 0 8px}
+.excl{font-size:12px;margin-bottom:8px}
+.match{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:9px;padding:9px 11px;margin-bottom:7px}
+.score{font-weight:800;color:var(--ac);font-size:15px}
+.kan{grid-template-columns:repeat(5,1fr);align-items:start}
+@media(max-width:900px){.kan{grid-template-columns:1fr}}
+.col{background:#f8f9fc;border:1px solid var(--line);border-radius:var(--r);padding:10px;min-height:120px}
+.col h4{font-size:13px;margin-bottom:8px;display:flex;justify-content:space-between}
+.deal{background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px;margin-bottom:8px;font-size:13px;box-shadow:var(--sh)}
+.deal b{display:block}
+.cal .slot{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #f1f3f8}
+.cal .h{font-weight:800;color:var(--ac);width:48px;flex-shrink:0}
+.feed div{padding:8px 0;border-bottom:1px solid #f1f3f8;font-size:13px}
+#modal{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:14px}
+#modal.on{display:flex}
+.mbox{background:#fff;border-radius:16px;box-shadow:var(--sh2);width:min(560px,100%);max-height:90vh;overflow:auto;padding:20px}
+.mbox h2{font-size:18px;margin-bottom:12px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f label{font-size:12px;color:var(--tx2);display:block;margin-bottom:3px}
+.f input,.f select{width:100%;border:1px solid var(--line2);border-radius:8px;padding:8px}
+.wa-box{background:#e7fbe9;border:1px solid #bbf7d0;border-radius:10px;padding:12px;white-space:pre-line;font-size:13px;margin:10px 0}
+#toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%) translateY(20px);background:#111827;color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;transition:.25s;z-index:60;pointer-events:none}
+#toast.on{opacity:1;transform:translateX(-50%)}
+.cta{position:fixed;bottom:0;left:0;right:0;background:#0b1220;color:#fff;display:flex;justify-content:center;align-items:center;gap:14px;padding:11px 14px;z-index:30;flex-wrap:wrap;font-size:14px}
+.cta a{background:#14b8a6;color:#04201d;font-weight:800;text-decoration:none;border-radius:8px;padding:7px 14px}
+.tip{background:var(--ac-lt);border:1px solid #99f6e4;color:#134e4a;border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:14px}
+</style>
+</head>
+<body>
+<div class="demo-bar"><b>מצב הדגמה</b> · מערכת לדוגמה למשרד תיווך. כל השמות, הנכסים והמספרים מדומים, ושום הודעה לא נשלחת באמת.</div>
+<div class="top" id="top"></div>
+<main id="app"></main>
+<div id="modal"><div class="mbox" id="mbox"></div></div>
+<div id="toast"></div>
+<div class="cta">רוצים מערכת כזאת, מותאמת למשרד שלכם? אפיון וגרסה ראשונה בלי עלות. <a href="https://wa.me/972509143496?text=%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%93%D7%9E%D7%95%20%D7%9C%D7%9E%D7%A9%D7%A8%D7%93%D7%99%20%D7%AA%D7%99%D7%95%D7%95%D7%9A" target="_blank" rel="noopener">דברו איתי: 050-9143496</a></div>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var TODAY='18.12';
+var SRC=['יד2','פייסבוק','מדלן','שלט במרפסת','הפניה מלקוח','אתר המשרד'];
+var LEADS=[
+ {id:1,n:'אורית כהן',ph:'052-4418230',k:'קנייה',city:'באר שבע',area:'רמות',rooms:'4-5',budget:1650000,src:'יד2',st:'new',next:'היום 10:30',late:true,note:'ראתה את הדירה ברחוב שמעון בר גיורא. משכנתא מאושרת עקרונית.'},
+ {id:2,n:'יוסי ואתי מזרחי',ph:'050-7712093',k:'קנייה',city:'באר שבע',area:'נווה זאב',rooms:'5',budget:2100000,src:'הפניה מלקוח',st:'visit',next:'היום 17:00 ביקור',late:false,note:'משפרי דיור. מוכרים דירת 3 חדרים בשכונה ד׳.'},
+ {id:3,n:'דניאל אברהם',ph:'054-3390125',k:'שכירות',city:'באר שבע',area:'שכונה ד׳',rooms:'3',budget:3800,src:'פייסבוק',st:'work',next:'מחר 09:00',late:false,note:'סטודנט לתואר שני, כניסה בפברואר.'},
+ {id:4,n:'מיכל ביטון',ph:'053-6620471',k:'קנייה',city:'אשקלון',area:'ברנע',rooms:'4',budget:1480000,src:'מדלן',st:'offer',next:'היום 12:00',late:true,note:'הגישה הצעה 1,430,000 על דירה ברח׳ הנשיא.'},
+ {id:5,n:'אליהו פרץ',ph:'058-4471902',k:'קנייה',city:'באר שבע',area:'רמות',rooms:'4',budget:1550000,src:'שלט במרפסת',st:'new',next:'היום 11:00',late:true,note:'התקשר מהשלט ברח׳ מבצע עובדה.'},
+ {id:6,n:'שירן אוחיון',ph:'052-8803317',k:'שכירות',city:'אשקלון',area:'אפרידר',rooms:'4',budget:4600,src:'יד2',st:'visit',next:'מחר 18:30 ביקור',late:false,note:'זוג + 2 ילדים, צריכים מעלית.'},
+ {id:7,n:'רועי שושן',ph:'050-2290846',k:'קנייה',city:'באר שבע',area:'נווה זאב',rooms:'5-6',budget:2400000,src:'אתר המשרד',st:'work',next:'20.12',late:false,note:'מחפש קוטג׳ או פנטהאוז.'},
+ {id:8,n:'נטלי חדד',ph:'054-7718823',k:'קנייה',city:'אשקלון',area:'ברנע',rooms:'3-4',budget:1300000,src:'פייסבוק',st:'new',next:'היום 14:00',late:false,note:'דירה ראשונה. רוצה קרוב לים.'}
+];
+var PROPS=[
+ {id:101,a:'שמעון בר גיורא 12, באר שבע',area:'רמות',city:'באר שבע',rooms:4.5,fl:'3/8',sqm:118,price:1620000,k:'מכירה',owner:'משפחת אלמליח',excl:'02.01',st:'פעיל',views:214,c1:'#0f766e',c2:'#5eead4'},
+ {id:102,a:'מבצע עובדה 7, באר שבע',area:'רמות',city:'באר שבע',rooms:4,fl:'1/4',sqm:102,price:1490000,k:'מכירה',owner:'רפי גבאי',excl:'15.03',st:'פעיל',views:96,c1:'#1d4ed8',c2:'#93c5fd'},
+ {id:103,a:'הנשיא 33, אשקלון',area:'ברנע',city:'אשקלון',rooms:4,fl:'6/9',sqm:110,price:1460000,k:'מכירה',owner:'טלי ויוסי נחום',excl:'24.12',st:'הצעה על השולחן',views:331,c1:'#6d28d9',c2:'#c4b5fd'},
+ {id:104,a:'יצחק נפחא 18, באר שבע',area:'נווה זאב',city:'באר שבע',rooms:5,fl:'קרקע + גינה',sqm:140,price:2050000,k:'מכירה',owner:'עוזי דהן',excl:'10.02',st:'פעיל',views:158,c1:'#b45309',c2:'#fcd34d'},
+ {id:105,a:'רחבת יוסף 4, באר שבע',area:'שכונה ד׳',city:'באר שבע',rooms:3,fl:'2/4',sqm:72,price:3700,k:'שכירות',owner:'אסתר לוי',excl:'',st:'פעיל',views:402,c1:'#be123c',c2:'#fda4af'},
+ {id:106,a:'שדרות דוד בן גוריון 40, אשקלון',area:'אפרידר',city:'אשקלון',rooms:4,fl:'4/7 + מעלית',sqm:105,price:4500,k:'שכירות',owner:'מאיר סויסה',excl:'',st:'פעיל',views:187,c1:'#0369a1',c2:'#7dd3fc'}
+];
+var DEALS={
+ 'ביקור':[{n:'יוסי ואתי מזרחי',p:'יצחק נפחא 18',v:2050000}],
+ 'הצעה':[{n:'מיכל ביטון',p:'הנשיא 33',v:1430000}],
+ 'משא ומתן':[{n:'משפחת קורן',p:'הרב עוזיאל 9',v:1720000}],
+ 'זיכרון דברים':[{n:'גל ונועה אדרי',p:'הפלמ״ח 21',v:1390000}],
+ 'נחתם':[{n:'סבטלנה ורוני',p:'ההגנה 5',v:1250000},{n:'עמית דוד',p:'שד׳ רגר 70',v:1840000}]
+};
+var VISITS=[
+ {h:'10:00',t:'ביקור · מבצע עובדה 7',w:'אליהו פרץ',ok:true},
+ {h:'12:00',t:'שיחה · הצעה על הנשיא 33',w:'מיכל ביטון + הבעלים',ok:true},
+ {h:'14:30',t:'צילום נכס חדש · אורט 15',w:'בעלים: זהבה אוזן',ok:true},
+ {h:'17:00',t:'ביקור · יצחק נפחא 18',w:'יוסי ואתי מזרחי',ok:true},
+ {h:'18:30',t:'ביקור · בן גוריון 40 (שכירות)',w:'שירן אוחיון',ok:false}
+];
+var FEED=['10:42 · ליד חדש מיד2 על שמעון בר גיורא 12 · שויך אוטומטית','10:15 · תזכורת נשלחה לאליהו פרץ על הביקור ב-10:00','09:58 · 3 קונים מתאימים לנכס חדש במבצע עובדה 7','09:30 · בלעדיות בהנשיא 33 מסתיימת בעוד 6 ימים','אתמול · דירה בהגנה 5 נחתמה · עמלה 25,000 ₪'];
+var STL={new:['חדש','t-new'],work:['בטיפול','t-work'],visit:['ביקור נקבע','t-visit'],offer:['הצעה','t-offer'],won:['נסגר','t-won']};
+var view='dash',filter='הכל';
+var fm=function(n){return n<20000?n.toLocaleString('he-IL')+' ₪ לחודש':(n>=1e6?(n/1e6).toFixed(2).replace(/0$/,'')+' מ׳ ₪':n.toLocaleString('he-IL')+' ₪')};
+function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},2600)}
+function lateCount(){return LEADS.filter(function(l){return l.late}).length}
+function nav(){var it=[['dash','לוח בקרה'],['leads','לידים וקונים'],['props','נכסים ובלעדיות'],['cal','יומן ביקורים'],['deals','עסקאות ועמלות']];
+ $('#top').innerHTML='<div class="brand"><i></i>הנכס שלי · תיווך</div>'+it.map(function(x){return '<button class="nav'+(view===x[0]?' on':'')+'" data-v="'+x[0]+'">'+x[1]+(x[0]==='leads'&&lateCount()?'<span class="cnt">'+lateCount()+'</span>':'')+'</button>'}).join('');
+ Array.prototype.forEach.call(document.querySelectorAll('.nav'),function(b){b.onclick=function(){view=b.dataset.v;render()}})}
+function score(l,p){if(l.city!==p.city)return 0;if((l.k==='קנייה')!==(p.k==='מכירה'))return 0;var s=40;if(l.area===p.area)s+=25;var r=l.rooms.split('-').map(Number);if(p.rooms>=r[0]-0.5&&p.rooms<=(r[1]||r[0])+0.5)s+=20;if(p.price<=l.budget)s+=15;else if(p.price<=l.budget*1.07)s+=5;else return 0;return s}
+function matches(p){return LEADS.map(function(l){return {l:l,s:score(l,p)}}).filter(function(x){return x.s>=60}).sort(function(a,b){return b.s-a.s})}
+function commission(){var t=0;Object.keys(DEALS).forEach(function(k){if(k!=='נחתם')DEALS[k].forEach(function(d){t+=d.v*0.02})});return t}
+function V_dash(){
+ var nw=LEADS.filter(function(l){return l.st==='new'}).length;
+ var won=DEALS['נחתם'].reduce(function(a,d){return a+d.v*0.02},0);
+ var srcC={};LEADS.forEach(function(l){srcC[l.src]=(srcC[l.src]||0)+1});
+ return '<div class="head"><div><h1>בוקר טוב, משרד הנכס שלי</h1><div class="s">יום שישי '+TODAY+' · זה מה שמחכה לך היום</div></div><button class="btn" id="addL">+ ליד חדש</button></div>'+
+ '<div class="grid k4">'+
+ kpi(nw,'לידים חדשים שלא טופלו','<span class="dn">'+lateCount()+' באיחור בחזרה</span>')+
+ kpi(VISITS.length,'ביקורים ופגישות היום','<span class="up">4 אושרו ע״י הלקוח</span>')+
+ kpi('2','בלעדיות שמסתיימות החודש','<span class="dn">הנשיא 33 · בעוד 6 ימים</span>')+
+ kpi(Math.round(commission()).toLocaleString('he-IL')+' ₪','עמלות צפויות בצנרת','<span class="up">'+Math.round(won).toLocaleString('he-IL')+' ₪ נסגרו החודש</span>')+
+ '</div><div class="grid k2" style="margin-top:14px">'+
+ '<div class="card"><h3>לחזור אליהם עכשיו<span class="muted">לפי זמן תזכורת</span></h3><table>'+LEADS.filter(function(l){return l.st==='new'||l.late}).map(function(l){return '<tr class="click" data-l="'+l.id+'"><td><b>'+l.n+'</b><div class="muted">'+l.k+' · '+l.area+', '+l.city+' · '+l.rooms+' חד׳ · עד '+fm(l.budget)+'</div></td><td><span class="tag t-src">'+l.src+'</span></td><td class="'+(l.late?'late':'')+'">'+l.next+'</td></tr>'}).join('')+'</table></div>'+
+ '<div class="card"><h3>מאיפה הגיעו הלידים החודש</h3>'+Object.keys(srcC).map(function(k){var w=Math.round(srcC[k]/LEADS.length*100);return '<div style="margin-bottom:8px"><div class="row" style="justify-content:space-between"><span>'+k+'</span><b>'+srcC[k]+'</b></div><div style="height:7px;background:#f1f5f9;border-radius:4px"><div style="height:7px;width:'+w+'%;background:var(--ac);border-radius:4px"></div></div></div>'}).join('')+
+ '<h3 style="margin-top:14px">מה קרה הבוקר</h3><div class="feed">'+FEED.map(function(f){return '<div>'+f+'</div>'}).join('')+'</div></div></div>';}
+function kpi(v,l,d){return '<div class="card kpi"><div class="v">'+v+'</div><div class="l">'+l+'</div><div class="d">'+d+'</div></div>'}
+function V_leads(){
+ var fl=['הכל','קנייה','שכירות','חדש','באיחור'];
+ var L=LEADS.filter(function(l){return filter==='הכל'||l.k===filter||(filter==='חדש'&&l.st==='new')||(filter==='באיחור'&&l.late)});
+ return '<div class="head"><div><h1>לידים וקונים</h1><div class="s">כל פנייה מיד2, פייסבוק, מדלן ושלטים נכנסת לכאן לבד, עם מה שהלקוח מחפש</div></div><button class="btn" id="addL">+ ליד חדש</button></div>'+
+ '<div class="filters">'+fl.map(function(f){return '<button class="chip'+(filter===f?' on':'')+'" data-f="'+f+'">'+f+'</button>'}).join('')+'</div>'+
+ '<div class="card" style="padding:6px 6px 0;overflow-x:auto"><table><tr><th>לקוח</th><th>מחפש</th><th>תקציב</th><th>מקור</th><th>סטטוס</th><th>לחזור</th><th></th></tr>'+
+ L.map(function(l){return '<tr class="click" data-l="'+l.id+'"><td><b>'+l.n+'</b><div class="muted">'+l.ph+'</div></td><td>'+l.k+' · '+l.rooms+' חד׳<div class="muted">'+l.area+', '+l.city+'</div></td><td>'+fm(l.budget)+'</td><td><span class="tag t-src">'+l.src+'</span></td><td><span class="tag '+STL[l.st][1]+'">'+STL[l.st][0]+'</span></td><td class="'+(l.late?'late':'')+'">'+l.next+'</td><td><button class="btn sm g" data-m="'+l.id+'">נכסים מתאימים</button></td></tr>'}).join('')+'</table></div>';}
+function V_props(){
+ return '<div class="head"><div><h1>נכסים ובלעדיות</h1><div class="s">לכל נכס המערכת מוצאת לבד את הקונים מהמאגר שמתאימים לו</div></div></div>'+
+ '<div class="tip">נסו: לחצו על "קונים מתאימים" באחד הנכסים, ושלחו להם את הנכס בלחיצה.</div>'+
+ '<div class="grid props">'+PROPS.map(function(p){var m=matches(p).length;var soon=p.excl&&(p.excl==='24.12'||p.excl==='02.01');
+ return '<div class="card prop"><div class="img" style="background:linear-gradient(135deg,'+p.c1+','+p.c2+')">'+p.area+' · '+p.k+'</div><div class="pr">'+fm(p.price)+'</div><div class="meta">'+p.a+'<br>'+p.rooms+' חדרים · קומה '+p.fl+' · '+p.sqm+' מ״ר</div>'+
+ '<div class="excl">'+(p.excl?'<span class="tag '+(soon?'t-late':'t-won')+'">בלעדיות עד '+p.excl+'</span>':'<span class="tag t-src">ללא בלעדיות</span>')+' <span class="tag t-src">'+p.st+'</span></div>'+
+ '<div class="row" style="justify-content:space-between"><span class="muted">'+p.views+' צפיות במודעה · בעלים: '+p.owner+'</span><button class="btn sm" data-p="'+p.id+'">'+m+' קונים מתאימים</button></div></div>'}).join('')+'</div>';}
+function V_cal(){
+ return '<div class="head"><div><h1>יומן ביקורים · '+TODAY+'</h1><div class="s">תזכורת אוטומטית יוצאת ללקוח שעתיים לפני כל ביקור</div></div><button class="btn" id="addV">+ קבע ביקור</button></div>'+
+ '<div class="card cal">'+VISITS.map(function(v){return '<div class="slot"><div class="h">'+v.h+'</div><div style="flex:1"><b>'+v.t+'</b><div class="muted">'+v.w+'</div></div><div>'+(v.ok?'<span class="tag t-won">הלקוח אישר</span>':'<span class="tag t-work">ממתין לאישור</span>')+'</div></div>'}).join('')+'</div>';}
+function V_deals(){
+ return '<div class="head"><div><h1>עסקאות ועמלות</h1><div class="s">כל עסקה מהביקור ועד החתימה, עם העמלה הצפויה (2%)</div></div><div class="kpi"><div class="v" style="font-size:22px">'+Math.round(commission()).toLocaleString('he-IL')+' ₪</div><div class="l">עמלות פתוחות</div></div></div>'+
+ '<div class="grid kan">'+Object.keys(DEALS).map(function(k){return '<div class="col"><h4>'+k+'<span class="muted">'+DEALS[k].length+'</span></h4>'+DEALS[k].map(function(d){return '<div class="deal"><b>'+d.n+'</b>'+d.p+'<div class="muted">'+fm(d.v)+' · עמלה '+Math.round(d.v*0.02).toLocaleString('he-IL')+' ₪</div></div>'}).join('')+'</div>'}).join('')+'</div>';}
+function openModal(h){$('#mbox').innerHTML=h;$('#modal').classList.add('on')}
+function closeModal(){$('#modal').classList.remove('on')}
+$('#modal').onclick=function(e){if(e.target.id==='modal')closeModal()};
+function leadModal(id){var l=LEADS.filter(function(x){return x.id==id})[0];
+ var m=PROPS.map(function(p){return {p:p,s:score(l,p)}}).filter(function(x){return x.s>=60}).sort(function(a,b){return b.s-a.s});
+ openModal('<h2>'+l.n+' <span class="tag '+STL[l.st][1]+'">'+STL[l.st][0]+'</span></h2><div class="muted" style="margin-bottom:8px">'+l.ph+' · הגיע מ'+l.src+'</div>'+
+ '<div class="card" style="box-shadow:none;margin-bottom:10px"><b>מחפש:</b> '+l.k+' · '+l.rooms+' חדרים · '+l.area+', '+l.city+' · עד '+fm(l.budget)+'<div class="muted" style="margin-top:4px">'+l.note+'</div></div>'+
+ '<b>נכסים מהמאגר שמתאימים לו</b><div style="margin-top:8px">'+(m.length?m.map(function(x){return '<div class="match"><div><b>'+x.p.a+'</b><div class="muted">'+x.p.rooms+' חד׳ · '+fm(x.p.price)+'</div></div><div class="row"><span class="score">'+x.s+'%</span><button class="btn sm wa" data-send="'+l.id+'|'+x.p.id+'">שלח בוואטסאפ</button></div></div>'}).join(''):'<div class="muted">אין כרגע נכס מתאים. המערכת תתריע כשייכנס.</div>')+'</div>'+
+ '<div class="row" style="margin-top:12px"><button class="btn g" data-done="'+l.id+'">סמן: דיברתי איתו</button><button class="btn g" id="cl">סגור</button></div>');}
+function propModal(id){var p=PROPS.filter(function(x){return x.id==id})[0];var m=matches(p);
+ openModal('<h2>קונים מתאימים · '+p.a+'</h2><div class="muted" style="margin-bottom:10px">'+p.rooms+' חד׳ · '+fm(p.price)+' · '+p.area+'</div>'+
+ (m.length?m.map(function(x){return '<div class="match"><div><b>'+x.l.n+'</b><div class="muted">מחפש '+x.l.rooms+' חד׳ ב'+x.l.area+' · עד '+fm(x.l.budget)+'</div></div><div class="row"><span class="score">'+x.s+'%</span><button class="btn sm wa" data-send="'+x.l.id+'|'+p.id+'">שלח בוואטסאפ</button></div></div>'}).join('')+'<button class="btn" style="margin-top:6px" data-all="'+p.id+'">שלח לכל '+m.length+' הקונים</button>':'<div class="muted">אין כרגע קונה מתאים במאגר.</div>')+
+ '<div class="row" style="margin-top:12px"><button class="btn g" id="cl">סגור</button></div>');}
+function sendModal(lid,pid){var l=LEADS.filter(function(x){return x.id==lid})[0],p=PROPS.filter(function(x){return x.id==pid})[0];
+ openModal('<h2>הודעה ל'+l.n+'</h2><div class="wa-box">היי '+l.n.split(' ')[0]+', כאן מהנכס שלי תיווך 👋\nנכנס נכס שמתאים בדיוק למה שחיפשת:\n'+p.rooms+' חדרים ב'+p.area+', '+p.a.split(',')[0]+'\n'+p.sqm+' מ״ר · קומה '+p.fl+' · '+fm(p.price)+'\nרוצה לקבוע ביקור השבוע?</div><div class="row"><button class="btn wa" data-ok="'+lid+'|'+pid+'">שלח</button><button class="btn g" id="cl">ביטול</button></div><div class="muted" style="margin-top:8px">בהדגמה ההודעה לא נשלחת באמת.</div>');}
+function addModal(){openModal('<h2>ליד חדש</h2><div class="f"><div><label>שם</label><input id="nN" value="קובי אלון"></div><div><label>טלפון</label><input id="nP" value="052-0000000"></div><div><label>מחפש</label><select id="nK"><option>קנייה</option><option>שכירות</option></select></div><div><label>מקור</label><select id="nS">'+SRC.map(function(s){return '<option>'+s+'</option>'}).join('')+'</select></div><div><label>עיר</label><select id="nC"><option>באר שבע</option><option>אשקלון</option></select></div><div><label>שכונה</label><input id="nA" value="רמות"></div><div><label>חדרים</label><input id="nR" value="4"></div><div><label>תקציב (₪)</label><input id="nB" value="1600000"></div></div><div class="row" style="margin-top:14px"><button class="btn" id="saveL">שמור ומצא נכסים</button><button class="btn g" id="cl">ביטול</button></div>');}
+document.addEventListener('click',function(e){var t=e.target.closest('[data-l],[data-m],[data-p],[data-send],[data-ok],[data-all],[data-done],[data-f],#cl,#addL,#saveL,#addV');if(!t)return;
+ if(t.id==='cl')return closeModal();
+ if(t.id==='addL')return addModal();
+ if(t.id==='addV'){toast('בגרסה המלאה: בחירת לקוח, נכס ושעה, ותזכורת אוטומטית ללקוח');return}
+ if(t.id==='saveL'){var l={id:Date.now(),n:$('#nN').value||'ליד חדש',ph:$('#nP').value,k:$('#nK').value,src:$('#nS').value,city:$('#nC').value,area:$('#nA').value,rooms:$('#nR').value||'4',budget:+$('#nB').value||1500000,st:'new',next:'היום',late:false,note:'נוסף עכשיו בהדגמה.'};LEADS.unshift(l);FEED.unshift('עכשיו · ליד חדש: '+l.n+' ('+l.src+')');closeModal();render();leadModal(l.id);toast('הליד נשמר, והמערכת חיפשה לו נכסים');return}
+ if(t.dataset.f){filter=t.dataset.f;render();return}
+ if(t.dataset.l||t.dataset.m)return leadModal(t.dataset.l||t.dataset.m);
+ if(t.dataset.p)return propModal(t.dataset.p);
+ if(t.dataset.send){var a=t.dataset.send.split('|');return sendModal(a[0],a[1])}
+ if(t.dataset.ok){var b=t.dataset.ok.split('|');var ld=LEADS.filter(function(x){return x.id==b[0]})[0];ld.st=ld.st==='new'?'work':ld.st;ld.late=false;ld.next='מחר · לבדוק אם ראה';FEED.unshift('עכשיו · נכס נשלח ל'+ld.n+' · תזכורת מעקב נקבעה למחר');closeModal();render();toast('נשלח (בהדגמה). נקבעה תזכורת לבדוק מחר אם ראה');return}
+ if(t.dataset.all){closeModal();toast('הנכס נשלח לכל הקונים המתאימים (בהדגמה)');return}
+ if(t.dataset.done){var d=LEADS.filter(function(x){return x.id==t.dataset.done})[0];d.late=false;d.st=d.st==='new'?'work':d.st;d.next='בעוד 3 ימים';closeModal();render();toast('עודכן. תזכורת הבאה בעוד 3 ימים');}
+});
+function render(){nav();$('#app').innerHTML={dash:V_dash,leads:V_leads,props:V_props,cal:V_cal,deals:V_deals}[view]();window.scrollTo(0,0)}
+render();
+})();
+</script>
+</body>
+</html>
