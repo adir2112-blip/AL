@@ -194,6 +194,60 @@
     .side-txt b{ font-size:.78rem; }
     .side-badge{ position:absolute; top:4px; left:6px; }
   }
+  /* ---- phone (18.12.2026): bottom tab bar + "more" sheet instead of the sideways menu ---- */
+  .m-tabbar, .m-sheet-bg, .m-sheet{ display:none; }
+  @media (max-width:900px){
+    .dash-side{ display:none; }
+    .m-sheet.on{ display:block; position:fixed; background:linear-gradient(180deg,var(--paper) 0%,var(--gold-wash) 100%); border:1px solid var(--line); left:0; right:0; bottom:0; top:auto; max-height:80vh; overflow-y:auto; z-index:86; border-radius:22px 22px 0 0; padding:16px 14px calc(18px + env(safe-area-inset-bottom)); animation:sheetIn .22s ease; }
+    @keyframes sheetIn{ from{ transform:translateY(40px); opacity:0; } to{ transform:none; opacity:1; } }
+    .m-sheet .side-head{ display:flex; }
+    .m-sheet .side-nav{ flex-direction:column; overflow:visible; gap:2px; }
+    .m-sheet .side-group{ display:block; }
+    .m-sheet .side-link{ flex-direction:row; justify-content:flex-start; padding:9px 10px; gap:10px; }
+    .m-sheet .side-txt{ flex:1; }
+    .m-sheet .side-txt b{ font-size:.95rem; white-space:normal; }
+    .m-sheet .side-txt small{ display:block; }
+    .m-sheet .side-badge{ position:static; }
+    .m-sheet-bg.on{ display:block; position:fixed; inset:0; background:rgba(20,16,10,.35); z-index:85; }
+    body.dash-in .m-tabbar{ display:flex; position:fixed; left:0; right:0; bottom:0; z-index:84; background:rgba(255,255,255,.97); border-top:1px solid var(--line); padding:4px 4px calc(4px + env(safe-area-inset-bottom)); box-shadow:0 -6px 20px rgba(0,0,0,.06); }
+    .m-tab{ position:relative; flex:1; display:flex; flex-direction:column; align-items:center; gap:2px; border:0; background:none; padding:6px 2px; min-height:52px; color:var(--ink-faint); font-family:var(--font-label); font-size:.72rem; font-weight:600; cursor:pointer; }
+    .m-tab svg{ width:22px; height:22px; }
+    .m-tab.on{ color:var(--gold-deep); }
+    .m-tab.on svg{ stroke-width:2.3; }
+    .m-tab i{ position:absolute; top:2px; left:calc(50% - 22px); min-width:18px; height:18px; padding:0 4px; box-sizing:border-box; border-radius:9px; background:#b3453a; color:#fff; font-style:normal; font-size:.66rem; font-weight:700; display:flex; align-items:center; justify-content:center; }
+    body.dash-in{ padding-bottom:72px; }
+    body.dash-in .site-footer{ display:none; }
+    .td-toast{ bottom:84px; left:12px; right:12px; max-width:none; }
+    .td-kpis{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+    .td-kpi{ padding:10px 12px; }
+    .td-kpi b{ font-size:1.5rem; }
+    .td-item{ padding:12px 14px; gap:8px 10px; }
+    .td-item .td-age{ flex:1; margin-inline-start:20px; }
+    .td-go{ padding:9px 14px; }
+    .td-snooze{ padding:8px 10px; }
+    .td-box-head{ padding:12px 14px; }
+    .td-chips{ flex-wrap:nowrap; overflow-x:auto; max-width:100%; scrollbar-width:none; }
+    .td-chips button{ white-space:nowrap; padding:7px 12px; }
+    .lb-board{ grid-template-columns:repeat(6,82vw); scroll-snap-type:x mandatory; gap:8px; }
+    .lb-col{ scroll-snap-align:center; min-height:260px; }
+    .lb-card{ padding:10px 12px; }
+    .lead-drawer{ width:100vw; padding-bottom:90px; }
+    .panel-head{ padding-bottom:12px; margin-bottom:14px; }
+    #dashContainer.dash-wide{ padding-right:12px; padding-left:12px; }
+  }
+  /* search (Ctrl+K) */
+  .cmdk{ position:fixed; inset:0; z-index:95; background:rgba(20,16,10,.38); display:flex; align-items:flex-start; justify-content:center; padding:10vh 12px 12px; }
+  .cmdk-box{ width:min(620px,100%); background:var(--paper); border-radius:18px; box-shadow:0 24px 60px rgba(0,0,0,.28); overflow:hidden; }
+  .cmdk-box input{ width:100%; box-sizing:border-box; border:0; border-bottom:1px solid var(--line); padding:16px 18px; font:inherit; font-size:1.05rem; outline:none; background:transparent; }
+  #cmdkList{ max-height:56vh; overflow-y:auto; padding:6px; }
+  .cmdk-it{ display:flex; align-items:center; gap:10px; width:100%; text-align:right; border:0; background:none; border-radius:10px; padding:10px 12px; font:inherit; color:var(--ink); cursor:pointer; }
+  .cmdk-it.sel, .cmdk-it:hover{ background:var(--gold-wash); }
+  .cmdk-it b{ flex:1; min-width:0; font-weight:600; font-size:.95rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .cmdk-it small{ font-family:var(--font-label); font-size:.74rem; color:var(--ink-faint); white-space:nowrap; }
+  .cmdk-it em{ font-style:normal; font-family:var(--font-label); font-size:.7rem; font-weight:700; color:var(--gold-deep); background:var(--gold-pale); border-radius:20px; padding:1px 8px; white-space:nowrap; }
+  .cmdk-none{ padding:18px; text-align:center; color:var(--ink-faint); font-family:var(--font-label); }
+  .cmdk-hint{ border-top:1px solid var(--line); padding:8px 14px; font-family:var(--font-label); font-size:.72rem; color:var(--ink-faint); }
+  @media (max-width:900px){ .cmdk{ padding-top:70px; } .cmdk-hint{ display:none; } }
   /* leads */
   .lead-top{ display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
   .lead-badge{ display:inline-block; background:#b3453a; color:#fff; border-radius:20px; font-size:0.78rem; padding:1px 10px; margin-right:8px; vertical-align:middle; font-family:var(--font-label); }
@@ -760,6 +814,7 @@
       <li><a href="contact.html">צור קשר</a></li>
     </ul>
     <div class="nav-cta">
+      <button type="button" id="searchBtn" class="bell dash-hidden" aria-label="חיפוש (Ctrl+K)" title="חיפוש (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
       <a id="bellBtn" href="#today" class="bell dash-hidden" aria-label="מחכה לך"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span id="bellCount" class="dash-hidden"></span></a>
       <button id="logoutBtn" class="btn btn-ghost dash-hidden" type="button">התנתקות</button>
     </div>
@@ -1455,6 +1510,15 @@
         </details>
         </div><!-- /panel seo -->
         </div><!-- /dash-main -->
+        <nav class="m-tabbar" aria-label="תפריט טלפון"><button type="button" class="m-tab" data-mpanel="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>היום</span><i id="mTodayBadge" class="dash-hidden"></i></button><button type="button" class="m-tab" data-mpanel="leads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg><span>לידים</span><i id="mLeadsBadge" class="dash-hidden"></i></button><button type="button" class="m-tab" data-mpanel="social"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3"/></svg><span>פרסומים</span></button><button type="button" class="m-tab" data-mpanel="routine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 10h18"/><path d="M8 15l2.5 2.5L16 13"/></svg><span>שגרה</span></button><button type="button" class="m-tab" data-mpanel="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>עוד</span></button></nav>
+        <div class="m-sheet-bg" id="mSheetBg"></div>
+        <div id="cmdk" class="cmdk dash-hidden" role="dialog" aria-modal="true" aria-label="חיפוש">
+          <div class="cmdk-box">
+            <input id="cmdkIn" type="search" placeholder="חיפוש: ליד, טלפון, לשונית, שגרה, משימה..." autocomplete="off" aria-label="חיפוש">
+            <div id="cmdkList" role="listbox"></div>
+            <div class="cmdk-hint">↑ ↓ לבחירה · Enter לפתיחה · Esc לסגירה · Ctrl+K מכל מקום</div>
+          </div>
+        </div>
       </div>
 
     </div>
@@ -1494,6 +1558,8 @@
     if (name === 'seo') loadRank();
     if (name === 'tools') { loadTools(); loadTargets(['tools'], 'tgToolsSum', 'tgTools'); }
     document.querySelectorAll('.side-link').forEach(a => a.classList.toggle('on', a.dataset.panel === name));
+    document.querySelectorAll('.m-tab[data-mpanel]').forEach(b => b.classList.toggle('on', b.dataset.mpanel === name || (b.dataset.mpanel === 'more' && !['today', 'leads', 'social', 'routine'].includes(name))));
+    if (typeof mSheet === 'function') mSheet(false);
     document.querySelectorAll('.dash-panel').forEach(p => p.classList.toggle('on', p.dataset.panel === name));
     if (name === 'consult') csShowMap();
     // on a phone the menu scrolls sideways: bring the chosen item into view
@@ -1532,6 +1598,7 @@
     dashOn = true;
     document.body.classList.add('dash-in');
     document.getElementById('bellBtn').classList.remove('dash-hidden');
+    document.getElementById('searchBtn').classList.remove('dash-hidden');
     document.getElementById('dashContainer').classList.add('dash-wide');
     showPanel(location.hash.slice(1));
     loginView.classList.add('dash-hidden');
@@ -1546,6 +1613,7 @@
     dashView.classList.add('dash-hidden');
     logoutBtn.classList.add('dash-hidden');
     document.getElementById('bellBtn').classList.add('dash-hidden');
+    document.getElementById('searchBtn').classList.add('dash-hidden');
     dashOn = false;
     document.body.classList.remove('dash-in');
   }
@@ -1616,7 +1684,7 @@
       fetch('data/seo-status.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null),
       fetch('https://api.github.com/repos/' + REPO + '/pulls?base=main&state=open&per_page=50').then(r => r.ok ? r.json() : []).then(a => a.filter(pr => /^auto\/(post|refresh)-/.test(pr.head.ref))).catch(() => []),
       Promise.resolve(sb.from('consulting_prospects').select('id', { count: 'exact', head: true })).then(r => r.count || 0).catch(() => 0)]);
-    const routines = (reg && reg.routines) || [], rname = id => (routines.find(r => r.id === id) || {}).name || id;
+    const routines = (reg && reg.routines) || []; tdState.routines = routines; const rname = id => (routines.find(r => r.id === id) || {}).name || id;
     const items = [];
     const newLeads = ls.filter(l => l.status === 'new');
     newLeads.forEach(l => items.push({ id: 'lead-' + l.id, cat: 'leads', urgent: true, title: 'ליד חדש: ' + l.name, meta: sourceLabel(l), at: new Date(l.created_at).getTime(), href: '#leads', act: 'לטיפול' }));
@@ -1692,7 +1760,7 @@
     const hr = +new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jerusalem', hour: 'numeric', hourCycle: 'h23' }).format(new Date());
     document.getElementById('tdHello').textContent = (hr < 12 ? 'בוקר טוב' : hr < 18 ? 'צהריים טובים' : 'ערב טוב') + ' אדיר';
     document.getElementById('tdLine').textContent = open.length ? open.length + ' דברים מחכים לך' + (urgent ? ', ' + urgent + ' מהם דחופים.' : '.') + ' ✕ מסתיר פריט עד מחר.' : 'אין כלום שמחכה לך. הכל מטופל.';
-    for (const id of ['sideTodayBadge', 'bellCount']) { const el = document.getElementById(id); el.textContent = open.length; el.classList.toggle('dash-hidden', !open.length); el.classList.toggle('calm', !urgent); }
+    for (const id of ['sideTodayBadge', 'bellCount', 'mTodayBadge']) { const el = document.getElementById(id); el.textContent = open.length; el.classList.toggle('dash-hidden', !open.length); el.classList.toggle('calm', !urgent); }
     document.title = (open.length ? '(' + open.length + ') ' : '') + 'ניהול דף | A.L Systems';
     // a small pop-up when something new and urgent arrives while the page is open
     if (tdState.seen) { const fresh = open.filter(i => i.urgent && !tdState.seen.has(i.id)); if (fresh.length) tdToast(fresh[0], fresh.length); }
@@ -1709,6 +1777,63 @@
   document.getElementById('tdList').addEventListener('click', e => { const b = e.target.closest('[data-snooze]'); if (!b) return;
     const m = tdSnoozed(), until = new Date(); until.setHours(24, 0, 0, 0); m[b.dataset.snooze] = until.getTime(); localStorage.setItem('tdSnooze', JSON.stringify(m)); tdRender(); });
   document.getElementById('tdRefresh').addEventListener('click', () => loadToday());
+  // ---------------- phone: tab bar + "more" sheet ----------------
+  const mSheetEl = document.createElement('div'); mSheetEl.className = 'm-sheet'; mSheetEl.setAttribute('role', 'dialog'); mSheetEl.setAttribute('aria-label', 'כל הלשוניות');
+  document.body.append(document.querySelector('.m-tabbar'), document.getElementById('mSheetBg'), mSheetEl, document.getElementById('cmdk'));
+  function mSheet(open){
+    if (open) mSheetEl.innerHTML = document.querySelector('.dash-side').innerHTML.replace(/ id="[^"]*"/g, '');
+    mSheetEl.classList.toggle('on', !!open);
+    document.getElementById('mSheetBg').classList.toggle('on', !!open);
+  }
+  mSheetEl.addEventListener('click', e => { const a = e.target.closest('a.side-link'); if (!a) return; e.preventDefault(); showPanel(a.dataset.panel); scrollTo({ top: 0, behavior: 'smooth' }); });
+  document.querySelector('.m-tabbar').addEventListener('click', e => { const b = e.target.closest('.m-tab'); if (!b) return;
+    if (b.dataset.mpanel === 'more') mSheet(!mSheetEl.classList.contains('on'));
+    else { showPanel(b.dataset.mpanel); scrollTo({ top: 0, behavior: 'smooth' }); } });
+  document.getElementById('mSheetBg').addEventListener('click', () => mSheet(false));
+
+  // ---------------- one search for everything (Ctrl+K) ----------------
+  const cmdk = document.getElementById('cmdk'), cmdkIn = document.getElementById('cmdkIn'), cmdkList = document.getElementById('cmdkList');
+  let cmdkRes = [], cmdkSel = 0;
+  const norm = t => String(t || '').toLowerCase();
+  function cmdkSources(){
+    const out = [];
+    document.querySelectorAll('.side-link').forEach(a => out.push({ t: a.querySelector('b').textContent, sub: (a.querySelector('small') || {}).textContent || '', kind: 'לשונית', href: '#' + a.dataset.panel }));
+    leads.forEach(l => out.push({ t: l.name, sub: (l.phone || '') + ' · ' + (LEAD_STATUS[l.status] || ''), kind: 'ליד', href: '#lead-' + l.id, phone: String(l.phone || '').replace(/\D/g, '') }));
+    tdState.items.forEach(i => out.push({ t: i.title, sub: i.meta, kind: 'מחכה לך', href: i.href, ext: i.ext }));
+    (tdState.routines || []).forEach(r => out.push({ t: r.name, sub: r.product + ' · ' + (r.time || ''), kind: 'שגרה', href: '#routine' }));
+    (typeof csRows !== 'undefined' ? csRows : []).forEach(r => r.name && out.push({ t: r.name, sub: (r.area || '') + (r.city ? ' · ' + r.city : ''), kind: 'ייעוץ', href: '#consult' }));
+    return out;
+  }
+  function cmdkRender(){
+    const q = norm(cmdkIn.value).trim(), qd = q.replace(/\D/g, ''), all = cmdkSources();
+    cmdkRes = !q ? all.filter(x => x.kind === 'מחכה לך').slice(0, 6).concat(all.filter(x => x.kind === 'לשונית'))
+      : all.filter(x => norm(x.t).includes(q) || norm(x.sub).includes(q) || (qd.length >= 3 && x.phone && x.phone.includes(qd))).slice(0, 30);
+    cmdkSel = Math.min(cmdkSel, Math.max(0, cmdkRes.length - 1));
+    cmdkList.innerHTML = cmdkRes.length ? cmdkRes.map((x, i) => '<button type="button" role="option" class="cmdk-it' + (i === cmdkSel ? ' sel' : '') + '" data-i="' + i + '"><em>' + esc(x.kind) + '</em><b>' + esc(x.t) + '</b><small>' + esc(x.sub) + '</small></button>').join('')
+      : '<div class="cmdk-none">לא נמצא. נסו שם, טלפון או שם של לשונית.</div>';
+    const sel = cmdkList.querySelector('.sel'); if (sel) sel.scrollIntoView({ block: 'nearest' });
+  }
+  function cmdkOpen(){ if (!dashOn) return; cmdk.classList.remove('dash-hidden'); cmdkIn.value = ''; cmdkSel = 0; cmdkRender(); cmdkIn.focus(); }
+  function cmdkClose(){ cmdk.classList.add('dash-hidden'); }
+  function cmdkGo(x){ if (!x) return; cmdkClose();
+    if (x.ext) { window.open(x.href, '_blank', 'noopener'); return; }
+    const name = x.href.slice(1);
+    if (location.hash === x.href) showPanel(name); else location.hash = x.href;
+    scrollTo({ top: 0, behavior: 'smooth' }); }
+  document.getElementById('searchBtn').addEventListener('click', cmdkOpen);
+  cmdkIn.addEventListener('input', () => { cmdkSel = 0; cmdkRender(); });
+  cmdkIn.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); cmdkSel = Math.min(cmdkSel + 1, cmdkRes.length - 1); cmdkRender(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); cmdkSel = Math.max(cmdkSel - 1, 0); cmdkRender(); }
+    else if (e.key === 'Enter') { e.preventDefault(); cmdkGo(cmdkRes[cmdkSel]); }
+  });
+  cmdkList.addEventListener('click', e => { const b = e.target.closest('.cmdk-it'); if (b) cmdkGo(cmdkRes[+b.dataset.i]); });
+  cmdk.addEventListener('click', e => { if (e.target === cmdk) cmdkClose(); });
+  addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K' || e.code === 'KeyK')) { if (!dashOn) return; e.preventDefault(); cmdk.classList.contains('dash-hidden') ? cmdkOpen() : cmdkClose(); }
+    else if (e.key === 'Escape' && !cmdk.classList.contains('dash-hidden')) cmdkClose();
+  });
+
 
 
   // ---------------- OPPORTUNITIES (posts worth a reply) ----------------
@@ -3315,6 +3440,7 @@
     const chEntries = Object.entries(byCh).sort((a, b) => b[1] - a[1]);
     document.getElementById('chanRow').innerHTML = chEntries.length ? 'מאיפה הגיעו לידים (30 יום):' + chEntries.map(([k, n]) => '<span class="c">' + esc(CHANNEL_LABEL[k] || k) + ': ' + n + '</span>').join('') : '';
     const sb2 = document.getElementById('sideLeadsBadge'); sb2.textContent = nNew; sb2.classList.toggle('dash-hidden', !nNew);
+    const mb = document.getElementById('mLeadsBadge'); mb.textContent = nNew; mb.classList.toggle('dash-hidden', !nNew);
 
     const q = leadQuery.trim().toLowerCase(), qd = q.replace(/\D/g, '');
     const shown = leads.filter(l => {
