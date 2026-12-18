@@ -2246,7 +2246,7 @@
     "avgPosition": 66.8,
     "clicks": 0,
     "impressions": 72,
-    "provisional": true,
+    "provisional": false,
     "queries": 37,
     "top10": 4,
     "topQueries": [
@@ -2279,6 +2279,47 @@
         "clicks": 0,
         "impressions": 3,
         "position": 74.7
+      }
+    ]
+  },
+  {
+    "date": "2026-12-16",
+    "avgPosition": 35.2,
+    "clicks": 1,
+    "impressions": 33,
+    "provisional": true,
+    "queries": 14,
+    "top10": 3,
+    "topQueries": [
+      {
+        "query": "סוכן ai לעסק",
+        "clicks": 0,
+        "impressions": 5,
+        "position": 85.2
+      },
+      {
+        "query": "al",
+        "clicks": 0,
+        "impressions": 3,
+        "position": 10
+      },
+      {
+        "query": "איך בוחרים מערכת ניהול מסמכים",
+        "clicks": 0,
+        "impressions": 3,
+        "position": 10
+      },
+      {
+        "query": "חישוב מע\"מ",
+        "clicks": 0,
+        "impressions": 1,
+        "position": 63
+      },
+      {
+        "query": "ייצור ברקוד",
+        "clicks": 0,
+        "impressions": 1,
+        "position": 96
       }
     ]
   }
