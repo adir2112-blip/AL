@@ -718,8 +718,10 @@ section{ padding: 96px 0; position: relative; }
 .footer-brand{ display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
 .footer-brand img{ height: 34px; }
 .footer-brand strong{ font-family: var(--font-display); color: #fff; font-size: 1.05rem; }
-.site-footer h4{
+.site-footer h4,
+.site-footer h3{
   color: #fff;
+  font-weight: 700;
   font-family: var(--font-label);
   font-size: 0.85rem;
   letter-spacing: 0.05em;
