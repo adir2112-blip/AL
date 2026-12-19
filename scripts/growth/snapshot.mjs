@@ -75,6 +75,21 @@ async function main() {
       for (const r of res.data.rows || []) day(r.keys[0]).al_tools = { clicks: r.clicks, impressions: r.impressions, position: Math.round(r.position * 10) / 10 };
       console.log(`al_tools: ${(res.data.rows || []).length} days`);
     } catch (e) { console.warn("al_tools:", (e.message || e).slice(0, 120)); }
+    // and every tool page on its own (one row per tool in that table)
+    try {
+      const back = Object.values(h.days).some((v) => v.al_tool_pages) ? from : daysAgo(92);
+      const res = await sc.searchanalytics.query({ siteUrl: SITES.al, requestBody: { startDate: back, endDate: to, dimensions: ["date", "page"], rowLimit: 25000,
+        dimensionFilterGroups: [{ filters: [{ dimension: "page", operator: "contains", expression: "/tools/" }] }] } });
+      const seen = new Set();
+      for (const r of res.data.rows || []) {
+        const [d, url] = r.keys, pg = new URL(url).pathname.replace(/index\.html$/, "");
+        const day0 = day(d); if (!seen.has(d)) { day0.al_tool_pages = {}; seen.add(d); }
+        const cur = day0.al_tool_pages[pg];
+        if (cur) { const imp = cur.impressions + r.impressions; cur.position = imp ? Math.round(((cur.position * cur.impressions) + r.position * r.impressions) / imp * 10) / 10 : cur.position; cur.impressions = imp; cur.clicks += r.clicks; }
+        else day0.al_tool_pages[pg] = { clicks: r.clicks, impressions: r.impressions, position: Math.round(r.position * 10) / 10 };
+      }
+      console.log(`al_tool_pages: ${(res.data.rows || []).length} rows`);
+    } catch (e) { console.warn("al_tool_pages:", (e.message || e).slice(0, 120)); }
   } else console.warn("No GOOGLE_SERVICE_ACCOUNT_KEY: skipping Search Console");
 
   try {

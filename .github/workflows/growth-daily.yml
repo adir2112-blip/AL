@@ -20,6 +20,10 @@ on:
         description: "Only refresh data/growth/targets.json (no AI, no WhatsApp)"
         type: boolean
         default: false
+      history_only:
+        description: "Only refresh data/growth/history.json (Search Console numbers); no AI, no plan, no WhatsApp"
+        type: boolean
+        default: false
       rank_only:
         description: "Only rebuild data/growth/rank.json (dashboard 'where are we in Google'); no plan, no WhatsApp"
         type: boolean
@@ -71,7 +75,7 @@ jobs:
         run: node scripts/growth/snapshot.mjs
 
       - name: Evaluate past actions and plan today
-        if: steps.guard.outputs.skip != 'true' && !inputs.rank_only && !inputs.targets_only
+        if: steps.guard.outputs.skip != 'true' && !inputs.rank_only && !inputs.targets_only && !inputs.history_only
         env:
           GOOGLE_SERVICE_ACCOUNT_KEY: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -79,7 +83,7 @@ jobs:
         run: node scripts/growth/brain.mjs
 
       - name: Open revert PRs for changes measured worse
-        if: steps.guard.outputs.skip != 'true' && !inputs.rank_only && !inputs.targets_only
+        if: steps.guard.outputs.skip != 'true' && !inputs.rank_only && !inputs.targets_only && !inputs.history_only
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
@@ -90,7 +94,7 @@ jobs:
           node scripts/growth/rollback.mjs
 
       - name: Where are we in Google (dashboard)
-        if: steps.guard.outputs.skip != 'true' && !inputs.targets_only
+        if: steps.guard.outputs.skip != 'true' && !inputs.targets_only && !inputs.history_only
         continue-on-error: true
         env:
           GOOGLE_SERVICE_ACCOUNT_KEY: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_KEY }}
@@ -107,7 +111,7 @@ jobs:
           git push origin "HEAD:${GITHUB_REF_NAME}"
 
       - name: Send to WhatsApp
-        if: ${{ steps.guard.outputs.skip != 'true' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.quiet && !inputs.rank_only && !inputs.targets_only)) }}
+        if: ${{ steps.guard.outputs.skip != 'true' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.quiet && !inputs.rank_only && !inputs.targets_only && !inputs.history_only)) }}
         env:
           EXTERNAL_SEND_SECRET: ${{ secrets.EXTERNAL_SEND_SECRET }}
           NOTIFY_PHONE: ${{ vars.NOTIFY_PHONE }}
