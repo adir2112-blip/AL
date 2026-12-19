@@ -66,6 +66,15 @@ async function main() {
         console.warn(`${name}: ${h.notes[name]}`);
       }
     }
+    // the free tools (al-systems.co.il/tools/...) on their own, for the "where are we in Google" table (19.12.2026);
+    // first run backfills 92 days
+    try {
+      const back = Object.values(h.days).some((v) => v.al_tools) ? from : daysAgo(92);
+      const res = await sc.searchanalytics.query({ siteUrl: SITES.al, requestBody: { startDate: back, endDate: to, dimensions: ["date"], rowLimit: 500,
+        dimensionFilterGroups: [{ filters: [{ dimension: "page", operator: "contains", expression: "/tools/" }] }] } });
+      for (const r of res.data.rows || []) day(r.keys[0]).al_tools = { clicks: r.clicks, impressions: r.impressions, position: Math.round(r.position * 10) / 10 };
+      console.log(`al_tools: ${(res.data.rows || []).length} days`);
+    } catch (e) { console.warn("al_tools:", (e.message || e).slice(0, 120)); }
   } else console.warn("No GOOGLE_SERVICE_ACCOUNT_KEY: skipping Search Console");
 
   try {
