@@ -278,6 +278,9 @@
   .td-week tr:last-child td{ border-bottom:0; }
   .td-week td a{ color:var(--ink); text-decoration:none; } .td-week td a:hover{ color:var(--gold-deep); }
   .td-week td.up{ color:#2f7a45; font-weight:700; } .td-week td.down{ color:#b3453a; font-weight:700; }
+  .td-pos .pos-btns{ white-space:nowrap; text-align:left; } .pos-b{ font:inherit; font-size:.74rem; font-weight:700; border:1px solid var(--line); background:#fff; border-radius:8px; padding:4px 9px; cursor:pointer; margin-inline-start:4px; }
+  .pos-b.go{ background:linear-gradient(135deg,#7c6fff,#5b4dff); color:#fff; border-color:transparent; } .pos-b:disabled{ opacity:.6; cursor:default; }
+  .td-pos tr.pos-acts td{ background:#f8f9fc; font-size:.8rem; text-align:right; } .td-pos tr.pos-acts ul{ margin:4px 0; padding-inline-start:18px; } .td-pos tr.pos-acts li{ margin:3px 0; line-height:1.5; }
   .td-pos td b{ font-variant-numeric:tabular-nums; } .td-pos td.pos-na{ color:var(--ink-faint); }
   .td-pos td.up b{ color:#067647; } .td-pos td.down b{ color:#b42318; }
   .td-pos td.up{ background:#f6fef9; } .td-pos td.down{ background:#fffbfa; }
@@ -1973,20 +1976,41 @@
   // average place in Google per product: last week, last month, the month before, the one before that (19.12.2026).
   // From data/growth/history.json (daily Search Console numbers, ~3 days late); weighted by impressions like Search Console.
   const POS_ROWS = [['callio', 'Callio'], ['stopzkor', 'StopZkor'], ['parkingcar', 'ParkingCar'], ['al', 'A.L Systems'], ['al_tools', 'הכלים החינמיים (AL)']];
+  const POS_HUB = { callio: 'callio', stopzkor: 'stopzkor', parkingcar: 'parkingcar', al: 'al-site', al_tools: 'al-site' };
+  let posActs = [];
+  const posActsOf = k => posActs.filter(a => k === 'al_tools' ? a.product === 'al' && /\/tools\//.test(a.page || '') : a.product === k && !(k === 'al' && /\/tools\//.test(a.page || '')))
+    .sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 8);
   async function loadPositions(){
     const el = document.getElementById('tdPos');
-    const h = await fetch('data/growth/history.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null);
+    const [h, acts] = await Promise.all([fetch('data/growth/history.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch('data/growth/actions.json?t=' + Date.now()).then(r => r.ok ? r.json() : []).catch(() => [])]);
+    posActs = Array.isArray(acts) ? acts : [];
     if (!h || !h.days) { el.innerHTML = '<tbody><tr><td>אין נתונים מגוגל כרגע.</td></tr></tbody>'; return; }
     const end = dayAdd(ilDay(), -3), W = [['שבוע אחרון', 0, 6], ['חודש אחרון', 0, 27], ['לפני חודשיים', 28, 55], ['לפני 3 חודשים', 56, 83]];
     const avg = (k, a, b) => { let imp = 0, sum = 0; for (let i = a; i <= b; i++) { const v = (h.days[dayAdd(end, -i)] || {})[k]; if (v && v.impressions) { imp += v.impressions; sum += v.position * v.impressions; } } return imp ? sum / imp : null; };
     const cell = (v, older) => { if (v == null) return '<td class="pos-na">—</td>';
       const cls = older == null ? '' : v < older - 0.5 ? 'up' : v > older + 0.5 ? 'down' : '';
       return '<td class="' + cls + '"><b>' + v.toFixed(1) + '</b></td>'; };
-    el.innerHTML = '<thead><tr><th>מוצר</th>' + W.map(w => '<th>' + w[0] + '</th>').join('') + '</tr></thead><tbody>' +
-      POS_ROWS.map(([k, name]) => { const v = W.map(([, a, b]) => avg(k, a, b));
-        return '<tr><td><a href="#seo">' + name + '</a></td>' + cell(v[0], v[1]) + cell(v[1], v[2]) + cell(v[2], v[3]) + cell(v[3], null) + '</tr>'; }).join('') + '</tbody>';
+    el.innerHTML = '<thead><tr><th>מוצר</th>' + W.map(w => '<th>' + w[0] + '</th>').join('') + '<th></th></tr></thead><tbody>' +
+      POS_ROWS.map(([k, name]) => { const v = W.map(([, a, b]) => avg(k, a, b)), n = posActsOf(k).length;
+        return '<tr><td><a href="#seo">' + name + '</a></td>' + cell(v[0], v[1]) + cell(v[1], v[2]) + cell(v[2], v[3]) + cell(v[3], null) +
+          '<td class="pos-btns"><button type="button" class="pos-b" data-posacts="' + k + '" title="מה עשיתי לאחרונה כדי לשפר את הדפים והמיקום">📋 פעולות (' + n + ')</button>' +
+          '<button type="button" class="pos-b go" data-poscheck="' + k + '" data-name="' + esc(name) + '" title="קלוד בודק עכשיו מה אפשר לשפר, ומביא לך הצעות לאישור">🔎 בדוק מה לשפר</button></td></tr>' +
+          '<tr class="pos-acts" data-for="' + k + '" hidden><td colspan="6"></td></tr>'; }).join('') + '</tbody>';
     document.getElementById('tdPosNote').textContent = 'מספר נמוך יותר = גבוה יותר בתוצאות · ירוק השתפר, אדום ירד, לעומת התקופה שאחריו בטבלה · עד ' + ddmm(end);
   }
+  document.getElementById('tdPos').addEventListener('click', async e => {
+    const a = e.target.closest('[data-posacts]'), c = e.target.closest('[data-poscheck]');
+    if (a) { const row = document.querySelector('#tdPos tr.pos-acts[data-for="' + a.dataset.posacts + '"]'), L = posActsOf(a.dataset.posacts);
+      row.hidden = !row.hidden; if (row.hidden) return;
+      row.firstChild.innerHTML = L.length ? '<ul>' + L.map(x => '<li><b>' + esc(ddmm(x.date)) + '</b> ' + (x.page ? '<code>' + esc(x.page) + '</code> ' : '') + esc(String(x.what || x.type || '').slice(0, 220)) +
+          (x.pr ? ' <a href="' + esc(x.pr) + '" target="_blank" rel="noopener">PR</a>' : '') + '</li>').join('') + '</ul>' : '<span class="pos-na">עוד לא נרשמו פעולות לשיפור המוצר הזה.</span>';
+      return; }
+    if (c) { c.disabled = true; const k = c.dataset.poscheck;
+      const text = 'בדיקה יזומה: מה אפשר לשפר במיקום בגוגל של ' + c.dataset.name + (k === 'al_tools' ? ' (דפי /tools/ באתר AL)' : '') +
+        '. לבדוק ב-Search Console אילו דפים וחיפושים ירדו או קרובים לעמוד הראשון, להשוות לפעולות האחרונות ב-data/growth/actions.json, ולהביא עד 3 שיפורים מוכנים לאישור (לאישורך) עם ההסבר בארבע שורות.';
+      if (await addAction({ kind: 'run', project: POS_HUB[k], text })) { c.textContent = '✓ נשלח לקלוד'; tdToast({ title: 'קלוד יבדוק מה לשפר ב-' + c.dataset.name + ' ויחזיר הצעות לאישור' }, 1); } else c.disabled = false; }
+  });
   async function loadBoard(){
     loadPositions();
     const q = (pr) => Promise.resolve(pr).then(r => (r && r.data) || []).catch(() => []);
