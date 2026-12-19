@@ -217,3 +217,4 @@ body.dash-in .td-chips button.res-need.on{ background:#f79009; color:#fff; borde
 body.dash-in .td-ackall{ font-family:'Heebo',sans-serif; font-size:.8rem; font-weight:800; border:0; border-radius:9px; padding:6px 13px; cursor:pointer; color:#fff;
   background:linear-gradient(135deg,#32d583,#12b76a); box-shadow:0 3px 10px rgba(18,183,106,.35); margin-inline-start:6px; }
 body.dash-in .td-ackall:hover{ transform:translateY(-1px); }
+body.dash-in .pj-btn.cowork, body.dash-in .td-act.cowork{ background:linear-gradient(135deg,#7c6fff,#5b4dff); color:#fff; border-color:transparent; box-shadow:0 3px 10px rgba(91,77,255,.3); }
