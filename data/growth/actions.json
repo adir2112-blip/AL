@@ -284,5 +284,29 @@
   "page": "/llms.txt",
   "what": "llms.txt ל-Callio (חבילות דקות חד-פעמיות, לא מנוי). נקודת התחלה 17.12: לא מופיעה בתשובת AI ל\"תמלול וניתוח שיחות מוקד בעברית\" (Jaro, Nivision, Saleso, Voipe כן). בשם המותג התשובה נכונה, למעט \"79 ש\"ח לחודש\" במקום חבילה חד-פעמית.",
   "pr": "callio main"
+ },
+ {
+  "id": "2026-12-19-callio-strengthen_page--nituach-sichot-mechira",
+  "date": "2026-12-19",
+  "type": "strengthen_page",
+  "product": "callio",
+  "page": "/nituach-sichot-mechira",
+  "metric": "page",
+  "what": "להוסיף בראש העמוד /nituach-sichot-mechira פרק ״ניתוח שיחות מכירה ב-AI: סיכום אוטומטי, ציון שיחה והמלצות לנציג״. הפרק ייפתח בהגדרה ישירה של שתי שורות, יציג דוגמה של שיחת מכירה אחת עם הציון, ההתנגדויות שזוהו וההמלצה לנציג, וייסגר בכפתור ״10 דקות ניתוח חינם״. אם כבר יש בעמוד פרק כזה, משפרים את הקיים ולא מוסיפים כפילות.",
+  "pr": "https://github.com/adir2112-blip/callio/pull/103",
+  "by": "executor",
+  "rollback": "להחזיר את ה-PR (revert)"
+ },
+ {
+  "id": "2026-12-19-parkingcar-new_page--kama-ole-lehaskir-chanaya-bebinyan",
+  "date": "2026-12-19",
+  "type": "new_page",
+  "product": "parkingcar",
+  "page": "/kama-ole-lehaskir-chanaya-bebinyan",
+  "metric": "page",
+  "what": "לבנות באתר ParkingCar עמוד ״כמה עולה להשכיר חניה בבניין משותף: לפי שעה מול חודשי״. העמוד ייפתח בתשובה ישירה, ויכלול: מחשבון שבו בעל החניה מזין מחיר לשעה ומספר שעות פנויות ומקבל הכנסה חודשית משוערת מול השכרה חודשית; שאלות נפוצות (ועד הבית, ביטוח); קישור לעמוד /hashkarat-chanaya-lefi-shaa בעוגן ״השכרת חנייה לפי שעה״; כפתור הרשמה בראש העמוד ובסופו; הוספה ל-sitemap. לא להמציא מחירי שוק: המחשבון עובד רק לפי המספרים שהמשתמש מזין.",
+  "pr": "https://github.com/adir2112-blip/ParkingCar/pull/6",
+  "by": "executor",
+  "rollback": "להחזיר את ה-PR (revert)"
  }
 ]
