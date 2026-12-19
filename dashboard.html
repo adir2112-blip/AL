@@ -873,7 +873,7 @@
   .pt-row-act button{ margin-inline-start:4px; }
   @media (max-width:900px){ .pt-grid, .pt-exp-cols, .pt-row3{ grid-template-columns:1fr; } }
 </style>
-<link rel="stylesheet" href="css/crm.css?v=2">
+<link rel="stylesheet" href="css/crm.css?v=3">
 </head>
 <body>
 
@@ -1880,10 +1880,14 @@
     const pd = typeof pendingDone === 'function' ? pendingDone() : new Set(), busy = typeof itemBusy === 'function' ? itemBusy() : new Map();
     const sn = tdSnoozed(), open = [...resItems(), ...tdState.items.filter(i => !sn[i.id] && !(i.hub && pd.has(i.hub)))];
     const urgent = open.filter(i => i.urgent).length;
-    const f = tdState.filter, shown = open.filter(i => f === 'all' || (f === 'urgent' ? i.urgent : i.cat === f));
-    const cnt = k => open.filter(i => (k === 'urgent' ? i.urgent : i.cat === k)).length;
-    document.getElementById('tdChips').innerHTML = [['all', 'הכל', open.length], ['urgent', 'דחוף', cnt('urgent')], ...Object.entries(TD_CAT).map(([k, n]) => [k, n, cnt(k)])]
-      .filter(([k, , c]) => k === 'all' || c || k === f).map(([k, n, c]) => '<button type="button" data-f="' + k + '" class="' + (f === k ? 'on' : '') + '">' + n + ' ' + c + '</button>').join('');
+    const match = (i, k) => k === 'all' || (k === 'urgent' ? i.urgent : k.startsWith('res-') ? i.res && i.outcome === k.slice(4) : i.cat === k);
+    const f = tdState.filter, shown = open.filter(i => match(i, f));
+    const cnt = k => open.filter(i => match(i, k)).length;
+    const okN = cnt('res-ok');
+    document.getElementById('tdChips').innerHTML = [['all', 'הכל', open.length], ['urgent', 'דחוף', cnt('urgent')], ['res-ok', '✓ בוצע', okN, 'ok'], ['res-bad', '✗ לא בוצע', cnt('res-bad'), 'bad'], ['res-need', '⚠ צריך אותך', cnt('res-need'), 'need'],
+      ...Object.entries(TD_CAT).filter(([k]) => k !== 'results').map(([k, n]) => [k, n, cnt(k)])]
+      .filter(([k, , c]) => k === 'all' || c || k === f).map(([k, n, c, cl]) => '<button type="button" data-f="' + k + '" class="' + (f === k ? 'on ' : '') + (cl ? 'res-' + cl : '') + '">' + n + ' ' + c + '</button>').join('') +
+      (okN ? '<button type="button" class="td-ackall" data-ackall title="מוריד מהרשימה את כל מה שקלוד סיים בהצלחה">✓ אשר הכל (' + okN + ')</button>' : '');
     document.getElementById('tdList').innerHTML = shown.length ? shown.map(i => { const old = Date.now() - i.at > 2 * 864e5;
       if (i.res) return '<div class="td-item td-res ' + i.outcome + '"><span class="td-dot ' + i.outcome + '"></span><div class="td-body"><b>' + esc(i.title) + '</b><small>' + esc(i.meta) + '</small></div>' +
         '<span class="td-age">' + tdAge(i.at) + '</span>' +
@@ -1921,7 +1925,10 @@
     t.addEventListener('click', () => { t.remove(); if (i.href && i.href.startsWith('#proj-')) location.hash = i.href; else showPanel('today'); });
     document.body.appendChild(t); setTimeout(() => t.remove(), 12000);
   }
-  document.getElementById('tdChips').addEventListener('click', e => { const b = e.target.closest('button[data-f]'); if (b) { tdState.filter = b.dataset.f; tdRender(); } });
+  document.getElementById('tdChips').addEventListener('click', e => { if (e.target.closest('[data-ackall]')) {
+      const m = tdAcked(); resItems().filter(i => i.outcome === 'ok').forEach(i => { m[i.res.id] = Date.now(); }); localStorage.setItem('tdAck', JSON.stringify(m));
+      if (tdState.filter === 'res-ok') tdState.filter = 'all'; tdRender(); return; }
+    const b = e.target.closest('button[data-f]'); if (b) { tdState.filter = b.dataset.f; tdRender(); } });
   document.getElementById('tdList').addEventListener('click', e => { const b = e.target.closest('[data-snooze]'); if (!b) return;
     const m = tdSnoozed(), until = new Date(); until.setHours(24, 0, 0, 0); m[b.dataset.snooze] = until.getTime(); localStorage.setItem('tdSnooze', JSON.stringify(m)); tdRender(); });
   document.getElementById('tdRefresh').addEventListener('click', () => loadToday());
