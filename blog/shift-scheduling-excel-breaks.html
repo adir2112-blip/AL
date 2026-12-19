@@ -15,18 +15,18 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>סידור עבודה ומשמרות | A.L Systems</title>
+<title>טבלת סידור עבודה ומשמרות: איך בונים נכון, ומתי אקסל כבר לא מספיק | A.L Systems</title>
 <meta name="description" content="חמישה סימנים שאקסל כבר לא מספיק לסידור המשמרות: טעויות, החלפות של הרגע האחרון, חוקי מנוחה והוגנות בין עובדים, ואיך תוכנה אוטומטית פותרת את זה.">
 <link rel="canonical" href="https://al-systems.co.il/blog/shift-scheduling-excel-breaks.html">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="he_IL">
 <meta property="og:site_name" content="A.L Systems">
-<meta property="og:title" content="סידור עבודה ומשמרות">
+<meta property="og:title" content="טבלת סידור עבודה ומשמרות: איך בונים נכון, ומתי אקסל כבר לא מספיק">
 <meta property="og:description" content="חמישה סימנים לכך שאקסל כבר לא מספיק לסידור המשמרות בעסק שלכם.">
 <meta property="og:url" content="https://al-systems.co.il/blog/shift-scheduling-excel-breaks.html">
 <meta property="og:image" content="https://al-systems.co.il/assets/og/blog-shift-scheduling-excel-breaks.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="סידור עבודה ומשמרות">
+<meta name="twitter:title" content="טבלת סידור עבודה ומשמרות: איך בונים נכון, ומתי אקסל כבר לא מספיק">
 <meta name="twitter:description" content="מתי אקסל מפסיק להספיק לסידור משמרות, ומה עושים במקום.">
 <meta name="twitter:image" content="https://al-systems.co.il/assets/og/blog-shift-scheduling-excel-breaks.png">
 <link rel="icon" href="../assets/logo-mark-transparent.png">
@@ -38,9 +38,9 @@
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "סידור עבודה ומשמרות",
+  "headline": "טבלת סידור עבודה ומשמרות: איך בונים נכון, ומתי אקסל כבר לא מספיק",
   "datePublished": "2026-08-25",
-  "dateModified": "2026-10-25",
+  "dateModified": "2026-12-19",
   "author": { "@type": "Person", "name": "אדיר" },
   "publisher": {
     "@type": "ProfessionalService",
@@ -57,6 +57,16 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "מה צריך להופיע בטבלת סידור עבודה?",
+      "acceptedAnswer": { "@type": "Answer", "text": "שורה לכל עובד ועמודה לכל יום, סוג המשמרת בכל תא, שורת תקן שמראה כמה עובדים צריך בכל משמרת, סיכום שעות שבועי לכל עובד, ועמודת אילוצים. אם יש כמה סניפים, גם עמודת סניף." }
+    },
+    {
+      "@type": "Question",
+      "name": "איך מנהלים סידור משמרות לכמה סניפים?",
+      "acceptedAnswer": { "@type": "Answer", "text": "עדיף טבלה אחת לכל הרשת עם עמודת סניף, ולא קובץ נפרד לכל סניף. כך רואים מי עובד איפה, ואפשר לשים לב לעובד ששובץ בשני מקומות באותה שעה. ב-ShiftSync כל הסניפים או המחלקות מנוהלים מתוך מערכת אחת." }
+    },
     {
       "@type": "Question",
       "name": "כמה זמן אפשר לחסוך בבניית הסידור השבועי?",
@@ -135,7 +145,7 @@
     <canvas class="hero-canvas" aria-hidden="true"></canvas>
     <div class="container">
       <p class="eyebrow">בלוג · סידור עבודה</p>
-      <h1>סידור עבודה ומשמרות</h1>
+      <h1>טבלת סידור עבודה ומשמרות: איך בונים נכון, ומתי אקסל כבר לא מספיק</h1>
       <div class="article-meta"><span>25 באוגוסט 2026</span><span>·</span><span>זמן קריאה: 8 דקות</span></div>
     </div>
   </section>
@@ -145,6 +155,27 @@
       <div class="article-body reveal">
 
         <p>בהתחלה טבלת אקסל לסידור משמרות עובדת מצוין. עם 5 עובדים זה פשוט. עם 15 זה כבר מסובך. עם 30 ומעלה, מישהו בצוות מבזבז שעות כל שבוע רק על תיאום, ועדיין יש טעויות.</p>
+
+        <h2>איך בונים טבלת סידור עבודה שעובדת</h2>
+        <p>לפני שמדברים על מערכת, הנה מה שכל טבלת סידור עבודה צריכה, גם אם היא עדיין באקסל:</p>
+        <ul>
+          <li><b>שורה לכל עובד, עמודה לכל יום.</b> בכל תא כותבים את סוג המשמרת (בוקר, ערב, לילה) ולא רק "כן" או "לא".</li>
+          <li><b>שורת תקן בראש כל יום.</b> כמה עובדים צריך בכל משמרת. כך רואים מיד איפה חסר.</li>
+          <li><b>עמודת סיכום שעות לכל עובד.</b> מי כבר עבד הרבה השבוע ומי עוד לא הגיע להיקף שלו.</li>
+          <li><b>עמודת אילוצים.</b> מה כל עובד ביקש: ימים שלא יכול, משמרות שמעדיף.</li>
+          <li><b>עמודת מחלקה או סניף,</b> אם יש יותר ממקום אחד. בלי זה אי אפשר לראות את כל התמונה בקובץ אחד.</li>
+        </ul>
+        <div class="compare-card reveal">
+          <table class="compare-table">
+            <thead><tr><th>עובד</th><th>ראשון</th><th>שני</th><th>שלישי</th><th>שעות בשבוע</th><th>אילוצים</th></tr></thead>
+            <tbody>
+              <tr><td>תקן נדרש</td><td>2 בוקר, 2 ערב</td><td>2 בוקר, 2 ערב</td><td>2 בוקר, 3 ערב</td><td>-</td><td>-</td></tr>
+              <tr><td>עובד א</td><td>בוקר</td><td>בוקר</td><td>-</td><td>16</td><td>לא בשלישי</td></tr>
+              <tr><td>עובד ב</td><td>ערב</td><td>-</td><td>ערב</td><td>16</td><td>מעדיף ערבים</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>לסיכום השעות בסוף החודש אפשר להיעזר ב<a href="../tools/work-hours-calculator.html">מחשבון שעות עבודה</a> החינמי שלנו. טבלה כזו מספיקה לצוות קטן. הבעיות מתחילות כשהצוות גדל, והן תמיד נראות אותו דבר:</p>
 
         <h2>1. עדכון ידני = טעויות בלתי נמנעות</h2>
         <p>גיליון שמתעדכן ידנית כל שבוע מחדש הוא מועד לטעויות: משמרת שנשכחה, כפילות בין שני עובדים, גרסה ישנה ששוכפלה בטעות. ככל שהצוות גדול יותר, הסיכוי לטעות עולה.</p>
@@ -191,6 +222,11 @@
         <h2>זרימה ישירה לדוח שעות ולשכר</h2>
         <p>אחד החששות הנפוצים ממערכת חדשה הוא יצירת עוד מקור מידע מבודד. ShiftSync מייצאת דוחות שעות בפורמט שמתאים להזנה למערכות שכר נפוצות, כך שהמידע על שעות בפועל זורם הלאה בלי הקלדה כפולה — וזה מצמצם גם את הסיכוי לטעות בחישוב שכר שנובעת מהעברת נתונים ידנית בין מערכת סידור למערכת שכר נפרדת.</p>
 
+        <h2>סידור משמרות לכמה סניפים</h2>
+        <p>טבלה אחת עבדה טוב כל עוד היה סניף אחד. כשנפתח סניף שני ושלישי, הבעיה לא רק מוכפלת, היא משתנה: צריך לדעת מי יכול לעבוד באיזה סניף, לשים לב שעובד לא שובץ לשתי משמרות חופפות בשני מקומות, ולראות את כל הצוות ביחד. בגיליונות נפרדים לכל סניף אין שום דבר שעוצר שיבוץ כפול, וזה מתגלה בדרך כלל רק כשהעובד לא מגיע לאחד מהם.</p>
+        <p>שלושה כללים שעוזרים גם באקסל: קובץ אחד לכל הרשת ולא קובץ לכל סניף, עמודת סניף בכל שיבוץ, ובדיקה שבועית של עובדים שמופיעים ביותר ממקום אחד באותו יום. ב-ShiftSync כל המחלקות או הסניפים מנוהלים מתוך מערכת אחת, כך שפתיחת סניף חדש מוסיפה עוד מחלקה לאותה תמונה במקום עוד קובץ לנהל.</p>
+        <blockquote class="pull-quote">סניף אחד אפשר לנהל בראש. שלושה סניפים דורשים תמונה אחת, אחרת משהו נופל בין הכיסאות.</blockquote>
+
         <h2>אקסל מול סידור עבודה אוטומטי</h2>
         <div class="compare-card reveal">
           <table class="compare-table">
@@ -201,6 +237,7 @@
               <tr><td>החלפה ברגע האחרון</td><td>הודעה כללית, מי עונה ראשון</td><td class="col-us ok">רשימה מסוננת של מי זמין וחוקי</td></tr>
               <tr><td>עומס חגים ואירועים</td><td>תכנון מאולתר, עלול לקרוס</td><td class="col-us ok">פערי כיסוי מזוהים מראש</td></tr>
               <tr><td>הוגנות בין עובדים</td><td>תלוי בשיקול דעת משתנה</td><td class="col-us ok">כללים עקביים ושקופים</td></tr>
+              <tr><td>כמה סניפים או מחלקות</td><td>קובץ נפרד לכל סניף</td><td class="col-us ok">מערכת אחת לכל המחלקות</td></tr>
               <tr><td>דוח שעות לשכר</td><td>הקלדה ידנית מתוך הסידור</td><td class="col-us ok">ייצוא מוכן שמזין את מערכת השכר</td></tr>
             </tbody>
           </table>
@@ -218,6 +255,18 @@
 
         <h2>שאלות נפוצות</h2>
         <div class="faq-list reveal">
+          <details class="faq-item">
+            <summary>מה צריך להופיע בטבלת סידור עבודה?
+              <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>
+            </summary>
+            <p class="faq-answer">שורה לכל עובד ועמודה לכל יום, סוג המשמרת בכל תא, שורת תקן שמראה כמה עובדים צריך בכל משמרת, סיכום שעות שבועי לכל עובד, ועמודת אילוצים. אם יש כמה סניפים, גם עמודת סניף.</p>
+          </details>
+          <details class="faq-item">
+            <summary>איך מנהלים סידור משמרות לכמה סניפים?
+              <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>
+            </summary>
+            <p class="faq-answer">עדיף טבלה אחת לכל הרשת עם עמודת סניף, ולא קובץ נפרד לכל סניף. כך רואים מי עובד איפה, ואפשר לשים לב לעובד ששובץ בשני מקומות באותה שעה. ב-ShiftSync כל הסניפים או המחלקות מנוהלים מתוך מערכת אחת.</p>
+          </details>
           <details class="faq-item">
             <summary>כמה זמן אפשר לחסוך בבניית הסידור השבועי?
               <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>

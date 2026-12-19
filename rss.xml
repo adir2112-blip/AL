@@ -70,13 +70,6 @@
       <description><![CDATA[ארבעה צעדים ראשונים: איך בוחרים את התהליך הראשון, מאיפה הסוכן שואב מידע, איך מודדים הצלחה ומתי מרחיבים.]]></description>
     </item>
     <item>
-      <title>סידור משמרות לכמה סניפים</title>
-      <link>https://al-systems.co.il/blog/multi-branch-shift-scheduling.html</link>
-      <guid isPermaLink="true">https://al-systems.co.il/blog/multi-branch-shift-scheduling.html</guid>
-      <pubDate>Mon, 05 Oct 2026 05:00:00 +0000</pubDate>
-      <description><![CDATA[סידור עבודה שעבד לסניף אחד קורס עם כמה סניפים. איך ShiftSync מנהלת את כל הסניפים מתוך מערכת אחת.]]></description>
-    </item>
-    <item>
       <title>סיכום שיחה אוטומטי ותזכורת לחזור ללקוח</title>
       <link>https://al-systems.co.il/blog/whatsapp-call-summary-customer-service.html</link>
       <guid isPermaLink="true">https://al-systems.co.il/blog/whatsapp-call-summary-customer-service.html</guid>
@@ -147,7 +140,7 @@
       <description><![CDATA[כשהידע של העסק נמצא רק בראש של עובד אחד, כל חופשה או עזיבה הופכת לסיכון. איך מאגר ידע ארגוני חכם פותר את זה.]]></description>
     </item>
     <item>
-      <title>סידור עבודה ומשמרות</title>
+      <title>טבלת סידור עבודה ומשמרות: איך בונים נכון, ומתי אקסל כבר לא מספיק</title>
       <link>https://al-systems.co.il/blog/shift-scheduling-excel-breaks.html</link>
       <guid isPermaLink="true">https://al-systems.co.il/blog/shift-scheduling-excel-breaks.html</guid>
       <pubDate>Sun, 09 Aug 2026 05:00:00 +0000</pubDate>
@@ -161,13 +154,6 @@
       <description><![CDATA[מה זו מערכת ניהול מסמכים דיגיטליים, אילו דרישות לבדוק לפני שבוחרים, ומתי לחבר את המסמכים ללקוח או לפנייה עם זמן טיפול.]]></description>
     </item>
     <item>
-      <title>דשבורד ניהול מכירות</title>
-      <link>https://al-systems.co.il/blog/sales-dashboard-real-time.html</link>
-      <guid isPermaLink="true">https://al-systems.co.il/blog/sales-dashboard-real-time.html</guid>
-      <pubDate>Sun, 09 Aug 2026 05:00:00 +0000</pubDate>
-      <description><![CDATA[למה דוח סוף חודש מגיע מאוחר מדי, ואיך דשבורד בזמן אמת עוזר לזהות בעיה או הזדמנות בזמן שעוד אפשר לפעול.]]></description>
-    </item>
-    <item>
       <title>בוט וואטסאפ לעסק</title>
       <link>https://al-systems.co.il/blog/whatsapp-bot-for-business.html</link>
       <guid isPermaLink="true">https://al-systems.co.il/blog/whatsapp-bot-for-business.html</guid>
@@ -175,7 +161,7 @@
       <description><![CDATA[מעבר למענה אוטומטי הבסיסי — כך בוט וואטסאפ מותאם אישית יכול לנהל פניות, לתאם פגישות ולשמור על קשר רציף עם לקוחות.]]></description>
     </item>
     <item>
-      <title>5 תהליכים בעסק שכדאי להפוך לאוטומטיים עם AI</title>
+      <title>אילו תהליכים בעסק אפשר להפוך לאוטומטיים? 5 שכדאי להתחיל בהם</title>
       <link>https://al-systems.co.il/blog/business-automation-ai.html</link>
       <guid isPermaLink="true">https://al-systems.co.il/blog/business-automation-ai.html</guid>
       <pubDate>Sun, 09 Aug 2026 05:00:00 +0000</pubDate>
