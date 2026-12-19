@@ -218,3 +218,4 @@ body.dash-in .td-ackall{ font-family:'Heebo',sans-serif; font-size:.8rem; font-w
   background:linear-gradient(135deg,#32d583,#12b76a); box-shadow:0 3px 10px rgba(18,183,106,.35); margin-inline-start:6px; }
 body.dash-in .td-ackall:hover{ transform:translateY(-1px); }
 body.dash-in .pj-btn.cowork, body.dash-in .td-act.cowork{ background:linear-gradient(135deg,#7c6fff,#5b4dff); color:#fff; border-color:transparent; box-shadow:0 3px 10px rgba(91,77,255,.3); }
+body.dash-in .side-sub a{ color:#cfd5e2; } body.dash-in .side-sub a.on{ color:#f5c46b; background:rgba(245,196,107,.1); }
