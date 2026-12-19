@@ -873,7 +873,7 @@
   .pt-row-act button{ margin-inline-start:4px; }
   @media (max-width:900px){ .pt-grid, .pt-exp-cols, .pt-row3{ grid-template-columns:1fr; } }
 </style>
-<link rel="stylesheet" href="css/crm.css?v=3">
+<link rel="stylesheet" href="css/crm.css?v=4">
 </head>
 <body>
 
@@ -1892,6 +1892,7 @@
       if (i.res) return '<div class="td-item td-res ' + i.outcome + '"><span class="td-dot ' + i.outcome + '"></span><div class="td-body"><b>' + esc(i.title) + '</b><small>' + esc(i.meta) + '</small></div>' +
         '<span class="td-age">' + tdAge(i.at) + '</span>' +
         (i.res.kind === 'verify' && i.outcome === 'bad' && i.res.item_id ? '<button type="button" class="td-act run" data-hubrun="' + esc(i.res.item_id) + '" data-proj="' + esc(i.res.project || '') + '" data-text="' + esc(i.res.text || '') + '" data-ackid="' + i.res.id + '">▶ בצע עכשיו</button>' : '') +
+        (i.outcome !== 'ok' && i.res.item_id && !/^routine:/.test(i.res.item_id) ? '<button type="button" class="td-act cowork" data-cowork="' + esc(i.res.item_id) + '" data-proj="' + esc(i.res.project || '') + '" title="פותח במחשב חלון קלוד עם כל המידע על המשימה, ועובדים עליה יחד">🧑‍💻 נעבוד יחד</button>' : '') +
         '<a class="td-go" href="' + esc(i.href) + '">פתח</a><button type="button" class="td-act" data-ack="' + i.res.id + '" title="ראיתי, להוריד מהרשימה">הבנתי</button></div>';
       const why = i.hub && /^לאישורך/.test(i.title) ? itemDetail(i.hub) : '';
       return '<div class="td-item"><span class="td-dot ' + i.cat + '"></span><div class="td-body"><b>' + esc(i.title) + '</b><small>' + TD_CAT[i.cat] + ' · ' + esc(i.meta) + '</small>' + (why ? '<div class="td-why">' + esc(why) + '</div>' : '') + '</div>' +
@@ -2047,7 +2048,7 @@
     if (error) { alert('לא נשמר: ' + error.message); return null; }
     tdBoard.actions.unshift(data); return data;
   }
-  const ACT_L = { done: 'סימון כבוצע', snooze: 'דחייה', note: 'הערה', ask: 'הוראה לקלוד', verify: 'בדיקה אם בוצע', run: 'ביצוע עכשיו', reply: 'תשובה לקלוד' };
+  const ACT_L = { done: 'סימון כבוצע', snooze: 'דחייה', note: 'הערה', ask: 'הוראה לקלוד', verify: 'בדיקה אם בוצע', run: 'ביצוע עכשיו', reply: 'תשובה לקלוד', cowork: 'עבודה משותפת' };
   const ACT_ST = { pending: 'ממתין למחשב (עד 2 דק׳)', running: 'קלוד עובד על זה', applied: 'הסתיים', failed: 'נכשל' };
   function openProject(id, keep){
     const p = tdBoard.projects.find(x => x.id === id); if (!p) return false;
@@ -2068,6 +2069,7 @@
           (pd ? '<span class="pj-pend">' + bz + '</span>' : '<div class="pj-item-a">' + (i.owner === 'adir' && /^לאישורך/.test(i.title) ? '<button type="button" class="pj-btn run" data-act="approve" title="קלוד יבצע את מה שהציע">✓ מאשר</button><button type="button" class="pj-btn" data-act="reject" title="קלוד ישאיר את זה כמו שזה">✗ לא מאשר</button>' : '') +
             '<button type="button" class="pj-btn ok" data-act="done">✓ בוצע</button>' +
             '<button type="button" class="pj-btn" data-act="verify" title="קלוד בודק במחשב אם זה באמת בוצע: אם כן, סוגר; אם לא, מסמן לא בוצע">🔍 תבדוק אם בוצע</button>' +
+            '<button type="button" class="pj-btn cowork" data-act="cowork" title="פותח במחשב חלון קלוד עם כל המידע על המשימה, ועובדים עליה יחד">🧑‍💻 נעבוד יחד</button>' +
             (i.owner === 'claude' ? '<button type="button" class="pj-btn run" data-act="run" title="קלוד מבצע את המשימה עכשיו ועוצר לפני כל דבר שיוצא החוצה">▶ בצע עכשיו</button>' : '') + '<input type="date" value="' + tom + '" min="' + tom + '" aria-label="לדחות עד"><button type="button" class="pj-btn" data-act="snooze">דחה</button></div>') +
           (i.detail || i.owner === 'adir' ? '<details class="pj-det"' + (i.owner === 'adir' && i.detail && !pd ? ' open' : '') + '><summary>' + (i.detail ? 'פרטים ותשובה לקלוד' : 'לענות לקלוד') + '</summary>' +
             (i.detail ? '<div class="pj-det-t">' + esc(i.detail) + '</div>' : '') +
@@ -2085,6 +2087,8 @@
       if (e.target.closest('[data-pclose]')) { closeProject(); return; }
       const b = e.target.closest('[data-act]'); if (!b) return;
       const kind = b.dataset.act, row = b.closest('[data-item]');
+      if (kind === 'cowork') { b.disabled = true;
+        if (await addAction({ kind, item_id: row.dataset.item, project: p.id })) { tdToast({ title: 'חלון קלוד ייפתח במחשב תוך 2 דקות' }, 1); openProject(id, true); } else b.disabled = false; return; }
       if (kind === 'approve' || kind === 'reject') {
         const extra = ((row.querySelector('.pj-reply') || {}).value || '').trim();
         const text = (kind === 'approve' ? 'מאשר. בצע את מה שהצעת.' : 'לא מאשר. להשאיר כמו שזה, בלי לבצע.') + (extra ? ' הערה שלי: ' + extra : '');
@@ -2128,6 +2132,9 @@
 
   // "✓" on a control-centre task in the inbox
   document.getElementById('tdList').addEventListener('click', async e => {
+    const cw = e.target.closest('[data-cowork]');
+    if (cw) { cw.disabled = true;
+      if (await addAction({ kind: 'cowork', item_id: cw.dataset.cowork, project: cw.dataset.proj || null })) tdToast({ title: 'חלון קלוד ייפתח במחשב תוך 2 דקות' }, 1); else cw.disabled = false; return; }
     const rr = e.target.closest('[data-rerun]'), ap = e.target.closest('[data-approve], [data-reject]');
     if (rr) { rr.disabled = true;
       if (await addAction({ kind: 'run', item_id: 'routine:' + rr.dataset.rerun, project: 'project-management', text: rr.dataset.sum || null })) { tdToast({ title: 'השגרה תופעל שוב תוך 2 דקות' }, 1); tdRender(); pollActions(); } else rr.disabled = false; return; }
