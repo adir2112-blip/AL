@@ -1688,7 +1688,7 @@
   let tdSec = 'main';
   function setTdSec(sec){
     tdSec = ['main', 'google', 'proj', 'week', 'areas'].includes(sec) ? sec : 'main';
-    document.querySelectorAll('#today [data-tdsec]').forEach(el => el.classList.toggle('td-off', el.dataset.tdsec !== tdSec));
+    document.querySelectorAll('#today [data-tdsec]').forEach(el => { el.style.display = el.dataset.tdsec !== tdSec ? 'none' : ''; });
     document.querySelectorAll('[data-tdsub]').forEach(a => a.classList.toggle('on', a.dataset.tdsub === tdSec));
   }
   function showPanel(name){
