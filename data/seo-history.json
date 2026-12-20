@@ -2328,7 +2328,7 @@
     "avgPosition": 47.4,
     "clicks": 1,
     "impressions": 84,
-    "provisional": true,
+    "provisional": false,
     "queries": 33,
     "top10": 5,
     "topQueries": [
@@ -2361,6 +2361,47 @@
         "clicks": 0,
         "impressions": 3,
         "position": 71.7
+      }
+    ]
+  },
+  {
+    "date": "2026-12-18",
+    "avgPosition": 49.9,
+    "clicks": 0,
+    "impressions": 55,
+    "provisional": true,
+    "queries": 33,
+    "top10": 7,
+    "topQueries": [
+      {
+        "query": "חישוב מעמ",
+        "clicks": 0,
+        "impressions": 5,
+        "position": 9.2
+      },
+      {
+        "query": "סוכן ai לעסק",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 47.5
+      },
+      {
+        "query": "פתיחת pdf לעריכה",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 82.8
+      },
+      {
+        "query": "מערכת שעות חודשית",
+        "clicks": 0,
+        "impressions": 3,
+        "position": 79
+      },
+      {
+        "query": "al",
+        "clicks": 0,
+        "impressions": 2,
+        "position": 9
       }
     ]
   }
