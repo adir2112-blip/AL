@@ -308,5 +308,17 @@
   "pr": "https://github.com/adir2112-blip/ParkingCar/pull/6",
   "by": "executor",
   "rollback": "להחזיר את ה-PR (revert)"
+ },
+ {
+  "id": "2026-12-20-stopzkor-new_page--call-summary-ai-html",
+  "date": "2026-12-20",
+  "type": "new_page",
+  "product": "stopzkor",
+  "page": "/call-summary-ai.html",
+  "metric": "page",
+  "what": "לבנות באתר StopZkor עמוד ״סיכום שיחות AI: מקליטים שיחה באנדרואיד ומקבלים סיכום ותזכורות בעברית״. העמוד ייפתח בתשובה ישירה של שתי שורות, ויכלול: דוגמה מלאה של שיחה טלפונית מוקלטת, הסיכום שהאפליקציה מפיקה ממנה ורשימת ההתחייבויות שחולצו ממנה; שאלות נפוצות; קישור ל-/call-recording-android.html בעוגן ״הקלטת שיחות באנדרואיד״; כפתור התקנה בגוגל פליי בראש העמוד ובסופו; הוספה ל-sitemap.",
+  "pr": "https://github.com/azriasolutions-coder/stopzkor/pull/145",
+  "by": "executor",
+  "rollback": "להחזיר את ה-PR (revert)"
  }
 ]
