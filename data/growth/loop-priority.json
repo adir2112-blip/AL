@@ -1,12 +1,6 @@
 {
- "date": "2026-12-19",
+ "date": "2026-12-20",
  "pages": [
-  {
-   "page": "/blog/ai-agent-for-small-business-guide.html",
-   "type": "strengthen_page",
-   "what": "למקד את המדריך בחיפוש ״איך מתחילים עם סוכן AI״, ולהוסיף בפסקת הפתיחה ובפרק ״שאלות נפוצות״ קישור לעמוד /ai-agent-for-business.html עם העוגן ״סוכן AI לעסק״, כדי שגוגל יבין איזה עמוד הוא התשובה הראשית לחיפוש.",
-   "since": "2026-12-13"
-  },
   {
    "page": "/blog/how-to-choose-knowledge-management-system.html",
    "type": "strengthen_page",

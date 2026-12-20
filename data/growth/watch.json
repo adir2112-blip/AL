@@ -1,6 +1,6 @@
 {
- "date": "2026-12-19",
- "data_until": "2026-12-16",
+ "date": "2026-12-20",
+ "data_until": "2026-12-17",
  "pages": [
   {
    "id": "2026-12-07-crm-products-table",
@@ -9,17 +9,17 @@
    "url": "https://al-systems.co.il/blog/crm-recommended-small-business-comparison.html",
    "since": "2026-12-07",
    "live": 200,
-   "days": 10,
+   "days": 11,
    "after": {
     "clicks": 0,
-    "impressions": 162,
+    "impressions": 163,
     "position": 81.5,
     "scope": "page"
    },
    "before": {
     "clicks": 0,
-    "impressions": 277,
-    "position": 80.2,
+    "impressions": 294,
+    "position": 79.8,
     "scope": "page"
    }
   },
@@ -30,7 +30,7 @@
    "url": "https://al-systems.co.il/tools/pdf-to-image.html",
    "since": "2026-12-07",
    "live": 200,
-   "days": 10,
+   "days": 11,
    "after": {
     "clicks": 0,
     "impressions": 0,
@@ -51,7 +51,7 @@
    "url": "https://al-systems.co.il/tools/digital-business-card.html",
    "since": "2026-12-07",
    "live": 200,
-   "days": 10,
+   "days": 11,
    "after": {
     "clicks": 0,
     "impressions": 0,
@@ -72,11 +72,11 @@
    "url": "https://al-systems.co.il/tools/barcode-generator.html",
    "since": "2026-12-07",
    "live": 200,
-   "days": 10,
+   "days": 11,
    "after": {
     "clicks": 0,
-    "impressions": 43,
-    "position": 74.9,
+    "impressions": 48,
+    "position": 76.5,
     "scope": "page"
    },
    "before": {
@@ -93,17 +93,17 @@
    "url": "https://callio-ai.com/tamlul-hakladot-bechinam",
    "since": "2026-12-08",
    "live": 200,
-   "days": 9,
+   "days": 10,
    "after": {
     "clicks": 0,
-    "impressions": 24,
-    "position": 44.3,
+    "impressions": 26,
+    "position": 46.1,
     "scope": "page"
    },
    "before": {
     "clicks": 0,
-    "impressions": 37,
-    "position": 43,
+    "impressions": 44,
+    "position": 48.8,
     "scope": "page"
    }
   },
@@ -114,7 +114,7 @@
    "url": "https://callio-ai.com/blog/customer-analysis-from-calls",
    "since": "2026-12-12",
    "live": 200,
-   "days": 5,
+   "days": 6,
    "after": {
     "clicks": 0,
     "impressions": 3,
@@ -135,7 +135,7 @@
    "url": "https://callio-ai.com/blog/remote-support-troubleshooting-calls",
    "since": "2026-12-15",
    "live": 200,
-   "days": 2,
+   "days": 3,
    "after": {
     "clicks": 0,
     "impressions": 0,
@@ -144,8 +144,8 @@
    },
    "before": {
     "clicks": 0,
-    "impressions": 3,
-    "position": 60.7,
+    "impressions": 4,
+    "position": 68.8,
     "scope": "page"
    }
   },
@@ -156,7 +156,7 @@
    "url": "https://stopzkor.co.il/blog/tirshom-tazkir-li",
    "since": "2026-12-15",
    "live": 200,
-   "days": 2,
+   "days": 3,
    "after": {
     "clicks": 0,
     "impressions": 0,
@@ -177,7 +177,7 @@
    "url": "https://callio-ai.com/contact",
    "since": "2026-12-15",
    "live": 200,
-   "days": 2,
+   "days": 3,
    "after": {
     "clicks": 0,
     "impressions": 0,
@@ -198,7 +198,7 @@
    "url": "https://stopzkor.co.il/call-recording-android.html",
    "since": "2026-12-15",
    "live": 200,
-   "days": 2,
+   "days": 3,
    "after": {
     "clicks": 0,
     "impressions": 0,
@@ -219,7 +219,7 @@
    "url": "https://parkingcar-9mp.pages.dev/hashkarat-chanaya-lefi-shaa",
    "since": "2026-12-15",
    "live": 200,
-   "days": 2,
+   "days": 3,
    "after": {
     "clicks": 0,
     "impressions": 0,
@@ -240,17 +240,17 @@
    "url": "https://callio-ai.com/tamlul-hakladot-bechinam",
    "since": "2026-12-15",
    "live": 200,
-   "days": 2,
+   "days": 3,
    "after": {
     "clicks": 0,
-    "impressions": 2,
-    "position": 65,
+    "impressions": 4,
+    "position": 66.3,
     "scope": "page"
    },
    "before": {
     "clicks": 0,
-    "impressions": 5,
-    "position": 48.2,
+    "impressions": 8,
+    "position": 44.8,
     "scope": "page"
    }
   },
@@ -261,11 +261,11 @@
    "url": "https://callio-ai.com/tamlul-sichot-telefon",
    "since": "2026-12-15",
    "live": 200,
-   "days": 2,
+   "days": 3,
    "after": {
     "clicks": 0,
-    "impressions": 1,
-    "position": 84,
+    "impressions": 2,
+    "position": 64,
     "scope": "page"
    },
    "before": {
@@ -282,6 +282,27 @@
    "url": "https://callio-ai.com/landing",
    "since": "2026-12-16",
    "live": 200,
+   "days": 2,
+   "after": {
+    "clicks": 0,
+    "impressions": 11,
+    "position": 15.6,
+    "scope": "page"
+   },
+   "before": {
+    "clicks": 0,
+    "impressions": 1,
+    "position": 5,
+    "scope": "page"
+   }
+  },
+  {
+   "id": "2026-12-17-stopzkor-strengthen_page--call-recording-apps-israel-html",
+   "product": "stopzkor",
+   "page": "/call-recording-apps-israel.html",
+   "url": "https://stopzkor.co.il/call-recording-apps-israel.html",
+   "since": "2026-12-17",
+   "live": 200,
    "days": 1,
    "after": {
     "clicks": 0,
@@ -297,22 +318,25 @@
    }
   },
   {
-   "id": "2026-12-17-stopzkor-strengthen_page--call-recording-apps-israel-html",
-   "product": "stopzkor",
-   "page": "/call-recording-apps-israel.html",
-   "url": "https://stopzkor.co.il/call-recording-apps-israel.html",
-   "since": "2026-12-17",
-   "live": 200,
-   "days": 0
-  },
-  {
    "id": "2026-12-17-al-ai_citations-llms-txt",
    "product": "al",
    "page": "/llms.txt",
    "url": "https://al-systems.co.il/llms.txt",
    "since": "2026-12-17",
    "live": 200,
-   "days": 0
+   "days": 1,
+   "after": {
+    "clicks": 0,
+    "impressions": 0,
+    "position": null,
+    "scope": "page"
+   },
+   "before": {
+    "clicks": 0,
+    "impressions": 0,
+    "position": null,
+    "scope": "page"
+   }
   },
   {
    "id": "2026-12-17-callio-ai_citations-llms-txt",
@@ -320,6 +344,36 @@
    "page": "/llms.txt",
    "url": "https://callio-ai.com/llms.txt",
    "since": "2026-12-17",
+   "live": 200,
+   "days": 1,
+   "after": {
+    "clicks": 0,
+    "impressions": 0,
+    "position": null,
+    "scope": "page"
+   },
+   "before": {
+    "clicks": 0,
+    "impressions": 0,
+    "position": null,
+    "scope": "page"
+   }
+  },
+  {
+   "id": "2026-12-19-callio-strengthen_page--nituach-sichot-mechira",
+   "product": "callio",
+   "page": "/nituach-sichot-mechira",
+   "url": "https://callio-ai.com/nituach-sichot-mechira",
+   "since": "2026-12-19",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2026-12-19-parkingcar-new_page--kama-ole-lehaskir-chanaya-bebinyan",
+   "product": "parkingcar",
+   "page": "/kama-ole-lehaskir-chanaya-bebinyan",
+   "url": "https://parkingcar-9mp.pages.dev/kama-ole-lehaskir-chanaya-bebinyan",
+   "since": "2026-12-19",
    "live": 200,
    "days": 0
   }
