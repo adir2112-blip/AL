@@ -521,5 +521,29 @@
   "pr": "https://github.com/adir2112-blip/AL/pull/294",
   "by": "claude",
   "rollback": "להחזיר את PR 294 (revert)"
+ },
+ {
+  "id": "2026-12-21-stopzkor-pr146-xiaomi",
+  "date": "2026-12-21",
+  "type": "ctr_fix",
+  "product": "stopzkor",
+  "metric": "page",
+  "pr": "https://github.com/azriasolutions-coder/stopzkor/pull/146",
+  "by": "claude",
+  "rollback": "להחזיר את PR 146 (revert)",
+  "page": "/call-recording-xiaomi.html",
+  "what": "כותרת ותיאור חדשים בגוגל לדף שיאומי: בלי רוט, Redmi/POCO, סיכום בעברית, 60 דקות חינם. לפני: עמוד 1 (מקום 5-7) עם מעט לחיצות"
+ },
+ {
+  "id": "2026-12-21-stopzkor-pr146-oneplus",
+  "date": "2026-12-21",
+  "type": "ctr_fix",
+  "product": "stopzkor",
+  "metric": "page",
+  "pr": "https://github.com/azriasolutions-coder/stopzkor/pull/146",
+  "by": "claude",
+  "rollback": "להחזיר את PR 146 (revert)",
+  "page": "/call-recording-oneplus.html",
+  "what": "כותרת ותיאור חדשים בגוגל לדף OnePlus: בלי מחשב ובלי ADB, סיכום בעברית, 60 דקות חינם. לפני: 43 הופעות בשבוע ו-0 לחיצות"
  }
 ]
