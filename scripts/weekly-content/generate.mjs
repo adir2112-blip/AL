@@ -1143,9 +1143,15 @@ function pickRefreshCandidate(rows, pendingHeads) {
   const cooldownCutoff = new Date();
   cooldownCutoff.setDate(cooldownCutoff.getDate() - REFRESH_COOLDOWN_DAYS);
 
+  // a search that data/growth/page-owners.json gives to another page is not this post's to chase
+  // (otherwise two of our pages compete for it, e.g. PR #299 pushing the guide on "סוכן ai לעסק")
+  let owners = {};
+  try { owners = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "growth", "page-owners.json"), "utf8")).al || {}; } catch {}
   const byPage = new Map();
   for (const r of rows) {
     if (!r.page.startsWith(`${SITE_URL}blog/`)) continue;
+    const owner = owners[String(r.query || "").toLowerCase().trim()];
+    if (owner && `${SITE_URL}${owner.replace(/^\//, "")}` !== r.page) continue;
     const agg = byPage.get(r.page) || { impressions: 0, weightedPos: 0, queries: [] };
     agg.impressions += r.impressions;
     agg.weightedPos += r.position * r.impressions;

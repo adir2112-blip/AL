@@ -25,6 +25,9 @@ export const TRACKS = { tools: { site: "al", name: "כלים חינמיים", pr
 const TOOL_GROUP = (SYSTEMS.al || []).find((g) => g.name.startsWith("כלים חינמיים"));
 // owner focus (data/growth/focus.json): a listed product only gets targets on its money pages
 const FOCUS = (() => { try { return JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, "..", "..", "data", "growth", "focus.json"), "utf8")); } catch { return {}; } })();
+// hand-kept "one page per search" map (data/growth/page-owners.json): the target page for these searches
+const OWNERS = (() => { try { return JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, "..", "..", "data", "growth", "page-owners.json"), "utf8")); } catch { return {}; } })();
+const ownerOf = (p, q) => OWNERS[TRACKS[p]?.site || p]?.[String(q).toLowerCase().trim()] || null;
 const normPg = (pg) => pg.replace(/\/$/, "").replace(/\.html$/, "") || "/";
 const focusOk = (p, pg) => !Array.isArray(FOCUS[p]?.pages) || FOCUS[p].pages.map(normPg).includes(normPg(pg));
 const isToolPage = (pg) => /^\/tools\/[a-z0-9-]+\.html$/.test(pg);
@@ -76,7 +79,7 @@ async function pickNew(p, site, have, n, today, lag) {
     if (!page || (p === "al" && isToolPage(page)) || !focusOk(p, page)) continue;
     // spread: at most PER_PAGE searches per page, so the work covers many pages, not one page's variants
     if ([...have, ...out].filter((t) => t.page === (p === "al" || p === "tools" ? livePage(page) : page)).length >= PER_PAGE) continue;
-    out.push({ query: x.q, page: p === "al" || p === "tools" ? livePage(page) : page });
+    out.push({ query: x.q, page: ownerOf(p, x.q) || (p === "al" || p === "tools" ? livePage(page) : page) });
   }
   return out;
 }
@@ -103,6 +106,7 @@ export async function runTargets({ dir, sites, products, today, lag }) {
     const site = sites[TRACKS[p]?.site || p]; if (!site) continue;
     // targets that are not a customer search for this product are dropped, unless the owner pinned them
     const perPage = {};
+    for (const x of t.products[p] || []) { const o = ownerOf(p, x.query); if (o && o !== x.page) { x.page_was = x.page; x.page = o; } }
     const list = (t.products[p] = (t.products[p] || []).filter((x) => x.pinned || intentOf(p, x.query))
       // owner 18.12: spread the work. Keep the oldest PER_PAGE targets of a page and only focus pages (pinned always stay)
       .filter((x) => x.pinned || (focusOk(p, x.page) && (perPage[x.page] = (perPage[x.page] || 0) + 1) <= PER_PAGE)));

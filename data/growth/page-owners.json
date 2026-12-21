@@ -1,0 +1,9 @@
+{
+  "_note": "One page per Google search (owner rule: no cannibalization). Edited by hand, never by the bots. targets.mjs uses this page for the target, and the blog bot's refresh mode never strengthens another page for these searches. Keys are lower-case searches, values are site paths.",
+  "al": {
+    "איך בוחרים מערכת ניהול מסמכים": "/blog/how-to-choose-knowledge-management-system.html",
+    "סוכן ai לעסק": "/ai-agent-for-business.html",
+    "סוכני ai לעסקים": "/ai-agent-for-business.html",
+    "סוכן ai לעסקים": "/ai-agent-for-business.html"
+  }
+}
