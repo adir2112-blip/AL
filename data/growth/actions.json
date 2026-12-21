@@ -720,5 +720,44 @@
   "pr": "https://github.com/adir2112-blip/ParkingCar/pull/11",
   "by": "claude",
   "rollback": "revert ל-PR 11 והעלאה מחדש מ-origin/main ל-Cloudflare Pages (wrangler pages deploy מ-worktree נקי)"
+ },
+ {
+  "id": "2026-12-20-al-tools_strengthen-tools-pdf-editor-html",
+  "date": "2026-12-20",
+  "type": "strengthen_page",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/pdf-editor.html",
+  "metric": "page",
+  "what": "חיזוק עמוד כלי לחיפושים ״תוכנה למילוי טפסים״: תוכנה למילוי טפסים? אפשר בלי להתקין כלום · מילוי טופס PDF מהטלפון: טופס שהגיע בוואטסאפ או במייל · טפסים נפוצים בישראל: מה למלא ומתי חתימה גרפית מספיקה · שאלה: איך ממלאים טופס PDF שאי אפשר להקליד בו? · שאלה: מילאתי טופס וטעיתי. אפשר לתקן? · שאלה: אפשר לפתוח קובץ PDF בלי להתקין תוכנה? · שאלה: אפשר לחתום על PDF מהטלפון בחינם?",
+  "pr": 298,
+  "by": "tools-loop",
+  "rollback": "להחזיר את ה-PR (revert)"
+ },
+ {
+  "id": "2026-12-20-al-tools_strengthen-tools-image-to-pdf-html",
+  "date": "2026-12-20",
+  "type": "strengthen_page",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/image-to-pdf.html",
+  "metric": "page",
+  "what": "חיזוק עמוד כלי לחיפושים ״איך הופכים תמונה לקובץ״: איך הופכים תמונה לקובץ PDF בלי אתר: אייפון, אנדרואיד ומחשב · הטופס לא מקבל את התמונה? הסיבות הנפוצות ואיך מתקנים · שאלה: האם הפיכת תמונה לקובץ PDF פוגעת באיכות? · שאלה: אפשר לחפש או להעתיק טקסט מ-PDF שנוצר מתמונה? · שאלה: איך הופכים קובץ JPG ל-PDF בחינם?",
+  "pr": 298,
+  "by": "tools-loop",
+  "rollback": "להחזיר את ה-PR (revert)"
+ },
+ {
+  "id": "2026-12-21-al-pdf-editor-link-from-docs",
+  "date": "2026-12-21",
+  "type": "cross_link",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/pdf-editor.html",
+  "metric": "page",
+  "what": "קישור פנימי לעורך ה-PDF מתוך המדריך 'איך בוחרים מערכת ניהול מסמכים' (עוגן: עורך PDF חינמי למילוי טפסים וחתימה). לפני (14 יום עד 19.12): כ-3 הופעות ביום, מקום 50-80, 0 קליקים; 'תוכנה למילוי טפסים' מקום 70.8. לפני: אף פוסט בבלוג לא קישר לכלי",
+  "pr": "",
+  "by": "claude",
+  "rollback": "להסיר את המשפט עם הקישור מ-blog/document-management-alerts.html"
  }
 ]
