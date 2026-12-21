@@ -1432,21 +1432,23 @@ async function main() {
   ]);
   console.log(`Weekly demand: ${weeklyDemand.length} queries; top: ${weeklyDemand.slice(0, 5).map((q) => `${q.query} (${q.impressions})`).join(", ")}`);
 
-  const topic = !NEW_POST_DAY
-    ? { decision: "none", reason: "יום שלישי: יום חיזוק פוסט קיים (פוסטים חדשים בראשון ובחמישי)" }
-    : await selectTopic(lowRankQueries, autocompleteSuggestions, bingKeywords, takenTopics, weeklyDemand);
-  console.log("Topic decision:", JSON.stringify(topic));
-
-  // Deterministic backstop: the model twice picked a query an existing page
-  // already targets (19.11 "מערכת ניהול מסמכים עסקיים" a day after the
-  // document posts were merged; 15.11 a second "CRM לעסקים קטנים" post).
-  if (topic.decision === "pick" && topic.target_query) {
+  // On new-post days a pick that the backstop rejects is added to the taken
+  // list and the picker tries again (up to 3 picks), instead of falling
+  // straight back to a refresh.
+  let topic = { decision: "none", reason: "יום שלישי: יום חיזוק פוסט קיים (פוסטים חדשים בראשון ובחמישי)" };
+  const rejected = [];
+  for (let attempt = 1; NEW_POST_DAY && attempt <= 3; attempt++) {
+    topic = await selectTopic(lowRankQueries, autocompleteSuggestions, bingKeywords, [...takenTopics, ...rejected], weeklyDemand);
+    console.log(`Topic decision (attempt ${attempt}):`, JSON.stringify(topic));
+    if (topic.decision !== "pick" || !topic.target_query) break;
+    // Deterministic backstop: the model twice picked a query an existing page
+    // already targets (19.11 "מערכת ניהול מסמכים עסקיים" a day after the
+    // document posts were merged; 15.11 a second "CRM לעסקים קטנים" post).
     const clash = findTitleClash(topic.target_query, takenTopics);
-    if (clash) {
-      console.log(`Rejecting "${topic.target_query}": already covered by "${clash}"`);
-      topic.decision = "none";
-      topic.reason = `השאילתה "${topic.target_query}" כבר מכוסה בדף "${clash}"`;
-    }
+    if (!clash) break;
+    console.log(`Rejecting "${topic.target_query}": already covered by "${clash}"`);
+    rejected.push(`${topic.target_query} (נפסל: כבר מכוסה בדף קיים)`);
+    topic = { decision: "none", reason: `השאילתה "${topic.target_query}" כבר מכוסה בדף "${clash}"` };
   }
 
   if (topic.decision !== "pick" || !topic.target_query || !PRODUCTS[topic.product]) {
