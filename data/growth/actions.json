@@ -459,5 +459,31 @@
   "pr": "https://github.com/adir2112-blip/ParkingCar/pull/7",
   "by": "executor",
   "rollback": "להחזיר את ה-PR (revert)"
+ },
+ {
+  "id": "2026-12-21-al-tools_title-vat-calculator-remove",
+  "date": "2026-12-21",
+  "type": "title_meta",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/vat-calculator.html",
+  "metric": "page",
+  "what": "מחשבון מע״מ: כותרת ״מחשבון מע״מ 2026 (18%) - הוספה והורדת מע״מ״, H1 חדש, פתיחה ישירה על הורדה (#remove), החישוב ההפוך מתחת לתוצאה, קישורים מדף הבית ומהצעת מחיר. יעד: ״הורדת מעמ״ (מקום 45.9), ״חישוב מעמ״ (21.7), ״מחשבון מעמ״ (57)",
+  "pr": 303,
+  "by": "claude",
+  "rollback": "להחזיר את ה-PR (revert)"
+ },
+ {
+  "id": "2026-12-21-al-tools_title-whatsapp-link-generator",
+  "date": "2026-12-21",
+  "type": "title_meta",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/whatsapp-link-generator.html",
+  "metric": "page",
+  "what": "כלי קישור לוואטסאפ: כותרת ו-H1 נפתחים ב״מחולל קישור לוואטסאפ עם הודעה מוכנה״. יעד: ״מחולל וואטסאפ״ (מקום 9), ״קישור לוואטסאפ עם הודעה״ (10), ״מחולל קישור לוואטסאפ״ (לא מופיע)",
+  "pr": 306,
+  "by": "claude",
+  "rollback": "להחזיר את ה-PR (revert)"
  }
 ]
