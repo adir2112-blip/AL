@@ -7,7 +7,25 @@
   "metric": "site",
   "pr": "https://github.com/adir2112-blip/AL/pull/197",
   "what": "8 כלים חינמיים באתר AL (הצעת מחיר, שעות, מע\"מ, וואטסאפ, איחוד/פיצול/עריכת PDF, תמונה ל-PDF) + בקשת אינדוקס",
-  "rollback": "PR #195 + #197"
+  "rollback": "PR #195 + #197",
+  "check14": {
+   "at": "2026-12-21",
+   "before": {
+    "clicks": 4,
+    "impressions": 907,
+    "days": 14,
+    "position": 64.8,
+    "scope": "site"
+   },
+   "after": {
+    "clicks": 11,
+    "impressions": 1337,
+    "days": 14,
+    "position": 60.2,
+    "scope": "site"
+   },
+   "verdict": "better"
+  }
  },
  {
   "id": "2026-12-04-menu-promo",
@@ -17,7 +35,23 @@
   "metric": "tools",
   "pr": "https://github.com/adir2112-blip/AL/pull/200",
   "what": "כלים חינמיים בתפריט העליון + הצעת StopZkor אחרי הורדה",
-  "rollback": "PR #200"
+  "rollback": "PR #200",
+  "check14": {
+   "at": "2026-12-21",
+   "before": {
+    "tool_use": 0,
+    "tool_download": 0,
+    "promo_click": 0,
+    "scope": "tools"
+   },
+   "after": {
+    "tool_use": 16,
+    "tool_download": 13,
+    "promo_click": 2,
+    "scope": "tools"
+   },
+   "verdict": "better"
+  }
  },
  {
   "id": "2026-12-04-blog-tools",
@@ -27,7 +61,25 @@
   "metric": "site",
   "pr": "https://github.com/adir2112-blip/AL/pull/203",
   "what": "בוט הבלוג כותב גם על הכלים + שיפור כותרות לעמודי הכלים",
-  "rollback": "PR #203"
+  "rollback": "PR #203",
+  "check14": {
+   "at": "2026-12-21",
+   "before": {
+    "clicks": 4,
+    "impressions": 907,
+    "days": 14,
+    "position": 64.8,
+    "scope": "site"
+   },
+   "after": {
+    "clicks": 11,
+    "impressions": 1337,
+    "days": 14,
+    "position": 60.2,
+    "scope": "site"
+   },
+   "verdict": "better"
+  }
  },
  {
   "id": "2026-12-04-weekly-demand",
@@ -37,7 +89,25 @@
   "metric": "site",
   "pr": "https://github.com/adir2112-blip/AL/pull/204",
   "what": "בוט הבלוג בוחר נושא לפי החיפושים של השבוע",
-  "rollback": "PR #204"
+  "rollback": "PR #204",
+  "check14": {
+   "at": "2026-12-21",
+   "before": {
+    "clicks": 4,
+    "impressions": 907,
+    "days": 14,
+    "position": 64.8,
+    "scope": "site"
+   },
+   "after": {
+    "clicks": 11,
+    "impressions": 1337,
+    "days": 14,
+    "position": 60.2,
+    "scope": "site"
+   },
+   "verdict": "better"
+  }
  },
  {
   "id": "2026-12-04-play-aso",
@@ -47,7 +117,25 @@
   "metric": "site",
   "what": "גוגל פליי: שם \"StopZkor: הקלטת שיחות ותמלול\", תיאור קצר ומלא עם מילות חיפוש, הוסר אזכור וואטסאפ, נוסף תרגום עברית (iw-IL) כדי שישראלים לא יראו תרגום מכונה",
   "baseline_manual": "Play Console 28 ימים עד 1.12: 11 מכשירים פעילים, 3 פתיחות ראשונות, 13 רכישות מדף החנות, שיעור המרה 65%. לא בטופ 30 ב'הקלטת שיחות'/'תמלול שיחות'/'סיכום שיחות'",
-  "rollback": "Play Console > דפי האפליקציה בחנות: להחזיר את הטקסט מהקובץ Downloads/'StopZkor - גיבוי טקסט גוגל פליי לפני 4.12.txt' ולהסיר את שפת iw-IL"
+  "rollback": "Play Console > דפי האפליקציה בחנות: להחזיר את הטקסט מהקובץ Downloads/'StopZkor - גיבוי טקסט גוגל פליי לפני 4.12.txt' ולהסיר את שפת iw-IL",
+  "check14": {
+   "at": "2026-12-21",
+   "before": {
+    "clicks": 4,
+    "impressions": 45,
+    "days": 10,
+    "position": 17,
+    "scope": "site"
+   },
+   "after": {
+    "clicks": 15,
+    "impressions": 352,
+    "days": 14,
+    "position": 21.9,
+    "scope": "site"
+   },
+   "verdict": "better"
+  }
  },
  {
   "id": "2026-12-07-crm-products-table",
