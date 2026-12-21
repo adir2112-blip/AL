@@ -569,5 +569,29 @@
   "rollback": "להחזיר את PR 147 (revert) - מחיקת landing/_redirects",
   "page": "/blog/tirshom-tazkir-li.html",
   "what": "הפניה 301 מהכתובת בלי .html לכתובת עם .html (כל 28 הדפים). לפני: תרשום לי מקום 12.6"
+ },
+ {
+  "id": "2026-12-21-stopzkor-pr145-call-summary-ai",
+  "date": "2026-12-21",
+  "product": "stopzkor",
+  "metric": "page",
+  "by": "claude",
+  "type": "new_page",
+  "pr": "https://github.com/azriasolutions-coder/stopzkor/pull/145",
+  "rollback": "להחזיר את PR 145 (revert)",
+  "page": "/call-summary-ai.html",
+  "what": "דף חדש: סיכום שיחות AI בעברית, עם דוגמה מלאה של שיחה, סיכום ותזכורות. הכפול PR 132 נסגר כדי שלא יתחרו"
+ },
+ {
+  "id": "2026-12-21-stopzkor-pr143-apps-israel",
+  "date": "2026-12-21",
+  "product": "stopzkor",
+  "metric": "page",
+  "by": "claude",
+  "type": "content_expand",
+  "pr": "https://github.com/azriasolutions-coder/stopzkor/pull/143",
+  "rollback": "להחזיר את PR 143 (revert)",
+  "page": "/call-recording-apps-israel.html",
+  "what": "פרק חדש: איך מוצאים, משמיעים ומוחקים שיחות מוקלטות + שאלה נפוצה, לחיפושים שכבר מגיעים לדף. הכפול PR 135 נסגר"
  }
 ]
