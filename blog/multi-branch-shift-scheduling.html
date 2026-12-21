@@ -16,70 +16,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>סידור משמרות לכמה סניפים | A.L Systems</title>
-<meta name="description" content="סידור עבודה בגיליון אקסל עבד טוב כל עוד היה סניף אחד. איך ShiftSync מנהלת סידור עבודה לכמה סניפים מתוך מקום אחד, מונעת כפל שיבוץ, ושומרת על שליטה גם כשהרשת מתרחבת.">
-<link rel="canonical" href="https://al-systems.co.il/blog/multi-branch-shift-scheduling.html">
-<meta property="og:type" content="article">
-<meta property="og:locale" content="he_IL">
-<meta property="og:site_name" content="A.L Systems">
-<meta property="og:title" content="סידור משמרות לכמה סניפים">
-<meta property="og:description" content="איך ShiftSync מנהלת סידור עבודה לכמה סניפים מתוך מקום אחד, בלי לאבד שליטה.">
-<meta property="og:url" content="https://al-systems.co.il/blog/multi-branch-shift-scheduling.html">
-<meta property="og:image" content="https://al-systems.co.il/assets/og/blog-multi-branch-shift-scheduling.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="סידור משמרות לכמה סניפים">
-<meta name="twitter:description" content="ניהול סידור עבודה לרשת עם כמה סניפים מתוך מערכת אחת.">
-<meta name="twitter:image" content="https://al-systems.co.il/assets/og/blog-multi-branch-shift-scheduling.png">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://al-systems.co.il/blog/shift-scheduling-excel-breaks.html">
+<meta http-equiv="refresh" content="0; url=shift-scheduling-excel-breaks.html">
 <link rel="icon" href="../assets/logo-mark-transparent.png">
 <link rel="preload" href="../assets/fonts/frank-ruhl-libre-hebrew.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/assistant-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/style.css?v=14">
 <link rel="preload" href="../assets/fonts/heebo-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/bold.css?v=15">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "סידור משמרות לכמה סניפים",
-  "datePublished": "2026-08-27",
-  "dateModified": "2026-10-25",
-  "author": { "@type": "Person", "name": "אדיר" },
-  "publisher": {
-    "@type": "ProfessionalService",
-    "name": "A.L Systems",
-    "logo": { "@type": "ImageObject", "url": "https://al-systems.co.il/assets/logo-mark-transparent.png" }
-  },
-  "mainEntityOfPage": "https://al-systems.co.il/blog/multi-branch-shift-scheduling.html",
-  "image": "https://al-systems.co.il/assets/systems/shifts-roster-anon.jpg",
-  "description": "סידור עבודה בגיליון אקסל עבד טוב כל עוד היה סניף אחד. איך ShiftSync מנהלת סידור עבודה לכמה סניפים מתוך מקום אחד, מונעת כפל שיבוץ, ושומרת על שליטה גם כשהרשת מתרחבת."
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "מה משתנה כשעובר מסניף אחד לכמה סניפים?",
-      "acceptedAnswer": { "@type": "Answer", "text": "הבעיה לא רק מוכפלת — היא משתנה באופיה. צריך לדעת מי יכול לעבוד באיזה סניף, למנוע כפל שיבוץ בין סניפים, ולשמור על תמונה כוללת של כל הצוות בכל המיקומים בו-זמנית." }
-    },
-    {
-      "@type": "Question",
-      "name": "המערכת מזהה אם עובד משובץ בטעות לשתי משמרות חופפות בסניפים שונים?",
-      "acceptedAnswer": { "@type": "Answer", "text": "כן. ShiftSync מזהה חפיפות בין סניפים ומונעת כפל שיבוץ, כך שעובד לא יכול להיות משובץ לשתי משמרות באותה שעה בשני מקומות." }
-    },
-    {
-      "@type": "Question",
-      "name": "אפשר לשבץ עובד שעובד בכמה סניפים לפי הצורך?",
-      "acceptedAnswer": { "@type": "Answer", "text": "כן. עובדים שיכולים לעבוד בכמה מיקומים משובצים לפי זמינות אמיתית, ולא לפי מה שהמנהל זוכר מי יכול לעבוד איפה." }
-    },
-    {
-      "@type": "Question",
-      "name": "פתיחת סניף חדש מכפילה את העבודה הידנית?",
-      "acceptedAnswer": { "@type": "Answer", "text": "לא. המערכת בנויה לנהל את כל הסניפים מתוך מקום אחד, כך שהוספת סניף חדש מתווספת לתמונה הקיימת במקום להכפיל את העבודה הידנית." }
-    }
-  ]
-}
-</script>
 </head>
 <body class="v2">
 <a class="skip-link" href="#main">דלג לתוכן הראשי</a>
@@ -101,124 +45,24 @@
       <li><a href="../about.html">אודות</a></li>
       <li><a href="../contact.html">צור קשר</a></li>
     </ul>
-    <div class="nav-cta">
-      <a class="nav-phone" href="tel:0509143496">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        050-9143496
-      </a>
-      <a href="../contact.html" class="btn btn-gold">שיחת ייעוץ חינם</a>
-    </div>
-    <button class="nav-toggle" aria-label="תפריט" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
   </div>
 </header>
 
 <main id="main" tabindex="-1">
-
   <section class="page-hero">
-    <canvas class="hero-canvas" aria-hidden="true"></canvas>
     <div class="container">
-      <p class="eyebrow">בלוג · סידור עבודה</p>
-      <h1>סידור משמרות לכמה סניפים</h1>
-      <div class="article-meta"><span>27 באוגוסט 2026</span><span>·</span><span>זמן קריאה: 6 דקות</span></div>
+      <p class="eyebrow">בלוג</p>
+      <h1>התוכן הזה עבר לעמוד מורחב</h1>
     </div>
   </section>
-
   <section>
     <div class="container">
       <div class="article-body reveal">
-
-        <p>סידור עבודה בגיליון אקסל עבד טוב כל עוד היה סניף אחד. ברגע שנפתח סניף שני, ואז שלישי, המנהל מוצא את עצמו מנהל כמה גיליונות נפרדים, מנסה לזכור מי זמין איפה, ומגלה שעובד שאמור היה לכסות משמרת בסניף אחד רשום בטעות גם בסניף אחר באותה שעה.</p>
-
-        <h2>הבעיה: מה שעבד לסניף אחד קורס עם כמה סניפים</h2>
-        <p>ניהול ידני של סידור עבודה כבר דורש תשומת לב רבה לסניף בודד. כשמתווספים סניפים, הבעיה לא רק מוכפלת — היא משתנה באופיה: צריך לדעת מי יכול לעבוד באיזה סניף, למנוע כפל שיבוץ בין סניפים, ולשמור על תמונה כוללת של כל הצוות בכל המיקומים בו-זמנית. זה בדיוק המקום שבו גיליונות נפרדים מתחילים להתפרק.</p>
-
-        <h2>הפתרון: תמונה אחת לכל הסניפים</h2>
-        <p>זו בדיוק הבעיה ש-A.L Systems, בניהולו של אדיר לוי משדרות, בנתה עבורה את <b><a href="../systems.html#shifts">ShiftSync</a></b> — מערכת סידור עבודה שמנהלת את כל הסניפים מתוך מערכת אחת, עם ראייה מלאה של מי זמין איפה:</p>
-
-        <div class="shot-frame" style="margin:28px 0;">
-          <div class="shot-bar"><span class="mark">A.L</span><span class="sep"></span><span class="label">סידור עבודה</span></div>
-          <div class="shot-media" style="aspect-ratio:1.840"><img class="shot-img" src="../assets/systems/shifts-roster-anon.webp" alt="מערכת ShiftSync המנהלת סידור עבודה לכמה סניפים מתוך מערכת אחת" loading="lazy" decoding="async"></div>
-        </div>
-
-        <ul>
-          <li><b>ראייה מלאה של כל הסניפים</b> — בלי לעבור בין גיליונות נפרדים</li>
-          <li><b>מניעת כפל שיבוץ</b> — המערכת מזהה אם עובד משובץ לשתי משמרות חופפות בסניפים שונים</li>
-          <li><b>שיבוץ גמיש בין סניפים</b> — עובדים שיכולים לעבוד בכמה מיקומים משובצים לפי זמינות אמיתית</li>
-        </ul>
-
-        <blockquote class="pull-quote">סניף אחד אפשר לנהל בראש. שלושה סניפים דורשים מערכת — אחרת משהו נופל בין הכיסאות.</blockquote>
-
-        <h2>מה זה משנה בפועל</h2>
-        <p>במקום לנהל כל סניף כעולם נפרד, המנהל רואה תמונה אחת מאוחדת — וזה מה שמאפשר להמשיך לגדול בלי שכל סניף נוסף יהפוך את ניהול כוח האדם למסובך יותר באופן אקספוננציאלי. כשעובד מודיע ברגע האחרון שהוא לא מגיע, המנהל לא צריך לדעת בעל פה מי עובד באיזה סניף — המערכת מציגה מיד מי זמין וחוקי להחליף, בכל הסניפים, לא רק באחד.</p>
-
-        <h2>כפל שיבוץ הוא הסיכון השקט ברשתות</h2>
-        <p>בגיליונות נפרדים, אין שום דבר שבולם שיבוץ כפול — עובד שמופיע במשמרת בוקר בסניף אחד ובמשמרת צהריים בסניף שחופפת חלקית, בלי ששום מערכת מתריעה על זה. זה מתגלה בדרך כלל כשהעובד לא מגיע לאחד מהם, או כשהוא מגיע עייף משתי משמרות שלא היו צריכות להיפגש. בדיקה אוטומטית של חפיפות בין כל הסניפים מונעת את זה מלכתחילה, לא מגלה את זה בדיעבד.</p>
-
-        <h2>גדילה בלי להכפיל את העבודה הניהולית</h2>
-        <p>פתיחת סניף חדש היא בדרך כלל חדשות טובות לעסק — אבל כשסידור העבודה בנוי על גיליון נפרד לכל מיקום, היא גם אומרת עוד קובץ לנהל, עוד זמינות לעקוב אחריה בנפרד, ועוד סיכוי לטעות. מערכת שבנויה מראש לכמה סניפים לא מרגישה את ההבדל בין סניף שלישי לרביעי — הוספת מיקום חדש מתווספת לתמונה הקיימת, לא מכפילה אותה.</p>
-
-        <h2>אקסל נפרד לכל סניף מול מערכת אחת</h2>
-        <div class="compare-card reveal">
-          <table class="compare-table">
-            <thead><tr><th>מה קורה בפועל</th><th>גיליון נפרד לכל סניף</th><th class="col-us">ShiftSync</th></tr></thead>
-            <tbody>
-              <tr><td>תמונה כוללת של כל הסניפים</td><td>דורש מעבר בין קבצים</td><td class="col-us ok">מסך אחד לכל הרשת</td></tr>
-              <tr><td>כפל שיבוץ בין סניפים</td><td>לא מתגלה עד שקורה</td><td class="col-us ok">נבדק ונמנע אוטומטית</td></tr>
-              <tr><td>עובד שעובד בכמה סניפים</td><td>תלוי בזיכרון המנהל</td><td class="col-us ok">משובץ לפי זמינות אמיתית</td></tr>
-              <tr><td>פתיחת סניף חדש</td><td>עוד קובץ, עוד עבודה ידנית</td><td class="col-us ok">מתווסף לתמונה הקיימת</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="demo-cta">
-          <p class="eyebrow">הדגמה חיה</p>
-          <h3>נסו בעצמכם: אילוצים, אישור וסידור</h3>
-          <p>ההדגמה מראה את המסלול המלא: עובד שולח אילוצים, המנהלת מאשרת או משנה, והסידור השבועי נבנה ונשלח לכולם. אותו מסלול, בלי קובץ נפרד לכל סניף. הכל מדומה, בלי הרשמה ובלי להתקין כלום.</p>
-          <div class="demo-cta-actions"><a href="../demo/shiftsync/" class="btn btn-gold">להדגמה חיה של ShiftSync</a> <a href="https://wa.me/972509143496?text=%D7%94%D7%99%D7%99%2C%20%D7%A7%D7%A8%D7%90%D7%AA%D7%99%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%A2%D7%9C%20ShiftSync%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%95%D7%93" target="_blank" rel="noopener" class="btn btn-ghost">שאלות? בוואטסאפ</a></div>
-        </div>
-
-        <h2>למי זה הכי מתאים</h2>
-        <p>לרשתות מסעדות, חנויות ועסקי שירות עם יותר מסניף אחד, שרוצים לנהל את כל כוח האדם ממקום אחד בלי לאבד שליטה ככל שהעסק מתרחב. למי שמחפש גם פתרון לסידור משמרות בסניף בודד, כל העקרונות הבסיסיים — זמינות, חוקי מנוחה, החלפות של הרגע האחרון — מתוארים במדריך סידור עבודה ומשמרות.</p>
-
-        <h2>שאלות נפוצות</h2>
-        <div class="faq-list reveal">
-          <details class="faq-item">
-            <summary>מה משתנה כשעובר מסניף אחד לכמה סניפים?
-              <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>
-            </summary>
-            <p class="faq-answer">הבעיה לא רק מוכפלת — היא משתנה באופיה. צריך לדעת מי יכול לעבוד באיזה סניף, למנוע כפל שיבוץ בין סניפים, ולשמור על תמונה כוללת של כל הצוות בכל המיקומים בו-זמנית.</p>
-          </details>
-          <details class="faq-item">
-            <summary>המערכת מזהה אם עובד משובץ בטעות לשתי משמרות חופפות בסניפים שונים?
-              <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>
-            </summary>
-            <p class="faq-answer">כן. ShiftSync מזהה חפיפות בין סניפים ומונעת כפל שיבוץ, כך שעובד לא יכול להיות משובץ לשתי משמרות באותה שעה בשני מקומות.</p>
-          </details>
-          <details class="faq-item">
-            <summary>אפשר לשבץ עובד שעובד בכמה סניפים לפי הצורך?
-              <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>
-            </summary>
-            <p class="faq-answer">כן. עובדים שיכולים לעבוד בכמה מיקומים משובצים לפי זמינות אמיתית, ולא לפי מה שהמנהל זוכר מי יכול לעבוד איפה.</p>
-          </details>
-          <details class="faq-item">
-            <summary>פתיחת סניף חדש מכפילה את העבודה הידנית?
-              <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>
-            </summary>
-            <p class="faq-answer">לא. המערכת בנויה לנהל את כל הסניפים מתוך מקום אחד, כך שהוספת סניף חדש מתווספת לתמונה הקיימת במקום להכפיל את העבודה הידנית.</p>
-          </details>
-        </div>
-
-      </div>
-
-      <div class="article-cta reveal">
-        <p>רוצים לראות איך סידור עבודה לכמה סניפים ייראה ברשת שלכם?</p>
-        <a href="../contact.html" class="btn btn-gold">קבעו שיחת ייעוץ חינם</a>
+        <p>הפוסט "סידור משמרות לכמה סניפים" מוזג לעמוד מקיף יותר על הנושא, כדי שלא יהיה תוכן כפול באתר. אתם מועברים אוטומטית.</p>
+        <p>אם זה לא קרה: <a href="shift-scheduling-excel-breaks.html"><b>טבלת סידור עבודה ומשמרות: איך בונים נכון, ומתי אקסל כבר לא מספיק</b></a>.</p>
       </div>
     </div>
   </section>
-
 </main>
 
 <div class="v2-sticky" aria-label="יצירת קשר מהירה">
@@ -228,52 +72,12 @@
 
 <footer class="site-footer">
   <div class="container">
-    <div class="footer-grid">
-      <div>
-        <div class="footer-brand">
-          <img src="../assets/logo-mark-transparent.png" alt="A.L">
-          <strong>A.L Systems</strong>
-        </div>
-        <p style="color:rgba(251,248,242,0.65); font-size:0.92rem; max-width:32ch;">מערכות AI מותאמות אישית לעסקים — בנייה מותאמת אישית של כלי עבודה חכמים לעסקים. פועלים משדרות ומשרתים לקוחות בכל הארץ.</p>
-      </div>
-      <div>
-        <h4>ניווט</h4>
-        <ul class="footer-links">
-          <li><a href="../index.html">בית</a></li>
-          <li><a href="../systems.html">מערכות</a></li>
-          <li><a href="../ai-agent-for-business.html">סוכן AI לעסק</a></li>
-          <li><a href="../tools/">כלים חינמיים לעסקים</a></li>
-          <li><a href="../blog.html">בלוג</a></li>
-          <li><a href="../about.html">אודות</a></li>
-          <li><a href="../contact.html">צור קשר</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>המוצרים שלנו</h4>
-        <ul class="footer-links">
-          <li><a href="https://stopzkor.co.il/" target="_blank" rel="noopener">StopZkor ↗</a></li>
-          <li><a href="https://callio-ai.com/landing" target="_blank" rel="noopener">Callio ↗</a></li>
-          <li><a href="https://parkingcar-9mp.pages.dev/" target="_blank" rel="noopener">ParkingCar ↗</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>יצירת קשר</h4>
-        <ul class="footer-links">
-          <li><a href="tel:0509143496">050-9143496</a></li>
-          <li><a href="mailto:info@al-systems.co.il">info@al-systems.co.il</a></li>
-        </ul>
-      </div>
-    </div>
     <div class="footer-bottom">
       <span>© 2026 A.L Systems · כל הזכויות שמורות</span>
       <div class="footer-legal"><a href="../privacy.html">מדיניות פרטיות</a><a href="../terms.html">תנאי שימוש</a><a href="../accessibility.html">הצהרת נגישות</a></div>
     </div>
   </div>
 </footer>
-
-<a class="wa-float" href="https://wa.me/972509143496" target="_blank" rel="noopener" aria-label="שיחה בוואטסאפ">
-  <svg viewBox="0 0 24 24"><path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4c-4.38 0-7.94 3.56-7.94 7.94 0 1.4.37 2.76 1.06 3.96L4 20l4.2-1.1a7.9 7.9 0 0 0 3.85 1h.01c4.38 0 7.94-3.56 7.94-7.94 0-2.12-.83-4.11-2.4-5.64zm-5.55 12.2h-.01a6.6 6.6 0 0 1-3.36-.92l-.24-.14-2.5.65.67-2.44-.16-.25a6.55 6.55 0 0 1-1-3.48c0-3.63 2.96-6.59 6.6-6.59 1.76 0 3.42.69 4.66 1.93a6.55 6.55 0 0 1 1.93 4.67c0 3.63-2.96 6.57-6.59 6.57zm3.6-4.93c-.2-.1-1.17-.58-1.35-.64-.18-.07-.31-.1-.44.1-.13.2-.5.64-.62.77-.11.13-.23.14-.42.05a5.4 5.4 0 0 1-1.6-.99 6 6 0 0 1-1.1-1.37c-.12-.2 0-.3.09-.4.09-.1.2-.24.29-.36.1-.12.13-.2.2-.33.06-.13.03-.25-.02-.35-.05-.1-.44-1.06-.6-1.45-.16-.38-.32-.33-.44-.33h-.38c-.13 0-.34.05-.52.25-.18.2-.68.66-.68 1.62 0 .95.7 1.87.8 2 .1.13 1.37 2.1 3.33 2.94.46.2.83.32 1.11.41.47.15.9.13 1.24.08.38-.06 1.17-.48 1.33-.94.16-.46.16-.86.11-.94-.05-.08-.18-.13-.38-.23z"/></svg>
-</a>
 
 <script src="../js/main.js"></script>
 <script src="../js/cookie-consent.js" defer></script>
