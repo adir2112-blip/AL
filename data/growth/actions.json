@@ -623,5 +623,54 @@
   "pr": "https://github.com/azriasolutions-coder/stopzkor/pull/149",
   "by": "claude",
   "rollback": "revert ל-PR 149 (מחיקת שורה אחת ב-landing/_redirects)"
+ },
+ {
+  "id": "2026-12-21-callio-strengthen_page--landing-telephony-faq",
+  "date": "2026-12-21",
+  "type": "strengthen_page",
+  "product": "callio",
+  "page": "/landing",
+  "metric": "page",
+  "what": "שאלה נפוצה חדשה ב-/landing: אילו פתרונות AI לניתוח שיחות מכירה משתלבים עם מערכת הטלפוניה (3CX, Webhook, API, העלאת קבצים) + קישור לעמוד חיבור המרכזייה. החיפוש היה במקום 9 עם 10 הופעות ו-0 קליקים.",
+  "pr": "https://github.com/adir2112-blip/callio/pull/104",
+  "by": "claude",
+  "rollback": "revert ל-callio#104"
+ },
+ {
+  "id": "2026-12-21-callio-cross_link--tamlul-sichot-telefon-from-free-tool",
+  "date": "2026-12-21",
+  "type": "cross_link",
+  "product": "callio",
+  "page": "/tamlul-sichot-telefon",
+  "metric": "page",
+  "what": "שורת קישור מתחת לכלי התמלול החינמי: ״תמלול שיחות טלפון בעברית״ → /tamlul-sichot-telefon, כדי ששני העמודים לא יתחרו על ״תמלול שיחות״ (חינמי במקום 61, עמוד הטלפון במקום 98).",
+  "pr": "https://github.com/adir2112-blip/callio/pull/105",
+  "by": "claude",
+  "rollback": "revert ל-callio#105"
+ },
+ {
+  "id": "2026-12-21-callio-ctr_fix--tamlul-hakladot-bechinam-title-restore",
+  "date": "2026-12-21",
+  "type": "ctr_fix",
+  "product": "callio",
+  "page": "/tamlul-hakladot-bechinam",
+  "metric": "page",
+  "what": "החזרת הכותרת של עמוד התמלול החינמי למה שהיה לפני PR 99, כי ״תמלול הקלטות״ ירד ממקום 36.6 ל-51.8 אחרי שינוי הכותרת.",
+  "pr": "https://github.com/adir2112-blip/callio/pull/106",
+  "by": "claude",
+  "rollback": "revert ל-callio#106 (חוזר לכותרת של PR 99)"
+ },
+ {
+  "id": "2026-12-21-callio-strengthen_page--blog-customer-segmentation-from-phone-calls",
+  "date": "2026-12-21",
+  "type": "strengthen_page",
+  "product": "callio",
+  "page": "/blog/customer-segmentation-from-phone-calls",
+  "metric": "page",
+  "what": "פרק וטבלה על חמשת סוגי הסגמנטציה המקובלים (דמוגרפית, גאוגרפית, התנהגותית, פסיכוגרפית, לפי ערך) עם גשר לפילוח משיחות, ושאלה נפוצה ״מה ההבדל בין סגמנטציה, פילוח וסגמנט״. החיפוש ״סגמנטציה של לקוחות״ עלה ממקום 39.3 ל-17.2 (13 הופעות, 12-18.12).",
+  "baseline_manual": "12-18.12: ״סגמנטציה של לקוחות״ מקום 17.2, 13 הופעות, 0 קליקים",
+  "pr": "https://github.com/adir2112-blip/callio/pull/107",
+  "by": "claude",
+  "rollback": "revert ל-callio#107"
  }
 ]
