@@ -15,19 +15,19 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>מחשבון שעות עבודה ושעות נוספות (125%, 150%) | A.L Systems</title>
-<meta name="description" content="מחשבון שעות עבודה חינמי: רושמים שעת כניסה ויציאה לכל יום והפסקות, ומקבלים סיכום שבועי, שעות נוספות 125% ו-150% לפי שבוע של 5 או 6 ימים ושכר משוער.">
+<title>מחשבון שעות עבודה ושעות נוספות 2026: 125%, 150%, שבת ולילה | A.L Systems</title>
+<meta name="description" content="מחשבון שעות עבודה חינמי לשנת 2026: רושמים כניסה, יציאה והפסקה לכל יום, ומקבלים שעות נוספות 125% ו-150%, שבת וחג (150%-200%), משמרת לילה ושכר לפי שעה או חודשי (÷182).">
 <link rel="canonical" href="https://al-systems.co.il/tools/work-hours-calculator.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
 <meta property="og:site_name" content="A.L Systems">
-<meta property="og:title" content="מחשבון שעות עבודה ושעות נוספות (125%, 150%) | A.L Systems">
-<meta property="og:description" content="מחשבון שעות עבודה חינמי: רושמים שעת כניסה ויציאה לכל יום והפסקות, ומקבלים סיכום שבועי, שעות נוספות 125% ו-150% לפי שבוע של 5 או 6 ימים ושכר משוער.">
+<meta property="og:title" content="מחשבון שעות עבודה ושעות נוספות 2026: 125%, 150%, שבת ולילה | A.L Systems">
+<meta property="og:description" content="מחשבון שעות עבודה חינמי לשנת 2026: רושמים כניסה, יציאה והפסקה לכל יום, ומקבלים שעות נוספות 125% ו-150%, שבת וחג (150%-200%), משמרת לילה ושכר לפי שעה או חודשי (÷182).">
 <meta property="og:url" content="https://al-systems.co.il/tools/work-hours-calculator.html">
 <meta property="og:image" content="https://al-systems.co.il/assets/og/tools-work-hours-calculator.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="מחשבון שעות עבודה ושעות נוספות (125%, 150%) | A.L Systems">
-<meta name="twitter:description" content="מחשבון שעות עבודה חינמי: רושמים שעת כניסה ויציאה לכל יום והפסקות, ומקבלים סיכום שבועי, שעות נוספות 125% ו-150% לפי שבוע של 5 או 6 ימים ושכר משוער.">
+<meta name="twitter:title" content="מחשבון שעות עבודה ושעות נוספות 2026: 125%, 150%, שבת ולילה | A.L Systems">
+<meta name="twitter:description" content="מחשבון שעות עבודה חינמי לשנת 2026: רושמים כניסה, יציאה והפסקה לכל יום, ומקבלים שעות נוספות 125% ו-150%, שבת וחג (150%-200%), משמרת לילה ושכר לפי שעה או חודשי (÷182).">
 <meta name="twitter:image" content="https://al-systems.co.il/assets/og/tools-work-hours-calculator.png">
 <link rel="icon" href="../assets/logo-mark-transparent.png">
 <link rel="preload" href="../assets/fonts/frank-ruhl-libre-hebrew.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../assets/fonts/assistant-hebrew.woff2" as="font" type="font/woff2" crossorigin>
@@ -145,7 +145,7 @@
       "name": "המחשבון מתאים לעבודה בשבת או במשמרות לילה?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "לא באופן מלא. בשבת ובחג יש תוספת נפרדת, ובמשמרת לילה יום העבודה קצר יותר. במקרים כאלה התוצאה היא הערכה בלבד."
+        "text": "כן. בכל שורה בוחרים סוג יום: ביום ״שבת/חג״ השעות הרגילות מחושבות לפי 150%, השעתיים הנוספות לפי 175% ומשם 200%, ובמשמרת ״לילה״ השעות הנוספות מתחילות אחרי 7 שעות."
       }
     }
   ]
@@ -159,20 +159,25 @@
 .wh-table .day{ font-weight:700; color:var(--ink); white-space:nowrap; font-size:.95rem; }
 .wh-table .hrs{ font-variant-numeric:tabular-nums; font-weight:700; color:var(--gold-deep); white-space:nowrap; text-align:center; }
 .wh-table .brk{ width:76px; }
+.wh-table select{ padding:8px 6px; font:inherit; font-size:.9rem; border:1px solid #e3dccd; border-radius:10px; background:#fff; color:var(--ink); max-width:100%; }
 .wh-set{ display:flex; flex-wrap:wrap; gap:14px 22px; align-items:flex-end; margin-bottom:12px; }
 .wh-set .tl-field{ margin:0; }
+.tl-rates{ width:100%; border-collapse:collapse; margin:10px 0 14px; font-size:.95rem; }
+.tl-rates th, .tl-rates td{ border-bottom:1px solid #ece5d7; padding:9px 8px; text-align:right; }
+.tl-rates th{ font-weight:700; color:var(--ink); background:#faf7f1; }
 @media (max-width:560px){
   .wh-table thead{ display:none; }
   .wh-table, .wh-table tbody{ display:block; width:100%; }
   .wh-table input[type=time]{ padding:9px 4px !important; font-size:.9rem !important; }
   .wh-table tr{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) 62px 30px; gap:6px; background:#faf7f1; border-radius:12px; padding:8px; margin-bottom:8px; }
   .wh-table td{ padding:0; }
-  .wh-table td:nth-child(1){ grid-column:1 / 3; grid-row:1; }
-  .wh-table td:nth-child(5){ grid-column:3 / 5; grid-row:1; text-align:left; }
-  .wh-table td:nth-child(2){ grid-column:1; grid-row:2; }
-  .wh-table td:nth-child(3){ grid-column:2; grid-row:2; }
-  .wh-table td:nth-child(4){ grid-column:3; grid-row:2; width:auto; }
-  .wh-table td:nth-child(6){ grid-column:4; grid-row:2; }
+  .wh-table td:nth-child(1){ grid-column:1; grid-row:1; }
+  .wh-table td:nth-child(2){ grid-column:2; grid-row:1; }
+  .wh-table td:nth-child(6){ grid-column:3 / 5; grid-row:1; text-align:left; }
+  .wh-table td:nth-child(3){ grid-column:1; grid-row:2; }
+  .wh-table td:nth-child(4){ grid-column:2; grid-row:2; }
+  .wh-table td:nth-child(5){ grid-column:3; grid-row:2; width:auto; }
+  .wh-table td:nth-child(7){ grid-column:4; grid-row:2; }
   .wh-table input{ min-width:0; }
 }
 </style>
@@ -216,8 +221,8 @@
     <div class="container">
       <nav class="tl-crumbs" aria-label="פירורי לחם"><a href="../index.html">A.L Systems</a> › <a href="./">כלים חינמיים</a> › <span>מחשבון שעות עבודה</span></nav>
       <p class="eyebrow">כלי חינמי · שעות ושכר</p>
-      <h1>מחשבון שעות עבודה ושעות נוספות</h1>
-      <p>רושמים מתי התחלתם ומתי סיימתם בכל יום, כמה דקות הפסקה היו, ואם רוצים גם שכר לשעה. המחשבון מסכם את השבוע, מפריד בין שעות רגילות לשעות נוספות של 125% ו-150%, ומחשב שכר משוער.</p>
+      <h1>מחשבון שעות עבודה ושעות נוספות 2026</h1>
+      <p>רושמים מתי התחלתם ומתי סיימתם בכל יום, כמה דקות הפסקה היו, ובוחרים אם זה יום רגיל, משמרת לילה או שבת וחג. המחשבון מסכם את השבוע, מפריד בין שעות רגילות, שעות נוספות של 125% ו-150% ותעריפי שבת של 150% עד 200%, ומחשב שכר משוער גם לעובד חודשי.</p>
     </div>
   </section>
 
@@ -233,14 +238,21 @@
               <button type="button" data-n="6">6 ימים (8 שעות ביום)</button>
             </div>
           </div>
+          <div class="tl-field">
+            <span class="tl-lbl">סוג שכר</span>
+            <div class="tl-seg" id="whPayMode">
+              <button type="button" class="on" data-m="h">שכר לשעה</button>
+              <button type="button" data-m="m">שכר חודשי</button>
+            </div>
+          </div>
           <label class="tl-field" style="max-width:170px">
-            <span>שכר לשעה (₪, לא חובה)</span>
+            <span id="whWageLbl">שכר לשעה (₪, לא חובה)</span>
             <input type="number" id="whWage" inputmode="decimal" min="0" step="any" placeholder="לדוגמה 40" dir="ltr">
           </label>
         </div>
         <div style="overflow-x:auto">
         <table class="wh-table">
-          <thead><tr><th>יום</th><th>כניסה</th><th>יציאה</th><th class="brk">הפסקה (דק')</th><th style="text-align:center">שעות</th><th></th></tr></thead>
+          <thead><tr><th>יום</th><th>סוג יום</th><th>כניסה</th><th>יציאה</th><th class="brk">הפסקה (דק')</th><th style="text-align:center">שעות</th><th></th></tr></thead>
           <tbody id="whRows"></tbody>
         </table>
         </div>
@@ -257,6 +269,9 @@
                 <div class="ln"><span>שעות רגילות (100%)</span><b><bdi dir="ltr" id="whReg">0:00</bdi></b></div>
                 <div class="ln"><span>שעות נוספות 125%</span><b><bdi dir="ltr" id="wh125">0:00</bdi></b></div>
                 <div class="ln"><span>שעות נוספות 150%</span><b><bdi dir="ltr" id="wh150">0:00</bdi></b></div>
+                <div class="ln wh-rest" hidden><span>שבת/חג 150%</span><b><bdi dir="ltr" id="whS150">0:00</bdi></b></div>
+                <div class="ln wh-rest" hidden><span>שבת/חג נוספות 175%</span><b><bdi dir="ltr" id="whS175">0:00</bdi></b></div>
+                <div class="ln wh-rest" hidden><span>שבת/חג נוספות 200%</span><b><bdi dir="ltr" id="whS200">0:00</bdi></b></div>
               </div>
             </div>
             <div>
@@ -264,13 +279,15 @@
               <span class="big"><bdi dir="ltr" id="whPay">—</bdi></span>
               <div class="lines">
                 <div class="ln"><span>שעות משוקללות</span><b><bdi dir="ltr" id="whWeighted">0.00</bdi></b></div>
+                <div class="ln"><span>ערך שעה</span><b><bdi dir="ltr" id="whHourly">—</bdi></b></div>
+                <div class="ln"><span>מזה תוספות (נוספות, שבת)</span><b><bdi dir="ltr" id="whExtra">—</bdi></b></div>
                 <div class="ln"><span>הערכה לחודש (×4.33)</span><b><bdi dir="ltr" id="whMonth">—</bdi></b></div>
                 <div class="ln"><span>שעות בחודש (×4.33)</span><b><bdi dir="ltr" id="whMonthH">0:00</bdi></b></div>
               </div>
             </div>
           </div>
           <div class="tl-btns" style="margin-top:14px"><button type="button" class="tl-small-btn" id="whCopy">העתקת הסיכום</button></div>
-          <p class="note">החישוב: עד 8.6 שעות ביום (או 8 בשבוע של 6 ימים) שעות רגילות, השעתיים הבאות 125% וכל השאר 150%. שעות רגילות מעל 42 בשבוע עוברות ל-125%. משמרות לילה, שבת וחג לא נכללות. זו הערכה ולא תחליף לתלוש או לייעוץ.</p>
+          <p class="note">החישוב: עד 8.6 שעות ביום (או 8 בשבוע של 6 ימים) שעות רגילות, השעתיים הבאות 125% וכל השאר 150%. במשמרת לילה יום העבודה הרגיל הוא 7 שעות. בשבת ובחג כל שעה רגילה 150%, השעתיים הנוספות הראשונות 175% ומשם 200%. שעות רגילות מעל 42 בשבוע עוברות ל-125%. בשכר חודשי ערך השעה הוא השכר חלקי 182. זו הערכה ולא תחליף לתלוש או לייעוץ.</p>
         </div>
       </div>
     </div>
@@ -302,7 +319,7 @@
           <li><strong>מהשעה הנוספת השלישית ואילך</strong> השכר הוא לפחות 150%.</li>
           <li><strong>שעות רגילות מעל 42 בשבוע</strong> נחשבות גם הן שעות נוספות, גם אם באף יום לא עברתם את המכסה היומית.</li>
         </ul>
-        <p>יש מקרים שהמחשבון לא מכסה: משמרות לילה (שבהן יום העבודה קצר יותר), עבודה בשבת ובחג, הסכמים קיבוציים, צווי הרחבה בענפים מסוימים, ועובדים בתפקידי אמון שלא זכאים לשעות נוספות. במקרים כאלה כדאי לבדוק באתר "כל זכות" או מול מנהל החשבונות.</p>
+        <p>משמרות לילה ועבודה בשבת ובחג המחשבון כן מחשב: בוחרים בכל שורה את סוג היום. יש מקרים שהוא לא מכסה: הסכמים קיבוציים, צווי הרחבה בענפים מסוימים, ועובדים בתפקידי אמון שלא זכאים לשעות נוספות. במקרים כאלה כדאי לבדוק באתר "כל זכות" או מול מנהל החשבונות.</p>
 
         <h2>דוגמה</h2>
         <p>עובד בשבוע של 5 ימים עבד ביום מסוים מ-08:00 עד 19:00 עם 30 דקות הפסקה, כלומר 10.5 שעות. 8.6 שעות הן שעות רגילות, ו-1.9 השעות שנשארו משולמות לפי 125%. בשכר של 40 ₪ לשעה, היום הזה שווה 8.6 × 40 + 1.9 × 50 = 439 ₪.</p>
@@ -313,7 +330,21 @@
         <p>עובד שמקבל <strong>שכר חודשי</strong> צריך קודם לדעת כמה שווה לו שעה אחת, ורק אחר כך לחשב שעות נוספות. מחלקים את השכר החודשי הבסיסי ב-182, כי זה מספר שעות העבודה בחודש במשרה מלאה. למשל, שכר של 9,100 ₪ בחודש הוא 9,100 ÷ 182 = 50 ₪ לשעה. שעה נוספת ב-125% שווה אז 62.5 ₪, ושעה ב-150% שווה 75 ₪. מי שעבד בשבוע מסוים שתי שעות נוספות ב-125% ועוד שעה ב-150% זכאי לתוספת של 2 × 62.5 + 75 = 200 ₪. את ערך השעה שיצא רושמים בשדה ״שכר לשעה״ במחשבון, ומקבלים את החישוב לכל השבוע.</p>
 
         <h2>שעות נוספות בשבת, בחג ובמשמרת לילה</h2>
-        <p>עבודה ביום המנוחה השבועי או בחג משולמת לפחות לפי <strong>150%</strong> כבר מהשעה הראשונה. אם גם שם עוברים את יום העבודה הרגיל, מקובל לשלם 175% על השעתיים הנוספות הראשונות ו-200% מהשעה הנוספת השלישית. דוגמה: עובד בשכר של 40 ₪ לשעה עבד 8 שעות בשבת. כל השעות משולמות לפי 60 ₪, כלומר 480 ₪. במשמרת לילה, כלומר משמרת שלפחות שעתיים ממנה הן בין 22:00 ל-06:00, יום העבודה הרגיל קצר יותר ועומד על 7 שעות, ולכן השעות הנוספות מתחילות מוקדם יותר. המחשבון כאן לא מחשב את המקרים האלה, אז כדאי לחשב ימים כאלה בנפרד לפי התעריפים שלמעלה.</p>
+        <p>עבודה ביום המנוחה השבועי או בחג משולמת לפחות לפי <strong>150%</strong> כבר מהשעה הראשונה. אם גם שם עוברים את יום העבודה הרגיל, מקובל לשלם 175% על השעתיים הנוספות הראשונות ו-200% מהשעה הנוספת השלישית. דוגמה: עובד בשכר של 40 ₪ לשעה עבד 8 שעות בשבת. כל השעות משולמות לפי 60 ₪, כלומר 480 ₪. במשמרת לילה, כלומר משמרת שלפחות שעתיים ממנה הן בין 22:00 ל-06:00, יום העבודה הרגיל קצר יותר ועומד על 7 שעות, ולכן השעות הנוספות מתחילות מוקדם יותר. במחשבון שלמעלה בוחרים בעמודה ״סוג יום״ את האפשרות ״שבת/חג״ או ״לילה״, והחישוב משתנה לבד.</p>
+
+        <h2>טבלת תעריפים: שעות נוספות, שבת, חג ולילה</h2>
+        <div style="overflow-x:auto">
+        <table class="tl-rates">
+          <thead><tr><th>מצב</th><th>שעות רגילות</th><th>שעתיים נוספות ראשונות</th><th>מהשעה הנוספת השלישית</th></tr></thead>
+          <tbody>
+            <tr><td>יום חול, שבוע של 5 ימים</td><td>עד 8.6 שעות, 100%</td><td>125%</td><td>150%</td></tr>
+            <tr><td>יום חול, שבוע של 6 ימים</td><td>עד 8 שעות, 100%</td><td>125%</td><td>150%</td></tr>
+            <tr><td>משמרת לילה</td><td>עד 7 שעות, 100%</td><td>125%</td><td>150%</td></tr>
+            <tr><td>שבת או חג</td><td>150%</td><td>175%</td><td>200%</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>בנוסף, שעות רגילות שעוברות 42 בשבוע נחשבות שעות נוספות. התעריפים בטבלה הם המינימום לפי חוק שעות עבודה ומנוחה וצו ההרחבה לקיצור שבוע העבודה. הסכם קיבוצי או חוזה אישי יכולים לקבוע יותר.</p>
 
         <h2>בדיקת שעות עבודה מול התלוש, צעד אחר צעד</h2>
         <p>כדי לבדוק אם קיבלתם את מה שמגיע לכם, צריך רישום של שעות הכניסה והיציאה האמיתיות, ולא רק הערכה. <strong>שלב 1:</strong> לאורך השבוע רושמים כל יום מתי נכנסתם, מתי יצאתם וכמה זמן נמשכה ההפסקה. <strong>שלב 2:</strong> בסוף השבוע מזינים את הנתונים במחשבון ולוחצים ״העתקת הסיכום״. <strong>שלב 3:</strong> כשמגיע התלוש, מחברים את הסיכומים של כל שבועות החודש ומשווים לשורות ״שעות נוספות 125%״ ו״שעות נוספות 150%״. אם בתלוש יש רק שורת <strong>שעות נוספות גלובליות</strong>, מכפילים את השעות שיצאו לכם בתעריף של כל אחת ובודקים שהסכום הגלובלי לא נמוך מהתוצאה. פער קבוע לאורך כמה חודשים הוא סיבה לפנות למעסיק או למנהל החשבונות עם הרישום שלכם.</p>
@@ -357,7 +388,7 @@
           <summary>המחשבון מתאים לעבודה בשבת או במשמרות לילה?
             <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>
           </summary>
-          <p class="faq-answer">לא באופן מלא. בשבת ובחג יש תוספת נפרדת, ובמשמרת לילה יום העבודה קצר יותר. במקרים כאלה התוצאה היא הערכה בלבד.</p>
+          <p class="faq-answer">כן. בכל שורה בוחרים סוג יום: ביום ״שבת/חג״ השעות הרגילות מחושבות לפי 150%, השעתיים הנוספות לפי 175% ומשם 200%, ובמשמרת ״לילה״ השעות הנוספות מתחילות אחרי 7 שעות.</p>
         </details>
         <details class="faq-item">
           <summary>כמה שעות זה 100 אחוז משרה?
@@ -539,12 +570,16 @@
 (function(){
   function $(id){ return document.getElementById(id); }
   var DAYS = ['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
-  var weekN = 5, rows = $('whRows');
+  var weekN = 5, payMode = 'h', rows = $('whRows');
+  var TYPES = [['reg','רגיל'],['night','לילה'],['rest','שבת/חג']];
   function hm(h){ var m = Math.round(h * 60); return Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0'); }
   function mins(t){ if (!t) return null; var p = t.split(':'); return (+p[0]) * 60 + (+p[1]); }
-  function addRow(day, s, e, b){
+  function addRow(day, s, e, b, type){
     var tr = document.createElement('tr');
+    type = type || (day === 'שבת' ? 'rest' : 'reg');
+    var opts = TYPES.map(function(t){ return '<option value="' + t[0] + '"' + (t[0] === type ? ' selected' : '') + '>' + t[1] + '</option>'; }).join('');
     tr.innerHTML = '<td class="day">' + day + '</td>' +
+      '<td><select class="t" aria-label="סוג יום, ' + day + '">' + opts + '</select></td>' +
       '<td><input type="time" class="s" value="' + (s || '') + '" aria-label="שעת כניסה, ' + day + '"></td>' +
       '<td><input type="time" class="e" value="' + (e || '') + '" aria-label="שעת יציאה, ' + day + '"></td>' +
       '<td class="brk"><input type="number" class="b" min="0" step="5" inputmode="numeric" value="' + (b == null ? '' : b) + '" dir="ltr" aria-label="דקות הפסקה, ' + day + '"></td>' +
@@ -557,7 +592,7 @@
     for (var i = 0; i < 5; i++) addRow(DAYS[i], '08:00', '17:00', 30);
   }
   function calc(){
-    var norm = weekN === 5 ? 8.6 : 8, reg = 0, o125 = 0, o150 = 0, any = false;
+    var norm = weekN === 5 ? 8.6 : 8, reg = 0, o125 = 0, o150 = 0, s150 = 0, s175 = 0, s200 = 0, any = false;
     rows.querySelectorAll('tr').forEach(function(tr){
       var s = mins(tr.querySelector('.s').value), e = mins(tr.querySelector('.e').value), b = parseFloat(tr.querySelector('.b').value) || 0;
       var h = 0;
@@ -566,18 +601,37 @@
         h = Math.max(0, d - b) / 60; any = true;
       }
       tr.querySelector('.hrs').textContent = hm(h);
-      var r = Math.min(h, norm), x = Math.max(0, h - norm);
-      reg += r; o125 += Math.min(x, 2); o150 += Math.max(0, x - 2);
+      var type = tr.querySelector('.t').value, dn = type === 'night' ? 7 : norm; // night shift: 7-hour day
+      var r = Math.min(h, dn), x = Math.max(0, h - dn);
+      if (type === 'rest') { s150 += r; s175 += Math.min(x, 2); s200 += Math.max(0, x - 2); }
+      else { reg += r; o125 += Math.min(x, 2); o150 += Math.max(0, x - 2); }
     });
     if (reg > 42) { o125 += reg - 42; reg = 42; } // weekly cap
-    var total = reg + o125 + o150, weighted = reg + o125 * 1.25 + o150 * 1.5, wage = parseFloat($('whWage').value);
+    var total = reg + o125 + o150 + s150 + s175 + s200;
+    var weighted = reg + o125 * 1.25 + o150 * 1.5 + s150 * 1.5 + s175 * 1.75 + s200 * 2;
+    var raw = parseFloat($('whWage').value), wage = raw > 0 ? (payMode === 'm' ? raw / 182 : raw) : 0;
     $('whTotal').textContent = hm(total); $('whReg').textContent = hm(reg); $('wh125').textContent = hm(o125); $('wh150').textContent = hm(o150);
+    $('whS150').textContent = hm(s150); $('whS175').textContent = hm(s175); $('whS200').textContent = hm(s200);
+    var hasRest = s150 + s175 + s200 > 0;
+    document.querySelectorAll('.wh-rest').forEach(function(el){ el.hidden = !hasRest; });
     $('whWeighted').textContent = alMoney(weighted); $('whMonthH').textContent = hm(total * 4.33);
-    if (wage > 0) { $('whPay').textContent = alMoney(weighted * wage) + ' ₪'; $('whMonth').textContent = alMoney(weighted * wage * 4.33, 0) + ' ₪'; }
-    else { $('whPay').textContent = '—'; $('whMonth').textContent = '—'; }
-    return { total: total, reg: reg, o125: o125, o150: o150, weighted: weighted, wage: wage };
+    if (wage > 0) {
+      $('whPay').textContent = alMoney(weighted * wage) + ' ₪'; $('whMonth').textContent = alMoney(weighted * wage * 4.33, 0) + ' ₪';
+      $('whHourly').textContent = alMoney(wage) + ' ₪'; $('whExtra').textContent = alMoney((weighted - total) * wage) + ' ₪';
+    } else { $('whPay').textContent = '—'; $('whMonth').textContent = '—'; $('whHourly').textContent = '—'; $('whExtra').textContent = '—'; }
+    return { total: total, reg: reg, o125: o125, o150: o150, s150: s150, s175: s175, s200: s200, weighted: weighted, wage: wage };
   }
   rows.addEventListener('input', function(){ calc(); alToolUsed('hours'); });
+  rows.addEventListener('change', function(e){ if (e.target.classList.contains('t')) { calc(); alToolUsed('daytype'); } });
+  $('whPayMode').querySelectorAll('button').forEach(function(b){
+    b.addEventListener('click', function(){
+      payMode = b.getAttribute('data-m');
+      $('whPayMode').querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x === b); });
+      $('whWageLbl').textContent = payMode === 'm' ? 'שכר חודשי ברוטו (₪)' : 'שכר לשעה (₪, לא חובה)';
+      $('whWage').placeholder = payMode === 'm' ? 'לדוגמה 9100' : 'לדוגמה 40';
+      calc(); alToolUsed('paymode');
+    });
+  });
   $('whWage').addEventListener('input', function(){ calc(); alToolUsed('wage'); });
   $('whWeek').querySelectorAll('button').forEach(function(b){
     b.addEventListener('click', function(){
@@ -594,7 +648,7 @@
   $('whClear').addEventListener('click', function(){ rows.querySelectorAll('input').forEach(function(i){ i.value = ''; }); calc(); });
   $('whCopy').addEventListener('click', function(){
     var c = calc();
-    var t = 'סה"כ שעות: ' + hm(c.total) + '\nרגילות: ' + hm(c.reg) + '\n125%: ' + hm(c.o125) + '\n150%: ' + hm(c.o150) + (c.wage > 0 ? '\nשכר משוער לשבוע: ' + alMoney(c.weighted * c.wage) + ' ₪' : '');
+    var t = 'סה"כ שעות: ' + hm(c.total) + '\nרגילות: ' + hm(c.reg) + '\n125%: ' + hm(c.o125) + '\n150%: ' + hm(c.o150) + (c.s150 + c.s175 + c.s200 > 0 ? '\nשבת/חג 150%: ' + hm(c.s150) + '\nשבת/חג 175%: ' + hm(c.s175) + '\nשבת/חג 200%: ' + hm(c.s200) : '') + (c.wage > 0 ? '\nשכר משוער לשבוע: ' + alMoney(c.weighted * c.wage) + ' ₪' : '');
     alToolEvent('tool_copy'); alCopy(t, this);
   });
   defaults(); calc();
