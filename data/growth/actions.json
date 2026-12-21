@@ -708,5 +708,17 @@
   "by": "claude",
   "pr": "https://github.com/azriasolutions-coder/stopzkor/pull/150",
   "rollback": "להחזיר את PR 150 (revert)"
+ },
+ {
+  "id": "2026-12-21-parkingcar-technical--home-brand-schema-links",
+  "date": "2026-12-21",
+  "type": "technical",
+  "product": "parkingcar",
+  "page": "/",
+  "metric": "site",
+  "what": "עמוד הבית של ParkingCar: נתונים מובנים לגוגל (שם העסק ParkingCar עם השמות פארקינג קאר ו-Parking Car, אתר, ו-11 השאלות הנפוצות), קישורים מעמוד הבית לשני מדריכי בעלי החניות (/kama-ole-lehaskir-chanaya-bebinyan, /haskarat-chanaya-pratit), וכתובת ראשית (canonical) בעמודי נגישות/תקנון/פרטיות/מחיקת חשבון/הדגמה + נגישות במפת האתר. לפני: החיפוש parkingcar במקום 12 (8 הופעות, 0 קליקים, 28 יום); 0 עמודים באינדקס, 1 כפול בלי canonical.",
+  "pr": "https://github.com/adir2112-blip/ParkingCar/pull/11",
+  "by": "claude",
+  "rollback": "revert ל-PR 11 והעלאה מחדש מ-origin/main ל-Cloudflare Pages (wrangler pages deploy מ-worktree נקי)"
  }
 ]
