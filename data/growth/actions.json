@@ -611,5 +611,17 @@
   "pr": "https://github.com/adir2112-blip/ParkingCar/pull/8",
   "by": "claude",
   "rollback": "revert ל-PR 8 ול-PR 9 והעלאה מחדש מ-main ל-Cloudflare Pages"
+ },
+ {
+  "id": "2026-12-21-stopzkor-technical-call-summary-ai-301",
+  "date": "2026-12-21",
+  "type": "technical",
+  "product": "stopzkor",
+  "page": "/call-summary-ai.html",
+  "metric": "page",
+  "what": "הפניה קבועה מהכתובת בלי .html לדף סיכום שיחות AI, שנוסף אחרי איחוד הכתובות (PR 147), כדי שגוגל לא יפצל את הדף לשניים",
+  "pr": "https://github.com/azriasolutions-coder/stopzkor/pull/149",
+  "by": "claude",
+  "rollback": "revert ל-PR 149 (מחיקת שורה אחת ב-landing/_redirects)"
  }
 ]
