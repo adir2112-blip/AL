@@ -21,6 +21,7 @@
   {"id": "series-build", "name": "סדרות: בניית הפרקים שאושרו ותזמון פרסום", "product": "סדרות", "by": "auto", "days": [4, 5], "time": "10:00", "source": {"series": "build"}, "benefit": "פרקים שנבנו ותוזמנו; צפיות", "judge": "series"},
   {"id": "fb-stopzkor", "name": "פייסבוק StopZkor: חיפוש פוסטים + טיוטות תגובה", "product": "StopZkor", "by": "claude", "days": [0], "time": "19:15", "source": {"session": "fb-stopzkor"}, "benefit": "תגובות שפורסמו, תשובות והתקנות", "judge": "fb"},
   {"id": "fb-callio", "name": "פייסבוק Callio / A.L: חיפוש פוסטים + טיוטות תגובה", "product": "Callio", "by": "claude", "days": [1], "time": "09:15", "source": {"session": "fb-callio"}, "benefit": "תגובות שפורסמו, לידים", "judge": "fb"},
-  {"id": "ships-prices", "name": "קנינו+: השוואת מחירים לילית", "product": "קנינו+", "by": "auto", "days": [0, 1, 2, 3, 4, 5, 6], "time": "06:30", "source": {"task": "ShipsPricesNightly"}, "benefit": "מחירים מעודכנים באפליקציה", "judge": "infra"}
+  {"id": "ships-prices", "name": "קנינו+: השוואת מחירים לילית", "product": "קנינו+", "by": "auto", "days": [0, 1, 2, 3, 4, 5, 6], "time": "06:30", "source": {"task": "ShipsPricesNightly"}, "benefit": "מחירים מעודכנים באפליקציה", "judge": "infra"},
+  {"id": "login-alerts", "name": "התראת כניסות כושלות (הדרכות + ManagerHsbonot)", "product": "אבטחה", "by": "auto", "days": [0, 1, 2, 3, 4, 5, 6], "time": "כל שעה", "source": {"task": "AL Login Alerts"}, "benefit": "וואטסאפ לאדיר אם יש 10+ כשלונות בשעה או נעילות", "judge": "infra"}
  ]
 }
