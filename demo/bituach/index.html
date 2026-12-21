@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>הדגמה: מערכת לסוכנות ביטוח | A.L Systems</title>
+<script src="../demo-analytics.js"></script>
+<meta name="robots" content="noindex, follow">
+<meta name="description" content="הדגמה חיה של מערכת לסוכנות ביטוח: לידים מכל מקור במקום אחד, חידושים שמתקרבים, הזדמנויות למכירה ללקוחות קיימים, הצעות פתוחות ותביעות בטיפול. כל הנתונים מדומים.">
+<link rel="icon" href="../crm/logo.webp">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap');
+:root{--bg:#eef2f7;--card:#fff;--line:#e0deeb;--line2:#cbc8db;--tx:#111827;--tx2:#4b5568;--tx3:#9ca3af;
+--ac:#0f4c81;--ac-lt:#eef5fc;--ac-dk:#0b3a63;--green:#15803d;--green-lt:#f0fdf4;--amber:#b45309;--amber-lt:#fffbeb;
+--red:#b91c1c;--red-lt:#fef2f2;--blue:#1d4ed8;--blue-lt:#eff4ff;--teal:#0f766e;--teal-lt:#f0fdfa;
+--r:12px;--sh:0 1px 3px rgba(15,23,42,.06),0 2px 8px rgba(15,23,42,.04);--sh2:0 8px 32px rgba(15,23,42,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:'Heebo',sans-serif;background:var(--bg);color:var(--tx);font-size:14px;line-height:1.5;direction:rtl}
+button{font-family:inherit;cursor:pointer}
+input,select{font-family:inherit;font-size:14px}
+.demo-bar{background:#fef3c7;color:#78350f;text-align:center;font-size:13px;padding:7px 12px;border-bottom:1px solid #fde68a}
+.top{height:58px;background:linear-gradient(135deg,#0b2a4a 0%,#0f4c81 55%,#4b8fd1 100%);display:flex;align-items:center;padding:0 18px;gap:4px;position:sticky;top:0;z-index:20;box-shadow:0 2px 14px rgba(15,23,42,.35);overflow-x:auto}
+.brand{color:#fff;font-weight:800;font-size:16px;margin-left:12px;padding-left:14px;border-left:1px solid rgba(255,255,255,.2);white-space:nowrap;display:flex;align-items:center;gap:8px}
+.brand i{width:8px;height:8px;border-radius:50%;background:#bfdcff;box-shadow:0 0 6px #bfdcff;display:inline-block}
+.nav{color:rgba(255,255,255,.82);background:none;border:0;padding:8px 12px;border-radius:8px;font-size:14px;font-weight:500;white-space:nowrap}
+.nav:hover{background:rgba(255,255,255,.1);color:#fff}
+.nav.on{background:rgba(255,255,255,.2);color:#fff;font-weight:700}
+.nav .cnt{background:#f87171;color:#fff;border-radius:9px;font-size:11px;padding:0 6px;margin-right:4px}
+.types{display:flex;gap:6px;justify-content:center;padding:10px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap;font-size:13px;align-items:center}
+.types button{border:1px solid var(--line2);background:#fff;border-radius:20px;padding:4px 14px;font-size:13px}
+.types button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{max-width:1180px;margin:0 auto;padding:22px 18px 90px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.head h1{font-size:22px;font-weight:800}
+.head .s{color:var(--tx2);font-size:13px}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-weight:600;font-size:14px}
+.btn:hover{background:var(--ac-dk)}
+.btn.g{background:#fff;color:var(--tx);border:1px solid var(--line2)}
+.btn.sm{padding:5px 10px;font-size:13px}
+.btn.wa{background:#16a34a}
+.grid{display:grid;gap:14px}
+.k4{grid-template-columns:repeat(4,1fr)}
+.k2{grid-template-columns:1.4fr 1fr}
+@media(max-width:900px){.k4{grid-template-columns:repeat(2,1fr)}.k2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:16px}
+.card h3{font-size:15px;font-weight:700;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.kpi .v{font-size:28px;font-weight:800}
+.kpi .l{color:var(--tx2);font-size:13px}
+.kpi .d{font-size:12px;margin-top:2px}
+.up{color:var(--green)}.dn{color:var(--red)}
+table{width:100%;border-collapse:collapse}
+th{text-align:right;font-size:12px;color:var(--tx3);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid #f3f2f8;vertical-align:middle}
+tr.click:hover td{background:#faf9fd;cursor:pointer}
+.tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:12px;font-weight:600;white-space:nowrap}
+.t-new{background:var(--blue-lt);color:var(--blue)}
+.t-work{background:var(--amber-lt);color:var(--amber)}
+.t-ok{background:var(--green-lt);color:var(--green)}
+.t-late{background:var(--red-lt);color:var(--red)}
+.t-ac{background:var(--ac-lt);color:var(--ac)}
+.t-src{background:#f1f5f9;color:#334155}
+.muted{color:var(--tx3);font-size:12px}
+.late{color:var(--red);font-weight:600}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid var(--line2);background:#fff;border-radius:20px;padding:4px 12px;font-size:13px}
+.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.kan{grid-template-columns:repeat(4,1fr);align-items:start}
+@media(max-width:900px){.kan{grid-template-columns:1fr}}
+.col{background:#faf9fd;border:1px solid var(--line);border-radius:var(--r);padding:10px;min-height:120px}
+.col h4{font-size:13px;margin-bottom:8px;display:flex;justify-content:space-between}
+.deal{background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px;margin-bottom:8px;font-size:13px;box-shadow:var(--sh)}
+.deal b{display:block}
+.cal .slot{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #f3f2f8;align-items:center}
+.cal .h{font-weight:800;color:var(--ac);width:48px;flex-shrink:0}
+.feed div{padding:8px 0;border-bottom:1px solid #f3f2f8;font-size:13px}
+#modal{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:14px}
+#modal.on{display:flex}
+.mbox{background:#fff;border-radius:16px;box-shadow:var(--sh2);width:min(560px,100%);max-height:90vh;overflow:auto;padding:20px}
+.mbox h2{font-size:18px;margin-bottom:12px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f label{font-size:12px;color:var(--tx2);display:block;margin-bottom:3px}
+.f input,.f select{width:100%;border:1px solid var(--line2);border-radius:8px;padding:8px}
+.wa-box{background:#e7fbe9;border:1px solid #bbf7d0;border-radius:10px;padding:12px;white-space:pre-line;font-size:13px;margin:10px 0}
+#toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%) translateY(20px);background:#111827;color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;transition:.25s;z-index:60;pointer-events:none}
+#toast.on{opacity:1;transform:translateX(-50%)}
+.cta{position:fixed;bottom:0;left:0;right:0;background:#08192c;color:#fff;display:flex;justify-content:center;align-items:center;gap:14px;padding:11px 14px;z-index:30;flex-wrap:wrap;font-size:14px}
+.cta a{background:#7cc0ff;color:#06223f;font-weight:800;text-decoration:none;border-radius:8px;padding:7px 14px}
+.tip{background:var(--ac-lt);border:1px solid #cfe3f7;color:#0b3a63;border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:14px}
+
+.cta a.tel{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
+
+</style>
+</head>
+<body>
+<div class="demo-bar"><b>מצב הדגמה</b> · מערכת לדוגמה לסוכנות ביטוח. כל השמות, הפוליסות והסכומים מדומים, ושום הודעה לא נשלחת באמת.</div>
+<div class="top" id="top"></div>
+<main id="app"></main>
+<div id="modal"><div class="mbox" id="mbox"></div></div>
+<div id="toast"></div>
+<div class="cta">רוצים מערכת כזאת, מותאמת לסוכנות שלכם? אפיון וגרסה ראשונה בלי עלות. <a href="https://wa.me/972509143496?text=%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%93%D7%9E%D7%95%20%D7%9C%D7%A1%D7%95%D7%9B%D7%A0%D7%95%D7%AA%20%D7%91%D7%99%D7%98%D7%95%D7%97" target="_blank" rel="noopener">וואטסאפ</a><a class="tel" href="tel:0509143496">התקשרו: 050-9143496</a></div>
+<script>
+(function(){
+var DEMO='insurance';
+var $=function(s){return document.querySelector(s)};
+var NOW=new Date();
+var DAYS=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+function dd(off){var x=new Date(NOW.getTime()+off*864e5);return ('0'+x.getDate()).slice(-2)+'.'+('0'+(x.getMonth()+1)).slice(-2)}
+function esc(s){return String(s).replace(/[<>&"]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]})}
+var ils=function(n){return n.toLocaleString('he-IL')+' ₪'};
+function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},2800)}
+function kpi(v,l,d){return '<div class="card kpi"><div class="v">'+v+'</div><div class="l">'+l+'</div><div class="d">'+d+'</div></div>'}
+var BRAND='סוכנות לוי ביטוחים';
+var SRC=['פייסבוק','גוגל','המלצה','טלפון','וואטסאפ'];
+var PRODUCTS=['ביטוח רכב','ביטוח דירה','ביטוח חיים למשכנתא','ביטוח בריאות','ביטוח עסק','ביטוח נסיעות לחו״ל'];
+var LEADS=[
+ {id:1,n:'אורן מימון',ph:'052-4410236',src:'פייסבוק',want:'ביטוח רכב',msg:'קניתי רכב חדש, כמה יעלה לי מקיף?',st:'new',wait:'לפני 3 שעות',late:true},
+ {id:2,n:'מירב אסולין',ph:'050-6631870',src:'המלצה',want:'ביטוח חיים למשכנתא',msg:'הבנק ביקש ביטוח חיים למשכנתא, שמעתי שאפשר להוזיל',st:'new',wait:'לפני 40 דק׳',late:false},
+ {id:3,n:'יניב טל',ph:'054-2208914',src:'טלפון',want:'ביטוח עסק',msg:'פותח חנות בשדרות, צריך ביטוח לעסק ולתכולה',st:'new',wait:'אתמול 18:10',late:true},
+ {id:4,n:'רעות גבאי',ph:'053-7710245',src:'גוגל',want:'ביטוח דירה',msg:'מילאה טופס באתר: דירה בבאר שבע, 4 חדרים',st:'work',wait:'אתמול',late:false},
+ {id:5,n:'שחר עזרא',ph:'058-3390471',src:'וואטסאפ',want:'ביטוח בריאות',msg:'יש לי ביטוח בריאות דרך העבודה, צריך עוד?',st:'new',wait:'לפני 5 שעות',late:true}
+];
+var REN=[
+ {id:1,n:'רונית אזולאי',ph:'052-4418230',p:'ביטוח רכב · מאזדה 3',co:'הראל',d:4,prem:4380,st:'לא טופל'},
+ {id:2,n:'משה דהן',ph:'050-7712093',p:'ביטוח דירה',co:'מגדל',d:9,prem:1260,st:'נשלחה הצעה'},
+ {id:3,n:'ליאת פרץ',ph:'054-3390125',p:'ביטוח רכב · יונדאי i20',co:'כלל',d:12,prem:3920,st:'לא טופל'},
+ {id:4,n:'אבי חזן',ph:'053-6620471',p:'ביטוח עסק · מספרה',co:'הפניקס',d:18,prem:5400,st:'לא טופל'},
+ {id:5,n:'שני עמר',ph:'058-4471902',p:'ביטוח דירה + תכולה',co:'מנורה',d:23,prem:1740,st:'חודש'},
+ {id:6,n:'יוסף בן חמו',ph:'052-8803317',p:'ביטוח רכב · טויוטה קורולה',co:'הראל',d:27,prem:4100,st:'נשלחה הצעה'},
+ {id:7,n:'תמר שטרית',ph:'054-7718823',p:'ביטוח רכב · קיה פיקנטו',co:'מגדל',d:38,prem:2890,st:'לא טופל'}
+];
+var CLIENTS=[
+ {n:'רונית אזולאי',ph:'052-4418230',has:['ביטוח רכב','ביטוח דירה'],miss:'ביטוח בריאות',why:'בת 41, אין לה ביטוח בריאות פרטי'},
+ {n:'משה דהן',ph:'050-7712093',has:['ביטוח דירה','ביטוח חיים למשכנתא'],miss:'ביטוח רכב',why:'הרכב שלו מבוטח בסוכנות אחרת, חידוש בעוד חודשיים'},
+ {n:'ליאת פרץ',ph:'054-3390125',has:['ביטוח רכב'],miss:'ביטוח דירה',why:'עברה דירה לפני חודש (עדכנה כתובת)'},
+ {n:'אבי חזן',ph:'053-6620471',has:['ביטוח עסק','ביטוח רכב'],miss:'ביטוח בריאות',why:'עצמאי, אין לו ביטוח בריאות פרטי'},
+ {n:'שני עמר',ph:'058-4471902',has:['ביטוח דירה + תכולה','ביטוח בריאות'],miss:'ביטוח נסיעות לחו״ל',why:'שאלה על טיסה בשיחה האחרונה'},
+ {n:'יוסף בן חמו',ph:'052-8803317',has:['ביטוח רכב','ביטוח דירה','ביטוח בריאות'],miss:'',why:''}
+];
+var QUOTES={'נשלחה הצעה':[['אורנה ביטון','ביטוח רכב + דירה',6200],['דוד אלמוג','ביטוח עסק',7400]],'מחכה למסמכים':[['סיוון לוי','ביטוח חיים למשכנתא',2900],['ערן כהן','ביטוח בריאות משפחתי',3600]],'לחתימה':[['גלית מזרחי','ביטוח רכב',4100]],'נסגר':[['נתן אוחיון','ביטוח דירה',1350],['הילה שמש','ביטוח רכב',3800]]};
+var CLAIMS=[
+ {id:1,n:'משה דהן',t:'נזק מים בדירה',open:dd(-21),stage:'שמאי בדרך',upd:9},
+ {id:2,n:'ליאת פרץ',t:'תאונה, נזק לרכב',open:dd(-12),stage:'מחכה למסמכים מהלקוחה',upd:2},
+ {id:3,n:'אבי חזן',t:'פריצה לעסק',open:dd(-30),stage:'בבדיקה בחברה',upd:11},
+ {id:4,n:'שני עמר',t:'שבר שמשה',open:dd(-5),stage:'אושרה, תשלום בדרך',upd:1}
+];
+var FEED;
+function resetFeed(){FEED=['09:20 · תזכורת חידוש נשלחה ל-3 לקוחות · 2 ענו','09:05 · ליד חדש מפייסבוק: אורן מימון (ביטוח רכב)','08:40 · התביעה של שני עמר אושרה · הלקוחה עודכנה','08:30 · 4 פוליסות מתחדשות ב-14 הימים הקרובים','אתמול · מירב אסולין הגיעה בהמלצה של רונית אזולאי']}
+resetFeed();
+var view='dash',filter='הכל';
+function lateN(){return LEADS.filter(function(l){return l.late}).length}
+function renSoon(){return REN.filter(function(r){return r.d<=30&&r.st!=='חודש'})}
+function oldClaims(){return CLAIMS.filter(function(c){return c.upd>=7})}
+var VIEWS=[['dash','לוח בקרה'],['leads','לידים'],['ren','חידושים'],['clients','לקוחות'],['quotes','הצעות'],['claims','תביעות']];
+function nav(){$('#top').innerHTML='<div class="brand"><i></i>'+BRAND+'</div>'+VIEWS.map(function(x){var c=x[0]==='leads'?lateN():x[0]==='ren'?REN.filter(function(r){return r.d<=14&&r.st==='לא טופל'}).length:x[0]==='claims'?oldClaims().length:0;return '<button class="nav'+(view===x[0]?' on':'')+'" data-v="'+x[0]+'">'+x[1]+(c?'<span class="cnt">'+c+'</span>':'')+'</button>'}).join('')}
+function openQuotes(){var t=0;['נשלחה הצעה','מחכה למסמכים','לחתימה'].forEach(function(k){QUOTES[k].forEach(function(p){t+=p[2]})});return t}
+function V_dash(){var s=renSoon();
+ return '<div class="head"><div><h1>בוקר טוב, '+BRAND+'</h1><div class="s">יום '+DAYS[NOW.getDay()]+' '+dd(0)+' · זה מה שמחכה לך היום</div></div><button class="btn" id="addL">+ ליד חדש</button></div>'+
+ '<div class="grid k4">'+
+ kpi(LEADS.filter(function(l){return l.st==='new'}).length,'לידים שעוד לא חזרת אליהם','<span class="dn">'+lateN()+' מחכים יותר משעתיים</span>')+
+ kpi(s.length,'פוליסות מתחדשות ב-30 יום','<span class="muted">'+ils(s.reduce(function(a,r){return a+r.prem},0))+' פרמיה בשנה</span>')+
+ kpi(CLIENTS.filter(function(c){return c.miss}).length,'לקוחות עם הזדמנות למכירה','<span class="muted">מוצר שחסר להם</span>')+
+ kpi(CLAIMS.length,'תביעות פתוחות','<span class="dn">'+oldClaims().length+' בלי עדכון ללקוח שבוע</span>')+
+ '</div><div class="grid k2" style="margin-top:14px">'+
+ '<div class="card"><h3>לחזור עכשיו<span class="muted">לפי זמן המתנה</span></h3><table>'+LEADS.filter(function(l){return l.st==='new'}).map(function(l){return '<tr class="click" data-l="'+l.id+'"><td><b>'+l.n+'</b><div class="muted">'+l.want+' · '+l.msg+'</div></td><td><span class="tag t-src">'+l.src+'</span></td><td class="'+(l.late?'late':'')+'">'+l.wait+'</td></tr>'}).join('')+'</table></div>'+
+ '<div class="card"><h3>מה קרה הבוקר</h3><div class="feed">'+FEED.map(function(f){return '<div>'+f+'</div>'}).join('')+'</div></div></div>'}
+function V_leads(){var fl=['הכל'].concat(SRC.slice(0,4));var L=LEADS.filter(function(l){return filter==='הכל'||l.src===filter});
+ return '<div class="head"><div><h1>לידים</h1><div class="s">פייסבוק, גוגל, טלפון, וואטסאפ והמלצות, במקום אחד. שום ליד לא נשכח</div></div><button class="btn" id="addL">+ ליד חדש</button></div>'+
+ '<div class="filters">'+fl.map(function(f){return '<button class="chip'+(filter===f?' on':'')+'" data-f="'+f+'">'+f+'</button>'}).join('')+'</div>'+
+ '<div class="card" style="padding:6px 6px 0;overflow-x:auto"><table><tr><th>פונה</th><th>מה מחפש</th><th>מקור</th><th>סטטוס</th><th>מחכה</th><th></th></tr>'+
+ L.map(function(l){return '<tr class="click" data-l="'+l.id+'"><td><b>'+l.n+'</b><div class="muted">'+l.ph+'</div></td><td>'+l.want+'<div class="muted">'+l.msg+'</div></td><td><span class="tag t-src">'+l.src+'</span></td><td><span class="tag '+(l.st==='new'?'t-new':l.st==='done'?'t-ok':'t-work')+'">'+(l.st==='new'?'חדש':l.st==='done'?'נקבעה שיחה':'בטיפול')+'</span></td><td class="'+(l.late?'late':'')+'">'+l.wait+'</td><td><button class="btn sm" data-l="'+l.id+'">חזור ללקוח</button></td></tr>'}).join('')+'</table></div>'}
+function V_ren(){
+ return '<div class="head"><div><h1>חידושים</h1><div class="s">כל פוליסה שמתחדשת בקרוב, לפי תאריך. המערכת מזכירה לך לפני שהלקוח מקבל הצעה ממישהו אחר</div></div><button class="btn" id="renAll">שלח תזכורת לכל מי שמתחדש ב-14 יום</button></div>'+
+ '<div class="tip">לקוח שהפוליסה שלו מתחדשת ואף אחד לא התקשר אליו הוא הלקוח שהכי קל לאבד. כאן רואים אותם חודש מראש.</div>'+
+ '<div class="card" style="padding:6px 6px 0;overflow-x:auto"><table><tr><th>לקוח</th><th>פוליסה</th><th>חברה</th><th>מתחדש</th><th>פרמיה שנתית</th><th>סטטוס</th><th></th></tr>'+
+ REN.map(function(r){var cls=r.st==='חודש'?'t-ok':r.st==='נשלחה הצעה'?'t-work':(r.d<=14?'t-late':'t-new');return '<tr><td><b>'+r.n+'</b><div class="muted">'+r.ph+'</div></td><td>'+r.p+'</td><td>'+r.co+'</td><td class="'+(r.d<=14&&r.st==='לא טופל'?'late':'')+'">'+dd(r.d)+'<div class="muted">בעוד '+r.d+' ימים</div></td><td>'+ils(r.prem)+'</td><td><span class="tag '+cls+'">'+r.st+'</span></td><td>'+(r.st==='לא טופל'?'<button class="btn sm wa" data-ren="'+r.id+'">תזכורת בוואטסאפ</button>':'')+'</td></tr>'}).join('')+'</table></div>'}
+function V_clients(){
+ return '<div class="head"><div><h1>לקוחות</h1><div class="s">כל הפוליסות של כל לקוח במקום אחד, ומה עוד חסר לו</div></div></div>'+
+ '<div class="tip">ללקוח קיים הרבה יותר קל למכור. המערכת מסמנת לקוחות שחסר להם מוצר, ולמה כדאי להציע אותו עכשיו.</div>'+
+ '<div class="card" style="padding:6px 6px 0;overflow-x:auto"><table><tr><th>לקוח</th><th>פוליסות אצלך</th><th>הזדמנות</th><th></th></tr>'+
+ CLIENTS.map(function(c,i){return '<tr><td><b>'+c.n+'</b><div class="muted">'+c.ph+'</div></td><td>'+c.has.map(function(h){return '<span class="tag t-ok" style="margin:1px">'+h+'</span>'}).join(' ')+'</td><td>'+(c.miss?'<span class="tag t-ac">'+c.miss+'</span><div class="muted">'+c.why+'</div>':'<span class="muted">מבוטח בכל מה שצריך</span>')+'</td><td>'+(c.miss?'<button class="btn sm" data-x="'+i+'">הצע '+c.miss+'</button>':'')+'</td></tr>'}).join('')+'</table></div>'}
+function V_quotes(){
+ return '<div class="head"><div><h1>הצעות פתוחות</h1><div class="s">כל הצעה שנשלחה ועוד לא נסגרה, ומה חסר כדי לסגור אותה</div></div><div class="kpi"><div class="v" style="font-size:22px">'+ils(openQuotes())+'</div><div class="l">פרמיה שנתית בהצעות פתוחות</div></div></div>'+
+ '<div class="grid kan">'+Object.keys(QUOTES).map(function(k){return '<div class="col"><h4>'+k+'<span class="muted">'+QUOTES[k].length+'</span></h4>'+QUOTES[k].map(function(p){return '<div class="deal"><b>'+p[0]+'</b>'+p[1]+'<div class="muted">'+ils(p[2])+' בשנה</div>'+(k==='נשלחה הצעה'?'<button class="btn sm g" style="margin-top:6px" data-fu="'+p[0]+'">שלח הודעת מעקב</button>':k==='מחכה למסמכים'?'<button class="btn sm g" style="margin-top:6px" data-doc="'+p[0]+'">בקש את המסמכים החסרים</button>':'')+'</div>'}).join('')+'</div>'}).join('')+'</div>'}
+function V_claims(){
+ return '<div class="head"><div><h1>תביעות בטיפול</h1><div class="s">איפה כל תביעה עומדת, ומתי הלקוח שמע ממך לאחרונה</div></div></div>'+
+ '<div class="tip">לקוח שמחכה לתביעה ולא שומע כלום מתחיל לחפש סוכן אחר. המערכת מסמנת כל תביעה שלא עודכנה שבוע.</div>'+
+ '<div class="card" style="padding:6px 6px 0;overflow-x:auto"><table><tr><th>לקוח</th><th>תביעה</th><th>נפתחה</th><th>שלב</th><th>עדכון אחרון ללקוח</th><th></th></tr>'+
+ CLAIMS.map(function(c){return '<tr><td><b>'+c.n+'</b></td><td>'+c.t+'</td><td>'+c.open+'</td><td><span class="tag t-work">'+c.stage+'</span></td><td class="'+(c.upd>=7?'late':'')+'">'+(c.upd===0?'היום':'לפני '+c.upd+' ימים')+'</td><td><button class="btn sm wa" data-cl="'+c.id+'">עדכן את הלקוח</button></td></tr>'}).join('')+'</table></div>'}
+function openModal(h){$('#mbox').innerHTML=h;$('#modal').classList.add('on')}
+function closeModal(){$('#modal').classList.remove('on')}
+$('#modal').onclick=function(e){if(e.target.id==='modal')closeModal()};
+function waModal(title,sub,text,btnAttr,btnText){openModal('<h2>'+title+'</h2><div class="muted" style="margin-bottom:8px">'+sub+'</div><b>הודעה מוכנה (אפשר לערוך)</b><div class="wa-box" contenteditable="true">'+text+'</div><div class="row"><button class="btn wa" '+btnAttr+'>'+btnText+'</button><button class="btn g" id="cl">סגור</button></div><div class="muted" style="margin-top:8px">בהדגמה ההודעה לא נשלחת באמת.</div>')}
+function leadModal(id){var l=LEADS.filter(function(x){return x.id==id})[0];
+ openModal('<h2>'+l.n+' <span class="tag t-src">'+l.src+'</span></h2><div class="muted" style="margin-bottom:8px">'+l.ph+' · '+l.wait+'</div><div class="card" style="box-shadow:none;margin-bottom:10px">"'+l.msg+'"</div>'+
+ '<b>תשובה מוכנה (אפשר לערוך)</b><div class="wa-box" contenteditable="true">היי '+l.n.split(' ')[0]+', כאן '+BRAND+' 🙂\nקיבלתי את הפנייה לגבי '+l.want+'.\nכדי לתת לך הצעה מדויקת אני צריך 2 דקות טלפון. נוח לך היום ב-17:00 או מחר ב-10:00?</div>'+
+ '<div class="row"><button class="btn wa" data-book="'+l.id+'">שלח וקבע שיחה</button><button class="btn g" id="cl">סגור</button></div><div class="muted" style="margin-top:8px">בהדגמה ההודעה לא נשלחת באמת.</div>')}
+function addModal(){openModal('<h2>ליד חדש</h2><div class="f"><div><label>שם</label><input id="nN" placeholder="למשל: קרן אלון"></div><div><label>טלפון</label><input id="nP" placeholder="05X-XXXXXXX"></div><div><label>מקור</label><select id="nS">'+SRC.map(function(s){return '<option>'+s+'</option>'}).join('')+'</select></div><div><label>מה מחפש</label><select id="nT">'+PRODUCTS.map(function(s){return '<option>'+s+'</option>'}).join('')+'</select></div></div><div class="row" style="margin-top:14px"><button class="btn" id="saveL">שמור</button><button class="btn g" id="cl">ביטול</button></div>')}
+function track(){var i=0;VIEWS.forEach(function(v,j){if(v[0]===view)i=j});if(window.demoTrack)try{demoTrack(DEMO,i+1,VIEWS[i][1])}catch(e){}}
+document.addEventListener('click',function(e){var t=e.target.closest('[data-v],[data-l],[data-f],[data-book],[data-ren],[data-x],[data-fu],[data-doc],[data-cl],[data-sendren],[data-sendx],[data-sendcl],#cl,#addL,#saveL,#renAll');if(!t)return;
+ if(t.dataset.v){view=t.dataset.v;render();track();return}
+ if(t.id==='cl')return closeModal();
+ if(t.id==='addL')return addModal();
+ if(t.id==='saveL'){var l={id:Date.now(),n:esc($('#nN').value.trim()||'ליד חדש'),ph:esc($('#nP').value||'—'),src:$('#nS').value,want:$('#nT').value,msg:'נוסף עכשיו בהדגמה',st:'new',wait:'עכשיו',late:false};LEADS.unshift(l);FEED.unshift('עכשיו · ליד חדש: '+l.n+' ('+l.want+', '+l.src+')');closeModal();view='leads';render();return leadModal(l.id)}
+ if(t.dataset.f){filter=t.dataset.f;return render()}
+ if(t.dataset.l)return leadModal(t.dataset.l);
+ if(t.dataset.book){var b=LEADS.filter(function(x){return x.id==t.dataset.book})[0];b.st='done';b.late=false;b.wait='טופל';FEED.unshift('עכשיו · '+b.n+' קיבל/ה הצעה לשיחה');closeModal();render();toast('נשלח (בהדגמה). כשהלקוח יבחר שעה, השיחה תיכנס ליומן');return}
+ if(t.dataset.ren){var r=REN.filter(function(x){return x.id==t.dataset.ren})[0];return waModal('תזכורת חידוש · '+r.n,r.p+' · '+r.co+' · מתחדש '+dd(r.d),'היי '+r.n.split(' ')[0]+', כאן '+BRAND+'.\nה'+r.p.split(' · ')[0]+' שלך מתחדש ב-'+dd(r.d)+'.\nאני בודק עכשיו אם אפשר להוזיל לך את המחיר לשנה הבאה. יש שינוי שכדאי שאדע עליו (נהג חדש, כתובת, רכב)?','data-sendren="'+r.id+'"','שלח תזכורת')}
+ if(t.dataset.sendren){var r2=REN.filter(function(x){return x.id==t.dataset.sendren})[0];r2.st='נשלחה הצעה';closeModal();render();toast('התזכורת נשלחה ל'+r2.n+' (בהדגמה)');return}
+ if(t.id==='renAll'){var n=0;REN.forEach(function(r){if(r.d<=14&&r.st==='לא טופל'){r.st='נשלחה הצעה';n++}});render();toast(n?'נשלחו '+n+' תזכורות חידוש (בהדגמה)':'כל החידושים של 14 הימים הקרובים כבר טופלו');return}
+ if(t.dataset.x){var c=CLIENTS[t.dataset.x];return waModal('הצעה ל'+c.n,'יש לו/ה: '+c.has.join(', ')+' · חסר: '+c.miss,'היי '+c.n.split(' ')[0]+', כאן '+BRAND+'.\nבדקתי את התיק שלך ושמתי לב שאין לך '+c.miss+'.\nאפשר להכין לך הצעה בלי התחייבות, ולפעמים זה מוזיל גם את מה שכבר יש לך. לשלוח?','data-sendx="'+t.dataset.x+'"','שלח')}
+ if(t.dataset.sendx){var c2=CLIENTS[t.dataset.sendx];QUOTES['נשלחה הצעה'].unshift([c2.n,c2.miss,1800]);c2.miss='';closeModal();render();toast('נשלח (בהדגמה). ההצעה נוספה ללוח ההצעות');return}
+ if(t.dataset.fu){toast('הודעת מעקב נשלחה ל'+t.dataset.fu+' (בהדגמה)');return}
+ if(t.dataset.doc){toast('נשלחה ל'+t.dataset.doc+' רשימת המסמכים החסרים (בהדגמה)');return}
+ if(t.dataset.cl){var k=CLAIMS.filter(function(x){return x.id==t.dataset.cl})[0];return waModal('עדכון תביעה · '+k.n,k.t+' · נפתחה '+k.open,'היי '+k.n.split(' ')[0]+', עדכון על התביעה ('+k.t+'):\nהשלב עכשיו: '+k.stage+'.\nאני ממשיך ללוות את זה ואעדכן ברגע שיש תזוזה.','data-sendcl="'+k.id+'"','שלח עדכון')}
+ if(t.dataset.sendcl){var k2=CLAIMS.filter(function(x){return x.id==t.dataset.sendcl})[0];k2.upd=0;closeModal();render();toast('העדכון נשלח ל'+k2.n+' (בהדגמה)');return}
+});
+function render(){nav();$('#app').innerHTML={dash:V_dash,leads:V_leads,ren:V_ren,clients:V_clients,quotes:V_quotes,claims:V_claims}[view]()}
+render();track();
+
+})();
+</script>
+</body>
+</html>

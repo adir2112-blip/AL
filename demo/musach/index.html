@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>הדגמה: מערכת למוסך | A.L Systems</title>
+<script src="../demo-analytics.js"></script>
+<meta name="robots" content="noindex, follow">
+<meta name="description" content="הדגמה חיה של מערכת למוסך: כל רכב במוסך לפי שלב, הצעת מחיר לאישור הלקוח בוואטסאפ, הודעה שהרכב מוכן, ותזכורות טסט וטיפול תקופתי. כל הנתונים מדומים.">
+<link rel="icon" href="../crm/logo.webp">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap');
+:root{--bg:#f3f3f1;--card:#fff;--line:#e0deeb;--line2:#cbc8db;--tx:#111827;--tx2:#4b5568;--tx3:#9ca3af;
+--ac:#c2410c;--ac-lt:#fff4ed;--ac-dk:#9a3412;--green:#15803d;--green-lt:#f0fdf4;--amber:#b45309;--amber-lt:#fffbeb;
+--red:#b91c1c;--red-lt:#fef2f2;--blue:#1d4ed8;--blue-lt:#eff4ff;--teal:#0f766e;--teal-lt:#f0fdfa;
+--r:12px;--sh:0 1px 3px rgba(15,23,42,.06),0 2px 8px rgba(15,23,42,.04);--sh2:0 8px 32px rgba(15,23,42,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:'Heebo',sans-serif;background:var(--bg);color:var(--tx);font-size:14px;line-height:1.5;direction:rtl}
+button{font-family:inherit;cursor:pointer}
+input,select{font-family:inherit;font-size:14px}
+.demo-bar{background:#fef3c7;color:#78350f;text-align:center;font-size:13px;padding:7px 12px;border-bottom:1px solid #fde68a}
+.top{height:58px;background:linear-gradient(135deg,#1f2937 0%,#374151 55%,#c2410c 100%);display:flex;align-items:center;padding:0 18px;gap:4px;position:sticky;top:0;z-index:20;box-shadow:0 2px 14px rgba(15,23,42,.35);overflow-x:auto}
+.brand{color:#fff;font-weight:800;font-size:16px;margin-left:12px;padding-left:14px;border-left:1px solid rgba(255,255,255,.2);white-space:nowrap;display:flex;align-items:center;gap:8px}
+.brand i{width:8px;height:8px;border-radius:50%;background:#fdba74;box-shadow:0 0 6px #fdba74;display:inline-block}
+.nav{color:rgba(255,255,255,.82);background:none;border:0;padding:8px 12px;border-radius:8px;font-size:14px;font-weight:500;white-space:nowrap}
+.nav:hover{background:rgba(255,255,255,.1);color:#fff}
+.nav.on{background:rgba(255,255,255,.2);color:#fff;font-weight:700}
+.nav .cnt{background:#f87171;color:#fff;border-radius:9px;font-size:11px;padding:0 6px;margin-right:4px}
+.types{display:flex;gap:6px;justify-content:center;padding:10px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap;font-size:13px;align-items:center}
+.types button{border:1px solid var(--line2);background:#fff;border-radius:20px;padding:4px 14px;font-size:13px}
+.types button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{max-width:1180px;margin:0 auto;padding:22px 18px 90px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.head h1{font-size:22px;font-weight:800}
+.head .s{color:var(--tx2);font-size:13px}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-weight:600;font-size:14px}
+.btn:hover{background:var(--ac-dk)}
+.btn.g{background:#fff;color:var(--tx);border:1px solid var(--line2)}
+.btn.sm{padding:5px 10px;font-size:13px}
+.btn.wa{background:#16a34a}
+.grid{display:grid;gap:14px}
+.k4{grid-template-columns:repeat(4,1fr)}
+.k2{grid-template-columns:1.4fr 1fr}
+@media(max-width:900px){.k4{grid-template-columns:repeat(2,1fr)}.k2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:16px}
+.card h3{font-size:15px;font-weight:700;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.kpi .v{font-size:28px;font-weight:800}
+.kpi .l{color:var(--tx2);font-size:13px}
+.kpi .d{font-size:12px;margin-top:2px}
+.up{color:var(--green)}.dn{color:var(--red)}
+table{width:100%;border-collapse:collapse}
+th{text-align:right;font-size:12px;color:var(--tx3);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid #f3f2f8;vertical-align:middle}
+tr.click:hover td{background:#faf9fd;cursor:pointer}
+.tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:12px;font-weight:600;white-space:nowrap}
+.t-new{background:var(--blue-lt);color:var(--blue)}
+.t-work{background:var(--amber-lt);color:var(--amber)}
+.t-ok{background:var(--green-lt);color:var(--green)}
+.t-late{background:var(--red-lt);color:var(--red)}
+.t-ac{background:var(--ac-lt);color:var(--ac)}
+.t-src{background:#f1f5f9;color:#334155}
+.muted{color:var(--tx3);font-size:12px}
+.late{color:var(--red);font-weight:600}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid var(--line2);background:#fff;border-radius:20px;padding:4px 12px;font-size:13px}
+.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.kan{grid-template-columns:repeat(4,1fr);align-items:start}
+@media(max-width:900px){.kan{grid-template-columns:1fr}}
+.col{background:#faf9fd;border:1px solid var(--line);border-radius:var(--r);padding:10px;min-height:120px}
+.col h4{font-size:13px;margin-bottom:8px;display:flex;justify-content:space-between}
+.deal{background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px;margin-bottom:8px;font-size:13px;box-shadow:var(--sh)}
+.deal b{display:block}
+.cal .slot{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #f3f2f8;align-items:center}
+.cal .h{font-weight:800;color:var(--ac);width:48px;flex-shrink:0}
+.feed div{padding:8px 0;border-bottom:1px solid #f3f2f8;font-size:13px}
+#modal{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:14px}
+#modal.on{display:flex}
+.mbox{background:#fff;border-radius:16px;box-shadow:var(--sh2);width:min(560px,100%);max-height:90vh;overflow:auto;padding:20px}
+.mbox h2{font-size:18px;margin-bottom:12px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f label{font-size:12px;color:var(--tx2);display:block;margin-bottom:3px}
+.f input,.f select{width:100%;border:1px solid var(--line2);border-radius:8px;padding:8px}
+.wa-box{background:#e7fbe9;border:1px solid #bbf7d0;border-radius:10px;padding:12px;white-space:pre-line;font-size:13px;margin:10px 0}
+#toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%) translateY(20px);background:#111827;color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;transition:.25s;z-index:60;pointer-events:none}
+#toast.on{opacity:1;transform:translateX(-50%)}
+.cta{position:fixed;bottom:0;left:0;right:0;background:#111827;color:#fff;display:flex;justify-content:center;align-items:center;gap:14px;padding:11px 14px;z-index:30;flex-wrap:wrap;font-size:14px}
+.cta a{background:#fb923c;color:#431407;font-weight:800;text-decoration:none;border-radius:8px;padding:7px 14px}
+.tip{background:var(--ac-lt);border:1px solid #fed7aa;color:#7c2d12;border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:14px}
+
+.cta a.tel{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
+.kan5{grid-template-columns:repeat(5,1fr)}@media(max-width:1000px){.kan5{grid-template-columns:1fr}}.plate{display:inline-block;background:#facc15;color:#111;border:1px solid #a16207;border-radius:4px;padding:0 6px;font-weight:800;font-size:12px;letter-spacing:.5px;direction:ltr}
+</style>
+</head>
+<body>
+<div class="demo-bar"><b>מצב הדגמה</b> · מערכת לדוגמה למוסך. כל השמות, מספרי הרכב והסכומים מדומים, ושום הודעה לא נשלחת באמת.</div>
+<div class="top" id="top"></div>
+<main id="app"></main>
+<div id="modal"><div class="mbox" id="mbox"></div></div>
+<div id="toast"></div>
+<div class="cta">רוצים מערכת כזאת, מותאמת למוסך שלכם? אפיון וגרסה ראשונה בלי עלות. <a href="https://wa.me/972509143496?text=%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%93%D7%9E%D7%95%20%D7%9C%D7%9E%D7%95%D7%A1%D7%9A" target="_blank" rel="noopener">וואטסאפ</a><a class="tel" href="tel:0509143496">התקשרו: 050-9143496</a></div>
+<script>
+(function(){
+var DEMO='garage';
+var $=function(s){return document.querySelector(s)};
+var NOW=new Date();
+var DAYS=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+function dd(off){var x=new Date(NOW.getTime()+off*864e5);return ('0'+x.getDate()).slice(-2)+'.'+('0'+(x.getMonth()+1)).slice(-2)}
+function esc(s){return String(s).replace(/[<>&"]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]})}
+var ils=function(n){return n.toLocaleString('he-IL')+' ₪'};
+function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},2800)}
+function kpi(v,l,d){return '<div class="card kpi"><div class="v">'+v+'</div><div class="l">'+l+'</div><div class="d">'+d+'</div></div>'}
+var BRAND='מוסך הדרום';
+var STAGES=['התקבל','באבחון','מחכה לאישור לקוח','בעבודה','מוכן לאיסוף'];
+var JOBS=[
+ {id:1,pl:'12-345-67',car:'טויוטה קורולה 2018',n:'רונית אזולאי',ph:'052-4418230',work:'טיפול 60,000 + רעש בבלמים',st:2,amt:1850,lines:[['טיפול 60,000 (שמנים ומסננים)',780],['רפידות בלם קדמיות',520],['דיסקים קדמיים',550]],since:'מחכה 3 שעות'},
+ {id:2,pl:'56-789-01',car:'יונדאי i20 2020',n:'משה דהן',ph:'050-7712093',work:'נורת מנוע דולקת',st:1,amt:0,lines:[],since:'נכנס 08:10'},
+ {id:3,pl:'23-456-78',car:'קיה פיקנטו 2016',n:'ליאת פרץ',ph:'054-3390125',work:'מזגן לא מקרר',st:2,amt:950,lines:[['מילוי גז מזגן',350],['החלפת מסנן מזגן',120],['תיקון דליפה בצנרת',480]],since:'מחכה 50 דק׳'},
+ {id:4,pl:'34-567-89',car:'מאזדה 3 2019',n:'אבי חזן',ph:'053-6620471',work:'החלפת מצמד',st:3,amt:3200,lines:[],since:'מוכן היום 15:00'},
+ {id:5,pl:'45-678-90',car:'סקודה אוקטביה 2017',n:'שני עמר',ph:'058-4471902',work:'טיפול 15,000',st:4,amt:690,lines:[],since:'מוכן מ-11:20'},
+ {id:6,pl:'67-890-12',car:'מיצובישי אאוטלנדר 2015',n:'יוסף בן חמו',ph:'052-8803317',work:'הכנה לטסט',st:0,amt:0,lines:[],since:'נכנס 09:30'},
+ {id:7,pl:'78-901-23',car:'שברולט ספארק 2014',n:'תמר שטרית',ph:'054-7718823',work:'פנצ׳ר + איזון גלגלים',st:4,amt:180,lines:[],since:'מוכן מ-10:05'}
+];
+var REM=[
+ {id:1,pl:'89-012-34',car:'טויוטה יאריס 2017',n:'מורן אלמוג',ph:'050-2290846',what:'טסט שנתי',due:5},
+ {id:2,pl:'90-123-45',car:'הונדה סיוויק 2019',n:'אלון ביטון',ph:'050-3328190',what:'טיפול 45,000',due:9},
+ {id:3,pl:'11-222-33',car:'ניסאן מיקרה 2016',n:'סיגל אוחנה',ph:'054-9902317',what:'טסט שנתי',due:12},
+ {id:4,pl:'44-555-66',car:'פולקסווגן פולו 2018',n:'גל שמעוני',ph:'053-4471822',what:'החלפת צמיגים (נשחקו ב-80%)',due:20},
+ {id:5,pl:'77-888-99',car:'סוזוקי סוויפט 2020',n:'נועה כהן',ph:'058-2210931',what:'טיפול 30,000',due:26}
+];
+var CAL=[
+ {h:'08:00',pl:'56-789-01',n:'משה דהן',t:'נורת מנוע',c:'הגיע'},
+ {h:'09:30',pl:'67-890-12',n:'יוסף בן חמו',t:'הכנה לטסט',c:'הגיע'},
+ {h:'11:00',pl:'89-012-34',n:'מורן אלמוג',t:'בדיקה לפני טסט',c:'אישרה'},
+ {h:'12:30',pl:'',n:'— חלון פנוי —',t:'',c:'פנוי'},
+ {h:'14:00',pl:'90-123-45',n:'אלון ביטון',t:'טיפול 45,000',c:'לא ענה'},
+ {h:'15:30',pl:'11-222-33',n:'סיגל אוחנה',t:'רעש מהמתלים',c:'אישרה'}
+];
+var FEED=['10:40 · ליאת פרץ קיבלה הצעת מחיר בוואטסאפ ופתחה אותה','10:05 · תמר שטרית קיבלה הודעה שהרכב מוכן','09:30 · נכנס רכב: 67-890-12 (הכנה לטסט)','08:30 · 2 לקוחות עם טסט ב-10 הימים הקרובים','אתמול · נגבו '+ils(7420)+' על 6 רכבים'];
+var view='dash';
+var VIEWS=[['dash','לוח בקרה'],['board','רכבים במוסך'],['cal','תורים'],['rem','תזכורות טסט וטיפול']];
+function waiting(){return JOBS.filter(function(j){return j.st===2})}
+function ready(){return JOBS.filter(function(j){return j.st===4})}
+function nav(){$('#top').innerHTML='<div class="brand"><i></i>'+BRAND+'</div>'+VIEWS.map(function(x){var c=x[0]==='board'?waiting().length:x[0]==='rem'?REM.filter(function(r){return r.due<=14&&!r.sent}).length:0;return '<button class="nav'+(view===x[0]?' on':'')+'" data-v="'+x[0]+'">'+x[1]+(c?'<span class="cnt">'+c+'</span>':'')+'</button>'}).join('')}
+function plate(p){return p?'<span class="plate">'+p+'</span>':''}
+function V_dash(){
+ return '<div class="head"><div><h1>בוקר טוב, '+BRAND+'</h1><div class="s">יום '+DAYS[NOW.getDay()]+' '+dd(0)+' · זה מה שקורה במוסך עכשיו</div></div><button class="btn" id="addJ">+ קליטת רכב</button></div>'+
+ '<div class="grid k4">'+
+ kpi(JOBS.filter(function(j){return j.st<4}).length,'רכבים במוסך עכשיו','<span class="muted">'+ready().length+' מוכנים לאיסוף</span>')+
+ kpi(waiting().length,'מחכים לאישור לקוח','<span class="dn">'+ils(waiting().reduce(function(a,j){return a+j.amt},0))+' תקועים</span>')+
+ kpi(CAL.filter(function(c){return c.c!=='פנוי'}).length,'תורים היום','<span class="dn">1 לא אישר · חלון פנוי ב-12:30</span>')+
+ kpi(REM.filter(function(r){return r.due<=14}).length,'טסט או טיפול ב-14 יום','<span class="muted">לקוחות שכדאי להזמין</span>')+
+ '</div><div class="grid k2" style="margin-top:14px">'+
+ '<div class="card"><h3>לטפל עכשיו</h3><table>'+waiting().map(function(j){return '<tr class="click" data-j="'+j.id+'"><td>'+plate(j.pl)+' <b>'+j.n+'</b><div class="muted">'+j.work+'</div></td><td>'+ils(j.amt)+'</td><td class="late">'+j.since+'</td></tr>'}).join('')+ready().map(function(j){return '<tr class="click" data-j="'+j.id+'"><td>'+plate(j.pl)+' <b>'+j.n+'</b><div class="muted">'+j.work+'</div></td><td><span class="tag t-ok">מוכן</span></td><td>'+j.since+'</td></tr>'}).join('')+'</table></div>'+
+ '<div class="card"><h3>מה קרה הבוקר</h3><div class="feed">'+FEED.map(function(f){return '<div>'+f+'</div>'}).join('')+'</div></div></div>'}
+function V_board(){
+ return '<div class="head"><div><h1>רכבים במוסך</h1><div class="s">כל רכב לפי שלב. לחיצה על רכב פותחת אותו, והלקוח מקבל עדכון בכל שלב בלי שתרימו טלפון</div></div><button class="btn" id="addJ">+ קליטת רכב</button></div>'+
+ '<div class="grid kan5">'+STAGES.map(function(s,i){var L=JOBS.filter(function(j){return j.st===i});return '<div class="col"><h4>'+s+'<span class="muted">'+L.length+'</span></h4>'+L.map(function(j){return '<div class="deal click" data-j="'+j.id+'" style="cursor:pointer">'+plate(j.pl)+'<b style="margin-top:4px">'+j.car+'</b>'+j.n+'<div class="muted">'+j.work+'</div>'+(j.amt?'<div class="muted">'+ils(j.amt)+'</div>':'')+'<div class="muted '+(i===2?'late':'')+'">'+j.since+'</div></div>'}).join('')+'</div>'}).join('')+'</div>'}
+function V_cal(){
+ return '<div class="head"><div><h1>תורים · '+dd(0)+'</h1><div class="s">יום לפני התור הלקוח מקבל בקשת אישור. מי שלא אישר מקבל תזכורת שנייה</div></div><button class="btn g" id="fill">הצע את 12:30 ללקוחות עם טסט קרוב</button></div>'+
+ '<div class="card cal">'+CAL.map(function(a){var cls=a.c==='הגיע'||a.c==='אישרה'?'t-ok':a.c==='פנוי'?'t-ac':'t-work';return '<div class="slot"><div class="h">'+a.h+'</div><div style="flex:1">'+plate(a.pl)+' <b>'+a.n+'</b><div class="muted">'+a.t+'</div></div><span class="tag '+cls+'">'+a.c+'</span></div>'}).join('')+'</div>'}
+function V_rem(){
+ return '<div class="head"><div><h1>תזכורות טסט וטיפול</h1><div class="s">המערכת זוכרת מתי לכל רכב יש טסט או טיפול, ומזמינה את הלקוח אליכם לפני שהוא הולך למוסך אחר</div></div><button class="btn" id="remAll">שלח לכל מי שב-14 יום</button></div>'+
+ '<div class="tip">לקוח שעשה אצלכם טיפול פעם אחת יחזור, אם מישהו יזכיר לו. זה בדיוק מה שהמסך הזה עושה.</div>'+
+ '<div class="card" style="padding:6px 6px 0;overflow-x:auto"><table><tr><th>רכב</th><th>לקוח</th><th>מה מגיע</th><th>מתי</th><th></th></tr>'+
+ REM.map(function(r){return '<tr><td>'+plate(r.pl)+'<div class="muted">'+r.car+'</div></td><td><b>'+r.n+'</b><div class="muted">'+r.ph+'</div></td><td>'+r.what+'</td><td class="'+(r.due<=7?'late':'')+'">'+dd(r.due)+'<div class="muted">בעוד '+r.due+' ימים</div></td><td>'+(r.sent?'<span class="tag t-ok">נשלחה הזמנה</span>':'<button class="btn sm wa" data-rem="'+r.id+'">הזמן בוואטסאפ</button>')+'</td></tr>'}).join('')+'</table></div>'}
+function openModal(h){$('#mbox').innerHTML=h;$('#modal').classList.add('on')}
+function closeModal(){$('#modal').classList.remove('on')}
+$('#modal').onclick=function(e){if(e.target.id==='modal')closeModal()};
+function jobModal(id){var j=JOBS.filter(function(x){return x.id==id})[0];var first=j.n.split(' ')[0];
+ var h='<h2>'+plate(j.pl)+' '+j.car+'</h2><div class="muted" style="margin-bottom:8px">'+j.n+' · '+j.ph+' · שלב: <b>'+STAGES[j.st]+'</b></div><div class="card" style="box-shadow:none;margin-bottom:10px">'+j.work+'</div>';
+ if(j.st===0||j.st===1){h+='<b>מה נמצא ומה המחיר?</b><div class="f" style="margin-top:6px"><div><label>עבודה</label><input id="lw" placeholder="למשל: החלפת חיישן חמצן"></div><div><label>מחיר (₪)</label><input id="la" type="number" placeholder="0"></div></div><div class="muted" style="margin:6px 0">'+(j.lines.length?'':'אפשר להוסיף כמה שורות. כשמסיימים, הלקוח מקבל הצעה לאישור בוואטסאפ.')+'</div>'+(j.lines.length?'<table>'+j.lines.map(function(l){return '<tr><td>'+l[0]+'</td><td>'+ils(l[1])+'</td></tr>'}).join('')+'</table>':'')+'<div class="row" style="margin-top:10px"><button class="btn g" data-addline="'+j.id+'">+ הוסף שורה</button><button class="btn wa" data-quote="'+j.id+'">שלח ללקוח לאישור</button><button class="btn g" id="cl">סגור</button></div>'}
+ else if(j.st===2){h+='<b>הצעת המחיר שנשלחה ללקוח</b><div class="wa-box">היי '+first+', כאן '+BRAND+' 🔧\nבדקנו את ה'+j.car+' ('+j.pl+'):\n'+j.lines.map(function(l){return '• '+l[0]+': '+ils(l[1])}).join('\n')+'\nסה״כ: '+ils(j.amt)+' כולל מע״מ\nלאשר? השיבו "מאשר" ונתחיל מיד.</div><div class="row"><button class="btn" data-approve="'+j.id+'">הלקוח אישר: התחל עבודה</button><button class="btn g" data-nudge="'+j.id+'">שלח תזכורת</button><button class="btn g" id="cl">סגור</button></div>'}
+ else if(j.st===3){h+='<div class="row"><button class="btn" data-done="'+j.id+'">סיימנו: הרכב מוכן</button><button class="btn g" id="cl">סגור</button></div>'}
+ else{h+='<b>ההודעה שנשלחה ללקוח</b><div class="wa-box">היי '+first+', ה'+j.car+' מוכן לאיסוף 🚗\nלתשלום: '+ils(j.amt)+'. אפשר לשלם בביט או באשראי כשמגיעים.\nאנחנו פתוחים עד 18:00.</div><div class="row"><button class="btn" data-out="'+j.id+'">הרכב נאסף ושולם</button><button class="btn g" id="cl">סגור</button></div>'}
+ h+='<div class="muted" style="margin-top:8px">בהדגמה ההודעות לא נשלחות באמת.</div>';openModal(h)}
+function addModal(){openModal('<h2>קליטת רכב</h2><div class="f"><div><label>מספר רכב</label><input id="nPl" placeholder="12-345-67" style="direction:ltr;text-align:right"></div><div><label>דגם</label><input id="nCar" placeholder="למשל: טויוטה קורולה 2019"></div><div><label>שם הלקוח</label><input id="nN" placeholder="שם"></div><div><label>טלפון</label><input id="nP" placeholder="05X-XXXXXXX"></div><div style="grid-column:1/-1"><label>מה הבעיה</label><input id="nW" placeholder="למשל: רעש מהמנוע בהתנעה"></div></div><div class="row" style="margin-top:14px"><button class="btn" id="saveJ">קלוט רכב</button><button class="btn g" id="cl">ביטול</button></div><div class="muted" style="margin-top:8px">אחרי הקליטה הלקוח מקבל הודעה שהרכב התקבל (בהדגמה לא נשלח).</div>')}
+function track(){var i=0;VIEWS.forEach(function(v,j){if(v[0]===view)i=j});if(window.demoTrack)try{demoTrack(DEMO,i+1,VIEWS[i][1])}catch(e){}}
+function J(id){return JOBS.filter(function(x){return x.id==id})[0]}
+document.addEventListener('click',function(e){var t=e.target.closest('[data-v],[data-j],[data-addline],[data-quote],[data-approve],[data-nudge],[data-done],[data-out],[data-rem],#cl,#addJ,#saveJ,#fill,#remAll');if(!t)return;
+ if(t.dataset.v){view=t.dataset.v;render();track();return}
+ if(t.id==='cl')return closeModal();
+ if(t.id==='addJ')return addModal();
+ if(t.id==='saveJ'){var j={id:Date.now(),pl:esc($('#nPl').value.trim()||'00-000-00'),car:esc($('#nCar').value.trim()||'רכב חדש'),n:esc($('#nN').value.trim()||'לקוח חדש'),ph:esc($('#nP').value||'—'),work:esc($('#nW').value.trim()||'בדיקה כללית'),st:1,amt:0,lines:[],since:'נכנס עכשיו'};JOBS.unshift(j);FEED.unshift('עכשיו · נקלט רכב '+j.pl+' ('+j.work+')');closeModal();view='board';render();track();return jobModal(j.id)}
+ if(t.dataset.j)return jobModal(t.dataset.j);
+ if(t.dataset.addline){var j1=J(t.dataset.addline);var w=$('#lw').value.trim(),a=+$('#la').value||0;if(!w||!a){toast('כתבו עבודה ומחיר');return}j1.lines.push([esc(w),a]);j1.amt+=a;return jobModal(j1.id)}
+ if(t.dataset.quote){var j2=J(t.dataset.quote);var w2=$('#lw').value.trim(),a2=+$('#la').value||0;if(w2&&a2){j2.lines.push([esc(w2),a2]);j2.amt+=a2}if(!j2.lines.length){toast('הוסיפו לפחות שורה אחת עם מחיר');return}j2.st=2;j2.since='נשלח עכשיו';FEED.unshift('עכשיו · הצעת מחיר '+ils(j2.amt)+' נשלחה ל'+j2.n);render();toast('ההצעה נשלחה ללקוח בוואטסאפ (בהדגמה)');return jobModal(j2.id)}
+ if(t.dataset.approve){var j3=J(t.dataset.approve);j3.st=3;j3.since='אושר עכשיו';FEED.unshift('עכשיו · '+j3.n+' אישר/ה '+ils(j3.amt));render();toast('אושר. הרכב עבר ל"בעבודה"');return jobModal(j3.id)}
+ if(t.dataset.nudge){toast('תזכורת נשלחה ל'+J(t.dataset.nudge).n+' (בהדגמה)');return}
+ if(t.dataset.done){var j4=J(t.dataset.done);j4.st=4;j4.since='מוכן עכשיו';FEED.unshift('עכשיו · '+j4.n+' קיבל/ה הודעה שהרכב מוכן');render();toast('הלקוח קיבל הודעה שהרכב מוכן (בהדגמה)');return jobModal(j4.id)}
+ if(t.dataset.out){var j5=J(t.dataset.out);JOBS=JOBS.filter(function(x){return x!==j5});FEED.unshift('עכשיו · '+j5.pl+' נאסף · שולם '+ils(j5.amt));closeModal();render();toast('נרשם תשלום '+ils(j5.amt)+'. בעוד שנה הלקוח יקבל תזכורת לטיפול הבא');return}
+ if(t.id==='fill'){toast('החלון של 12:30 הוצע ל-2 לקוחות עם טסט קרוב (בהדגמה)');return}
+ if(t.dataset.rem){var r=REM.filter(function(x){return x.id==t.dataset.rem})[0];r.sent=true;render();toast('נשלח ל'+r.n+': "ל'+r.car+' יש '+r.what+' ב-'+dd(r.due)+'. לקבוע תור?" (בהדגמה)');return}
+ if(t.id==='remAll'){var n=0;REM.forEach(function(r){if(r.due<=14&&!r.sent){r.sent=true;n++}});render();toast(n?'נשלחו '+n+' הזמנות (בהדגמה)':'כולם כבר קיבלו הזמנה');return}
+});
+function render(){nav();$('#app').innerHTML={dash:V_dash,board:V_board,cal:V_cal,rem:V_rem}[view]()}
+render();track();
+
+})();
+</script>
+</body>
+</html>
