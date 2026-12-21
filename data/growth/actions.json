@@ -759,5 +759,29 @@
   "pr": "https://github.com/adir2112-blip/AL/pull/318",
   "by": "claude",
   "rollback": "להסיר את המשפט עם הקישור מ-blog/document-management-alerts.html"
+ },
+ {
+  "id": "2026-12-21-callio-new-page-tamlul-audio-letext",
+  "date": "2026-12-21",
+  "type": "new_page",
+  "product": "callio",
+  "page": "/tamlul-audio-letext",
+  "metric": "page",
+  "what": "עמוד חדש ״תמלול אודיו לטקסט בעברית״ לחיפושים תמלול אודיו לטקסט / הקלטה לטקסט בעברית (לפני: אף עמוד שלנו לא הופיע). כלי תמלול חינמי בדף, טבלת פורמטים, 4 דרכים, טיפים לדיוק, שאלות נפוצות. מחובר ל-sitemap, פוטר הבלוג ו-IndexNow",
+  "pr": "https://github.com/adir2112-blip/callio/pull/108",
+  "by": "claude",
+  "rollback": "להחזיר את PR 108 (revert) ולהפנות 308 ל-/tamlul-hakladot-bechinam"
+ },
+ {
+  "id": "2026-12-21-callio-al-links-nituach-audio",
+  "date": "2026-12-21",
+  "type": "cross_link",
+  "product": "callio",
+  "page": "/nituach-sichot-mechira",
+  "metric": "page",
+  "what": "קישורים מאתר AL: systems.html ו-blog/call-quality-score-ai.html לעמוד ניתוח שיחות מכירה (עוגן: ניתוח שיחות מכירה), ו-systems.html + blog/android-call-recording-for-business.html לעמוד תמלול אודיו לטקסט. לפני: ״ניתוח שיחות מכירה״ - אף עמוד שלנו לא הופיע",
+  "pr": "https://github.com/adir2112-blip/AL/pull/320",
+  "by": "claude",
+  "rollback": "להחזיר את PR 320 (revert)"
  }
 ]
