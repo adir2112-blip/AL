@@ -485,5 +485,41 @@
   "pr": 306,
   "by": "claude",
   "rollback": "להחזיר את ה-PR (revert)"
+ },
+ {
+  "id": "2026-12-21-al-pr294-shift-table",
+  "type": "strengthen_page",
+  "page": "/blog/shift-scheduling-excel-breaks.html",
+  "what": "חיזוק הפוסט לחיפוש ״טבלת סידור עבודה״ (מיקום 49.7 ב-19.12): כותרת חדשה, איך בונים טבלה + טבלת דוגמה, פרק סניפים, קישור למחשבון שעות, 2 שאלות נפוצות. איחוד לתוכו של multi-branch-shift-scheduling (״סידור משמרות״ 53)",
+  "date": "2026-12-21",
+  "product": "al",
+  "metric": "page",
+  "pr": "https://github.com/adir2112-blip/AL/pull/294",
+  "by": "claude",
+  "rollback": "להחזיר את PR 294 (revert)"
+ },
+ {
+  "id": "2026-12-21-al-pr294-automation",
+  "type": "strengthen_page",
+  "page": "/blog/business-automation-ai.html",
+  "what": "חיזוק הפוסט לחיפוש ״אילו תהליכים בעסק אפשר להפוך לאוטומטיים״ (מיקום 46.9 ב-19.12): כותרת לפי החיפוש, 4 שאלות בדיקה, דוגמה עם מספרים, מה לא להפוך לאוטומטי, שאלה נפוצה",
+  "date": "2026-12-21",
+  "product": "al",
+  "metric": "page",
+  "pr": "https://github.com/adir2112-blip/AL/pull/294",
+  "by": "claude",
+  "rollback": "להחזיר את PR 294 (revert)"
+ },
+ {
+  "id": "2026-12-21-al-pr294-dashboards",
+  "type": "strengthen_page",
+  "page": "/blog/entrepreneur-dashboards-business-control.html",
+  "what": "איחוד הפוסט sales-dashboard-real-time (0 הופעות) לתוך דשבורדים ליזמים (״דשבורדים ליזמים״ מיקום 3.6 ב-19.12), הכתובת הישנה מפנה",
+  "date": "2026-12-21",
+  "product": "al",
+  "metric": "page",
+  "pr": "https://github.com/adir2112-blip/AL/pull/294",
+  "by": "claude",
+  "rollback": "להחזיר את PR 294 (revert)"
  }
 ]
