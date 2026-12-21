@@ -710,31 +710,41 @@ async function draftPost(topic) {
 
 קרא ל-create_blog_post עם כל השדות.`;
 
-  const msg = await anthropic.messages.create({
-    model: "claude-sonnet-5",
-    max_tokens: 12000,
-    tools: [POST_TOOL],
-    tool_choice: { type: "tool", name: "create_blog_post" },
-    messages: [{ role: "user", content: prompt }],
-  });
+  // 21.12: a draft came back with 6 required fields missing (stop_reason
+  // tool_use). Retry up to 3 times, telling the model which fields it left out.
+  let post, missing = [], stop = "";
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    const retryNote = missing.length
+      ? `\n\nחשוב: בניסיון הקודם חסרו השדות ${missing.join(", ")}. החזר את כל השדות הנדרשים, כל אחד מלא.`
+      : "";
+    const msg = await anthropic.messages.create({
+      model: "claude-sonnet-5",
+      max_tokens: 16000,
+      tools: [POST_TOOL],
+      tool_choice: { type: "tool", name: "create_blog_post" },
+      messages: [{ role: "user", content: prompt + retryNote }],
+    });
+    stop = msg.stop_reason;
+    const toolUse = msg.content.find((b) => b.type === "tool_use");
+    if (!toolUse) { missing = ["(no tool call)"]; console.log(`Draft attempt ${attempt}: no tool call (stop_reason ${stop})`); continue; }
+    post = { ...toolUse.input, product: topic.product };
 
-  const toolUse = msg.content.find((b) => b.type === "tool_use");
-  if (!toolUse) throw new Error("Claude did not return a post-drafting tool call");
-  const post = { ...toolUse.input, product: topic.product };
-
-  // The model sometimes leaves out a field (2026-11-08 it skipped "slug", and
-  // "undefined" passed the slug regex, so the run crashed at git add). A
-  // missing slug is cheap to recover; any other missing field is a real failure.
-  if (typeof post.slug !== "string" || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(post.slug.trim())) {
-    console.log("Draft came back without a valid slug (" + JSON.stringify(post.slug) + "), asking for one");
-    post.slug = await requestSlug(anthropic, post.title_hebrew, topic.target_query);
+    // The model sometimes leaves out a field (2026-11-08 it skipped "slug", and
+    // "undefined" passed the slug regex, so the run crashed at git add). A
+    // missing slug is cheap to recover.
+    if (typeof post.slug !== "string" || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(post.slug.trim())) {
+      console.log("Draft came back without a valid slug (" + JSON.stringify(post.slug) + "), asking for one");
+      post.slug = await requestSlug(anthropic, post.title_hebrew, topic.target_query);
+    }
+    post.slug = post.slug.trim();
+    missing = POST_TOOL.input_schema.required.filter(
+      (k) => post[k] === undefined || post[k] === null || post[k] === ""
+    );
+    if (!missing.length) break;
+    console.log(`Draft attempt ${attempt} missing: ${missing.join(", ")} (stop_reason ${stop})`);
   }
-  post.slug = post.slug.trim();
-  const missing = POST_TOOL.input_schema.required.filter(
-    (k) => post[k] === undefined || post[k] === null || post[k] === ""
-  );
   if (missing.length) {
-    throw new Error("Draft is missing required fields: " + missing.join(", ") + " (stop_reason " + msg.stop_reason + ")");
+    throw new Error("Draft is missing required fields: " + missing.join(", ") + " (stop_reason " + stop + ")");
   }
   return sanitizePost(post);
 }
