@@ -382,6 +382,32 @@ async function fetchLowRankQueries() {
 // appeared are visible here; autocomplete (source 2) covers the wider market.
 // ---------------------------------------------------------------------
 
+// Second backstop (21.12): a new post must not target a search one of our
+// pages already shows up for (page-owners.json, or 3+ impressions in Search
+// Console over 90 days). Those searches belong to the existing page (refresh).
+async function findRankingPage(query) {
+  const q = query.trim().toLowerCase();
+  try {
+    const owners = JSON.parse(fs.readFileSync(path.join(ROOT, "data/growth/page-owners.json"), "utf8")).al || {};
+    if (owners[q]) return owners[q];
+  } catch {}
+  const keyJson = process.env.GOOGLE_SERVICE_ACCOUNT_KEY;
+  if (!keyJson) return null;
+  try {
+    const d = (n) => { const x = new Date(); x.setDate(x.getDate() - n); return x.toISOString().slice(0, 10); };
+    const res = await searchConsoleClient(keyJson).searchanalytics.query({
+      siteUrl: GSC_SITE_URL,
+      requestBody: { startDate: d(92), endDate: d(2), dimensions: ["page"], rowLimit: 5,
+        dimensionFilterGroups: [{ filters: [{ dimension: "query", operator: "equals", expression: q }] }] },
+    });
+    const top = (res.data.rows || []).filter((r) => r.impressions >= 3).sort((a, b) => b.impressions - a.impressions)[0];
+    return top ? `${top.keys[0]} (${top.impressions} הופעות, מיקום ${Math.round(top.position)})` : null;
+  } catch (err) {
+    console.warn("Ranking-page check failed (non-fatal):", err.message);
+    return null;
+  }
+}
+
 async function fetchWeeklyDemand() {
   const keyJson = process.env.GOOGLE_SERVICE_ACCOUNT_KEY;
   if (!keyJson) return [];
@@ -537,7 +563,7 @@ ${bingBlock}
 ${BUYER_QUESTIONS.map(([p, q]) => `- [${p}] "${q}"`).join("\n")}
 
 ${NEW_POST_DAY ? `## היום יום פוסט חדש (2 בשבוע, קבוע)
-חובה לבחור נושא אם יש במקורות 0-4 לפחות אחד שעומד בכללים. "תפוס" = אותה כוונת חיפוש בדיוק, לא רק מילה משותפת: שאלה מעשית וצרה (למשל "ניהול לקוחות לסוכן ביטוח") אינה תפוסה רק כי יש פוסט כללי על CRM. decision=none מותר רק אם באמת אף נושא באף מקור לא עומד בכללים.
+מקורות 0-1 ריקים בכוונה ביום פוסט חדש (על חיפושים שכבר מופיעים בהם יש עמוד קיים). בחר ממקור 4 או 2-3. חובה לבחור נושא אם יש לפחות אחד שעומד בכללים. "תפוס" = אותה כוונת חיפוש בדיוק, לא רק מילה משותפת: שאלה מעשית וצרה (למשל "ניהול לקוחות לסוכן ביטוח") אינה תפוסה רק כי יש פוסט כללי על CRM. decision=none מותר רק אם באמת אף נושא באף מקור לא עומד בכללים.
 
 ` : ""}## נושאים תפוסים (אסור לחזור עליהם או על זווית קרובה)
 הרשימה כוללת גם כותרות פוסטים וגם שאלות/סעיפים ספציפיים שכבר נענו בתוך פוסט קיים (מסומנים בסוגריים) — כמה נושאים (הקלטת שיחות, ניתוח שיחות מוקד, סידור עבודה) מאוחדים בכוונה לפוסטים רחבים אחדים במקום פוסט נפרד לכל זווית, כדי למנוע קניבליזציה. אל תציע שאילתה שהתשובה עליה כבר קיימת כסעיף או כשאלה נפוצה באחד הפוסטים, גם אם אין לה כותרת ייעודית משלה.
@@ -1438,13 +1464,15 @@ async function main() {
   let topic = { decision: "none", reason: "יום שלישי: יום חיזוק פוסט קיים (פוסטים חדשים בראשון ובחמישי)" };
   const rejected = [];
   for (let attempt = 1; NEW_POST_DAY && attempt <= 3; attempt++) {
-    topic = await selectTopic(lowRankQueries, autocompleteSuggestions, bingKeywords, [...takenTopics, ...rejected], weeklyDemand);
+    // New posts come from questions we don't rank for yet (sources 2-4);
+    // searches we already appear for are refresh material.
+    topic = await selectTopic([], autocompleteSuggestions, bingKeywords, [...takenTopics, ...rejected], []);
     console.log(`Topic decision (attempt ${attempt}):`, JSON.stringify(topic));
     if (topic.decision !== "pick" || !topic.target_query) break;
     // Deterministic backstop: the model twice picked a query an existing page
     // already targets (19.11 "מערכת ניהול מסמכים עסקיים" a day after the
     // document posts were merged; 15.11 a second "CRM לעסקים קטנים" post).
-    const clash = findTitleClash(topic.target_query, takenTopics);
+    const clash = findTitleClash(topic.target_query, takenTopics) || (await findRankingPage(topic.target_query));
     if (!clash) break;
     console.log(`Rejecting "${topic.target_query}": already covered by "${clash}"`);
     rejected.push(`${topic.target_query} (נפסל: כבר מכוסה בדף קיים)`);
