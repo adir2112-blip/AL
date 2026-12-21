@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>הדגמה: מערכת לבית ספר לנהיגה | A.L Systems</title>
+<script src="../demo-analytics.js"></script>
+<meta name="robots" content="noindex, follow">
+<meta name="description" content="הדגמה חיה של מערכת לבית ספר לנהיגה ולמורי נהיגה: יומן שיעורים לכל מורה עם אישור הגעה, תלמידים לפי שלב עד הטסט, יתרות תשלום ופניות חדשות. כל הנתונים מדומים.">
+<link rel="icon" href="../crm/logo.webp">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap');
+:root{--bg:#eff4f2;--card:#fff;--line:#e0deeb;--line2:#cbc8db;--tx:#111827;--tx2:#4b5568;--tx3:#9ca3af;
+--ac:#047857;--ac-lt:#ecfdf5;--ac-dk:#065f46;--green:#15803d;--green-lt:#f0fdf4;--amber:#b45309;--amber-lt:#fffbeb;
+--red:#b91c1c;--red-lt:#fef2f2;--blue:#1d4ed8;--blue-lt:#eff4ff;--teal:#0f766e;--teal-lt:#f0fdfa;
+--r:12px;--sh:0 1px 3px rgba(15,23,42,.06),0 2px 8px rgba(15,23,42,.04);--sh2:0 8px 32px rgba(15,23,42,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:'Heebo',sans-serif;background:var(--bg);color:var(--tx);font-size:14px;line-height:1.5;direction:rtl}
+button{font-family:inherit;cursor:pointer}
+input,select{font-family:inherit;font-size:14px}
+.demo-bar{background:#fef3c7;color:#78350f;text-align:center;font-size:13px;padding:7px 12px;border-bottom:1px solid #fde68a}
+.top{height:58px;background:linear-gradient(135deg,#064e3b 0%,#047857 55%,#34d399 100%);display:flex;align-items:center;padding:0 18px;gap:4px;position:sticky;top:0;z-index:20;box-shadow:0 2px 14px rgba(15,23,42,.35);overflow-x:auto}
+.brand{color:#fff;font-weight:800;font-size:16px;margin-left:12px;padding-left:14px;border-left:1px solid rgba(255,255,255,.2);white-space:nowrap;display:flex;align-items:center;gap:8px}
+.brand i{width:8px;height:8px;border-radius:50%;background:#a7f3d0;box-shadow:0 0 6px #a7f3d0;display:inline-block}
+.nav{color:rgba(255,255,255,.82);background:none;border:0;padding:8px 12px;border-radius:8px;font-size:14px;font-weight:500;white-space:nowrap}
+.nav:hover{background:rgba(255,255,255,.1);color:#fff}
+.nav.on{background:rgba(255,255,255,.2);color:#fff;font-weight:700}
+.nav .cnt{background:#f87171;color:#fff;border-radius:9px;font-size:11px;padding:0 6px;margin-right:4px}
+.types{display:flex;gap:6px;justify-content:center;padding:10px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap;font-size:13px;align-items:center}
+.types button{border:1px solid var(--line2);background:#fff;border-radius:20px;padding:4px 14px;font-size:13px}
+.types button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{max-width:1180px;margin:0 auto;padding:22px 18px 90px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.head h1{font-size:22px;font-weight:800}
+.head .s{color:var(--tx2);font-size:13px}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-weight:600;font-size:14px}
+.btn:hover{background:var(--ac-dk)}
+.btn.g{background:#fff;color:var(--tx);border:1px solid var(--line2)}
+.btn.sm{padding:5px 10px;font-size:13px}
+.btn.wa{background:#16a34a}
+.grid{display:grid;gap:14px}
+.k4{grid-template-columns:repeat(4,1fr)}
+.k2{grid-template-columns:1.4fr 1fr}
+@media(max-width:900px){.k4{grid-template-columns:repeat(2,1fr)}.k2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:16px}
+.card h3{font-size:15px;font-weight:700;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.kpi .v{font-size:28px;font-weight:800}
+.kpi .l{color:var(--tx2);font-size:13px}
+.kpi .d{font-size:12px;margin-top:2px}
+.up{color:var(--green)}.dn{color:var(--red)}
+table{width:100%;border-collapse:collapse}
+th{text-align:right;font-size:12px;color:var(--tx3);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid #f3f2f8;vertical-align:middle}
+tr.click:hover td{background:#faf9fd;cursor:pointer}
+.tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:12px;font-weight:600;white-space:nowrap}
+.t-new{background:var(--blue-lt);color:var(--blue)}
+.t-work{background:var(--amber-lt);color:var(--amber)}
+.t-ok{background:var(--green-lt);color:var(--green)}
+.t-late{background:var(--red-lt);color:var(--red)}
+.t-ac{background:var(--ac-lt);color:var(--ac)}
+.t-src{background:#f1f5f9;color:#334155}
+.muted{color:var(--tx3);font-size:12px}
+.late{color:var(--red);font-weight:600}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid var(--line2);background:#fff;border-radius:20px;padding:4px 12px;font-size:13px}
+.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.kan{grid-template-columns:repeat(4,1fr);align-items:start}
+@media(max-width:900px){.kan{grid-template-columns:1fr}}
+.col{background:#faf9fd;border:1px solid var(--line);border-radius:var(--r);padding:10px;min-height:120px}
+.col h4{font-size:13px;margin-bottom:8px;display:flex;justify-content:space-between}
+.deal{background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px;margin-bottom:8px;font-size:13px;box-shadow:var(--sh)}
+.deal b{display:block}
+.cal .slot{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #f3f2f8;align-items:center}
+.cal .h{font-weight:800;color:var(--ac);width:48px;flex-shrink:0}
+.feed div{padding:8px 0;border-bottom:1px solid #f3f2f8;font-size:13px}
+#modal{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:14px}
+#modal.on{display:flex}
+.mbox{background:#fff;border-radius:16px;box-shadow:var(--sh2);width:min(560px,100%);max-height:90vh;overflow:auto;padding:20px}
+.mbox h2{font-size:18px;margin-bottom:12px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f label{font-size:12px;color:var(--tx2);display:block;margin-bottom:3px}
+.f input,.f select{width:100%;border:1px solid var(--line2);border-radius:8px;padding:8px}
+.wa-box{background:#e7fbe9;border:1px solid #bbf7d0;border-radius:10px;padding:12px;white-space:pre-line;font-size:13px;margin:10px 0}
+#toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%) translateY(20px);background:#111827;color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;transition:.25s;z-index:60;pointer-events:none}
+#toast.on{opacity:1;transform:translateX(-50%)}
+.cta{position:fixed;bottom:0;left:0;right:0;background:#052e22;color:#fff;display:flex;justify-content:center;align-items:center;gap:14px;padding:11px 14px;z-index:30;flex-wrap:wrap;font-size:14px}
+.cta a{background:#6ee7b7;color:#022c22;font-weight:800;text-decoration:none;border-radius:8px;padding:7px 14px}
+.tip{background:var(--ac-lt);border:1px solid #a7f3d0;color:#064e3b;border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:14px}
+
+.cta a.tel{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
+.bar{height:8px;background:#e5e7eb;border-radius:6px;overflow:hidden;min-width:90px}.bar i{display:block;height:100%;background:var(--ac)}
+</style>
+</head>
+<body>
+<div class="demo-bar"><b>מצב הדגמה</b> · מערכת לדוגמה לבית ספר לנהיגה. כל השמות, השיעורים והסכומים מדומים, ושום הודעה לא נשלחת באמת.</div>
+<div class="top" id="top"></div>
+<main id="app"></main>
+<div id="modal"><div class="mbox" id="mbox"></div></div>
+<div id="toast"></div>
+<div class="cta">רוצים מערכת כזאת, מותאמת לבית הספר שלכם? אפיון וגרסה ראשונה בלי עלות. <a href="https://wa.me/972509143496?text=%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%93%D7%9E%D7%95%20%D7%9C%D7%91%D7%99%D7%AA%20%D7%A1%D7%A4%D7%A8%20%D7%9C%D7%A0%D7%94%D7%99%D7%92%D7%94" target="_blank" rel="noopener">וואטסאפ</a><a class="tel" href="tel:0509143496">התקשרו: 050-9143496</a></div>
+<script>
+(function(){
+var DEMO='driving_school';
+var $=function(s){return document.querySelector(s)};
+var NOW=new Date();
+var DAYS=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+function dd(off){var x=new Date(NOW.getTime()+off*864e5);return ('0'+x.getDate()).slice(-2)+'.'+('0'+(x.getMonth()+1)).slice(-2)}
+function esc(s){return String(s).replace(/[<>&"]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]})}
+var ils=function(n){return n.toLocaleString('he-IL')+' ₪'};
+function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},2800)}
+function kpi(v,l,d){return '<div class="card kpi"><div class="v">'+v+'</div><div class="l">'+l+'</div><div class="d">'+d+'</div></div>'}
+var BRAND='בית ספר לנהיגה ירוק';
+var PRICE=150;
+var TEACHERS=['שלמה','רחל'];
+var STAGE=['שיעורים','מוכן לטסט פנימי','עבר טסט פנימי','טסט נקבע','עבר טסט 🎉'];
+var ST=[
+ {id:1,n:'נוי אזולאי',ph:'052-4418230',tch:'שלמה',gear:'אוטומט',done:24,plan:28,theory:true,stage:1,paid:3300},
+ {id:2,n:'עידו דהן',ph:'050-7712093',tch:'שלמה',gear:'ידני',done:12,plan:28,theory:true,stage:0,paid:1800},
+ {id:3,n:'יעל פרץ',ph:'054-3390125',tch:'רחל',gear:'אוטומט',done:30,plan:30,theory:true,stage:3,paid:4500,test:6},
+ {id:4,n:'אור חזן',ph:'053-6620471',tch:'רחל',gear:'אוטומט',done:6,plan:28,theory:false,stage:0,paid:450},
+ {id:5,n:'מאיה עמר',ph:'058-4471902',tch:'שלמה',gear:'ידני',done:28,plan:28,theory:true,stage:2,paid:4200},
+ {id:6,n:'דניאל בן חמו',ph:'052-8803317',tch:'רחל',gear:'אוטומט',done:19,plan:28,theory:true,stage:0,paid:2400},
+ {id:7,n:'רון שטרית',ph:'054-7718823',tch:'שלמה',gear:'אוטומט',done:31,plan:30,theory:true,stage:3,paid:4650,test:13}
+];
+var LES=[
+ {id:1,h:'07:00',tch:'שלמה',s:'נוי אזולאי',kind:'שיעור כפול · מסלול טסט',c:'אישרה'},
+ {id:2,h:'08:30',tch:'שלמה',s:'עידו דהן',kind:'שיעור · חניה במקביל',c:'לא ענה'},
+ {id:3,h:'10:00',tch:'שלמה',s:'',kind:'',c:'פנוי'},
+ {id:4,h:'14:00',tch:'שלמה',s:'מאיה עמר',kind:'שיעור · נהיגה בעיר',c:'אישרה'},
+ {id:5,h:'07:30',tch:'רחל',s:'יעל פרץ',kind:'שיעור חימום לפני טסט',c:'אישרה'},
+ {id:6,h:'09:00',tch:'רחל',s:'אור חזן',kind:'שיעור · התחלה',c:'ביטל'},
+ {id:7,h:'11:00',tch:'רחל',s:'דניאל בן חמו',kind:'שיעור · כביש מהיר',c:'אישר'},
+ {id:8,h:'16:00',tch:'רחל',s:'רון שטרית',kind:'שיעור · מסלול טסט',c:'אישר'}
+];
+var LEADS=[
+ {id:1,n:'שירה מלכה',ph:'052-6610045',src:'אינסטגרם',msg:'כמה עולה שיעור? עדיף אוטומט',wait:'לפני 2 שעות',late:true,st:'new'},
+ {id:2,n:'איתי ביטון',ph:'050-3328190',src:'וואטסאפ',msg:'בן 17, עבר תאוריה. מתי אפשר להתחיל?',wait:'לפני 30 דק׳',late:false,st:'new'},
+ {id:3,n:'הורה: סיגל אוחנה',ph:'054-9902317',src:'טלפון',msg:'הבת שלה מתחילה בעוד חודש, שאלה על חבילה',wait:'אתמול 20:15',late:true,st:'new'},
+ {id:4,n:'גיא שמעוני',ph:'053-4471822',src:'גוגל',msg:'נכשל בטסט במקום אחר, רוצה שיעורי ריענון',wait:'אתמול',late:false,st:'work'}
+];
+var FEED=['09:10 · תזכורת לשיעורים של מחר נשלחה ל-8 תלמידים · 6 אישרו','08:55 · אור חזן ביטל את 09:00 · החלון הוצע לרשימת ההמתנה','08:30 · יעל פרץ: טסט בעוד 6 ימים · חסר אישור תשלום אגרה','08:00 · פנייה חדשה מאינסטגרם: שירה מלכה','אתמול · מאיה עמר עברה טסט פנימי ✔'];
+var view='dash',tch='הכל';
+var VIEWS=[['dash','לוח בקרה'],['cal','יומן שיעורים'],['students','תלמידים'],['pay','תשלומים'],['leads','פניות']];
+function owe(s){return Math.max(0,s.done*PRICE-s.paid)}
+function owers(){return ST.filter(function(s){return owe(s)>0})}
+function lateN(){return LEADS.filter(function(l){return l.late}).length}
+function nav(){$('#top').innerHTML='<div class="brand"><i></i>'+BRAND+'</div>'+VIEWS.map(function(x){var c=x[0]==='leads'?lateN():x[0]==='pay'?owers().length:0;return '<button class="nav'+(view===x[0]?' on':'')+'" data-v="'+x[0]+'">'+x[1]+(c?'<span class="cnt">'+c+'</span>':'')+'</button>'}).join('')}
+function S(n){return ST.filter(function(s){return s.n===n})[0]}
+function V_dash(){var tests=ST.filter(function(s){return s.stage===3});
+ return '<div class="head"><div><h1>בוקר טוב, '+BRAND+'</h1><div class="s">יום '+DAYS[NOW.getDay()]+' '+dd(0)+' · '+TEACHERS.length+' מורים · '+ST.length+' תלמידים פעילים</div></div><button class="btn" id="addS">+ תלמיד חדש</button></div>'+
+ '<div class="grid k4">'+
+ kpi(LES.filter(function(l){return l.c!=='פנוי'&&l.c!=='ביטל'}).length,'שיעורים היום','<span class="dn">1 לא אישר · 1 ביטל</span>')+
+ kpi(LEADS.filter(function(l){return l.st==='new'}).length,'פניות שלא ענית להן','<span class="dn">'+lateN()+' מחכות יותר משעה</span>')+
+ kpi(ils(owers().reduce(function(a,s){return a+owe(s)},0)),'יתרות פתוחות','<span class="muted">'+owers().length+' תלמידים</span>')+
+ kpi(tests.length,'טסטים בשבועיים הקרובים','<span class="muted">'+tests.map(function(s){return s.n.split(' ')[0]+' '+dd(s.test)}).join(' · ')+'</span>')+
+ '</div><div class="grid k2" style="margin-top:14px">'+
+ '<div class="card"><h3>השיעורים של היום<span class="muted">שני המורים</span></h3><table>'+LES.slice().sort(function(a,b){return a.h<b.h?-1:1}).map(function(l){return '<tr><td><b>'+l.h+'</b></td><td>'+(l.s||'— חלון פנוי —')+'<div class="muted">'+l.kind+'</div></td><td><span class="tag t-src">'+l.tch+'</span></td><td><span class="tag '+cl(l.c)+'">'+l.c+'</span></td></tr>'}).join('')+'</table></div>'+
+ '<div class="card"><h3>מה קרה הבוקר</h3><div class="feed">'+FEED.map(function(f){return '<div>'+f+'</div>'}).join('')+'</div></div></div>'}
+function cl(c){return c.indexOf('אישר')===0?'t-ok':c==='פנוי'?'t-ac':c==='ביטל'?'t-late':'t-work'}
+function V_cal(){var L=LES.filter(function(l){return tch==='הכל'||l.tch===tch}).sort(function(a,b){return a.h<b.h?-1:1});
+ return '<div class="head"><div><h1>יומן שיעורים · '+dd(0)+'</h1><div class="s">ערב לפני כל שיעור התלמיד מקבל בקשת אישור. ביטול? החלון מוצע מיד לרשימת ההמתנה</div></div><button class="btn" id="addLes">+ שיעור חדש</button></div>'+
+ '<div class="filters">'+['הכל'].concat(TEACHERS).map(function(f){return '<button class="chip'+(tch===f?' on':'')+'" data-tch="'+f+'">'+(f==='הכל'?'כל המורים':'המורה '+f)+'</button>'}).join('')+'</div>'+
+ '<div class="card cal">'+L.map(function(a){return '<div class="slot"><div class="h">'+a.h+'</div><div style="flex:1"><b>'+(a.s||'— חלון פנוי —')+'</b><div class="muted">'+(a.kind?a.kind+' · ':'')+'המורה '+a.tch+'</div></div><span class="tag '+cl(a.c)+'">'+a.c+'</span>'+(a.c==='פנוי'||a.c==='ביטל'?' <button class="btn sm g" data-fill="'+a.id+'">הצע לרשימת ההמתנה</button>':a.c==='לא ענה'?' <button class="btn sm g" data-ping="'+a.id+'">תזכורת שנייה</button>':'')+'</div>'}).join('')+'</div>'}
+function V_students(){
+ return '<div class="head"><div><h1>תלמידים</h1><div class="s">כל תלמיד: כמה שיעורים עשה, איפה הוא בדרך לטסט, ומה חסר</div></div><button class="btn" id="addS">+ תלמיד חדש</button></div>'+
+ '<div class="card" style="padding:6px 6px 0;overflow-x:auto"><table><tr><th>תלמיד</th><th>מורה</th><th>שיעורים</th><th>תאוריה</th><th>שלב</th><th></th></tr>'+
+ ST.map(function(s){var pct=Math.min(100,Math.round(s.done/s.plan*100));return '<tr><td><b>'+s.n+'</b><div class="muted">'+s.ph+' · '+s.gear+'</div></td><td>'+s.tch+'</td><td><div class="row"><div class="bar"><i style="width:'+pct+'%"></i></div><span class="muted">'+s.done+'/'+s.plan+'</span></div></td><td>'+(s.theory?'<span class="tag t-ok">עבר</span>':'<span class="tag t-late">עוד לא</span>')+'</td><td><span class="tag '+(s.stage>=3?'t-ok':s.stage>=1?'t-ac':'t-new')+'">'+STAGE[s.stage]+(s.test?' · '+dd(s.test):'')+'</span></td><td>'+(s.stage<4?'<button class="btn sm g" data-next="'+s.id+'">'+(s.stage===0?'מוכן לטסט פנימי':s.stage===1?'עבר טסט פנימי':s.stage===2?'קבע טסט':'עבר טסט')+'</button>':'')+'</td></tr>'}).join('')+'</table></div>'}
+function V_pay(){
+ return '<div class="head"><div><h1>תשלומים</h1><div class="s">כמה כל תלמיד שילם מול השיעורים שעשה ('+ils(PRICE)+' לשיעור). בלי מחברת ובלי לרדוף</div></div><button class="btn" id="payAll">שלח תזכורת לכל מי שחייב</button></div>'+
+ '<div class="tip">תלמיד שמגיע לטסט עם חוב פתוח הוא כסף שקשה לגבות אחרי שעבר. כאן רואים את זה בזמן.</div>'+
+ '<div class="card" style="padding:6px 6px 0;overflow-x:auto"><table><tr><th>תלמיד</th><th>שיעורים</th><th>שילם</th><th>יתרה</th><th></th></tr>'+
+ ST.map(function(s){var o=owe(s);return '<tr><td><b>'+s.n+'</b><div class="muted">'+s.ph+'</div></td><td>'+s.done+' × '+ils(PRICE)+'</td><td>'+ils(s.paid)+'</td><td>'+(o?'<span class="late">'+ils(o)+'</span>':'<span class="tag t-ok">מסודר</span>')+'</td><td>'+(o?'<button class="btn sm wa" data-pay="'+s.id+'">בקשת תשלום בוואטסאפ</button> <button class="btn sm g" data-got="'+s.id+'">שולם</button>':'')+'</td></tr>'}).join('')+'</table></div>'}
+function V_leads(){
+ return '<div class="head"><div><h1>פניות</h1><div class="s">אינסטגרם, וואטסאפ, גוגל והטלפון, במקום אחד. מי שלא עונים לו תוך שעה הולך למורה אחר</div></div></div>'+
+ '<div class="card" style="padding:6px 6px 0;overflow-x:auto"><table><tr><th>פונה</th><th>הודעה</th><th>מקור</th><th>מחכה</th><th></th></tr>'+
+ LEADS.map(function(l){return '<tr><td><b>'+l.n+'</b><div class="muted">'+l.ph+'</div></td><td>'+l.msg+'</td><td><span class="tag t-src">'+l.src+'</span></td><td class="'+(l.late?'late':'')+'">'+l.wait+'</td><td>'+(l.st==='done'?'<span class="tag t-ok">נקבע שיעור ראשון</span>':'<button class="btn sm" data-l="'+l.id+'">ענה וקבע שיעור</button>')+'</td></tr>'}).join('')+'</table></div>'}
+function openModal(h){$('#mbox').innerHTML=h;$('#modal').classList.add('on')}
+function closeModal(){$('#modal').classList.remove('on')}
+$('#modal').onclick=function(e){if(e.target.id==='modal')closeModal()};
+function waModal(title,sub,text,attr,btn){openModal('<h2>'+title+'</h2><div class="muted" style="margin-bottom:8px">'+sub+'</div><b>הודעה מוכנה (אפשר לערוך)</b><div class="wa-box" contenteditable="true">'+text+'</div><div class="row"><button class="btn wa" '+attr+'>'+btn+'</button><button class="btn g" id="cl">סגור</button></div><div class="muted" style="margin-top:8px">בהדגמה ההודעה לא נשלחת באמת.</div>')}
+function addSModal(){openModal('<h2>תלמיד חדש</h2><div class="f"><div><label>שם</label><input id="nN" placeholder="שם התלמיד"></div><div><label>טלפון</label><input id="nP" placeholder="05X-XXXXXXX"></div><div><label>מורה</label><select id="nT">'+TEACHERS.map(function(x){return '<option>'+x+'</option>'}).join('')+'</select></div><div><label>תיבת הילוכים</label><select id="nG"><option>אוטומט</option><option>ידני</option></select></div><div><label>עבר תאוריה?</label><select id="nTh"><option value="1">כן</option><option value="0">עוד לא</option></select></div><div><label>שעת שיעור ראשון היום</label><select id="nH"><option>12:00</option><option>13:00</option><option>17:30</option></select></div></div><div class="row" style="margin-top:14px"><button class="btn" id="saveS">שמור וקבע שיעור</button><button class="btn g" id="cl">ביטול</button></div>')}
+function addLesModal(){openModal('<h2>שיעור חדש היום</h2><div class="f"><div><label>תלמיד</label><select id="lS">'+ST.map(function(s){return '<option>'+s.n+'</option>'}).join('')+'</select></div><div><label>שעה</label><select id="lH"><option>12:00</option><option>13:00</option><option>17:30</option><option>19:00</option></select></div><div style="grid-column:1/-1"><label>מה עושים בשיעור</label><input id="lK" placeholder="למשל: חניה ברוורס"></div></div><div class="row" style="margin-top:14px"><button class="btn" id="saveLes">קבע</button><button class="btn g" id="cl">ביטול</button></div>')}
+function track(){var i=0;VIEWS.forEach(function(v,j){if(v[0]===view)i=j});if(window.demoTrack)try{demoTrack(DEMO,i+1,VIEWS[i][1])}catch(e){}}
+function byId(a,id){return a.filter(function(x){return x.id==id})[0]}
+document.addEventListener('click',function(e){var t=e.target.closest('[data-v],[data-tch],[data-fill],[data-ping],[data-next],[data-pay],[data-got],[data-l],[data-sendl],[data-sendpay],#cl,#addS,#saveS,#addLes,#saveLes,#payAll');if(!t)return;
+ if(t.dataset.v){view=t.dataset.v;render();track();return}
+ if(t.id==='cl')return closeModal();
+ if(t.dataset.tch){tch=t.dataset.tch;return render()}
+ if(t.id==='addS')return addSModal();
+ if(t.id==='saveS'){var s={id:Date.now(),n:esc($('#nN').value.trim()||'תלמיד חדש'),ph:esc($('#nP').value||'—'),tch:$('#nT').value,gear:$('#nG').value,done:0,plan:28,theory:$('#nTh').value==='1',stage:0,paid:0};ST.unshift(s);LES.push({id:Date.now()+1,h:$('#nH').value,tch:s.tch,s:s.n,kind:'שיעור ראשון',c:'אישר'});FEED.unshift('עכשיו · תלמיד חדש: '+s.n+' (המורה '+s.tch+')');closeModal();view='cal';tch='הכל';render();track();toast(s.n+' נוסף/ה. השיעור הראשון ביומן, ונשלח אישור עם כתובת האיסוף (בהדגמה)');return}
+ if(t.id==='addLes')return addLesModal();
+ if(t.id==='saveLes'){var st=S($('#lS').value);LES.push({id:Date.now(),h:$('#lH').value,tch:st.tch,s:st.n,kind:'שיעור · '+esc($('#lK').value.trim()||'נהיגה'),c:'נשלח אישור'});closeModal();render();toast('השיעור נקבע. '+st.n+' קיבל/ה בקשת אישור (בהדגמה)');return}
+ if(t.dataset.fill){var l=byId(LES,t.dataset.fill);l.s='איתי ביטון';l.kind='מרשימת ההמתנה';l.c='אישר';FEED.unshift('עכשיו · החלון של '+l.h+' נתפס מרשימת ההמתנה');render();toast('החלון של '+l.h+' הוצע ל-3 תלמידים. איתי ביטון תפס אותו (בהדגמה)');return}
+ if(t.dataset.ping){var l2=byId(LES,t.dataset.ping);l2.c='אישר';render();toast(l2.s+' קיבל תזכורת שנייה ואישר (בהדגמה)');return}
+ if(t.dataset.next){var s2=byId(ST,t.dataset.next);s2.stage++;if(s2.stage===3)s2.test=10;var msg=s2.stage===3?'נקבע טסט ל-'+dd(10)+'. '+s2.n.split(' ')[0]+' קיבל/ה רשימה מה להביא (בהדגמה)':s2.stage===4?'מזל טוב! נשלחה הודעת ברכה ובקשה להמלצה בגוגל (בהדגמה)':'עודכן: '+STAGE[s2.stage];render();toast(msg);return}
+ if(t.dataset.pay){var s3=byId(ST,t.dataset.pay);return waModal('בקשת תשלום · '+s3.n,s3.done+' שיעורים · שילם '+ils(s3.paid),'היי '+s3.n.split(' ')[0]+', כאן '+BRAND+' 🚗\nעד היום עשית '+s3.done+' שיעורים. נשארה יתרה של '+ils(owe(s3))+'.\nאפשר להעביר בביט או לשלם בשיעור הבא. תודה!','data-sendpay="'+s3.id+'"','שלח')}
+ if(t.dataset.sendpay){closeModal();toast('הבקשה נשלחה ל'+byId(ST,t.dataset.sendpay).n+' (בהדגמה)');return}
+ if(t.dataset.got){var s4=byId(ST,t.dataset.got);s4.paid=s4.done*PRICE;FEED.unshift('עכשיו · '+s4.n+' סגר/ה יתרה');render();toast('נרשם תשלום, ונשלחה קבלה (בהדגמה)');return}
+ if(t.id==='payAll'){toast('נשלחו '+owers().length+' בקשות תשלום (בהדגמה)');return}
+ if(t.dataset.l){var ld=byId(LEADS,t.dataset.l);return waModal(ld.n+' · '+ld.src,ld.ph+' · '+ld.wait,'היי '+ld.n.replace('הורה: ','').split(' ')[0]+', כאן '+BRAND+' 🙂\nשיעור אצלנו '+ils(PRICE)+', יש מורה לאוטומט ולידני.\nיש מקום לשיעור ראשון מחר ב-17:30 או ביום רביעי ב-16:00. מה נוח?','data-sendl="'+ld.id+'"','שלח וקבע')}
+ if(t.dataset.sendl){var ld2=byId(LEADS,t.dataset.sendl);ld2.st='done';ld2.late=false;ld2.wait='טופלה';closeModal();render();toast('נשלח (בהדגמה). כשיבחרו שעה, השיעור ייכנס ליומן');return}
+});
+function render(){nav();$('#app').innerHTML={dash:V_dash,cal:V_cal,students:V_students,pay:V_pay,leads:V_leads}[view]()}
+render();track();
+
+})();
+</script>
+</body>
+</html>
