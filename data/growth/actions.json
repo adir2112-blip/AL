@@ -545,5 +545,29 @@
   "rollback": "להחזיר את PR 146 (revert)",
   "page": "/call-recording-oneplus.html",
   "what": "כותרת ותיאור חדשים בגוגל לדף OnePlus: בלי מחשב ובלי ADB, סיכום בעברית, 60 דקות חינם. לפני: 43 הופעות בשבוע ו-0 לחיצות"
+ },
+ {
+  "id": "2026-12-21-stopzkor-pr147-apps-israel",
+  "date": "2026-12-21",
+  "type": "canonical_fix",
+  "product": "stopzkor",
+  "metric": "page",
+  "pr": "https://github.com/azriasolutions-coder/stopzkor/pull/147",
+  "by": "claude",
+  "rollback": "להחזיר את PR 147 (revert) - מחיקת landing/_redirects",
+  "page": "/call-recording-apps-israel.html",
+  "what": "הפניה 301 מהכתובת בלי .html לכתובת עם .html, כדי שגוגל יספור דף אחד. לפני: 54 הופעות, מקום 55"
+ },
+ {
+  "id": "2026-12-21-stopzkor-pr147-tirshom",
+  "date": "2026-12-21",
+  "type": "canonical_fix",
+  "product": "stopzkor",
+  "metric": "page",
+  "pr": "https://github.com/azriasolutions-coder/stopzkor/pull/147",
+  "by": "claude",
+  "rollback": "להחזיר את PR 147 (revert) - מחיקת landing/_redirects",
+  "page": "/blog/tirshom-tazkir-li.html",
+  "what": "הפניה 301 מהכתובת בלי .html לכתובת עם .html (כל 28 הדפים). לפני: תרשום לי מקום 12.6"
  }
 ]
