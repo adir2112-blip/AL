@@ -291,7 +291,7 @@
  },
  {
   "id": "2026-12-15-parkingcar-new_page--hashkarat-chanaya-lefi-shaa",
-  "date": "2026-12-15",
+  "date": "2026-12-21",
   "type": "new_page",
   "product": "parkingcar",
   "page": "/hashkarat-chanaya-lefi-shaa",
@@ -299,7 +299,9 @@
   "what": "לאשר ולמזג את ה-PR שבתור באתר ParkingCar לעמוד ״השכרת חנייה לפי שעה בבניין משותף: איך משכירים חנייה פנויה לשכנים ואיך מוצאים חנייה ליד הבית״, לחיפושים ״השכרת חנייה״ ו״חנייה לפי שעה״. העמוד כולל שאלות נפוצות (כמה גובים לשעה, ועד הבית, ביטוח), כפתור הרשמה בראש העמוד ובסופו, והוספה ל-sitemap ושליחה לאינדוקס.",
   "pr": "https://github.com/adir2112-blip/ParkingCar/pull/5",
   "by": "executor",
-  "rollback": "להחזיר את ה-PR (revert)"
+  "rollback": "להחזיר את ה-PR (revert)",
+  "pr_opened": "2026-12-15",
+  "note": "העמוד עלה ב-16.12 ונמחק בהעלאות מאוחרות יותר; הוחזר לאוויר ב-21.12 דרך PR 8, לכן המדידה מ-21.12"
  },
  {
   "date": "2026-12-15",
@@ -387,7 +389,7 @@
  },
  {
   "id": "2026-12-19-parkingcar-new_page--kama-ole-lehaskir-chanaya-bebinyan",
-  "date": "2026-12-19",
+  "date": "2026-12-21",
   "type": "new_page",
   "product": "parkingcar",
   "page": "/kama-ole-lehaskir-chanaya-bebinyan",
@@ -395,7 +397,9 @@
   "what": "לבנות באתר ParkingCar עמוד ״כמה עולה להשכיר חניה בבניין משותף: לפי שעה מול חודשי״. העמוד ייפתח בתשובה ישירה, ויכלול: מחשבון שבו בעל החניה מזין מחיר לשעה ומספר שעות פנויות ומקבל הכנסה חודשית משוערת מול השכרה חודשית; שאלות נפוצות (ועד הבית, ביטוח); קישור לעמוד /hashkarat-chanaya-lefi-shaa בעוגן ״השכרת חנייה לפי שעה״; כפתור הרשמה בראש העמוד ובסופו; הוספה ל-sitemap. לא להמציא מחירי שוק: המחשבון עובד רק לפי המספרים שהמשתמש מזין.",
   "pr": "https://github.com/adir2112-blip/ParkingCar/pull/6",
   "by": "executor",
-  "rollback": "להחזיר את ה-PR (revert)"
+  "rollback": "להחזיר את ה-PR (revert)",
+  "pr_opened": "2026-12-19",
+  "note": "מוזג ועלה לאוויר ב-21.12 באישור אדיר (parkingcar-035)"
  },
  {
   "id": "2026-12-20-stopzkor-new_page--call-summary-ai-html",
@@ -458,7 +462,9 @@
   "what": "לבנות באתר ParkingCar עמוד ״השכרת חניה פרטית: איך להשכיר את החניה שלך בבניין כשהיא פנויה, צעד אחר צעד״. העמוד ייפתח בתשובה ישירה של שתי שורות, ויכלול: 5 צעדים להשכרה (קביעת שעות פנויות, מחיר, תיאום עם ועד הבית, אישור שכן, תשלום); פרק ״ממה להיזהר״; ציון ברור שהשירות מתחיל באשקלון; קישור ל-/kama-ole-lehaskir-chanaya-bebinyan בעוגן ״כמה עולה להשכיר חניה בבניין״; קישור ל-/hashkarat-chanaya-lefi-shaa בעוגן ״השכרת חנייה לפי שעה״; כפתור הרשמה לבעלי חניה בראש העמוד ובסופו; הוספה ל-sitemap. לא להמציא מחירי שוק.",
   "pr": "https://github.com/adir2112-blip/ParkingCar/pull/7",
   "by": "executor",
-  "rollback": "להחזיר את ה-PR (revert)"
+  "rollback": "להחזיר את ה-PR (revert)",
+  "pr_opened": "2026-12-21",
+  "note": "מוזג ועלה לאוויר ב-21.12 באישור אדיר (parkingcar-035)"
  },
  {
   "id": "2026-12-21-al-tools_title-vat-calculator-remove",
@@ -593,5 +599,17 @@
   "rollback": "להחזיר את PR 143 (revert)",
   "page": "/call-recording-apps-israel.html",
   "what": "פרק חדש: איך מוצאים, משמיעים ומוחקים שיחות מוקלטות + שאלה נפוצה, לחיפושים שכבר מגיעים לדף. הכפול PR 135 נסגר"
+ },
+ {
+  "id": "2026-12-21-parkingcar-technical--site-404-canonical-sitemap",
+  "date": "2026-12-21",
+  "type": "technical",
+  "product": "parkingcar",
+  "page": "/",
+  "metric": "site",
+  "what": "תיקון טכני באתר ParkingCar: דף 404 אמיתי במקום הצגת עמוד הבית לכל כתובת שגויה, כתובת ראשית (canonical) בכל העמודים, מפת אתר עם 6 עמודים, תיקון מחיר לחונה ל-₪2.50 וקישורים בין 3 עמודי בעלי החניות",
+  "pr": "https://github.com/adir2112-blip/ParkingCar/pull/8",
+  "by": "claude",
+  "rollback": "revert ל-PR 8 ול-PR 9 והעלאה מחדש מ-main ל-Cloudflare Pages"
  }
 ]
