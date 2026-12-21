@@ -472,6 +472,25 @@ const TOPIC_TOOL = {
   },
 };
 
+// 21.12.2026 owner: 2 NEW posts a week, fixed (Sun + Thu, and every manual
+// run). From 4.12 to 21.12 every run decided "all searches taken" and only
+// refreshed old posts, so no new post went up. Tuesday stays a refresh day.
+// BUYER_QUESTIONS gives the picker concrete customer questions per product,
+// beyond the few Search Console queries the site already covers.
+const RUN_DOW = new Date().getUTCDay();
+const NEW_POST_DAY = process.env.GITHUB_EVENT_NAME === "workflow_dispatch" || RUN_DOW === 0 || RUN_DOW === 4;
+const BUYER_QUESTIONS = [
+  ["CRM", "איך לעקוב אחרי לידים בעסק קטן"], ["CRM", "תזכורות אוטומטיות לחזור ללקוח"], ["CRM", "ניהול לקוחות למשרד תיווך"],
+  ["CRM", "ניהול לקוחות לסוכן ביטוח"], ["CRM", "מעקב חידושי פוליסות ביטוח"], ["CRM", "איך לא לאבד לידים מפייסבוק ויד2"],
+  ["ShiftSync", "איך מכינים סידור עבודה שבועי"], ["ShiftSync", "אפליקציה להגשת אילוצים למשמרות"], ["ShiftSync", "סידור משמרות למסעדה"],
+  ["LearnIx", "חפיפה לעובד חדש: מה חייב להיות בה"], ["LearnIx", "מבחן לעובדים אחרי הדרכה"], ["LearnIx", "איך כותבים נוהל עבודה לעובדים"],
+  ["FileManager", "זמני טיפול בפניות לקוחות SLA"], ["FileManager", "ניהול פניות לקוחות בוואטסאפ לעסק"],
+  ["StopZkor", "איך לסכם שיחה עם לקוח"], ["StopZkor", "תיעוד שיחות עם לקוחות בעסק קטן"],
+  ["Callio", "בקרת איכות שיחות במוקד מכירות"], ["Callio", "איך מודדים נציגי מכירות טלפוניים"],
+  ["ParkingCar", "השכרת חנייה פרטית לפי שעה"], ["ParkingCar", "להשכיר חנייה בבניין משותף"],
+  ["Tools", "איך לחתום על מסמך בטלפון"], ["Tools", "חישוב שעות נוספות לפי החוק"], ["Tools", "מה חייב להופיע בהצעת מחיר"],
+];
+
 async function selectTopic(lowRankQueries, autocompleteSuggestions, bingKeywords, takenTopics, weeklyDemand = []) {
   const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
@@ -493,13 +512,13 @@ async function selectTopic(lowRankQueries, autocompleteSuggestions, bingKeywords
 
 ## כללים מחייבים
 - רק חיפושים של לקוחות פוטנציאליים אמיתיים. בלי שאלות משפטיות כלליות, בלי חיפושים של אנשים פרטיים (למשל "האם מותר להקליט שיחה" בלי הקשר עסקי), בלי נושאים לא קשורים — גם אם יש הרבה הופעות. חריג: product=ParkingCar, שם הלקוחות הם אנשים פרטיים (נהגים שמחפשים חנייה ליד הבית ובעלי חניות בבניין), ורק חיפושים על חנייה לפי שעה, השכרת חנייה או חניון משותף.
-- עדיף להחזיר decision=none מאשר לכתוב על נושא חלש או לא רלוונטי.
+- עדיף להחזיר decision=none מאשר לכתוב על נושא לא רלוונטי.
 - אסור לבחור נושא שכבר מכוסה (ברשימת "נושאים תפוסים" למטה) — גם לא זווית קרובה אליו.
 - product=Tools: רק שאלה מעשית של בעל עסק שהכלי עוזר לפתור (למשל חתימה על מסמך בטלפון, חישוב שעות נוספות לפי החוק, מה חייב להופיע בהצעת מחיר). אסור לבחור את הביטוי הראשי של עמוד כלי עצמו (כמו "איחוד קבצי pdf", "מחשבון מע\"מ", "תמונה ל pdf"): העמוד של הכלי כבר מתחרה עליו.
 
 ## סדר עדיפויות
 1. קודם כל מקור 0: מה חיפשו הכי הרבה השבוע. בחר את החיפוש עם הכי הרבה הופעות השבוע (או שעלה הכי חזק לעומת השבוע הקודם) שעומד בכללים ולא תפוס. אם האתר כבר במקום 1-3 עם עמוד שעונה בדיוק על החיפוש, אין צורך בפוסט חדש עליו.
-2. רק אם אין שם שום חיפוש מתאים, עבור למקורות 1-3.
+2. רק אם אין שם שום חיפוש מתאים, עבור למקורות 1-4.
 ב-reason כתוב מאיזה מקור בחרת, ואם ממקור 0 גם כמה הופעות היו לו השבוע.
 
 ## מקור 0: מה חיפשו השבוע (Search Console, 7 הימים האחרונים לעומת השבוע שלפניהם)
@@ -514,7 +533,13 @@ ${autocompleteBlock}
 ## מקור 3: מילות מפתח קשורות מ-Bing (אם מוגדר)
 ${bingBlock}
 
-## נושאים תפוסים (אסור לחזור עליהם או על זווית קרובה)
+## מקור 4: שאלות של לקוחות לפי מוצר (רשימה קבועה)
+${BUYER_QUESTIONS.map(([p, q]) => `- [${p}] "${q}"`).join("\n")}
+
+${NEW_POST_DAY ? `## היום יום פוסט חדש (2 בשבוע, קבוע)
+חובה לבחור נושא אם יש במקורות 0-4 לפחות אחד שעומד בכללים. "תפוס" = אותה כוונת חיפוש בדיוק, לא רק מילה משותפת: שאלה מעשית וצרה (למשל "ניהול לקוחות לסוכן ביטוח") אינה תפוסה רק כי יש פוסט כללי על CRM. decision=none מותר רק אם באמת אף נושא באף מקור לא עומד בכללים.
+
+` : ""}## נושאים תפוסים (אסור לחזור עליהם או על זווית קרובה)
 הרשימה כוללת גם כותרות פוסטים וגם שאלות/סעיפים ספציפיים שכבר נענו בתוך פוסט קיים (מסומנים בסוגריים) — כמה נושאים (הקלטת שיחות, ניתוח שיחות מוקד, סידור עבודה) מאוחדים בכוונה לפוסטים רחבים אחדים במקום פוסט נפרד לכל זווית, כדי למנוע קניבליזציה. אל תציע שאילתה שהתשובה עליה כבר קיימת כסעיף או כשאלה נפוצה באחד הפוסטים, גם אם אין לה כותרת ייעודית משלה.
 ${takenTopics.map((h) => `- ${h}`).join("\n")}
 
@@ -1407,7 +1432,9 @@ async function main() {
   ]);
   console.log(`Weekly demand: ${weeklyDemand.length} queries; top: ${weeklyDemand.slice(0, 5).map((q) => `${q.query} (${q.impressions})`).join(", ")}`);
 
-  const topic = await selectTopic(lowRankQueries, autocompleteSuggestions, bingKeywords, takenTopics, weeklyDemand);
+  const topic = !NEW_POST_DAY
+    ? { decision: "none", reason: "יום שלישי: יום חיזוק פוסט קיים (פוסטים חדשים בראשון ובחמישי)" }
+    : await selectTopic(lowRankQueries, autocompleteSuggestions, bingKeywords, takenTopics, weeklyDemand);
   console.log("Topic decision:", JSON.stringify(topic));
 
   // Deterministic backstop: the model twice picked a query an existing page
