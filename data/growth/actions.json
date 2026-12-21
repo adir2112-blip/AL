@@ -672,5 +672,41 @@
   "pr": "https://github.com/adir2112-blip/callio/pull/107",
   "by": "claude",
   "rollback": "revert ל-callio#107"
+ },
+ {
+  "id": "2026-12-21-stopzkor-pr150-samsung",
+  "type": "strengthen_page",
+  "page": "/call-recording-samsung.html",
+  "what": "כותרת ותיאור חדשים ('איך מפעילים מקליט שיחות אוטומטי, גם ביבוא מקביל') ופרק חדש על סמסונג מיבוא מקביל. לפני (28 יום): 68 הופעות, מקום 57.5; 'יבוא מקביל' מקום 30, 'התקנת מקליט שיחות סמסונג' מקום 41.7",
+  "date": "2026-12-21",
+  "product": "stopzkor",
+  "metric": "page",
+  "by": "claude",
+  "pr": "https://github.com/azriasolutions-coder/stopzkor/pull/150",
+  "rollback": "להחזיר את PR 150 (revert)"
+ },
+ {
+  "id": "2026-12-21-stopzkor-pr150-whatsapp-title",
+  "type": "ctr_fix",
+  "page": "/blog/whatsapp-call-recording-android.html",
+  "what": "כותרת, H1 ותיאור לפי החיפוש 'הקלטת שיחה בוואטסאפ' + שאלה נפוצה על שיחת וידאו בוואטסאפ. לפני (28 יום): 7 הופעות, לחיצה 1, מקום 20.3; 'הקלטת שיחה בוואטסאפ' מקום 34, 'שיחת וידאו בוואטסאפ' מקום 39",
+  "date": "2026-12-21",
+  "product": "stopzkor",
+  "metric": "page",
+  "by": "claude",
+  "pr": "https://github.com/azriasolutions-coder/stopzkor/pull/150",
+  "rollback": "להחזיר את PR 150 (revert)"
+ },
+ {
+  "id": "2026-12-21-stopzkor-pr150-whatsapp-links",
+  "type": "cross_link",
+  "page": "/blog/whatsapp-call-recording-android.html",
+  "what": "קישורים פנימיים למדריך הוואטסאפ מ-4 דפים (סמסונג, אנדרואיד, איך להקליט שיחה, אפליקציה מול רשת). לפני: קושר רק מדף הבלוג",
+  "date": "2026-12-21",
+  "product": "stopzkor",
+  "metric": "page",
+  "by": "claude",
+  "pr": "https://github.com/azriasolutions-coder/stopzkor/pull/150",
+  "rollback": "להחזיר את PR 150 (revert)"
  }
 ]
