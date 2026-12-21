@@ -278,6 +278,7 @@
   .td-week tr:last-child td{ border-bottom:0; }
   .td-week td a{ color:var(--ink); text-decoration:none; } .td-week td a:hover{ color:var(--gold-deep); }
   .td-week td.up{ color:#2f7a45; font-weight:700; } .td-week td.down{ color:#b3453a; font-weight:700; }
+  .pos-st{ font-size:.72rem; margin-top:4px; white-space:normal; max-width:320px; color:var(--ink-soft,#555); text-align:right; } .pos-st.ok{ color:#067647; } .pos-st.bad{ color:#b42318; }
   .td-pos .pos-btns{ white-space:nowrap; text-align:left; } .pos-b{ font:inherit; font-size:.74rem; font-weight:700; border:1px solid var(--line); background:#fff; border-radius:8px; padding:4px 9px; cursor:pointer; margin-inline-start:4px; }
   .pos-b.go{ background:linear-gradient(135deg,#7c6fff,#5b4dff); color:#fff; border-color:transparent; } .pos-b:disabled{ opacity:.6; cursor:default; }
   .td-pos tr.pos-acts td{ background:#f8f9fc; font-size:.8rem; text-align:right; } .td-pos tr.pos-acts ul{ margin:4px 0; padding-inline-start:18px; } .td-pos tr.pos-acts li{ margin:3px 0; line-height:1.5; }
@@ -2039,6 +2040,15 @@
   let posActs = [];
   const posActsOf = k => posActs.filter(a => posTool(k) ? a.product === 'al' && (a.page || '').replace(/index\.html$/, '') === posTool(k) : a.product === k && !(k === 'al' && /\/tools\//.test(a.page || '')))
     .sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 8);
+  // the last "check what to improve" for a row: waiting / working / what came back (21.12.2026)
+  function posCheckStatus(name){
+    const a = (tdBoard.actions || []).find(x => x.kind === 'run' && String(x.text || '').includes('בדיקה יזומה') && String(x.text || '').includes(' של ' + name + (/[א-ת]/.test(name) ? ' (' : '.')));
+    if (!a) return '';
+    const when = ddmm(String(a.created_at).slice(0, 10));
+    if (a.status === 'pending') return '<div class="pos-st">⏳ נשלח ' + when + ', ממתין בתור</div>';
+    if (a.status === 'running') return '<div class="pos-st">⚙ קלוד בודק עכשיו (מ-' + when + ')</div>';
+    return '<div class="pos-st ' + (a.status === 'failed' ? 'bad' : 'ok') + '" title="' + esc(a.result || '') + '">' + (a.status === 'failed' ? '✗ ' : '✓ ') + when + ': ' + esc(String(a.result || '').slice(0, 140)) + '</div>';
+  }
   async function loadPositions(){
     const el = document.getElementById('tdPos');
     const [h, acts] = await Promise.all([fetch('data/growth/history.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null),
@@ -2052,7 +2062,7 @@
       POS_ROWS.map(([k, name]) => { const v = W.map(([, a, b]) => avg(k, a, b)), n = posActsOf(k).length;
         return '<tr' + (posTool(k) ? ' class="pos-tool"' : '') + '><td>' + esc(name) + '</td>' + v.map(cell).join('') +
           '<td class="pos-btns"><button type="button" class="pos-b" data-posacts="' + k + '" title="מה עשיתי לאחרונה כדי לשפר את הדפים והמיקום">📋 פעולות (' + n + ')</button>' +
-          '<button type="button" class="pos-b go" data-poscheck="' + k + '" data-name="' + esc(name) + '" title="קלוד בודק עכשיו מה אפשר לשפר, ומביא לך הצעות לאישור">🔎 בדוק מה לשפר</button></td></tr>' +
+          '<button type="button" class="pos-b go" data-poscheck="' + k + '" data-name="' + esc(name) + '" title="קלוד בודק מה אפשר לשפר, מבצע בעצמו שיפורי תוכן וקידום ורושם אותם במנוע הצמיחה">🔎 בדוק מה לשפר</button>' + posCheckStatus(name) + '</td></tr>' +
           '<tr class="pos-acts" data-for="' + k + '" hidden><td colspan="6"></td></tr>'; }).join('') + '</tbody>';
   }
   document.getElementById('tdPos').addEventListener('click', async e => {
@@ -2064,11 +2074,10 @@
       return; }
     if (c) { c.disabled = true; const k = c.dataset.poscheck;
       const text = 'בדיקה יזומה: מה אפשר לשפר במיקום בגוגל של ' + c.dataset.name + (posTool(k) ? ' (הכלי ' + posTool(k) + ' באתר AL)' : '') +
-        '. לבדוק ב-Search Console אילו דפים וחיפושים ירדו או קרובים לעמוד הראשון, להשוות לפעולות האחרונות ב-data/growth/actions.json, ולהביא עד 3 שיפורים מוכנים לאישור (לאישורך) עם ההסבר בארבע שורות.';
-      if (await addAction({ kind: 'run', project: POS_HUB[k] || 'al-site', text })) { c.textContent = '✓ נשלח לקלוד'; tdToast({ title: 'קלוד יבדוק מה לשפר ב-' + c.dataset.name + ' ויחזיר הצעות לאישור' }, 1); } else c.disabled = false; }
+        '. לבדוק ב-Search Console אילו דפים וחיפושים ירדו או קרובים לעמוד הראשון, ולהשוות לפעולות האחרונות ב-data/growth/actions.json (מנוע הצמיחה). לבצע בעצמך עד 3 שיפורי תוכן וקידום לפי האישור הקבוע, לרשום כל שינוי ב-data/growth/actions.json כדי שמנוע הצמיחה ימדוד אותו בעוד 14 ו-28 יום, ולדווח בקצרה מה שופר.';
+      if (await addAction({ kind: 'run', project: POS_HUB[k] || 'al-site', text })) { c.textContent = '✓ נשלח לקלוד'; tdToast({ title: 'קלוד יבדוק ויבצע שיפורים ב-' + c.dataset.name + '. התוצאה תופיע כאן מתחת לכפתור' }, 1); loadBoard(); } else c.disabled = false; }
   });
   async function loadBoard(){
-    loadPositions();
     const q = (pr) => Promise.resolve(pr).then(r => (r && r.data) || []).catch(() => []);
     const today = ilDay(), from14 = dayAdd(today, -14), iso14 = new Date(Date.now() - 14 * 864e5).toISOString();
     const [projects, health, actions, mon, targets, runs14] = await Promise.all([
@@ -2078,6 +2087,7 @@
       q(sb.from('ops_runs').select('routine,run_date,status').gte('run_date', from14))]);
     const seenRows = await q(sb.from('ops_seen').select('id,until')); tdSeen = {}; seenRows.forEach(x => { tdSeen[x.id] = x.until ? new Date(x.until).getTime() : 0; });
     Object.assign(tdBoard, { projects, health, actions, money: mon });
+    loadPositions();
     const ORDER = { red: 0, yellow: 1, green: 2, gray: 3 };
     tdBoard.projects.sort((a, b) => ORDER[a.light] - ORDER[b.light] || b.open_items - a.open_items || a.name.localeCompare(b.name));
     // money on the home screen
