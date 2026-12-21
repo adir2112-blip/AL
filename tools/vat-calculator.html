@@ -228,6 +228,7 @@
             <button type="button" class="tl-small-btn" id="vCopy">העתקת הפירוט</button>
           </div>
           <p class="note" id="vFormula">הנוסחה: סכום × 1.18</p>
+          <p class="note" id="vAlt" hidden></p>
         </div>
       </div>
     </div>
@@ -274,7 +275,7 @@
         </table>
         </div>
         <h2>חישוב סכום לפני מע״מ מסכום כולל (חילוץ מע״מ)</h2>
-        <p>חילוץ מע״מ, שנקרא גם <strong>מע״מ הפוך</strong> או הוצאת מע״מ, הוא החישוב שעושים כשיש ביד מחיר סופי ורוצים לפרק אותו. בשיעור של 18%, <strong>המע״מ הוא כ-15.25% מהסכום הכולל</strong> (18 חלקי 118). לכן מתוך 590 ₪ כולל מע״מ, המע״מ הוא 90 ₪. זה גם מסביר למה הורדה של 18% מורידה יותר מדי. סכומים כוללים עגולים: 100 ₪ כולל מע״מ הם 84.75 ₪ לפני מע״מ ו-15.25 ₪ מע״מ. 500 ₪ הם 423.73 ₪ ו-76.27 ₪. 1,000 ₪ הם 847.46 ₪ ו-152.54 ₪. 5,000 ₪ הם 4,237.29 ₪ ו-762.71 ₪. 10,000 ₪ הם 8,474.58 ₪ ו-1,525.42 ₪.</p>
+        <p><a href="#remove">לפתוח את המחשבון ישר על הורדת מע״מ</a>. חילוץ מע״מ, שנקרא גם <strong>מע״מ הפוך</strong> או הוצאת מע״מ, הוא החישוב שעושים כשיש ביד מחיר סופי ורוצים לפרק אותו. בשיעור של 18%, <strong>המע״מ הוא כ-15.25% מהסכום הכולל</strong> (18 חלקי 118). לכן מתוך 590 ₪ כולל מע״מ, המע״מ הוא 90 ₪. זה גם מסביר למה הורדה של 18% מורידה יותר מדי. סכומים כוללים עגולים: 100 ₪ כולל מע״מ הם 84.75 ₪ לפני מע״מ ו-15.25 ₪ מע״מ. 500 ₪ הם 423.73 ₪ ו-76.27 ₪. 1,000 ₪ הם 847.46 ₪ ו-152.54 ₪. 5,000 ₪ הם 4,237.29 ₪ ו-762.71 ₪. 10,000 ₪ הם 8,474.58 ₪ ו-1,525.42 ₪.</p>
 
         <h2>הורדת מע״מ מחשבונית ישנה: 17% או 18%</h2>
         <p>השיעור שקובע הוא השיעור שהיה בתוקף כשהחשבונית הוצאה. עד 31 בדצמבר 2024 השיעור היה <strong>17%</strong>, ומ-1 בינואר 2025 הוא <strong>18%</strong>. בחשבונית מ-2024 מחלקים ב-1.17: מתוך 1,170 ₪ כולל מע״מ מקבלים 1,000 ₪ לפני מע״מ ו-170 ₪ מע״מ. אם מחלקים בטעות ב-1.18, יוצא 991.53 ₪ לפני מע״מ ו-178.47 ₪ מע״מ, כלומר סטייה של 8.47 ₪ בחשבונית אחת. במחשבון שלמעלה אפשר לשנות את שדה שיעור המע״מ ל-17% כדי לחשב חשבוניות מהתקופה הקודמת.</p>
@@ -516,18 +517,28 @@
     $('vRateShow').textContent = r;
     var kk = +(k.toFixed(4));
     $('vFormula').textContent = mode === 'add' ? 'הנוסחה: סכום × ' + kk + ' = סכום כולל מע"מ' : 'הנוסחה: סכום כולל ÷ ' + kk + ' = סכום לפני מע"מ';
+    var alt = $('vAlt');
+    if (a > 0) {
+      alt.hidden = false;
+      alt.textContent = mode === 'add'
+        ? 'ואם ' + alMoney(a) + ' ₪ כבר כולל מע"מ: לפני מע"מ ' + alMoney(a / k) + ' ₪, מתוכו מע"מ ' + alMoney(a - a / k) + ' ₪'
+        : 'ואם ' + alMoney(a) + ' ₪ הוא לפני מע"מ: כולל מע"מ ' + alMoney(a * k) + ' ₪';
+    } else { alt.hidden = true; }
     if (a > 0) alToolUsed(mode);
     return { net: net, vat: vat, gross: gross, r: r };
   }
+  function setMode(m){
+    mode = m;
+    document.querySelectorAll('.tl-seg button').forEach(function(x){ var on = x.getAttribute('data-mode') === m; x.classList.toggle('on', on); x.setAttribute('aria-selected', on); });
+    $('vLbl').textContent = mode === 'add' ? 'סכום לפני מע"מ (₪)' : 'סכום כולל מע"מ (₪)';
+    $('vMainLbl').textContent = mode === 'add' ? 'סכום כולל מע"מ' : 'סכום לפני מע"מ';
+  }
   document.querySelectorAll('.tl-seg button').forEach(function(b){
-    b.addEventListener('click', function(){
-      mode = b.getAttribute('data-mode');
-      document.querySelectorAll('.tl-seg button').forEach(function(x){ var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', on); });
-      $('vLbl').textContent = mode === 'add' ? 'סכום לפני מע"מ (₪)' : 'סכום כולל מע"מ (₪)';
-      $('vMainLbl').textContent = mode === 'add' ? 'סכום כולל מע"מ' : 'סכום לפני מע"מ';
-      calc(); amt.focus();
-    });
+    b.addEventListener('click', function(){ setMode(b.getAttribute('data-mode')); calc(); amt.focus(); });
   });
+  // קישור ישיר למצב הורדה: vat-calculator.html#remove או ?mode=remove
+  if (/^#(remove|horada)$/.test(location.hash) || /[?&]mode=remove\b/.test(location.search)) setMode('remove');
+  window.addEventListener('hashchange', function(){ if (location.hash === '#remove') { setMode('remove'); calc(); amt.scrollIntoView({block:'center'}); amt.focus(); } });
   amt.addEventListener('input', calc); rate.addEventListener('input', calc);
   $('vCopy').addEventListener('click', function(){
     var c = calc();
