@@ -447,5 +447,17 @@
   "pr": 269,
   "by": "tools-loop",
   "rollback": "להחזיר את ה-PR (revert)"
+ },
+ {
+  "id": "2026-12-21-parkingcar-new_page--haskarat-chanaya-pratit",
+  "date": "2026-12-21",
+  "type": "new_page",
+  "product": "parkingcar",
+  "page": "/haskarat-chanaya-pratit",
+  "metric": "page",
+  "what": "לבנות באתר ParkingCar עמוד ״השכרת חניה פרטית: איך להשכיר את החניה שלך בבניין כשהיא פנויה, צעד אחר צעד״. העמוד ייפתח בתשובה ישירה של שתי שורות, ויכלול: 5 צעדים להשכרה (קביעת שעות פנויות, מחיר, תיאום עם ועד הבית, אישור שכן, תשלום); פרק ״ממה להיזהר״; ציון ברור שהשירות מתחיל באשקלון; קישור ל-/kama-ole-lehaskir-chanaya-bebinyan בעוגן ״כמה עולה להשכיר חניה בבניין״; קישור ל-/hashkarat-chanaya-lefi-shaa בעוגן ״השכרת חנייה לפי שעה״; כפתור הרשמה לבעלי חניה בראש העמוד ובסופו; הוספה ל-sitemap. לא להמציא מחירי שוק.",
+  "pr": "https://github.com/adir2112-blip/ParkingCar/pull/7",
+  "by": "executor",
+  "rollback": "להחזיר את ה-PR (revert)"
  }
 ]
