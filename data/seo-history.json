@@ -2410,7 +2410,7 @@
     "avgPosition": 49.3,
     "clicks": 0,
     "impressions": 65,
-    "provisional": true,
+    "provisional": false,
     "queries": 31,
     "top10": 4,
     "topQueries": [
@@ -2443,6 +2443,47 @@
         "clicks": 0,
         "impressions": 3,
         "position": 54.3
+      }
+    ]
+  },
+  {
+    "date": "2026-12-20",
+    "avgPosition": 49.4,
+    "clicks": 0,
+    "impressions": 66,
+    "provisional": true,
+    "queries": 26,
+    "top10": 6,
+    "topQueries": [
+      {
+        "query": "ael systems",
+        "clicks": 0,
+        "impressions": 8,
+        "position": 62.8
+      },
+      {
+        "query": "מחשבון שעות עבודה",
+        "clicks": 0,
+        "impressions": 6,
+        "position": 64.8
+      },
+      {
+        "query": "הורדת מעמ",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 53.8
+      },
+      {
+        "query": "תוכנה למילוי טפסים",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 91.3
+      },
+      {
+        "query": "ייצור ברקוד",
+        "clicks": 0,
+        "impressions": 3,
+        "position": 85
       }
     ]
   }
