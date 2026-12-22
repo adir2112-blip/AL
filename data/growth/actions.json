@@ -783,5 +783,17 @@
   "pr": "https://github.com/adir2112-blip/AL/pull/320",
   "by": "claude",
   "rollback": "להחזיר את PR 320 (revert)"
+ },
+ {
+  "id": "2026-12-22-stopzkor-new_page--call-recorder-free-html",
+  "date": "2026-12-22",
+  "type": "new_page",
+  "product": "stopzkor",
+  "page": "/call-recorder-free.html",
+  "metric": "page",
+  "what": "לבנות באתר StopZkor עמוד ״מקליט שיחות חינם לאנדרואיד: מה כלול בחינם ומה בתשלום״. העמוד נפתח בתשובה ישירה של שתי שורות על 60 הדקות החינמיות, וכולל: טבלה שקופה של מה כלול בחינם (הקלטה, תמלול, סיכום ותזכורות) ומה בתשלום; ציון כן שהאפליקציה זמינה לאנדרואיד וגרסת אייפון בפיתוח; קישורים ל-/call-recording-android.html בעוגן ״הקלטת שיחות באנדרואיד״ ול-/call-recording-apps-israel.html בעוגן ״מקליט שיחות טלפון״; כפתור התקנה בגוגל פליי בראש העמוד ובסופו; הוספה ל-sitemap.",
+  "pr": "https://github.com/azriasolutions-coder/stopzkor/pull/151",
+  "by": "executor",
+  "rollback": "להחזיר את ה-PR (revert)"
  }
 ]
