@@ -1,6 +1,6 @@
 {
- "date": "2026-12-21",
- "data_until": "2026-12-18",
+ "date": "2026-12-22",
+ "data_until": "2026-12-19",
  "pages": [
   {
    "id": "2026-12-07-crm-products-table",
@@ -9,7 +9,7 @@
    "url": "https://al-systems.co.il/blog/crm-recommended-small-business-comparison.html",
    "since": "2026-12-07",
    "live": 200,
-   "days": 12,
+   "days": 13,
    "after": {
     "clicks": 0,
     "impressions": 163,
@@ -18,8 +18,8 @@
    },
    "before": {
     "clicks": 0,
-    "impressions": 325,
-    "position": 79,
+    "impressions": 370,
+    "position": 78.5,
     "scope": "page"
    }
   },
@@ -30,7 +30,7 @@
    "url": "https://al-systems.co.il/tools/pdf-to-image.html",
    "since": "2026-12-07",
    "live": 200,
-   "days": 12,
+   "days": 13,
    "after": {
     "clicks": 0,
     "impressions": 0,
@@ -51,7 +51,7 @@
    "url": "https://al-systems.co.il/tools/digital-business-card.html",
    "since": "2026-12-07",
    "live": 200,
-   "days": 12,
+   "days": 13,
    "after": {
     "clicks": 0,
     "impressions": 0,
@@ -72,11 +72,11 @@
    "url": "https://al-systems.co.il/tools/barcode-generator.html",
    "since": "2026-12-07",
    "live": 200,
-   "days": 12,
+   "days": 13,
    "after": {
     "clicks": 0,
-    "impressions": 49,
-    "position": 76.8,
+    "impressions": 53,
+    "position": 77.3,
     "scope": "page"
    },
    "before": {
@@ -93,17 +93,17 @@
    "url": "https://callio-ai.com/tamlul-hakladot-bechinam",
    "since": "2026-12-08",
    "live": 200,
-   "days": 11,
+   "days": 12,
    "after": {
     "clicks": 0,
-    "impressions": 30,
-    "position": 48.9,
+    "impressions": 32,
+    "position": 50.4,
     "scope": "page"
    },
    "before": {
     "clicks": 0,
-    "impressions": 50,
-    "position": 53.1,
+    "impressions": 55,
+    "position": 54.5,
     "scope": "page"
    }
   },
@@ -114,7 +114,7 @@
    "url": "https://callio-ai.com/blog/customer-analysis-from-calls",
    "since": "2026-12-12",
    "live": 200,
-   "days": 7,
+   "days": 8,
    "after": {
     "clicks": 0,
     "impressions": 3,
@@ -123,8 +123,8 @@
    },
    "before": {
     "clicks": 0,
-    "impressions": 1,
-    "position": 12,
+    "impressions": 2,
+    "position": 42.5,
     "scope": "page"
    }
   },
@@ -135,7 +135,7 @@
    "url": "https://callio-ai.com/blog/remote-support-troubleshooting-calls",
    "since": "2026-12-15",
    "live": 200,
-   "days": 4,
+   "days": 5,
    "after": {
     "clicks": 0,
     "impressions": 2,
@@ -144,8 +144,8 @@
    },
    "before": {
     "clicks": 0,
-    "impressions": 7,
-    "position": 55,
+    "impressions": 8,
+    "position": 59.3,
     "scope": "page"
    }
   },
@@ -156,7 +156,7 @@
    "url": "https://stopzkor.co.il/blog/tirshom-tazkir-li",
    "since": "2026-12-15",
    "live": 200,
-   "days": 4,
+   "days": 5,
    "after": {
     "clicks": 0,
     "impressions": 0,
@@ -165,8 +165,8 @@
    },
    "before": {
     "clicks": 0,
-    "impressions": 0,
-    "position": null,
+    "impressions": 1,
+    "position": 31,
     "scope": "page"
    }
   },
@@ -177,11 +177,11 @@
    "url": "https://callio-ai.com/contact",
    "since": "2026-12-15",
    "live": 200,
-   "days": 4,
+   "days": 5,
    "after": {
     "clicks": 0,
-    "impressions": 0,
-    "position": null,
+    "impressions": 1,
+    "position": 33,
     "scope": "page"
    },
    "before": {
@@ -198,7 +198,7 @@
    "url": "https://stopzkor.co.il/call-recording-android.html",
    "since": "2026-12-15",
    "live": 200,
-   "days": 4,
+   "days": 5,
    "after": {
     "clicks": 0,
     "impressions": 0,
@@ -217,21 +217,9 @@
    "product": "parkingcar",
    "page": "/hashkarat-chanaya-lefi-shaa",
    "url": "https://parkingcar-9mp.pages.dev/hashkarat-chanaya-lefi-shaa",
-   "since": "2026-12-15",
+   "since": "2026-12-21",
    "live": 200,
-   "days": 4,
-   "after": {
-    "clicks": 0,
-    "impressions": 0,
-    "position": null,
-    "scope": "page"
-   },
-   "before": {
-    "clicks": 0,
-    "impressions": 0,
-    "position": null,
-    "scope": "page"
-   }
+   "days": 0
   },
   {
    "id": "2026-12-15-callio-new_free_tool--tamlul-hakladot-bechinam",
@@ -240,17 +228,17 @@
    "url": "https://callio-ai.com/tamlul-hakladot-bechinam",
    "since": "2026-12-15",
    "live": 200,
-   "days": 4,
+   "days": 5,
    "after": {
     "clicks": 0,
-    "impressions": 8,
-    "position": 66.8,
+    "impressions": 10,
+    "position": 67.8,
     "scope": "page"
    },
    "before": {
     "clicks": 0,
-    "impressions": 10,
-    "position": 38.2,
+    "impressions": 12,
+    "position": 39.2,
     "scope": "page"
    }
   },
@@ -261,7 +249,7 @@
    "url": "https://callio-ai.com/tamlul-sichot-telefon",
    "since": "2026-12-15",
    "live": 200,
-   "days": 4,
+   "days": 5,
    "after": {
     "clicks": 0,
     "impressions": 4,
@@ -282,11 +270,11 @@
    "url": "https://callio-ai.com/landing",
    "since": "2026-12-16",
    "live": 200,
-   "days": 3,
+   "days": 4,
    "after": {
     "clicks": 0,
-    "impressions": 12,
-    "position": 15.1,
+    "impressions": 13,
+    "position": 19.3,
     "scope": "page"
    },
    "before": {
@@ -303,7 +291,7 @@
    "url": "https://stopzkor.co.il/call-recording-apps-israel.html",
    "since": "2026-12-17",
    "live": 200,
-   "days": 2,
+   "days": 3,
    "after": {
     "clicks": 0,
     "impressions": 0,
@@ -324,7 +312,7 @@
    "url": "https://al-systems.co.il/llms.txt",
    "since": "2026-12-17",
    "live": 200,
-   "days": 2,
+   "days": 3,
    "after": {
     "clicks": 0,
     "impressions": 0,
@@ -345,7 +333,7 @@
    "url": "https://callio-ai.com/llms.txt",
    "since": "2026-12-17",
    "live": 200,
-   "days": 2,
+   "days": 3,
    "after": {
     "clicks": 0,
     "impressions": 0,
@@ -366,14 +354,26 @@
    "url": "https://callio-ai.com/nituach-sichot-mechira",
    "since": "2026-12-19",
    "live": 200,
-   "days": 0
+   "days": 1,
+   "after": {
+    "clicks": 0,
+    "impressions": 0,
+    "position": null,
+    "scope": "page"
+   },
+   "before": {
+    "clicks": 0,
+    "impressions": 0,
+    "position": null,
+    "scope": "page"
+   }
   },
   {
    "id": "2026-12-19-parkingcar-new_page--kama-ole-lehaskir-chanaya-bebinyan",
    "product": "parkingcar",
    "page": "/kama-ole-lehaskir-chanaya-bebinyan",
    "url": "https://parkingcar-9mp.pages.dev/kama-ole-lehaskir-chanaya-bebinyan",
-   "since": "2026-12-19",
+   "since": "2026-12-21",
    "live": 200,
    "days": 0
   },
@@ -383,7 +383,7 @@
    "page": "/call-summary-ai.html",
    "url": "https://stopzkor.co.il/call-summary-ai.html",
    "since": "2026-12-20",
-   "live": 404,
+   "live": 200,
    "days": 0
   },
   {
@@ -393,17 +393,17 @@
    "url": "https://al-systems.co.il/tools/work-hours-calculator.html",
    "since": "2026-12-18",
    "live": 200,
-   "days": 1,
+   "days": 2,
    "after": {
     "clicks": 0,
-    "impressions": 13,
-    "position": 76.9,
+    "impressions": 30,
+    "position": 75.6,
     "scope": "page"
    },
    "before": {
     "clicks": 0,
-    "impressions": 15,
-    "position": 73.6,
+    "impressions": 17,
+    "position": 74.3,
     "scope": "page"
    }
   },
@@ -414,17 +414,17 @@
    "url": "https://al-systems.co.il/tools/vat-calculator.html",
    "since": "2026-12-18",
    "live": 200,
-   "days": 1,
+   "days": 2,
    "after": {
     "clicks": 0,
-    "impressions": 13,
-    "position": 29.4,
+    "impressions": 25,
+    "position": 38.6,
     "scope": "page"
    },
    "before": {
     "clicks": 0,
-    "impressions": 20,
-    "position": 55.5,
+    "impressions": 24,
+    "position": 54.6,
     "scope": "page"
    }
   },
@@ -435,19 +435,262 @@
    "url": "https://al-systems.co.il/tools/merge-pdf.html",
    "since": "2026-12-18",
    "live": 200,
-   "days": 1,
+   "days": 2,
    "after": {
     "clicks": 0,
-    "impressions": 1,
-    "position": 23,
+    "impressions": 4,
+    "position": 57,
     "scope": "page"
    },
    "before": {
     "clicks": 0,
-    "impressions": 1,
-    "position": 25,
+    "impressions": 2,
+    "position": 19.5,
     "scope": "page"
    }
+  },
+  {
+   "id": "2026-12-21-parkingcar-new_page--haskarat-chanaya-pratit",
+   "product": "parkingcar",
+   "page": "/haskarat-chanaya-pratit",
+   "url": "https://parkingcar-9mp.pages.dev/haskarat-chanaya-pratit",
+   "since": "2026-12-21",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2026-12-21-al-tools_title-vat-calculator-remove",
+   "product": "al",
+   "page": "/tools/vat-calculator.html",
+   "url": "https://al-systems.co.il/tools/vat-calculator.html",
+   "since": "2026-12-21",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2026-12-21-al-tools_title-whatsapp-link-generator",
+   "product": "al",
+   "page": "/tools/whatsapp-link-generator.html",
+   "url": "https://al-systems.co.il/tools/whatsapp-link-generator.html",
+   "since": "2026-12-21",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2026-12-21-al-pr294-shift-table",
+   "product": "al",
+   "page": "/blog/shift-scheduling-excel-breaks.html",
+   "url": "https://al-systems.co.il/blog/shift-scheduling-excel-breaks.html",
+   "since": "2026-12-21",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2026-12-21-al-pr294-automation",
+   "product": "al",
+   "page": "/blog/business-automation-ai.html",
+   "url": "https://al-systems.co.il/blog/business-automation-ai.html",
+   "since": "2026-12-21",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2026-12-21-al-pr294-dashboards",
+   "product": "al",
+   "page": "/blog/entrepreneur-dashboards-business-control.html",
+   "url": "https://al-systems.co.il/blog/entrepreneur-dashboards-business-control.html",
+   "since": "2026-12-21",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2026-12-21-stopzkor-pr146-xiaomi",
+   "product": "stopzkor",
+   "page": "/call-recording-xiaomi.html",
+   "url": "https://stopzkor.co.il/call-recording-xiaomi.html",
+   "since": "2026-12-21",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2026-12-21-stopzkor-pr146-oneplus",
+   "product": "stopzkor",
+   "page": "/call-recording-oneplus.html",
+   "url": "https://stopzkor.co.il/call-recording-oneplus.html",
+   "since": "2026-12-21",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2026-12-21-stopzkor-pr147-apps-israel",
+   "product": "stopzkor",
+   "page": "/call-recording-apps-israel.html",
+   "url": "https://stopzkor.co.il/call-recording-apps-israel.html",
+   "since": "2026-12-21",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2026-12-21-stopzkor-pr147-tirshom",
+   "product": "stopzkor",
+   "page": "/blog/tirshom-tazkir-li.html",
+   "url": "https://stopzkor.co.il/blog/tirshom-tazkir-li.html",
+   "since": "2026-12-21",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2026-12-21-stopzkor-pr145-call-summary-ai",
+   "product": "stopzkor",
+   "page": "/call-summary-ai.html",
+   "url": "https://stopzkor.co.il/call-summary-ai.html",
+   "since": "2026-12-21",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2026-12-21-stopzkor-pr143-apps-israel",
+   "product": "stopzkor",
+   "page": "/call-recording-apps-israel.html",
+   "url": "https://stopzkor.co.il/call-recording-apps-israel.html",
+   "since": "2026-12-21",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2026-12-21-parkingcar-technical--site-404-canonical-sitemap",
+   "product": "parkingcar",
+   "page": "/",
+   "url": "https://parkingcar-9mp.pages.dev/",
+   "since": "2026-12-21",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2026-12-21-stopzkor-technical-call-summary-ai-301",
+   "product": "stopzkor",
+   "page": "/call-summary-ai.html",
+   "url": "https://stopzkor.co.il/call-summary-ai.html",
+   "since": "2026-12-21",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2026-12-21-callio-strengthen_page--landing-telephony-faq",
+   "product": "callio",
+   "page": "/landing",
+   "url": "https://callio-ai.com/landing",
+   "since": "2026-12-21",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2026-12-21-callio-cross_link--tamlul-sichot-telefon-from-free-tool",
+   "product": "callio",
+   "page": "/tamlul-sichot-telefon",
+   "url": "https://callio-ai.com/tamlul-sichot-telefon",
+   "since": "2026-12-21",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2026-12-21-callio-ctr_fix--tamlul-hakladot-bechinam-title-restore",
+   "product": "callio",
+   "page": "/tamlul-hakladot-bechinam",
+   "url": "https://callio-ai.com/tamlul-hakladot-bechinam",
+   "since": "2026-12-21",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2026-12-21-callio-strengthen_page--blog-customer-segmentation-from-phone-calls",
+   "product": "callio",
+   "page": "/blog/customer-segmentation-from-phone-calls",
+   "url": "https://callio-ai.com/blog/customer-segmentation-from-phone-calls",
+   "since": "2026-12-21",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2026-12-21-stopzkor-pr150-samsung",
+   "product": "stopzkor",
+   "page": "/call-recording-samsung.html",
+   "url": "https://stopzkor.co.il/call-recording-samsung.html",
+   "since": "2026-12-21",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2026-12-21-stopzkor-pr150-whatsapp-title",
+   "product": "stopzkor",
+   "page": "/blog/whatsapp-call-recording-android.html",
+   "url": "https://stopzkor.co.il/blog/whatsapp-call-recording-android.html",
+   "since": "2026-12-21",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2026-12-21-stopzkor-pr150-whatsapp-links",
+   "product": "stopzkor",
+   "page": "/blog/whatsapp-call-recording-android.html",
+   "url": "https://stopzkor.co.il/blog/whatsapp-call-recording-android.html",
+   "since": "2026-12-21",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2026-12-21-parkingcar-technical--home-brand-schema-links",
+   "product": "parkingcar",
+   "page": "/",
+   "url": "https://parkingcar-9mp.pages.dev/",
+   "since": "2026-12-21",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2026-12-20-al-tools_strengthen-tools-pdf-editor-html",
+   "product": "al",
+   "page": "/tools/pdf-editor.html",
+   "url": "https://al-systems.co.il/tools/pdf-editor.html",
+   "since": "2026-12-20",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2026-12-20-al-tools_strengthen-tools-image-to-pdf-html",
+   "product": "al",
+   "page": "/tools/image-to-pdf.html",
+   "url": "https://al-systems.co.il/tools/image-to-pdf.html",
+   "since": "2026-12-20",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2026-12-21-al-pdf-editor-link-from-docs",
+   "product": "al",
+   "page": "/tools/pdf-editor.html",
+   "url": "https://al-systems.co.il/tools/pdf-editor.html",
+   "since": "2026-12-21",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2026-12-21-callio-new-page-tamlul-audio-letext",
+   "product": "callio",
+   "page": "/tamlul-audio-letext",
+   "url": "https://callio-ai.com/tamlul-audio-letext",
+   "since": "2026-12-21",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2026-12-21-callio-al-links-nituach-audio",
+   "product": "callio",
+   "page": "/nituach-sichot-mechira",
+   "url": "https://callio-ai.com/nituach-sichot-mechira",
+   "since": "2026-12-21",
+   "live": 200,
+   "days": 0
   }
  ]
 }

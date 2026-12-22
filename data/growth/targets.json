@@ -61,21 +61,26 @@
       "d": "2026-12-21",
       "pos": 81.6,
       "impr": 26
+     },
+     {
+      "d": "2026-12-22",
+      "pos": 85.3,
+      "impr": 19
      }
     ],
     "last": {
-     "date": "2026-12-21",
-     "pos": 81.6,
-     "impr": 26,
+     "date": "2026-12-22",
+     "pos": 85.3,
+     "impr": 19,
      "clicks": 0,
-     "prev_pos": 79.5,
-     "delta": -2.1,
+     "prev_pos": 77.8,
+     "delta": -7.5,
      "trend": "down"
     }
    },
    {
     "query": "איך בוחרים מערכת ניהול מסמכים",
-    "page": "/blog/document-management-alerts.html",
+    "page": "/blog/how-to-choose-knowledge-management-system.html",
     "added": "2026-12-12",
     "level": 0,
     "level_since": "2026-12-12",
@@ -132,21 +137,27 @@
       "d": "2026-12-21",
       "pos": 8.8,
       "impr": 25
+     },
+     {
+      "d": "2026-12-22",
+      "pos": 9,
+      "impr": 23
      }
     ],
     "last": {
-     "date": "2026-12-21",
-     "pos": 8.8,
-     "impr": 25,
+     "date": "2026-12-22",
+     "pos": 9,
+     "impr": 23,
      "clicks": 0,
-     "prev_pos": 14,
-     "delta": 5.2,
+     "prev_pos": 12.1,
+     "delta": 3.1,
      "trend": "up"
-    }
+    },
+    "page_was": "/blog/document-management-alerts.html"
    },
    {
     "query": "סוכן ai לעסק",
-    "page": "/blog/ai-agent-for-small-business-guide.html",
+    "page": "/ai-agent-for-business.html",
     "added": "2026-12-12",
     "level": 0,
     "level_since": "2026-12-12",
@@ -203,17 +214,23 @@
       "d": "2026-12-21",
       "pos": 73,
       "impr": 44
+     },
+     {
+      "d": "2026-12-22",
+      "pos": 68.6,
+      "impr": 40
      }
     ],
     "last": {
-     "date": "2026-12-21",
-     "pos": 73,
-     "impr": 44,
+     "date": "2026-12-22",
+     "pos": 68.6,
+     "impr": 40,
      "clicks": 0,
-     "prev_pos": 66.5,
-     "delta": -6.5,
+     "prev_pos": 67.7,
+     "delta": -0.9,
      "trend": "down"
-    }
+    },
+    "page_was": "/blog/ai-agent-for-small-business-guide.html"
    },
    {
     "query": "דשבורדים ליזמים",
@@ -223,7 +240,7 @@
     "level_since": "2026-12-12",
     "level_pos": 26.2,
     "start_pos": 26.2,
-    "best_pos": 12.9,
+    "best_pos": 4.1,
     "hist": [
      {
       "d": "2026-12-12",
@@ -274,15 +291,20 @@
       "d": "2026-12-21",
       "pos": 12.9,
       "impr": 9
+     },
+     {
+      "d": "2026-12-22",
+      "pos": 4.1,
+      "impr": 13
      }
     ],
     "last": {
-     "date": "2026-12-21",
-     "pos": 12.9,
-     "impr": 9,
+     "date": "2026-12-22",
+     "pos": 4.1,
+     "impr": 13,
      "clicks": 0,
-     "prev_pos": 22.9,
-     "delta": 10,
+     "prev_pos": 26.5,
+     "delta": 22.4,
      "trend": "up"
     }
    },
@@ -315,10 +337,15 @@
       "d": "2026-12-21",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-22",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "pos": null,
      "impr": 0,
      "clicks": 0,
@@ -356,15 +383,20 @@
       "d": "2026-12-21",
       "pos": 83,
       "impr": 4
+     },
+     {
+      "d": "2026-12-22",
+      "pos": 83.7,
+      "impr": 3
      }
     ],
     "last": {
-     "date": "2026-12-21",
-     "pos": 83,
-     "impr": 4,
+     "date": "2026-12-22",
+     "pos": 83.7,
+     "impr": 3,
      "clicks": 0,
-     "prev_pos": 78,
-     "delta": -5,
+     "prev_pos": 79.5,
+     "delta": -4.2,
      "trend": "down"
     }
    },
@@ -397,16 +429,21 @@
       "d": "2026-12-21",
       "pos": 80.5,
       "impr": 11
+     },
+     {
+      "d": "2026-12-22",
+      "pos": 92,
+      "impr": 8
      }
     ],
     "last": {
-     "date": "2026-12-21",
-     "pos": 80.5,
-     "impr": 11,
+     "date": "2026-12-22",
+     "pos": 92,
+     "impr": 8,
      "clicks": 0,
-     "prev_pos": 89.8,
-     "delta": 9.3,
-     "trend": "up"
+     "prev_pos": 79.8,
+     "delta": -12.2,
+     "trend": "down"
     }
    },
    {
@@ -438,16 +475,21 @@
       "d": "2026-12-21",
       "pos": 88.7,
       "impr": 3
+     },
+     {
+      "d": "2026-12-22",
+      "pos": 90.5,
+      "impr": 2
      }
     ],
     "last": {
-     "date": "2026-12-21",
-     "pos": 88.7,
-     "impr": 3,
+     "date": "2026-12-22",
+     "pos": 90.5,
+     "impr": 2,
      "clicks": 0,
-     "prev_pos": 91.1,
-     "delta": 2.4,
-     "trend": "up"
+     "prev_pos": 88.7,
+     "delta": -1.8,
+     "trend": "down"
     }
    },
    {
@@ -479,16 +521,21 @@
       "d": "2026-12-21",
       "pos": 77.7,
       "impr": 7
+     },
+     {
+      "d": "2026-12-22",
+      "pos": 87.5,
+      "impr": 4
      }
     ],
     "last": {
-     "date": "2026-12-21",
-     "pos": 77.7,
-     "impr": 7,
+     "date": "2026-12-22",
+     "pos": 87.5,
+     "impr": 4,
      "clicks": 0,
-     "prev_pos": 82.6,
-     "delta": 4.9,
-     "trend": "up"
+     "prev_pos": 78.1,
+     "delta": -9.4,
+     "trend": "down"
     }
    },
    {
@@ -520,10 +567,15 @@
       "d": "2026-12-21",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-22",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "pos": null,
      "impr": 0,
      "clicks": 0,
@@ -561,21 +613,26 @@
       "d": "2026-12-21",
       "pos": 69.3,
       "impr": 4
+     },
+     {
+      "d": "2026-12-22",
+      "pos": 71,
+      "impr": 3
      }
     ],
     "last": {
-     "date": "2026-12-21",
-     "pos": 69.3,
-     "impr": 4,
+     "date": "2026-12-22",
+     "pos": 71,
+     "impr": 3,
      "clicks": 0,
-     "prev_pos": 90,
-     "delta": 20.7,
+     "prev_pos": 77,
+     "delta": 6,
      "trend": "up"
     }
    },
    {
     "query": "סוכני ai לעסקים",
-    "page": "/blog/ai-agent-for-small-business-guide.html",
+    "page": "/ai-agent-for-business.html",
     "added": "2026-12-18",
     "level": 0,
     "level_since": "2026-12-18",
@@ -602,17 +659,23 @@
       "d": "2026-12-21",
       "pos": 45,
       "impr": 1
+     },
+     {
+      "d": "2026-12-22",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-21",
-     "pos": 45,
-     "impr": 1,
+     "date": "2026-12-22",
+     "pos": null,
+     "impr": 0,
      "clicks": 0,
-     "prev_pos": 74,
-     "delta": 29,
-     "trend": "up"
-    }
+     "prev_pos": 49,
+     "delta": null,
+     "trend": "nodata"
+    },
+    "page_was": "/blog/ai-agent-for-small-business-guide.html"
    }
   ],
   "callio": [
@@ -675,15 +738,20 @@
       "d": "2026-12-21",
       "pos": 51.8,
       "impr": 11
+     },
+     {
+      "d": "2026-12-22",
+      "pos": 59.1,
+      "impr": 9
      }
     ],
     "last": {
-     "date": "2026-12-21",
-     "pos": 51.8,
-     "impr": 11,
+     "date": "2026-12-22",
+     "pos": 59.1,
+     "impr": 9,
      "clicks": 0,
-     "prev_pos": 39.9,
-     "delta": -11.9,
+     "prev_pos": 37.8,
+     "delta": -21.3,
      "trend": "down"
     },
     "pinned": true
@@ -747,14 +815,19 @@
       "d": "2026-12-21",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-22",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "pos": null,
      "impr": 0,
      "clicks": 0,
-     "prev_pos": 8.5,
+     "prev_pos": 6,
      "delta": null,
      "trend": "nodata"
     },
@@ -800,14 +873,19 @@
       "d": "2026-12-21",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-22",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "pos": null,
      "impr": 0,
      "clicks": 0,
-     "prev_pos": 39.5,
+     "prev_pos": 40,
      "delta": null,
      "trend": "nodata"
     }
@@ -871,10 +949,15 @@
       "d": "2026-12-21",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-22",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "pos": null,
      "impr": 0,
      "clicks": 0,
@@ -913,10 +996,15 @@
       "d": "2026-12-21",
       "pos": 84,
       "impr": 1
+     },
+     {
+      "d": "2026-12-22",
+      "pos": 84,
+      "impr": 1
      }
     ],
     "last": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "pos": 84,
      "impr": 1,
      "clicks": 0,
@@ -954,10 +1042,15 @@
       "d": "2026-12-21",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-22",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "pos": null,
      "impr": 0,
      "clicks": 0,
@@ -995,12 +1088,17 @@
       "d": "2026-12-21",
       "pos": 59,
       "impr": 2
+     },
+     {
+      "d": "2026-12-22",
+      "pos": 61,
+      "impr": 3
      }
     ],
     "last": {
-     "date": "2026-12-21",
-     "pos": 59,
-     "impr": 2,
+     "date": "2026-12-22",
+     "pos": 61,
+     "impr": 3,
      "clicks": 0,
      "prev_pos": null,
      "delta": null,
@@ -1036,10 +1134,15 @@
       "d": "2026-12-21",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-22",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "pos": null,
      "impr": 0,
      "clicks": 0,
@@ -1109,14 +1212,19 @@
       "d": "2026-12-21",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-22",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "pos": null,
      "impr": 0,
      "clicks": 0,
-     "prev_pos": 41.7,
+     "prev_pos": 43,
      "delta": null,
      "trend": "nodata"
     }
@@ -1180,10 +1288,15 @@
       "d": "2026-12-21",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-22",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "pos": null,
      "impr": 0,
      "clicks": 0,
@@ -1251,10 +1364,15 @@
       "d": "2026-12-21",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-22",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "pos": null,
      "impr": 0,
      "clicks": 0,
@@ -1322,12 +1440,17 @@
       "d": "2026-12-21",
       "pos": 97,
       "impr": 3
+     },
+     {
+      "d": "2026-12-22",
+      "pos": 97,
+      "impr": 2
      }
     ],
     "last": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "pos": 97,
-     "impr": 3,
+     "impr": 2,
      "clicks": 0,
      "prev_pos": 98,
      "delta": 1,
@@ -1363,15 +1486,20 @@
       "d": "2026-12-21",
       "pos": 88.3,
       "impr": 4
+     },
+     {
+      "d": "2026-12-22",
+      "pos": 94,
+      "impr": 3
      }
     ],
     "last": {
-     "date": "2026-12-21",
-     "pos": 88.3,
-     "impr": 4,
+     "date": "2026-12-22",
+     "pos": 94,
+     "impr": 3,
      "clicks": 0,
-     "prev_pos": 47.5,
-     "delta": -40.8,
+     "prev_pos": 65.5,
+     "delta": -28.5,
      "trend": "down"
     }
    },
@@ -1404,15 +1532,20 @@
       "d": "2026-12-21",
       "pos": 79,
       "impr": 3
+     },
+     {
+      "d": "2026-12-22",
+      "pos": 81,
+      "impr": 2
      }
     ],
     "last": {
-     "date": "2026-12-21",
-     "pos": 79,
-     "impr": 3,
+     "date": "2026-12-22",
+     "pos": 81,
+     "impr": 2,
      "clicks": 0,
-     "prev_pos": 89,
-     "delta": 10,
+     "prev_pos": 82,
+     "delta": 1,
      "trend": "up"
     }
    },
@@ -1445,15 +1578,20 @@
       "d": "2026-12-21",
       "pos": 94,
       "impr": 2
+     },
+     {
+      "d": "2026-12-22",
+      "pos": 100,
+      "impr": 1
      }
     ],
     "last": {
-     "date": "2026-12-21",
-     "pos": 94,
-     "impr": 2,
+     "date": "2026-12-22",
+     "pos": 100,
+     "impr": 1,
      "clicks": 0,
-     "prev_pos": 66,
-     "delta": -28,
+     "prev_pos": 77,
+     "delta": -23,
      "trend": "down"
     }
    }
@@ -1489,15 +1627,20 @@
       "d": "2026-12-21",
       "pos": 81.4,
       "impr": 14
+     },
+     {
+      "d": "2026-12-22",
+      "pos": 81.3,
+      "impr": 15
      }
     ],
     "last": {
-     "date": "2026-12-21",
-     "pos": 81.4,
-     "impr": 14,
+     "date": "2026-12-22",
+     "pos": 81.3,
+     "impr": 15,
      "clicks": 0,
-     "prev_pos": 79.3,
-     "delta": -2.1,
+     "prev_pos": 79.4,
+     "delta": -1.9,
      "trend": "down"
     }
    },
@@ -1530,15 +1673,20 @@
       "d": "2026-12-21",
       "pos": 45.9,
       "impr": 14
+     },
+     {
+      "d": "2026-12-22",
+      "pos": 51.9,
+      "impr": 12
      }
     ],
     "last": {
-     "date": "2026-12-21",
-     "pos": 45.9,
-     "impr": 14,
+     "date": "2026-12-22",
+     "pos": 51.9,
+     "impr": 12,
      "clicks": 0,
-     "prev_pos": 62.7,
-     "delta": 16.8,
+     "prev_pos": 60,
+     "delta": 8.1,
      "trend": "up"
     }
    },
@@ -1571,15 +1719,20 @@
       "d": "2026-12-21",
       "pos": 21.7,
       "impr": 12
+     },
+     {
+      "d": "2026-12-22",
+      "pos": 24.6,
+      "impr": 13
      }
     ],
     "last": {
-     "date": "2026-12-21",
-     "pos": 21.7,
-     "impr": 12,
+     "date": "2026-12-22",
+     "pos": 24.6,
+     "impr": 13,
      "clicks": 0,
-     "prev_pos": 66.1,
-     "delta": 44.4,
+     "prev_pos": 63.4,
+     "delta": 38.8,
      "trend": "up"
     }
    },
@@ -1612,15 +1765,20 @@
       "d": "2026-12-21",
       "pos": 67.6,
       "impr": 8
+     },
+     {
+      "d": "2026-12-22",
+      "pos": 67.9,
+      "impr": 9
      }
     ],
     "last": {
-     "date": "2026-12-21",
-     "pos": 67.6,
-     "impr": 8,
+     "date": "2026-12-22",
+     "pos": 67.9,
+     "impr": 9,
      "clicks": 0,
-     "prev_pos": 69.4,
-     "delta": 1.8,
+     "prev_pos": 68.5,
+     "delta": 0.6,
      "trend": "up"
     }
    },
@@ -1653,14 +1811,19 @@
       "d": "2026-12-21",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-22",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "pos": null,
      "impr": 0,
      "clicks": 0,
-     "prev_pos": 57.4,
+     "prev_pos": null,
      "delta": null,
      "trend": "nodata"
     }
@@ -1694,15 +1857,20 @@
       "d": "2026-12-21",
       "pos": 78,
       "impr": 12
+     },
+     {
+      "d": "2026-12-22",
+      "pos": 78.8,
+      "impr": 12
      }
     ],
     "last": {
-     "date": "2026-12-21",
-     "pos": 78,
+     "date": "2026-12-22",
+     "pos": 78.8,
      "impr": 12,
      "clicks": 1,
-     "prev_pos": 73.6,
-     "delta": -4.4,
+     "prev_pos": 73.1,
+     "delta": -5.7,
      "trend": "down"
     }
    },
@@ -1735,16 +1903,21 @@
       "d": "2026-12-21",
       "pos": 76.9,
       "impr": 9
+     },
+     {
+      "d": "2026-12-22",
+      "pos": 78,
+      "impr": 8
      }
     ],
     "last": {
-     "date": "2026-12-21",
-     "pos": 76.9,
-     "impr": 9,
+     "date": "2026-12-22",
+     "pos": 78,
+     "impr": 8,
      "clicks": 0,
-     "prev_pos": 77.5,
-     "delta": 0.6,
-     "trend": "up"
+     "prev_pos": 77.1,
+     "delta": -0.9,
+     "trend": "down"
     }
    },
    {
@@ -1776,15 +1949,20 @@
       "d": "2026-12-21",
       "pos": 81,
       "impr": 14
+     },
+     {
+      "d": "2026-12-22",
+      "pos": 81.1,
+      "impr": 14
      }
     ],
     "last": {
-     "date": "2026-12-21",
-     "pos": 81,
+     "date": "2026-12-22",
+     "pos": 81.1,
      "impr": 14,
      "clicks": 0,
-     "prev_pos": 80.5,
-     "delta": -0.5,
+     "prev_pos": 79.8,
+     "delta": -1.3,
      "trend": "down"
     }
    },
@@ -1817,16 +1995,21 @@
       "d": "2026-12-21",
       "pos": 70.8,
       "impr": 5
+     },
+     {
+      "d": "2026-12-22",
+      "pos": 76,
+      "impr": 10
      }
     ],
     "last": {
-     "date": "2026-12-21",
-     "pos": 70.8,
-     "impr": 5,
+     "date": "2026-12-22",
+     "pos": 76,
+     "impr": 10,
      "clicks": 0,
      "prev_pos": 74,
-     "delta": 3.2,
-     "trend": "up"
+     "delta": -2,
+     "trend": "down"
     }
    },
    {
@@ -1858,10 +2041,15 @@
       "d": "2026-12-21",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-22",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "pos": null,
      "impr": 0,
      "clicks": 0,
@@ -1899,10 +2087,15 @@
       "d": "2026-12-21",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-22",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "pos": null,
      "impr": 0,
      "clicks": 0,
@@ -1940,10 +2133,15 @@
       "d": "2026-12-21",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-22",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "pos": null,
      "impr": 0,
      "clicks": 0,
@@ -1954,5 +2152,5 @@
    }
   ]
  },
- "updated": "2026-12-21"
+ "updated": "2026-12-22"
 }
