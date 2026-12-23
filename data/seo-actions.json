@@ -113,67 +113,94 @@
   "lastOpportunities": [
     {
       "kind": "strengthen",
+      "page": "https://al-systems.co.il/blog/how-to-choose-knowledge-management-system.html",
+      "query": "איך בוחרים מערכת ניהול מסמכים",
+      "position": 13.6,
+      "impressions": 57,
+      "clicks": 0,
+      "score": 424
+    },
+    {
+      "kind": "strengthen",
       "page": "https://al-systems.co.il/blog/electronic-document-management.html",
       "query": "איך בוחרים מערכת ניהול מסמכים",
-      "position": 9,
-      "impressions": 24,
+      "position": 9.1,
+      "impressions": 26,
       "clicks": 0,
-      "score": 288
+      "score": 309
     },
     {
       "kind": "strengthen",
       "page": "https://al-systems.co.il/",
       "query": "סוכן ai לעסק",
-      "position": 8.7,
-      "impressions": 17,
+      "position": 8.9,
+      "impressions": 20,
       "clicks": 0,
-      "score": 209
-    },
-    {
-      "kind": "strengthen",
-      "page": "https://al-systems.co.il/blog/how-to-choose-knowledge-management-system.html",
-      "query": "איך בוחרים מערכת ניהול מסמכים",
-      "position": 15.8,
-      "impressions": 37,
-      "clicks": 0,
-      "score": 194
-    },
-    {
-      "kind": "strengthen",
-      "page": "https://al-systems.co.il/blog/crm-recommended-small-business-comparison.html",
-      "query": "מערכת לניהול לקוחות",
-      "position": 17.4,
-      "impressions": 19,
-      "clicks": 0,
-      "score": 68
-    },
-    {
-      "kind": "strengthen",
-      "page": "https://al-systems.co.il/blog/crm-recommended-small-business-comparison.html",
-      "query": "מערכת לניהול מכירות",
-      "position": 12.6,
-      "impressions": 7,
-      "clicks": 0,
-      "score": 59
-    },
-    {
-      "kind": "ctr",
-      "page": "https://al-systems.co.il/blog/entrepreneur-dashboards-business-control.html",
-      "query": "דשבורדים ליזמים",
-      "position": 10,
-      "impressions": 32,
-      "clicks": 0,
-      "score": 48
+      "score": 242
     },
     {
       "kind": "strengthen",
       "page": "https://al-systems.co.il/",
       "query": "al",
-      "position": 15,
+      "position": 11.9,
+      "impressions": 14,
+      "clicks": 0,
+      "score": 128
+    },
+    {
+      "kind": "strengthen",
+      "page": "https://al-systems.co.il/blog/crm-recommended-small-business-comparison.html",
+      "query": "מערכת לניהול לקוחות",
+      "position": 16.7,
+      "impressions": 15,
+      "clicks": 0,
+      "score": 64
+    },
+    {
+      "kind": "ctr",
+      "page": "https://al-systems.co.il/blog/entrepreneur-dashboards-business-control.html",
+      "query": "דשבורדים ליזמים",
+      "position": 4.8,
+      "impressions": 35,
+      "clicks": 0,
+      "score": 52.5
+    },
+    {
+      "kind": "strengthen",
+      "page": "https://al-systems.co.il/",
+      "query": "al systems",
+      "position": 13.6,
+      "impressions": 7,
+      "clicks": 2,
+      "score": 52
+    },
+    {
+      "kind": "strengthen",
+      "page": "https://al-systems.co.il/blog/crm-recommended-small-business-comparison.html",
+      "query": "מערכת לניהול מכירות",
+      "position": 14,
       "impressions": 6,
       "clicks": 0,
-      "score": 36
+      "score": 42
+    },
+    {
+      "kind": "strengthen",
+      "page": "https://al-systems.co.il/blog/crm-recommended-small-business-comparison.html",
+      "query": "פיתוח מערכת crm",
+      "position": 14,
+      "impressions": 3,
+      "clicks": 0,
+      "score": 21
+    },
+    {
+      "kind": "strengthen",
+      "page": "https://al-systems.co.il/about.html",
+      "query": "al systems",
+      "position": 19,
+      "impressions": 7,
+      "clicks": 0,
+      "score": 14
     }
   ],
-  "updatedAt": "2026-12-16T17:48:19.051Z"
+  "updatedAt": "2026-12-23T14:40:46.083Z"
 }
