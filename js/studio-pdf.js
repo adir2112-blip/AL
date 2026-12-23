@@ -35,7 +35,7 @@
   function mount(root, opts) {
     opts = opts || {};
     var emit = function (n, d) { try { opts.onEvent && opts.onEvent(n, d || {}); } catch (e) { /* analytics only */ } };
-    var st = { name: '', bytes: null, pages: [], items: [], tool: 'none', sel: null, size: 25, color: '#1c2033', sigs: getSigs(), sig: '', busy: '', ready: null, readyKey: '' };
+    var st = { name: '', bytes: null, pages: [], items: [], tool: 'none', sel: null, size: 25, color: '#1c2033', sigs: getSigs(), sig: '', busy: '', ready: null, readyKey: '', zoom: 1 };
     var IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     st.sig = st.sigs[0] || '';
 
@@ -54,6 +54,7 @@
           '</div>' +
           '<label class="pe-lbl">גודל <input type="number" id="peSize" min="6" max="120" value="25"></label>' +
           '<label class="pe-lbl">צבע <input type="color" id="peColor" value="#1c2033"></label>' +
+          '<span class="pe-lbl pe-zoom" title="תקריב לדף">🔍 <button type="button" class="pe-zb" id="peZo" aria-label="הקטנת תצוגה">−</button><span id="peZv">100%</span><button type="button" class="pe-zb" id="peZi" aria-label="הגדלת תצוגה">+</button></span>' +
           '<span class="pe-sp"></span>' +
           '<button type="button" class="btn btn-ghost pe-small" id="peOther">קובץ אחר</button>' +
           '<button type="button" class="btn btn-gold pe-small" id="peSave">⬇ הורדת PDF</button>' +
@@ -317,6 +318,17 @@
     $('peColor').addEventListener('input', function () {
       var s = selItem(); if (s && s.kind === 'text') s.color = this.value; else st.color = this.value; paintItems();
     });
+    // ---------- page zoom (view only; positions are fractions, so nothing moves) ----------
+    function setZoom(z) {
+      st.zoom = Math.max(0.5, Math.min(3, Math.round(z * 4) / 4));
+      $('pePages').style.setProperty('--pez', st.zoom);
+      $('pePages').classList.toggle('zoomed', st.zoom > 1);
+      $('peZv').textContent = Math.round(st.zoom * 100) + '%';
+      paintItems();
+    }
+    $('peZo').addEventListener('click', function () { setZoom(st.zoom - 0.25); });
+    $('peZi').addEventListener('click', function () { setZoom(st.zoom + 0.25); });
+
     $('peOther').addEventListener('click', function () { st.pages = []; st.items = []; st.bytes = null; $('pePages').innerHTML = ''; err(''); paintBar(); });
 
     // ---------- signature pad ----------
