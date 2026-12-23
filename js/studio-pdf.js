@@ -35,7 +35,8 @@
   function mount(root, opts) {
     opts = opts || {};
     var emit = function (n, d) { try { opts.onEvent && opts.onEvent(n, d || {}); } catch (e) { /* analytics only */ } };
-    var st = { name: '', bytes: null, pages: [], items: [], tool: 'none', sel: null, size: 25, color: '#1c2033', sigs: getSigs(), sig: '', busy: '' };
+    var st = { name: '', bytes: null, pages: [], items: [], tool: 'none', sel: null, size: 25, color: '#1c2033', sigs: getSigs(), sig: '', busy: '', ready: null, readyKey: '' };
+    var IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     st.sig = st.sigs[0] || '';
 
     root.innerHTML =
@@ -91,8 +92,27 @@
       $('peHint').textContent = st.tool === 'none' ? 'בוחרים כלי ולוחצים על המקום בדף. אפשר לגרור כל פריט ולמחוק עם ✕.'
         : (st.tool === 'sign' && !st.sig) ? 'קודם יוצרים חתימה: לחצו "יצירת חתימה".'
         : st.tool === 'sign' ? 'בוחרים חתימה מהרשימה ולוחצים על המקום בדף. 🗑 מוחק חתימה שמורה.' : 'לחצו על המקום בדף שבו להוסיף.';
+      if (isReady()) $('peHint').textContent = 'הקובץ מוכן. לחצו "שמירה לטלפון" ובחרו "שמירה בקבצים" (או שלחו בוואטסאפ/מייל).';
       $('peSave').disabled = !!st.busy;
-      $('peSave').textContent = st.busy || '⬇ הורדת PDF';
+      $('peSave').textContent = st.busy || (isReady() ? '📲 שמירה לטלפון' : '⬇ הורדת PDF');
+    }
+
+    // ---------- iPhone/iPad delivery ----------
+    function stateKey() { return st.name + '|' + JSON.stringify(st.items); }
+    function isReady() { return !!st.ready && st.readyKey === stateKey(); }
+    function openBlob(file) {
+      var u = URL.createObjectURL(file);
+      var w = window.open(u, '_blank');
+      if (!w) location.href = u;
+    }
+    function deliver(file) {
+      if (navigator.canShare && navigator.share && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], title: file.name }).catch(function (e) {
+          if (e && e.name !== 'AbortError') openBlob(file);
+        });
+      } else {
+        openBlob(file);
+      }
     }
 
     // ---------- saved signatures ----------
@@ -331,6 +351,8 @@
     // ---------- export ----------
     $('peSave').addEventListener('click', async function () {
       if (!st.bytes) return;
+      if (isReady()) { deliver(st.ready); return; }
+      st.ready = null;
       st.busy = 'מכין את הקובץ...'; paintBar(); err('');
       try {
         try { await document.fonts.load('500 40px Heebo'); } catch (x) { /* falls back to Arial */ }
@@ -357,12 +379,20 @@
           }
         }
         var bytes = await doc.save();
-        var a = document.createElement('a');
-        a.href = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
-        a.download = (st.name || 'מסמך') + (opts.suffix == null ? ' - חתום' : opts.suffix) + '.pdf';
+        var fname = (st.name || 'מסמך') + (opts.suffix == null ? ' - חתום' : opts.suffix) + '.pdf';
         emit('save', { items: st.items.length, pages: st.pages.length, signs: st.items.filter(function (x) { return x.kind === 'image'; }).length });
-        document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+        if (IOS) {
+          // iPhone/iPad Safari ignores a download started after async work (the tap "expires").
+          // Keep the file and let the next tap open the share sheet ("Save to Files").
+          st.ready = new File([bytes], fname, { type: 'application/pdf' });
+          st.readyKey = stateKey();
+        } else {
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+          a.download = fname;
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+        }
       } catch (e) {
         console.error(e); err('השמירה נכשלה. נסו שוב.');
       }
