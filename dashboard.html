@@ -1918,7 +1918,8 @@
       '<div class="td-tabs">' + tabs.map(([h, n]) => '<a href="' + h + '">' + n + '</a>').join('') + '</div></div>').join('');
     tdRender();
   }
-  function tdRender(){
+  function tdRender(){ const y = scrollY; tdRender0(); if (scrollY !== y) scrollTo(0, y); }
+  function tdRender0(){
     const pd = typeof pendingDone === 'function' ? pendingDone() : new Set(), busy = typeof itemBusy === 'function' ? itemBusy() : new Map();
     const sn = tdSnoozed(), base = [...resItems(), ...tdState.items.filter(i => !sn[i.id] && !(i.hub && pd.has(i.hub)))];
     const dayStart = t => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
@@ -2167,6 +2168,8 @@
   function openProject(id, keep){
     const p = tdBoard.projects.find(x => x.id === id); if (!p) return false;
     if (!keep) closeDrawer();
+    // a refresh (after a click or while polling) keeps the drawer where Adir scrolled, without replaying the slide-in
+    const prev = document.querySelector('.pj-drawer'), keepTop = keep && prev ? prev.scrollTop : 0;
     document.querySelectorAll('.pj-drawer, .pj-drawer-bg').forEach(x => x.remove());
     tdBoard.openProj = id;
     const busy = itemBusy(), res = itemResult(), tom = dayAdd(ilDay(), 1);
@@ -2195,7 +2198,9 @@
       '<div class="pj-send"><button type="button" class="pj-btn run" data-act="runnow">▶ שלח וקלוד מתחיל עכשיו</button><button type="button" class="pj-btn ok" data-act="ask">הוסף כמשימה לקלוד</button><button type="button" class="pj-btn" data-act="note">שמור כהערה ביומן</button></div>' +
       '<p class="pj-hint">"מתחיל עכשיו": קלוד מתחיל במחשב תוך 2 דקות ועוצר לפני כל דבר שיוצא החוצה. "משימה": נכנס לרשימה, ומבצעים כשנוח.</p>' +
       (acts.length ? '<h4 class="pj-h">בקשות אחרונות</h4>' + acts.map(a => '<div class="pj-act"><span>' + ACT_L[a.kind] + (a.text ? ': ' + esc(a.text.slice(0, 80)) : a.item_id ? ' · ' + esc(a.item_id) : '') + '</span><small class="st-' + a.status + '">' + ACT_ST[a.status] + ((a.status === 'failed' || isClaudeJob(a.kind)) && a.result && a.status !== 'pending' ? ' · ' + esc(a.result) : '') + '</small></div>').join('') : '');
+    if (keep && prev) d.style.animation = 'none';
     document.body.append(bg, d);
+    if (keepTop) d.scrollTop = keepTop;
     if (!keep) d.querySelector('[data-pclose]').focus();
     d.addEventListener('click', async e => {
       if (e.target.closest('[data-pclose]')) { closeProject(); return; }
@@ -2230,7 +2235,9 @@
         const item = row.dataset.item, due = row.querySelector('input[type=date]').value;
         if (kind === 'snooze' && !due) return;
         b.disabled = true;
-        if (await addAction({ kind, item_id: item, project: p.id, due: kind === 'snooze' ? due : null })) { tdToast({ title: (kind === 'done' ? 'יסומן כבוצע' : 'יידחה ל-' + ddmm(due)) + ' במרכז השליטה תוך 2 דקות' }, 1); openProject(id, true); tdRender(); }
+        if (await addAction({ kind, item_id: item, project: p.id, due: kind === 'snooze' ? due : null })) {
+          // leave the inbox now, not after the next sync: snoozed until its date, done for good
+          await seenSet(['w-' + item], kind === 'snooze' ? new Date(due + 'T00:00:00').getTime() : 0); tdToast({ title: (kind === 'done' ? 'יסומן כבוצע' : 'יידחה ל-' + ddmm(due)) + ' במרכז השליטה תוך 2 דקות' }, 1); openProject(id, true); tdRender(); }
         else b.disabled = false;
       } else {
         const ta = d.querySelector('.pj-text'), text = ta.value.trim(); if (!text) { ta.focus(); return; }
