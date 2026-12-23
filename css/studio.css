@@ -247,7 +247,11 @@
 .pe-item.image .pe-hd{ right:-8px; bottom:-8px; }
 .pe-item:hover .pe-hd, .pe-item.sel .pe-hd{ opacity:1; }
 .pe-rs{ display:none !important; }
-@media (hover:none){ .pe-hd{ opacity:1; width:20px; height:20px; } .pe-item.text .pe-hd{ left:-11px; bottom:-11px; } .pe-item.image .pe-hd{ right:-11px; bottom:-11px; } }
+/* − / + size buttons under a selected signature/picture (easy on phones) */
+.pe-zm{ position:absolute; left:50%; top:100%; transform:translateX(-50%); margin-top:6px; display:none; gap:6px; z-index:3; }
+.pe-item.image.sel .pe-zm{ display:flex; }
+.pe-zo{ width:32px; height:32px; border-radius:50%; border:2px solid var(--gold); background:#fff; color:#1c2033; font-size:20px; font-weight:700; line-height:1; padding:0; cursor:pointer; box-shadow:0 2px 8px rgba(11,18,32,.18); }
+@media (hover:none){ .pe-hd{ opacity:1; width:20px; height:20px; } .pe-item.text .pe-hd{ left:-11px; bottom:-11px; } .pe-item.image .pe-hd{ right:0; bottom:0; width:28px; height:28px; } }
 /* pictures the owner attached to a deck, shown inside the slides */
 .sp-withpic{ display:flex; gap:6px; align-items:flex-start; }
 .sp-withpic > div{ flex:1; min-width:0; }

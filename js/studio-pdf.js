@@ -87,7 +87,9 @@
       paintSigs();
       root.querySelectorAll('#peTools [data-t]').forEach(function (b) { b.classList.toggle('on', b.dataset.t === st.tool); });
       var s = selItem();
-      $('peSize').value = s && s.kind === 'text' ? s.size : st.size;
+      var isImg = !!(s && s.kind === 'image');
+      $('peSize').min = isImg ? 5 : 6; $('peSize').max = isImg ? 95 : 120;
+      $('peSize').value = isImg ? Math.round(s.w * 100) : s && s.kind === 'text' ? s.size : st.size;
       $('peColor').value = s && s.kind === 'text' ? s.color : st.color;
       $('peHint').textContent = st.tool === 'none' ? 'בוחרים כלי ולוחצים על המקום בדף. אפשר לגרור כל פריט ולמחוק עם ✕.'
         : (st.tool === 'sign' && !st.sig) ? 'קודם יוצרים חתימה: לחצו "יצירת חתימה".'
@@ -155,7 +157,8 @@
             n.className = 'pe-item ' + it.kind; n.dataset.id = it.id;
             n.innerHTML = it.kind === 'text'
               ? '<span class="pe-grip">⠿</span><input dir="auto" placeholder="הקלידו..."><button type="button" class="pe-x" title="מחיקה">✕</button><span class="pe-hd" title="גוררים כדי להגדיל או להקטין"></span>'
-              : '<img alt="חתימה" draggable="false"><button type="button" class="pe-x" title="מחיקה">✕</button><span class="pe-hd" title="גוררים כדי להגדיל או להקטין"></span>';
+              : '<img alt="חתימה" draggable="false"><button type="button" class="pe-x" title="מחיקה">✕</button><span class="pe-hd" title="גוררים כדי להגדיל או להקטין"></span>' +
+                '<span class="pe-zm"><button type="button" class="pe-zo" data-z="-1" title="הקטנה" aria-label="הקטנה">−</button><button type="button" class="pe-zo" data-z="1" title="הגדלה" aria-label="הגדלה">+</button></span>';
             el.appendChild(n);
             if (it.kind === 'text') { n.querySelector('input').value = it.text; if (!it.text) setTimeout(function () { n.querySelector('input').focus(); }, 0); }
             else n.querySelector('img').src = it.src;
@@ -273,6 +276,13 @@
       paintItems();
     });
     $('pePages').addEventListener('click', function (e) {
+      var z = e.target.closest('.pe-zo');
+      if (z) {
+        // phone-friendly resize for a placed signature/picture: − / + buttons
+        var zit = st.items.filter(function (i) { return i.id === z.closest('.pe-item').dataset.id; })[0];
+        if (zit) { zit.w = Math.max(0.05, Math.min(0.95, zit.w * (z.dataset.z === '1' ? 1.15 : 1 / 1.15))); st.sel = zit.id; paintItems(); paintBar(); }
+        return;
+      }
       var x = e.target.closest('.pe-x'); if (!x) return;
       var id = x.closest('.pe-item').dataset.id;
       st.items = st.items.filter(function (i) { return i.id !== id; }); st.sel = null; paintItems(); paintBar();
@@ -299,7 +309,9 @@
       var g = e.target.closest('.pe-sg'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); useSig(Number(g.dataset.i)); }
     });
     $('peSize').addEventListener('input', function () {
-      var v = Math.max(6, Math.min(120, Number(this.value) || 25)); var s = selItem();
+      var s = selItem();
+      if (s && s.kind === 'image') { var pc = Number(this.value); if (pc) { s.w = Math.max(0.05, Math.min(0.95, pc / 100)); paintItems(); } return; }
+      var v = Math.max(6, Math.min(120, Number(this.value) || 25));
       if (s && s.kind === 'text') s.size = v; else st.size = v; paintItems();
     });
     $('peColor').addEventListener('input', function () {
