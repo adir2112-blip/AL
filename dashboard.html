@@ -319,7 +319,7 @@
   .pj-reply{ width:100%; box-sizing:border-box; min-height:70px; border:1px solid var(--line); border-radius:10px; padding:9px; font:inherit; font-size:.88rem; margin-top:4px; }
   .pj-btn.run{ background:var(--gold-wash); border-color:var(--gold-deep); color:var(--gold-deep); }
   .pj-res{ font-family:var(--font-label); font-size:.78rem; border-radius:8px; padding:5px 9px; background:#eaf5ec; color:#245c33; }
-  .pj-res.bad{ background:#fbe4e1; color:#8f2f25; } .pj-res.need{ background:#fdf1d8; color:#7a5410; }
+  .pj-res.bad{ background:#fbe4e1; color:#8f2f25; } .pj-res.wait{ background:#eef0f3; color:#4a5260; } .pj-res.need{ background:#fdf1d8; color:#7a5410; }
   .td-dot.ok{ background:#3c9a57; } .td-dot.bad{ background:#c2453a; } .td-dot.need{ background:#d9a23a; } .td-dot.results{ background:#6d5bd0; }
   .td-item.td-res{ border-inline-start:3px solid #3c9a57; } .td-item.td-res.bad{ border-inline-start-color:#c2453a; } .td-item.td-res.need{ border-inline-start-color:#d9a23a; }
   .td-act{ font-family:var(--font-label); font-size:.78rem; font-weight:700; border:1px solid var(--line); background:#fff; border-radius:10px; padding:6px 10px; cursor:pointer; white-space:nowrap; }
@@ -1817,8 +1817,10 @@
   // ---------------- TODAY: one inbox for everything that waits for Adir (18.12.2026) ----------------
   const TD_CAT = { results: 'תוצאות מקלוד', leads: 'לידים', approve: 'אישורים', routine: 'שגרה', decide: 'החלטות שלך' };
   // what came back from "check if done" / "do it now": ok = done, bad = not done or failed, need = waits for Adir
-  const resOutcome = a => a.status === 'failed' ? 'bad' : /^(צריך אותך|מוכן, מחכה)/.test(a.result || '') ? 'need' : /^לא בוצע/.test(a.result || '') ? 'bad' : 'ok';
-  const RES_L = { ok: 'בוצע', bad: 'לא בוצע', need: 'צריך אותך' };
+  // "blocked / too early / waiting for someone, checked again on a date" is not a failure: Claude already rescheduled it, nothing to press
+  const WAIT_RE = /חסום|ממתין|מחכה|מוקדם מדי|עוד לא|עדיין לא|עדיין אין|עוד אין|תלוי ב|נדחה|נדחתה|בדיקה חוזרת|ניסיון חוזר|נשאר(ת)? (פתוח|ל)|מכסה|מתחדשות|לא העלה|השותף|אין .{0,30}לאשר/;
+  const resOutcome = a => /^(צריך אותך|מוכן, מחכה)/.test(a.result || '') ? 'need' : WAIT_RE.test(a.result || '') ? 'wait' : a.status === 'failed' ? 'bad' : /^לא בוצע/.test(a.result || '') ? 'bad' : 'ok';
+  const RES_L = { ok: 'בוצע', bad: 'לא בוצע', need: 'צריך אותך', wait: 'ממתין' };
   // seen / hidden rows live on the server (ops_seen), so every browser and the phone agree (21.12.2026)
   let tdSeen = {};
   async function seenSet(ids, until){
@@ -1829,7 +1831,10 @@
   function resItems(){
     try { tdBoard.actions; } catch { return []; } // not defined yet while the script is still starting
     const ack = tdAcked(), week = Date.now() - 7 * 864e5;
+    const latest = new Map(); // one result per task: only the newest counts
+    tdBoard.actions.forEach(a => { if (a.item_id && isClaudeJob(a.kind) && (a.status === 'applied' || a.status === 'failed') && !latest.has(a.item_id)) latest.set(a.item_id, a.id); });
     return tdBoard.actions.filter(a => isClaudeJob(a.kind) && (a.status === 'applied' || a.status === 'failed') && !ack[a.id] && new Date(a.applied_at || a.created_at).getTime() > week)
+      .filter(a => (!a.item_id || latest.get(a.item_id) === a.id) && resOutcome(a) !== 'wait')
       .map(a => { const o = resOutcome(a), what = a.kind === 'reply' ? 'התשובה שלך על "' + itemTitle(a.item_id) + '"' : a.text || itemTitle(a.item_id);
         return { id: 'res-' + a.id, res: a, outcome: o, cat: 'results', notify: true, urgent: o === 'need',
           title: (a.kind === 'verify' ? '🔍 ' : a.kind === 'reply' ? '💬 ' : '▶ ') + RES_L[o] + ': ' + what, meta: (a.result || '') + (a.project ? ' · ' + a.project : ''),
@@ -2182,12 +2187,12 @@
       '<h4 class="pj-h">משימות פתוחות (' + p.open_items + ')</h4>' +
       (p.items.length ? p.items.map(i => { const late = i.due && i.due < ilDay(), bz = busy.get(i.id), pd = !!bz, rs = res.get(i.id);
         return '<div class="pj-item' + (pd ? ' pend' : '') + '" data-item="' + esc(i.id) + '"><div class="pj-item-t"><b>' + esc(i.title) + '</b><small>' + (OWNER_L[i.owner] || i.owner || '') + (i.due ? ' · <span class="' + (late ? 'late' : '') + '">' + (i.type === 'check' ? 'בדיקה ' : 'עד ') + ddmm(i.due) + '</span>' : '') + ' · ' + esc(i.id) + '</small></div>' +
-          (rs && !bz ? '<small class="pj-res ' + resOutcome(rs) + '">' + (rs.kind === 'verify' ? 'תוצאת הבדיקה: ' : rs.kind === 'reply' ? 'הטיפול בתשובה: ' : 'תוצאת הביצוע: ') + esc(rs.result || '') + '</small>' : '') +
+          (rs && !bz ? '<small class="pj-res ' + resOutcome(rs) + '">' + (resOutcome(rs) === 'wait' ? '⏳ ממתין, ייבדק שוב לבד: ' : rs.kind === 'verify' ? 'תוצאת הבדיקה: ' : rs.kind === 'reply' ? 'הטיפול בתשובה: ' : 'תוצאת הביצוע: ') + esc(rs.result || '') + '</small>' : '') +
           (pd ? '<span class="pj-pend">' + bz + '</span>' : '<div class="pj-item-a">' + (i.owner === 'adir' && /^לאישורך/.test(i.title) ? '<button type="button" class="pj-btn run" data-act="approve" title="קלוד יבצע את מה שהציע">✓ מאשר</button><button type="button" class="pj-btn" data-act="reject" title="קלוד ישאיר את זה כמו שזה">✗ לא מאשר</button>' : '') +
             '<button type="button" class="pj-btn ok" data-act="done">✓ בוצע</button>' +
             '<button type="button" class="pj-btn" data-act="verify" title="קלוד בודק במחשב אם זה באמת בוצע: אם כן, סוגר; אם לא, מסמן לא בוצע">🔍 תבדוק אם בוצע</button>' +
             '<button type="button" class="pj-btn cowork" data-act="cowork" title="פותח במחשב חלון קלוד עם כל המידע על המשימה, ועובדים עליה יחד">🧑‍💻 נעבוד יחד</button>' +
-            (i.owner === 'claude' ? '<button type="button" class="pj-btn run" data-act="run" title="קלוד מבצע את המשימה עכשיו ועוצר לפני כל דבר שיוצא החוצה">▶ בצע עכשיו</button>' : '') + '<input type="date" value="' + tom + '" min="' + tom + '" aria-label="לדחות עד"><button type="button" class="pj-btn" data-act="snooze">דחה</button></div>') +
+            (i.owner === 'claude' && !(rs && resOutcome(rs) === 'wait') ? '<button type="button" class="pj-btn run" data-act="run" title="קלוד מבצע את המשימה עכשיו ועוצר לפני כל דבר שיוצא החוצה">▶ בצע עכשיו</button>' : '') + '<input type="date" value="' + tom + '" min="' + tom + '" aria-label="לדחות עד"><button type="button" class="pj-btn" data-act="snooze">דחה</button></div>') +
           (i.detail || i.owner === 'adir' ? '<details class="pj-det"' + (i.owner === 'adir' && i.detail && !pd ? ' open' : '') + '><summary>' + (i.detail ? 'פרטים ותשובה לקלוד' : 'לענות לקלוד') + '</summary>' +
             (i.detail ? '<div class="pj-det-t">' + esc(i.detail) + '</div>' : '') +
             (pd ? '' : '<textarea class="pj-reply" maxlength="1000" placeholder="התשובה שלך, למשל: 1 סגור, 3 בצע, 7 השאר"></textarea><div class="pj-send"><button type="button" class="pj-btn ok" data-act="reply">שלח תשובה לקלוד</button></div>') + '</details>' : '') +
