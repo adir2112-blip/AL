@@ -159,7 +159,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="../css/studio.css?v=12">
+<link rel="stylesheet" href="../css/studio.css?v=13">
 <style>
 .pe-bar{ top:78px; }
 @media (max-width:640px){ .pe-bar{ top:64px; } }
@@ -480,14 +480,16 @@
 <script src="tools.js?v=5"></script>
 <script src="promo.js?v=1" defer></script>
 
-<script src="../js/studio-pdf.js?v=10"></script>
+<script src="../js/studio-pdf.js?v=11"></script>
 <script>
 (function(){
   window.ALStudioPdf.mount(document.getElementById('peRoot'), {
     suffix: ' - ערוך',
+    reviewUrl: 'https://search.google.com/local/writereview?placeid=ChIJb_HuNpSHAhURnQ7sLDRkMwU',
     onEvent: function(name, d){
       if (name === 'open') alToolUsed('open');
       if (name === 'save') alToolEvent('tool_download', { format: 'pdf', items: d.items, pages: d.pages, signs: d.signs || 0, detail: d.signs ? 'signed' : 'text' });
+      if (name === 'review') alToolEvent('review_prompt', { detail: d.action });
     }
   });
 })();
