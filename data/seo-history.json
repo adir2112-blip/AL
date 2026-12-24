@@ -2492,7 +2492,7 @@
     "avgPosition": 39.1,
     "clicks": 0,
     "impressions": 51,
-    "provisional": true,
+    "provisional": false,
     "queries": 26,
     "top10": 9,
     "topQueries": [
@@ -2525,6 +2525,47 @@
         "clicks": 0,
         "impressions": 2,
         "position": 65
+      }
+    ]
+  },
+  {
+    "date": "2026-12-22",
+    "avgPosition": 43.6,
+    "clicks": 0,
+    "impressions": 68,
+    "provisional": true,
+    "queries": 33,
+    "top10": 4,
+    "topQueries": [
+      {
+        "query": "מערכת ניהול מסמכים",
+        "clicks": 0,
+        "impressions": 11,
+        "position": 10.8
+      },
+      {
+        "query": "nhzud",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 83.3
+      },
+      {
+        "query": "as ltd",
+        "clicks": 0,
+        "impressions": 3,
+        "position": 72
+      },
+      {
+        "query": "איך בוחרים מערכת ניהול מסמכים",
+        "clicks": 0,
+        "impressions": 3,
+        "position": 10
+      },
+      {
+        "query": "הורדת מעמ",
+        "clicks": 0,
+        "impressions": 3,
+        "position": 49.7
       }
     ]
   }
