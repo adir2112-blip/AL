@@ -851,7 +851,7 @@
  },
  {
   "id": "2026-12-22-stopzkor-new_page--call-recorder-free-html",
-  "date": "2026-12-22",
+  "date": "2026-12-24",
   "type": "new_page",
   "product": "stopzkor",
   "page": "/call-recorder-free.html",
@@ -859,7 +859,9 @@
   "what": "לבנות באתר StopZkor עמוד ״מקליט שיחות חינם לאנדרואיד: מה כלול בחינם ומה בתשלום״. העמוד נפתח בתשובה ישירה של שתי שורות על 60 הדקות החינמיות, וכולל: טבלה שקופה של מה כלול בחינם (הקלטה, תמלול, סיכום ותזכורות) ומה בתשלום; ציון כן שהאפליקציה זמינה לאנדרואיד וגרסת אייפון בפיתוח; קישורים ל-/call-recording-android.html בעוגן ״הקלטת שיחות באנדרואיד״ ול-/call-recording-apps-israel.html בעוגן ״מקליט שיחות טלפון״; כפתור התקנה בגוגל פליי בראש העמוד ובסופו; הוספה ל-sitemap.",
   "pr": "https://github.com/azriasolutions-coder/stopzkor/pull/151",
   "by": "executor",
-  "rollback": "להחזיר את ה-PR (revert)"
+  "rollback": "להחזיר את ה-PR (revert)",
+  "pr_opened": "2026-12-22",
+  "note": "עלה לאוויר ב-24.12 (המדידה מיום העלייה)"
  },
  {
   "id": "2026-12-24-al-pdf-to-image-discovery",
@@ -896,5 +898,29 @@
   "pr": "https://github.com/adir2112-blip/AL/pull/338",
   "by": "claude",
   "rollback": "להחזיר את PR 338 (revert)"
+ },
+ {
+  "id": "2026-12-24-stopzkor-pr156-home",
+  "date": "2026-12-24",
+  "product": "stopzkor",
+  "metric": "page",
+  "by": "claude",
+  "type": "strengthen_page",
+  "page": "/",
+  "what": "עמוד הבית: כותרת 'StopZkor: אפליקציה להקלטת שיחות לאנדרואיד עם סיכום בעברית', H1 ותיאור באותו נושא, פרק 'מה מקבלים מעבר להקלטה' וכפתור גוגל פליי ראשי. לפני (7 ימים עד 22.12): 0 לחיצות, 10 הופעות, מקום 5.8; שבוע קודם 9 לחיצות, 19 הופעות",
+  "pr": "https://github.com/azriasolutions-coder/stopzkor/pull/156",
+  "rollback": "להחזיר את PR 156 (revert)"
+ },
+ {
+  "id": "2026-12-24-stopzkor-pr158-how-to-record",
+  "date": "2026-12-24",
+  "product": "stopzkor",
+  "metric": "page",
+  "by": "claude",
+  "type": "strengthen_page",
+  "page": "/blog/how-to-record-phone-call.html",
+  "what": "מדריך 'איך להקליט שיחה': תשובה קצרה, טבלה לפי סוג טלפון, פרק תקלות ו-2 שאלות נפוצות, ותיקון קישורים שהוצגו כקוד גולמי (גם בדפי אפליקציה מול רשת ומיקום הקלטות בסמסונג). לפני (28 יום): 10 הופעות, 0 לחיצות, מקום 60; 'הקלטת שיחות' מקום 41",
+  "pr": "https://github.com/azriasolutions-coder/stopzkor/pull/158",
+  "rollback": "להחזיר את PR 158 (revert)"
  }
 ]
