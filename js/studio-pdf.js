@@ -62,6 +62,7 @@
         '</div>' +
         '<p class="pe-hint pe-hide" id="peHint"></p>' +
         '<p class="pe-err" id="peErr"></p>' +
+        '<p class="pe-rv pe-hide" id="peRv"><span>הכלי עזר לך? נשמח מאוד לדירוג קצר בגוגל ⭐</span> <a class="pe-rvgo" id="peRvGo" href="#" target="_blank" rel="noopener">לדרג</a><button type="button" class="pe-rvx" id="peRvX" aria-label="סגירה" title="סגירה">✕</button></p>' +
         '<div class="pe-pages" id="pePages"></div>' +
         '<div class="pe-modal pe-hide" id="pePad"><div class="pe-pad">' +
           '<b>חתימה ביד</b><small>חותמים עם העכבר, משטח המגע או האצבע בטלפון.</small>' +
@@ -108,7 +109,24 @@
       var w = window.open(u, '_blank');
       if (!w) location.href = u;
     }
+    // ---------- one gentle Google review ask, after a successful save (same ask for everyone) ----------
+    var RV_KEY = 'al.pdf.review', RV_SAVES = 'al.pdf.saves';
+    function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } }
+    function maybeAskReview() {
+      if (!opts.reviewUrl || lsGet(RV_KEY)) return;
+      var saves = (Number(lsGet(RV_SAVES)) || 0) + 1; lsSet(RV_SAVES, String(saves));
+      if (st.pages.length < 3 && saves < 2) return;
+      $('peRvGo').href = opts.reviewUrl;
+      $('peRv').classList.remove('pe-hide');
+      emit('review', { action: 'shown' });
+    }
+    function closeReview(action) { lsSet(RV_KEY, action); $('peRv').classList.add('pe-hide'); emit('review', { action: action }); }
+    $('peRvGo').addEventListener('click', function () { closeReview('click'); });
+    $('peRvX').addEventListener('click', function () { closeReview('closed'); });
+
     function deliver(file) {
+      maybeAskReview();
       if (navigator.canShare && navigator.share && navigator.canShare({ files: [file] })) {
         navigator.share({ files: [file], title: file.name }).catch(function (e) {
           if (e && e.name !== 'AbortError') openBlob(file);
@@ -416,6 +434,7 @@
           a.download = fname;
           document.body.appendChild(a); a.click(); a.remove();
           setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+          maybeAskReview();
         }
       } catch (e) {
         console.error(e); err('השמירה נכשלה. נסו שוב.');

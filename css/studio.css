@@ -206,6 +206,10 @@
 .pe-hint{ font-size:.86rem; color:var(--ink-faint); margin:10px 2px; }
 .pe-err{ color:#b42318; font-size:.9rem; margin:6px 2px; }
 .pe-err:empty{ display:none; }
+.pe-rv{ display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:10px 2px; padding:10px 14px; border:1px solid rgba(198,154,78,.45); background:rgba(198,154,78,.08); border-radius:12px; font-size:.92rem; }
+.pe-rv.pe-hide{ display:none; }
+.pe-rvgo{ background:var(--gold); color:#fff !important; text-decoration:none; font-weight:600; padding:6px 16px; border-radius:999px; }
+.pe-rvx{ margin-inline-start:auto; border:0; background:none; color:var(--ink-faint); font-size:15px; cursor:pointer; padding:4px; }
 .pe-pages{ display:flex; flex-direction:column; align-items:center; gap:22px; overflow-x:auto; -webkit-overflow-scrolling:touch; }
 .pe-pages.zoomed{ align-items:flex-start; }
 .pe-pw{ width:calc(100% * var(--pez, 1)); max-width:calc(860px * var(--pez, 1)); flex-shrink:0; text-align:center; }
