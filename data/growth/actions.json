@@ -147,7 +147,24 @@
   "baseline_manual": "28 יום עד 5.12: 573 הופעות, 0 קליקים; crm לעסקים קטנים מקום 88, מערכת crm מומלצת מקום 89, מערכת crm מקום 23",
   "pr": "https://github.com/adir2112-blip/AL/pull/215",
   "rollback": "להסיר את הסעיף 'השוואה: מערכות CRM מוכרות לעסק קטן' (git revert של ה-PR)",
-  "type": "strengthen_page"
+  "type": "strengthen_page",
+  "check14": {
+   "at": "2026-12-24",
+   "before": {
+    "clicks": 0,
+    "impressions": 428,
+    "position": 78.5,
+    "scope": "page"
+   },
+   "after": {
+    "clicks": 0,
+    "impressions": 163,
+    "position": 81.5,
+    "scope": "page"
+   },
+   "verdict": "worse"
+  },
+  "rollback_pr": "failed: 2026-12-24"
  },
  {
   "id": "2026-12-07-tool-pdf-to-image",
@@ -159,7 +176,23 @@
   "baseline_manual": "עמוד חדש, 0 הופעות. שימוש בכלים 28 יום: 0 (לפי tool_events)",
   "pr": "https://github.com/adir2112-blip/AL/pull/216",
   "rollback": "למחוק tools/pdf-to-image.html, להסיר את הכרטיס מעמודי הכלים ואת השורה מ-sitemap.xml",
-  "type": "new_free_tool"
+  "type": "new_free_tool",
+  "check14": {
+   "at": "2026-12-24",
+   "before": {
+    "clicks": 0,
+    "impressions": 0,
+    "position": null,
+    "scope": "page"
+   },
+   "after": {
+    "clicks": 0,
+    "impressions": 0,
+    "position": null,
+    "scope": "page"
+   },
+   "verdict": "flat"
+  }
  },
  {
   "id": "2026-12-07-tool-digital-business-card",
@@ -171,7 +204,23 @@
   "baseline_manual": "עמוד חדש, 0 הופעות. הכרטיסים עצמם (tools/card.html) מסומנים noindex",
   "pr": "https://github.com/adir2112-blip/AL/pull/217",
   "rollback": "למחוק tools/digital-business-card.html, card.html, card-kit.js, card.css, להסיר את הכרטיס מעמודי הכלים ואת השורה מ-sitemap.xml",
-  "type": "new_free_tool"
+  "type": "new_free_tool",
+  "check14": {
+   "at": "2026-12-24",
+   "before": {
+    "clicks": 0,
+    "impressions": 0,
+    "position": null,
+    "scope": "page"
+   },
+   "after": {
+    "clicks": 0,
+    "impressions": 0,
+    "position": null,
+    "scope": "page"
+   },
+   "verdict": "flat"
+  }
  },
  {
   "id": "2026-12-07-tool-barcode-generator",
@@ -183,7 +232,23 @@
   "baseline_manual": "עמוד חדש, 0 הופעות",
   "pr": "https://github.com/adir2112-blip/AL/pull/220",
   "rollback": "למחוק tools/barcode-generator.html, להסיר את הכרטיס מעמודי הכלים ואת השורה מ-sitemap.xml",
-  "type": "new_free_tool"
+  "type": "new_free_tool",
+  "check14": {
+   "at": "2026-12-24",
+   "before": {
+    "clicks": 0,
+    "impressions": 0,
+    "position": null,
+    "scope": "page"
+   },
+   "after": {
+    "clicks": 0,
+    "impressions": 59,
+    "position": 76.8,
+    "scope": "page"
+   },
+   "verdict": "better"
+  }
  },
  {
   "id": "2026-12-01-merge-document-management",
