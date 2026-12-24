@@ -860,5 +860,41 @@
   "pr": "https://github.com/azriasolutions-coder/stopzkor/pull/151",
   "by": "executor",
   "rollback": "להחזיר את ה-PR (revert)"
+ },
+ {
+  "id": "2026-12-24-al-pdf-to-image-discovery",
+  "date": "2026-12-24",
+  "type": "cross_link",
+  "product": "al",
+  "page": "/tools/pdf-to-image.html",
+  "metric": "page",
+  "what": "כלי PDF לתמונה: גוגל לא הכיר את הדף מאז 7.12 (נוסף לעמודי הכלים אחרי הסריקה האחרונה שלהם ב-4.12). נוספו קישורים מדף הבית ומ-systems (נסרקים כל יום-יומיים) ומעמוד איחוד PDF, וגם טבלת איכות, המרה בטלפון, ומה משתנה בהמרה. לפני: 0 הופעות",
+  "pr": "https://github.com/adir2112-blip/AL/pull/338",
+  "by": "claude",
+  "rollback": "להחזיר את PR 338 (revert)"
+ },
+ {
+  "id": "2026-12-24-al-barcode-generator-strengthen",
+  "date": "2026-12-24",
+  "type": "strengthen_page",
+  "product": "al",
+  "page": "/tools/barcode-generator.html",
+  "metric": "page",
+  "what": "מחולל ברקודים לחיפושים ״ייצור ברקוד״ (מקום 80.6, 38 הופעות ב-28 יום) ו״יצירת ברקוד״: H1 חדש, תיאור חדש, 3 צעדים, חישוב ספרת ביקורת, מספור פנימי, טבלת ״הברקוד לא נסרק״, 2 שאלות, קישורים מדף הבית ומ-systems",
+  "pr": "https://github.com/adir2112-blip/AL/pull/338",
+  "by": "claude",
+  "rollback": "להחזיר את PR 338 (revert)"
+ },
+ {
+  "id": "2026-12-24-al-automation-cost-strengthen",
+  "date": "2026-12-24",
+  "type": "strengthen_page",
+  "product": "al",
+  "page": "/blog/hidden-cost-of-no-automation.html",
+  "metric": "page",
+  "what": "הפוסט ממוקד בחיפוש ״כמה עולה אוטומציה״ (מקום 74.6 בנובמבר, 38 בשבוע 8-14.12, ואז נעלם): כותרת ו-H1 לפי החיפוש, התשובה עברה לראש העמוד, טבלת מרכיבי מחיר, חישוב החזר, 2 שאלות",
+  "pr": "https://github.com/adir2112-blip/AL/pull/338",
+  "by": "claude",
+  "rollback": "להחזיר את PR 338 (revert)"
  }
 ]
