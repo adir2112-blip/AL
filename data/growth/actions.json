@@ -1127,5 +1127,44 @@
   "pr": 359,
   "by": "claude",
   "rollback": "להסיר את הקישורים מ-index.html, systems.html, merge-pdf ו-pdf-to-image"
+ },
+ {
+  "id": "2026-12-25-al-split-pdf-separate-title",
+  "date": "2026-12-25",
+  "type": "ctr_fix",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/split-pdf.html",
+  "metric": "page",
+  "what": "פיצול PDF: כותרת, תיאור ו-H1 עם ״הפרדת דפים״, ״חיתוך״, ״מחיקת עמודים״ ו״פידיאף״. בסיס 28 יום עד 23.12: 31 הופעות, 0 קליקים, מקום 56.8. ״פיצול pdf״ 26, ״איך מפרידים דפים בקובץ pdf״ 47, ״חיתוך קובץ pdf״ 47, ״פיצול פידיאף״ 71.2. גוגל סרק את העמוד לאחרונה ב-4.12",
+  "pr": 360,
+  "by": "claude",
+  "rollback": "להחזיר את הכותרת הקודמת: פיצול PDF חינם - חיתוך PDF, הוצאה ומחיקה של עמודים"
+ },
+ {
+  "id": "2026-12-25-al-split-pdf-separate-delete-sections",
+  "date": "2026-12-25",
+  "type": "strengthen_page",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/split-pdf.html",
+  "metric": "page",
+  "what": "פרק ״איך מפרידים דפים בקובץ PDF״ עם טבלה, פרק ״מחיקת עמוד מקובץ PDF״ ו-2 שאלות נפוצות (פידיאף בטלפון, הפרדה לשני קבצים). בסיס: ״מחיקה מקובץ pdf״ 55.5, ״הפרדת קבצי pdf״ 66, ״פירוק pdf״ 66",
+  "pr": 360,
+  "by": "claude",
+  "rollback": "להסיר את 2 הפרקים ואת 2 השאלות (PR 360)"
+ },
+ {
+  "id": "2026-12-25-al-split-pdf-links",
+  "date": "2026-12-25",
+  "type": "cross_link",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/split-pdf.html",
+  "metric": "page",
+  "what": "קישורים פנימיים לכלי מדף הבית, מעמוד המערכות ומתוך הטקסט באיחוד PDF. לפני: דף הבית ועמוד המערכות לא קישרו לכלי",
+  "pr": 360,
+  "by": "claude",
+  "rollback": "להסיר את הקישורים מ-index.html, systems.html ו-merge-pdf"
  }
 ]
