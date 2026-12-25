@@ -950,5 +950,17 @@
   "pr": "https://github.com/adir2112-blip/ParkingCar/pull/12",
   "by": "executor",
   "rollback": "להחזיר את ה-PR (revert)"
+ },
+ {
+  "id": "2026-12-21-al-ctr_fix--how-to-choose-dms",
+  "date": "2026-12-21",
+  "type": "ctr_fix",
+  "product": "al",
+  "page": "/blog/how-to-choose-knowledge-management-system.html",
+  "metric": "page",
+  "what": "כותרת, H1 ותיאור חדשים שתואמים לחיפוש \"איך בוחרים מערכת ניהול מסמכים\" (במקום \"מערכת ניהול ידע, לא רק מסמכים\"). לפני (28 יום עד 19.12): 55 הופעות, מיקום 13.7, 0 קליקים. נתון ראשון אחרי (16-22.12): 21 הופעות, מיקום 10.3, 0 קליקים. נרשם באיחור ב-25.12",
+  "pr": "https://github.com/adir2112-blip/AL/pull/300",
+  "by": "claude",
+  "rollback": "להחזיר את ה-PR (revert) של PR 300"
  }
 ]
