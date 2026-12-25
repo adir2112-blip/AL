@@ -36,7 +36,13 @@ jobs:
           git add data/seo-status.json data/seo-history.json
           if [ -f data/index-watch.json ]; then git add data/index-watch.json; fi
           git diff --cached --quiet || git commit -m "Update SEO status snapshot"
-          git push origin main
+          # index-watch takes ~5 min; main may move meanwhile. Rebase and retry.
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin main && break
+            if [ "$i" = 3 ]; then exit 1; fi
+            git rebase --abort 2>/dev/null || true
+            sleep 10
+          done
 
       - name: WhatsApp alert when a page drops out of Google
         env:
