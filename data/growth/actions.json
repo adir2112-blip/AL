@@ -987,5 +987,41 @@
   "pr": 297,
   "by": "claude",
   "rollback": "להחזיר את PR 297 (revert)"
+ },
+ {
+  "id": "2026-12-25-callio-strengthen_page--tamlul-hakladot-bechinam-ai-vs-human",
+  "type": "strengthen_page",
+  "page": "/tamlul-hakladot-bechinam",
+  "date": "2026-12-25",
+  "product": "callio",
+  "metric": "page",
+  "pr": "https://github.com/adir2112-blip/callio/pull/118",
+  "by": "claude",
+  "rollback": "revert ל-callio#118",
+  "what": "פרק חדש ״תמלול הקלטות: AI או מתמלל אנושי?״ עם טבלה (זמן, מחיר, דיוק, תמלול מאושר, למי מתאים) ו-3 שאלות לפני שבוחרים שירות תמלול. לפני (28 יום עד 25.12): ״תמלול הקלטות״ 45 הופעות מקום 52.9 (היה 36.6 ב-16.12); שירותי תמלול / מתמלל מקצועי / חברות תמלול / תמלול הקלטות משפטי במקום 56-100."
+ },
+ {
+  "id": "2026-12-25-callio-cross_link--tamlul-hakladot-bechinam-price-anchor",
+  "type": "cross_link",
+  "page": "/tamlul-hakladot-bechinam",
+  "date": "2026-12-25",
+  "product": "callio",
+  "metric": "page",
+  "pr": "https://github.com/adir2112-blip/callio/pull/118",
+  "by": "claude",
+  "rollback": "revert ל-callio#118",
+  "what": "קישור ״כמה עולה תמלול הקלטות״ מ-/tamlul-sichot-telefon לטבלת המחירים (#mechir) בעמוד ההקלטות, כדי שחיפושי המחיר יתרכזו בעמוד אחד. לפני: עלות/מחיר/כמה עולה תמלול הקלטות מתפצלים בין שני העמודים, מקום 24-48 בעמוד ההקלטות ו-44-54 בעמוד הטלפון, 0 קליקים."
+ },
+ {
+  "id": "2026-12-25-callio-cross_link--tamlul-sichot-telefon-from-page1-posts",
+  "type": "cross_link",
+  "page": "/tamlul-sichot-telefon",
+  "date": "2026-12-25",
+  "product": "callio",
+  "metric": "page",
+  "pr": "https://github.com/adir2112-blip/callio/pull/118",
+  "by": "claude",
+  "rollback": "revert ל-callio#118",
+  "what": "קישורים בתוך הטקסט עם העוגן ״תמלול שיחות טלפון בעברית״ מפוסטים שגוגל כבר מציג בעמוד הראשון (תהליך שיפור מוקד מקום 4.5, FCR מקום 9.8) ומהפוסט החדש על תמלול במוקד שירות. לפני: /tamlul-sichot-telefon 35 הופעות, מקום 49.5, 0 קליקים; ״תמלול שיחות טלפון״ מקום 54."
  }
 ]
