@@ -1062,5 +1062,31 @@
   "pr": 354,
   "by": "claude",
   "rollback": "להחזיר את PR 354 (revert)"
+ },
+ {
+  "id": "2026-12-25-al-pdf-editor-online-title",
+  "date": "2026-12-25",
+  "type": "strengthen_page",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/pdf-editor.html",
+  "metric": "page",
+  "what": "עורך PDF: (1) כותרת, תיאור ו-H1 עם ״אונליין״, מילוי טפסים וחתימה, (2) פרק ״פתיחת PDF לעריכה״ עם טבלה + 3 שאלות נפוצות, (3) תיקון תגי br שהוצגו כטקסט בעמוד. בסיס 28 יום עד 23.12: 64 הופעות, 2 קליקים, מקום 64.9. ״תוכנה למילוי טפסים״ 80.1, ״עריכת pdf חינם״ 29.8, ״פתיחת pdf לעריכה״ 82.8, ״עריכת פי די אף״ 39.7. גוגל סרק את העמוד לאחרונה ב-4.12, ולכן השינויים מ-PR 298 עדיין לא נמדדו לבד",
+  "pr": 357,
+  "by": "claude",
+  "rollback": "להחזיר את PR 357 (revert)"
+ },
+ {
+  "id": "2026-12-25-al-pdf-editor-home-links",
+  "date": "2026-12-25",
+  "type": "cross_link",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/pdf-editor.html",
+  "metric": "page",
+  "what": "קישורים פנימיים לעורך ה-PDF מדף הבית ומעמוד המערכות (עוגן: עריכת PDF חינם) ומתוך הטקסט בעמודי איחוד PDF, פיצול PDF ותמונה ל-PDF. לפני: דף הבית ועמוד המערכות לא קישרו לכלי",
+  "pr": 357,
+  "by": "claude",
+  "rollback": "להסיר את הקישורים מ-index.html, systems.html, merge-pdf, split-pdf ו-image-to-pdf"
  }
 ]
