@@ -57,6 +57,59 @@ export const SYSTEMS = {
   ],
 };
 
+// The money searches per product (owner plan 21.12.2026, hub callio-027): the engine judges them by
+// clicks from Google, not by average place (Callio's place "climbed" 62 -> 28 with no more impressions).
+// Every search Google shows us for belongs to the first group whose pattern matches it, so variants
+// ("תמלול הקלטה לטקסט", "תמלול הקלטות בעברית") count for their money search.
+export const MONEY = {
+  callio: [
+    { name: "תמלול הקלטות", re: /(תמלול|תמליל|לתמלל).*הקלט|הקלט.*(תמלול|תמליל|לתמלל|לטקסט|לכתב)/i },
+    { name: "תמלול שיחות", re: /(תמלול|תמליל|לתמלל).*שיח|שיח.*(תמלול|תמליל|לתמלל|לטקסט)/i },
+    { name: "תמלול אודיו לטקסט", re: /אודיו|audio|קובץ קול|קבצי קול|שמע לטקסט|קול לטקסט|דיבור לטקסט|speech to text|(תמלול|תמליל|לתמלל).*(קול|שמע|mp3|וואטסאפ|הודע)/i },
+    { name: "ניתוח שיחות מכירה", re: /ניתוח.*(שיח|מכיר)|(שיח|מכיר).*ניתוח|ai.*שיח|שיח.*ai/i },
+  ],
+};
+
+// Clicks and impressions of each money group: per window (from the query rows we already have) and per
+// week for 12 weeks (one extra query by date + query). Rare searches Google hides are not in the rows.
+async function moneyOf(sc, site, groups, data, end) {
+  const groupOf = (q) => groups.findIndex((g) => g.re.test(q));
+  const sumWin = (rows) => {
+    const out = groups.map(() => ({ c: 0, i: 0, posW: 0, top: null, topI: 0 }));
+    for (const [q, x] of Object.entries(rows || {})) {
+      const k = groupOf(q); if (k < 0) continue;
+      const o = out[k]; o.c += x.c; o.i += x.i; o.posW += x.pos * x.i;
+      if (x.i > o.topI) { o.topI = x.i; o.top = q; }
+    }
+    return out.map((o) => ({ c: o.c, i: o.i, pos: o.i ? r1(o.posW / o.i) : null, top: o.top }));
+  };
+  const win = Object.fromEntries(Object.entries(data).map(([k, rows]) => [k, sumWin(rows)]));
+  let weekly = groups.map(() => []);
+  try {
+    const from = addDays(end, -(WEEKS * 7 - 1));
+    const res = await sc.searchanalytics.query({ siteUrl: site, requestBody: { startDate: from, endDate: end, dimensions: ["date", "query"], rowLimit: 25000 } });
+    const byDay = groups.map(() => ({}));
+    for (const r of res.data.rows || []) {
+      const k = groupOf(r.keys[1]); if (k < 0) continue;
+      const d = (byDay[k][r.keys[0]] ||= { c: 0, i: 0 }); d.c += r.clicks; d.i += r.impressions;
+    }
+    weekly = byDay.map((bd) => {
+      const weeks = [];
+      for (let w = WEEKS - 1; w >= 0; w--) {
+        const to = addDays(end, -7 * w), wf = addDays(to, -6); let c = 0, i = 0;
+        for (let d = 0; d < 7; d++) { const x = bd[addDays(wf, d)]; if (x) { c += x.c; i += x.i; } }
+        weeks.push({ from: wf, to, c, i });
+      }
+      return weeks;
+    });
+  } catch (e) { console.warn("money weekly:", e.message); }
+  const groupsOut = groups.map((g, k) => ({ name: g.name, now: win.now[k], week: win.week[k], month: win.month[k], weekly: weekly[k] }));
+  const tot = (k) => groupsOut.reduce((t, g) => ({ c: t.c + g[k].c, i: t.i + g[k].i }), { c: 0, i: 0 });
+  const c28 = groupsOut.reduce((t, g) => t + g.weekly.slice(-4).reduce((a, w) => a + w.c, 0), 0);
+  const c28prev = groupsOut.reduce((t, g) => t + g.weekly.slice(-8, -4).reduce((a, w) => a + w.c, 0), 0);
+  return { groups: groupsOut, totals: { now: tot("now"), week: tot("week"), month: tot("month") }, clicks28: c28, clicks28_prev: c28prev };
+}
+
 // What the next step usually is, by where the main search stands. Used only when no action
 // is planned or running for that system, so every row always says what happens next.
 function defaultNext(pos, impressions) {
@@ -184,9 +237,11 @@ export async function buildRank(sc, today = fmt(new Date())) {
       }
     }
     const pick = (x) => x ? { pos: x.pos, i: x.i, c: x.c } : null;
+    let money = null;
+    if (MONEY[p]) { try { money = await moneyOf(sc, site, MONEY[p], data, end); } catch (e) { console.warn("money", p, e.message); } }
     products[p] = {
       name: NAMES[p], host: HOSTS[p],
-      totals, weekly,
+      totals, weekly, ...(money ? { money } : {}),
       systems: systems.map((s) => {
         s.qs.sort((a, b) => b.total - a.total);
         const m = s.qs[0];
@@ -226,7 +281,7 @@ async function main() {
   const r = await buildRank(sc);
   fs.mkdirSync(DIR, { recursive: true });
   fs.writeFileSync(path.join(DIR, "rank.json"), JSON.stringify(r, null, 1) + "\n");
-  for (const [p, x] of Object.entries(r.products)) console.log(p, x.error || (x.systems.length + " systems, " + x.totals.now.i + " impressions"));
+  for (const [p, x] of Object.entries(r.products)) console.log(p, x.error || (x.systems.length + " systems, " + x.totals.now.i + " impressions" + (x.money ? ", money clicks 28d " + x.money.clicks28 + " (before " + x.money.clicks28_prev + ")" : "")));
   console.log("up", r.up.length, "down", r.down.length);
 }
 

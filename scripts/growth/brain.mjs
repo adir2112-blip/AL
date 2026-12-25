@@ -462,6 +462,14 @@ async function main() {
     L.push(`• ${n}: ${s.clicks} קליקים ${arrow(s.clicks, s.clicks_prev)} (היו ${s.clicks_prev}), ${s.impressions} הופעות ${arrow(s.impressions, s.impressions_prev)}`);
   }
   L.push(`• לידים באתר AL: ${week.leads} (היו ${prev.leads}) · כלים: ${week.tool_use} שימושים, ${week.tool_download} הורדות`);
+  // money searches judged by clicks, not average place (hub callio-027). rank.json is from the previous run.
+  try { const rk = readJson("rank.json", null);
+    for (const [k, n] of Object.entries(NAMES)) {
+      const m = rk?.products?.[k]?.money; if (!m) continue;
+      L.push("", `💰 ${n}, חיפושי הכסף (קליקים מגוגל ב-28 ימים): ${m.clicks28} ${arrow(m.clicks28, m.clicks28_prev)} (לפני כן ${m.clicks28_prev})`);
+      L.push(m.groups.map((g) => `${g.name}: ${g.weekly.slice(-4).reduce((a, w) => a + w.c, 0)} קליקים, ${g.weekly.slice(-4).reduce((a, w) => a + w.i, 0)} הופעות`).join(" · "));
+    }
+  } catch (e) { console.warn("money line:", e.message); }
   try { if (Object.keys(tg.status || {}).length) {
     L.push("", "🎯 יעדים בגוגל (מיקום ממוצע, 7 ימים מול 7 קודמים):");
     for (const [k, n] of Object.entries(NAMES)) {
