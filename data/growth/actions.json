@@ -962,5 +962,18 @@
   "pr": "https://github.com/adir2112-blip/AL/pull/300",
   "by": "claude",
   "rollback": "להחזיר את ה-PR (revert) של PR 300"
+ },
+ {
+  "id": "2026-12-21-al-tools_work-hours-pr302",
+  "date": "2026-12-21",
+  "type": "strengthen_page",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/work-hours-calculator.html",
+  "metric": "page",
+  "what": "מחשבון שעות עבודה: שבת/חג, משמרת לילה ושכר חודשי בתוך המחשבון, כותרת 2026, 2 קישורים פנימיים (דף סידור עבודה ופוסט דשבורדים). בסיס: מקום 75-81, 181 הופעות בחודש. בדיקת ביניים 25.12: מקום 64 בשבוע 16-22.12 (74.1 שבוע קודם)",
+  "pr": 302,
+  "by": "claude",
+  "rollback": "להחזיר את PR 302 (revert)"
  }
 ]
