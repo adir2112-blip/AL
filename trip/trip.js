@@ -147,6 +147,19 @@
       location.href = 'bolt://';
     } else window.open(web, '_blank', 'noopener');
   }
+  function boltHotel() {
+    var h = D.hotel || {}, a = v(h.address);
+    if (!a) return openBolt();
+    var txt = (v(h.name) ? h.name + ', ' : '') + a, done = function () { toast('הכתובת של המלון הועתקה. ב-Bolt לוחצים על "לאן?" ומדביקים'); setTimeout(openBolt, 900); };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(txt).then(done, function () { copyOld(txt) ? done() : openBolt(); });
+    } catch (e) {}
+    copyOld(txt) ? done() : openBolt();
+  }
+  function copyOld(txt) {
+    var ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:-100px;opacity:0';
+    document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} ta.remove(); return ok;
+  }
 
   /* ---------- times ---------- */
   var IL = 'Asia/Jerusalem', PR = 'Europe/Prague';
@@ -184,7 +197,8 @@
         '<div class="btns"><a class="btn ghost full" href="#/hotel">המלון</a></div>';
     } else if (!isNaN(t.arr) && now < t.arr + 4 * 36e5) {
       x = '<p class="phase">נחתתם בפראג</p><h2>מהשדה למלון</h2><p>השעון כאן <b>שעה אחת אחורה</b>. אוספים מזוודה, ואז Bolt למלון, בערך 30 דקות. לא לוקחים מונית מהמציעים באולם.</p>' +
-        '<div class="btns"><button class="btn lime" type="button" data-bolt>הזמנת Bolt</button><a class="btn ghost" href="#/show/driver">להראות לנהג</a></div>';
+        (v(h.address) ? '<p class="addr-s">' + esc(h.name || '') + ' · ' + esc(h.address) + '</p>' : '') +
+        '<div class="btns"><button class="btn lime full" type="button" data-bolt="hotel"><span class="row">' + IC.car + 'Bolt למלון</span></button><a class="btn ghost" href="#/show/driver">להראות לנהג</a>' + (v(h.address) ? '<a class="btn ghost" href="#/hotel">המלון</a>' : '') + '</div>';
     } else if (prDate >= v(D.start) && prDate <= v(D.end) && !(prDate === v(D.end) || (dayDiff(prDate, D.end) === 1 && prHM >= '18:00'))) {
       var d = dayDiff(D.start, prDate) + 1, tp = todayPlan(), next = tp ? (tp.items || []).filter(function (it) { return v(it.time) >= prHM; }).slice(0, 2) : [];
       x = '<p class="phase">יום <span class="num">' + d + '</span> מתוך ' + nTrip() + ' בפראג</p><h2>' + esc(tp && tp.title || (v(h.name) || 'פראג')) + '</h2>' +
@@ -220,6 +234,7 @@
     h += '</div><div><h2 class="h">שימושי בצ\'כיה</h2><div class="g2">' + (D.useful || []).map(function (u) {
       return '<div class="card"><p class="k">' + esc(u.k) + '</p><p class="v' + (/^[\d+ ]+$/.test(v(u.v)) ? ' num' : '') + '">' + esc(u.v) + '</p>' + (v(u.small) ? '<small>' + esc(u.small) + '</small>' : '') + '</div>';
     }).join('') + '</div>';
+    (D.tips || []).forEach(function (tp) { h += '<h2 class="h">' + esc(tp.title) + '</h2><div class="card"><ul class="tips">' + (tp.items || []).map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul>' + (v(tp.by) ? '<p class="k" style="margin-top:6px">' + esc(tp.by) + '</p>' : '') + '</div>'; });
     if (v(c.phone)) h += '<div class="card" style="margin-top:10px"><p class="k">משהו לא ברור?</p><p class="v">' + esc(c.name || '') + ' כאן בשבילכם</p><div class="btns"><a class="btn full" href="' + esc(tel(c.phone)) + '"><span class="row">' + IC.phone + 'חיוג ל' + esc(c.name || '') + '</span></a></div></div>';
     return h + '</div></div>';
   }
@@ -272,13 +287,14 @@
     var o = D.hotel || {}, a = v(o.address);
     var h = '<div class="title"><h1>מלון</h1><span>' + esc(dm(D.start)) + '-' + esc(dm(D.end)) + ' · ' + esc(nTrip() - 1) + ' לילות</span></div><div class="cols"><div>';
     h += '<div class="hotel"><h2>' + (v(o.name) ? esc(o.name) : '<span style="direction:rtl;display:block">שם המלון בקרוב</span>') + '</h2><p class="addr">' + (a ? esc(a) : 'הכתובת תופיע כאן') + '</p>' +
-      '<div class="facts"><div class="f"><p class="k">צ\'ק-אין</p><p class="v">' + soon(o.checkin) + '</p></div><div class="f"><p class="k">צ\'ק-אאוט</p><p class="v">' + soon(o.checkout) + '</p></div><div class="f"><p class="k">ארוחת בוקר</p><p class="v">' + soon(o.breakfast) + '</p></div></div>' +
+      '<div class="facts"><div class="f"><p class="k">צ\'ק-אין</p><p class="v">' + soon(o.checkin) + '</p></div><div class="f"><p class="k">צ\'ק-אאוט</p><p class="v">' + soon(o.checkout) + '</p></div>' + (v(o.breakfast) ? '<div class="f"><p class="k">ארוחת בוקר</p><p class="v">' + esc(o.breakfast) + '</p></div>' : '') + '</div>' +
       '<div class="btns">' + (a ? '<a class="btn lime" href="' + esc(waze(a)) + '"' + EXT + '><span class="row">' + IC.pin + 'ניווט בווייז</span></a><a class="btn ghost" href="' + esc(gmaps(a)) + '"' + EXT + '><span class="row">' + IC.pin + 'גוגל מפות</span></a>' : '') +
       (v(o.phone) ? '<a class="btn ghost" href="' + esc(tel(o.phone)) + '"><span class="row">' + IC.phone + 'חיוג למלון</span></a>' : '') +
-      '<button class="btn ghost" type="button" data-bolt><span class="row">' + IC.car + 'Bolt למלון</span></button>' +
+      '<button class="btn ghost" type="button" data-bolt="hotel"><span class="row">' + IC.car + 'Bolt למלון</span></button>' +
       '<a class="btn ghost full" href="#/show/driver">להראות לנהג את כתובת המלון</a></div></div>';
     h += '</div><div><h2 class="h">ההזמנה' + (v(o.via) ? ' <small>· ' + esc(o.via) + '</small>' : '') + '</h2><div class="card room">' +
       '<div class="ln"><span>מספר הזמנה</span><b class="num">' + soon(o.booking, '—') + '</b></div>' +
+      (v(o.guest) ? '<div class="ln"><span>על שם</span><span>' + esc(o.guest) + '</span></div>' : '') + (v(o.dates) ? '<div class="ln"><span>תאריכים</span><span>' + esc(o.dates) + '</span></div>' : '') +
       (v(o.room) ? '<div class="ln"><span>חדר</span><span>' + esc(o.room) + '</span></div>' : '') +
       (v(o.phone) ? '<div class="ln"><span>טלפון</span><b class="num">' + esc(o.phone) + '</b></div>' : '') +
       '<div class="btns">' + docs('hotel').map(function (d) { return '<a class="btn line full" href="#/view/' + esc(d.id) + '">' + esc(d.name || 'אישור ההזמנה') + '</a>'; }).join('') + '</div></div>' +
@@ -290,7 +306,8 @@
     var ins = D.insurance || {};
     var h = '<div class="title"><h1>מסמכים</h1><span>נגיעה פותחת בגדול</span></div><div class="cols"><div>';
     h += '<h2 class="h">ביטוח נסיעות</h2><div class="card room"><div class="ln"><span>חברה</span><b>' + soon(ins.company) + '</b></div><div class="ln"><span>מספר פוליסה</span><b class="num">' + soon(ins.policy) + '</b></div>' +
-      '<div class="ln"><span>מוקד חירום בחו"ל</span><b class="num">' + soon(ins.emergency_phone) + '</b></div>' + (v(ins.note) ? '<p class="k" style="margin-top:8px">' + esc(ins.note) + '</p>' : '') +
+      '<div class="ln"><span>מוקד חירום בחו"ל</span><b class="num"><bdi dir="ltr">' + soon(ins.emergency_phone) + '</bdi></b></div>' +
+      (ins.lines || []).map(function (r) { var hr = v(r.href), ok = /^(tel:|https:\/\/)/.test(hr); return '<div class="ln"><span>' + esc(r.label) + '</span>' + (ok ? '<a href="' + esc(hr) + '"' + (/^https/.test(hr) ? EXT : '') + '><b class="num"><bdi dir="ltr">' + esc(r.value) + '</bdi></b></a>' : '<b>' + esc(r.value) + '</b>') + '</div>'; }).join('') + (v(ins.note) ? '<p class="k" style="margin-top:8px">' + esc(ins.note) + '</p>' : '') +
       '<div class="btns">' + (v(ins.emergency_phone) ? '<a class="btn full" href="' + esc(tel(ins.emergency_phone)) + '"><span class="row">' + IC.phone + 'חיוג למוקד הביטוח</span></a>' : '') +
       docs('insurance').map(function (d) { return '<a class="btn line full" href="#/view/' + esc(d.id) + '">' + esc(d.name || 'הפוליסה') + '</a>'; }).join('') + '</div></div>';
     h += '<h2 class="h">כרטיסי טיסה</h2><div class="stack">' + (docs('flights').length ? docs('flights').map(function (d) { return docLink(d); }).join('') : '<div class="soonc">הכרטיסים יופיעו כאן</div>') + '</div>';
@@ -327,10 +344,11 @@
     var h = '<div class="days">' + s.map(function (d, i) {
       return '<button type="button" class="day' + (i === planDay ? ' on' : '') + (d.date === t ? ' today' : '') + '" data-day="' + i + '"><small>' + esc(wd(d.date)) + '</small><b>' + esc(dm(d.date)) + '</b></button>';
     }).join('') + '</div>';
+    if (v(D.plan_credit)) h += '<p class="credit">' + esc(D.plan_credit) + '</p>';
     h += '<p class="tip"><b>' + esc(day.title || '') + '</b>' + (v(day.note) ? '<br>' + esc(day.note) : '') + '</p>';
     h += '<div class="card way">' + its.map(function (it, i) {
       var last = i === its.length - 1, place = v(it.place) === '@hotel' ? v((D.hotel || {}).address) : v(it.place);
-      var nb = (place ? '<a class="wz" href="' + esc(waze(place)) + '"' + EXT + '>Waze</a><a href="' + esc(gmaps(place)) + '"' + EXT + '>מפה</a>' : '') + (it.bolt ? '<button type="button" data-bolt>Bolt</button>' : '');
+      var nb = (place ? '<a class="wz" href="' + esc(waze(place)) + '"' + EXT + '>Waze</a><a href="' + esc(gmaps(place)) + '"' + EXT + '>מפה</a>' : '') + (it.bolt ? '<button type="button" data-bolt' + (v(it.place) === '@hotel' ? '="hotel"' : '') + '>Bolt</button>' : '');
       return '<div class="dot"><i' + (last ? ' class="o"' : '') + '></i>' + (last ? '' : '<u></u>') + '</div><div class="st' + (i === nowI ? ' nowst' : '') + '">' +
         (v(it.time) ? '<span class="t">' + esc(it.time) + '</span> ' : '') + '<b style="display:inline">' + esc(it.title) + '</b>' + (v(it.desc) ? '<span>' + esc(it.desc) + '</span>' : '') + (nb ? '<div class="nb">' + nb + '</div>' : '') + '</div>';
     }).join('') + '</div><p class="note">השעות כלליות, בשעון פראג. אפשר לשנות לפי הכוח והמצב רוח.</p>';
@@ -493,7 +511,7 @@
     var el = e.target.closest && e.target.closest('[data-close],[data-bolt],[data-copy],[data-day],[data-pdf],[data-ndel],#instno,#toastx');
     if (!el) return;
     if (el.hasAttribute('data-close')) { e.preventDefault(); return closeAndBack(); }
-    if (el.hasAttribute('data-bolt')) { e.preventDefault(); return openBolt(); }
+    if (el.hasAttribute('data-bolt')) { e.preventDefault(); return el.getAttribute('data-bolt') === 'hotel' ? boltHotel() : openBolt(); }
     if (el.dataset.pdf) { e.preventDefault(); return openPdf(el.dataset.pdf); }
     if (el.dataset.day != null) { planDay = +el.dataset.day; var y = $('ov').scrollTop; openOv('page', 'plan'); $('ov').scrollTop = y; return; }
     if (el.dataset.ndel) {

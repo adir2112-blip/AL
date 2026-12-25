@@ -371,3 +371,7 @@ body.bar::before{display:block}
 .splash{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:var(--g-dark);color:#fff;text-align:center;padding:24px}
 .splash img{border-radius:22px;box-shadow:0 10px 30px #0006}
 .splash p{max-width:320px;font-size:18px}
+
+.credit{margin:2px 2px 10px;font-size:15px;font-weight:700;color:var(--g-mid);text-align:center}
+.addr-s{font-size:15px;opacity:.9;margin-top:6px;direction:ltr;text-align:right}
+ul.tips{margin:0;padding-inline-start:20px;display:grid;gap:7px;font-size:16px;line-height:1.5}

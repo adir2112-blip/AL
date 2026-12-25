@@ -2,8 +2,8 @@
    Shared data (Supabase rpc, POST) always goes to the network; the page keeps the last
    copy of the trip in localStorage. Signed document URLs are cached under the path
    without the signature, so an image seen once opens again without signal. */
-const C = 'trip-prague-v3';
-const SHELL = ['./', 'trip.css?v=2', 'trip.js?v=4', 'fonts/fonts.css', 'icon-192.png', 'icon.svg'];
+const C = 'trip-prague-v4';
+const SHELL = ['./', 'trip.css?v=3', 'trip.js?v=5', 'fonts/fonts.css', 'icon-192.png', 'icon.svg'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(SHELL)).catch(() => {})); });
 self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('trip-') && k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())
