@@ -137,7 +137,7 @@ function buildMessage(seo: Record<string, unknown> | null, leads: { created_at: 
 type SocialRow = { platform: string; views: number | null; post: { brand: string } | null }
 function socialSection(rows: SocialRow[]): string[] {
   const NET: Record<string, string> = { instagram: 'אינסטגרם', facebook: 'פייסבוק', tiktok: 'טיקטוק', linkedin: 'לינקדאין' }
-  const BRAND: Record<string, string> = { callio: 'Callio', stopzkor: 'StopZkor', parkingcar: 'ParkingCar' }
+  const BRAND: Record<string, string> = { callio: 'Callio', stopzkor: 'StopZkor', parkingcar: 'ParkingCar', al: 'A.L Systems' }
   const by: Record<string, Record<string, number>> = {}
   for (const r of rows) {
     if (r.views == null || !r.post) continue

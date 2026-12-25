@@ -605,6 +605,7 @@
   .soc-brand-top{ display:flex; align-items:center; gap:12px; padding:14px 16px; background:linear-gradient(135deg, var(--gold-wash), #fff); border-bottom:1px solid var(--line); }
   .soc-mark{ width:38px; height:38px; border-radius:11px; display:flex; align-items:center; justify-content:center; color:#fff; font-family:var(--font-display); font-size:1.15rem; font-weight:700; background:linear-gradient(135deg, var(--gold-bright), var(--gold-deep)); box-shadow:0 6px 14px -8px rgba(156,117,48,.8); }
   .soc-mark.stopzkor{ background:linear-gradient(135deg, #3f6fd8, #1f3f8f); box-shadow:0 6px 14px -8px rgba(31,63,143,.8); }
+  .soc-mark.al{ background:linear-gradient(135deg, #e8c27a, #b8862f); box-shadow:0 6px 14px -8px rgba(184,134,47,.8); }
   .soc-mark.parkingcar{ background:linear-gradient(135deg, #f2b33d, #c97a10); box-shadow:0 6px 14px -8px rgba(201,122,16,.8); }
   .soc-brand-top b{ display:block; font-size:1.02rem; color:var(--ink); }
   .soc-brand-top small{ font-family:var(--font-label); font-size:.78rem; color:var(--ink-faint); }
@@ -1221,6 +1222,7 @@
                       <label><input type="radio" name="socBrand" value="callio" checked><span class="soc-mark">C</span> Callio</label>
                       <label><input type="radio" name="socBrand" value="stopzkor"><span class="soc-mark stopzkor">S</span> StopZkor</label>
                       <label><input type="radio" name="socBrand" value="parkingcar"><span class="soc-mark parkingcar">P</span> ParkingCar</label>
+                      <label><input type="radio" name="socBrand" value="al"><span class="soc-mark al">A</span> A.L Systems</label>
                     </div>
                   </div>
                 </div>
@@ -1314,6 +1316,7 @@
                 <label><input type="radio" name="socInsBrand" value="all" checked> הכל</label>
                 <label><input type="radio" name="socInsBrand" value="callio"> Callio</label>
                 <label><input type="radio" name="socInsBrand" value="stopzkor"> StopZkor</label>
+                <label><input type="radio" name="socInsBrand" value="al"> A.L Systems</label>
                 <label><input type="radio" name="socInsBrand" value="parkingcar"> ParkingCar</label>
               </div>
             </div>
@@ -2766,7 +2769,7 @@
   document.querySelectorAll('[data-ico]').forEach(el => { el.innerHTML = NET_GLYPH[el.dataset.ico] || ''; });
   const POST_ST = { review: ['ממתין לאישור', 'pending'], scheduled: ['מתוזמן', 'pending'], publishing: ['בפרסום...', 'processing'], done: ['עלה בכל הרשתות', 'published'], partial: ['עלה חלקית', 'failed'], failed: ['נכשל', 'failed'], canceled: ['בוטל', ''] };
   const TGT_ST = { pending: 'ממתין', processing: 'בעיבוד', published: 'עלה', failed: 'נכשל' };
-  let socRoutes = { callio: ['instagram', 'tiktok', 'facebook', 'youtube', 'linkedin'], stopzkor: ['instagram', 'tiktok', 'facebook'], parkingcar: ['facebook', 'tiktok'] };
+  let socRoutes = { callio: ['instagram', 'tiktok', 'facebook', 'youtube', 'linkedin'], stopzkor: ['instagram', 'tiktok', 'facebook'], parkingcar: ['facebook', 'tiktok'], al: ['facebook'] };
   let socAccounts = [];
   let socTimer = null;
   const socNote = (text, ok) => { const el = document.getElementById('socialNote'); el.textContent = text || ''; el.style.color = ok ? '#1e7d3a' : '#b3261e'; };
