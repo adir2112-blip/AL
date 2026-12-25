@@ -288,7 +288,23 @@
   "what": "כרטיס 'תמלול הקלטות בעברית' (Callio) בכל 12 עמודי הכלים ב-AL + קישור מעמוד הבית של AL לעמוד התמלול החינמי",
   "baseline_manual": "28 יום עד 5.12: 201 הופעות, 0 קליקים; 'תמלול הקלטות' מקום 70.3",
   "pr": "",
-  "rollback": "להסיר את הכרטיס tl-c-callio מעמודי הכלים ואת הקישור מעמוד הבית"
+  "rollback": "להסיר את הכרטיס tl-c-callio מעמודי הכלים ואת הקישור מעמוד הבית",
+  "check14": {
+   "at": "2026-12-25",
+   "before": {
+    "clicks": 0,
+    "impressions": 81,
+    "position": 61.4,
+    "scope": "page"
+   },
+   "after": {
+    "clicks": 0,
+    "impressions": 33,
+    "position": 50.6,
+    "scope": "page"
+   },
+   "verdict": "worse"
+  }
  },
  {
   "id": "2026-12-12-callio-strengthen_page--blog-customer-analysis-from-calls",
