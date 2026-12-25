@@ -36,7 +36,7 @@
   // lists edited as simple lines
   var LISTS = [
     ['tasks', 'משימות: בכל שורה  מפתח | משימה | הסבר | מתי  (מפתח באנגלית קטנה, לא לשנות קיים)', ['k', 'title', 'small', 'when']],
-    ['phones', 'טלפונים: בכל שורה  שם | טלפון | הערה', ['label', 'phone', 'note']],
+    ['phones', 'טלפונים: בכל שורה  שם | טלפון | הערה | כתובת לווייז', ['label', 'phone', 'note', 'address']],
     ['useful', 'שימושי: בכל שורה  כותרת | ערך | הסבר', ['k', 'v', 'small']],
     ['flights.out.passengers', 'נוסעי הלוך: שם | מושב | כבודה | מזהה מסמך כרטיס', ['name', 'seat', 'bags', 'doc']],
     ['flights.out.way', 'הדרך בהלוך: שעה | מה | הסבר', ['time', 'title', 'desc']],
