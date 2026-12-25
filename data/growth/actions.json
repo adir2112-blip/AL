@@ -1166,5 +1166,44 @@
   "pr": 360,
   "by": "claude",
   "rollback": "להסיר את הקישורים מ-index.html, systems.html ו-merge-pdf"
+ },
+ {
+  "id": "2026-12-25-al-merge-pdf-online-title",
+  "date": "2026-12-25",
+  "type": "ctr_fix",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/merge-pdf.html",
+  "metric": "page",
+  "what": "איחוד PDF: כותרת, תיאור ו-H1 עם ״אונליין״, ״חיבור״, ״צירוף״ ו״פי די אף״. בסיס 28 יום עד 23.12: 103 הופעות, 0 קליקים, מקום 66.8. ״מיזוג pdf״ 57.4, ״חיבור pdf״ 69.5, ״pdf איחוד קבצים״ 47.7, ״איחוד קבצים״ 38. גוגל סרק את העמוד לאחרונה ב-4.12, לפני PR 269, ולכן שני השינויים יימדדו יחד",
+  "pr": 361,
+  "by": "claude",
+  "rollback": "להחזיר את הכותרת הקודמת: איחוד קבצי PDF חינם - מיזוג PDF לקובץ אחד"
+ },
+ {
+  "id": "2026-12-25-al-merge-pdf-howto-word-sections",
+  "date": "2026-12-25",
+  "type": "strengthen_page",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/merge-pdf.html",
+  "metric": "page",
+  "what": "פרק ״איך לחבר קבצי PDF לפי מה שיש לכם״ עם טבלה, פרק ״מיזוג מסמכים מסוגים שונים: Word, Excel ו-PDF״ ו-2 שאלות נפוצות (פי די אף בטלפון, Word עם PDF). בסיס: ״איך לחבר קבצי pdf״ 53, ״אי לא פי די אף״ 60.7, ״מיזוג מסמכים pdf״ 80, ״מיזוג מסמכים״ 80.5",
+  "pr": 361,
+  "by": "claude",
+  "rollback": "להסיר את 2 הפרקים ואת 2 השאלות (PR 361)"
+ },
+ {
+  "id": "2026-12-25-al-merge-pdf-links",
+  "date": "2026-12-25",
+  "type": "cross_link",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/merge-pdf.html",
+  "metric": "page",
+  "what": "קישורים פנימיים לכלי מדף הבית ומעמוד המערכות. לפני: שני העמודים לא קישרו לכלי",
+  "pr": 361,
+  "by": "claude",
+  "rollback": "להסיר את הקישורים מ-index.html ו-systems.html"
  }
 ]
