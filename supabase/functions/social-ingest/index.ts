@@ -24,7 +24,7 @@
 
 import { CORS, DASH, SERVICE_KEY, SUPABASE_URL, getSetting, ingestKeyOk, json, rest, sendWhatsApp } from '../_shared/social.ts'
 
-const BRAND_HE: Record<string, string> = { callio: 'Callio', stopzkor: 'StopZkor', parkingcar: 'ParkingCar' }
+const BRAND_HE: Record<string, string> = { callio: 'Callio', stopzkor: 'StopZkor', parkingcar: 'ParkingCar', al: 'A.L Systems' }
 const NET_HE: Record<string, string> = { instagram: 'אינסטגרם', facebook: 'פייסבוק', tiktok: 'טיקטוק', youtube: 'יוטיוב', linkedin: 'לינקדאין' }
 const DAY_HE = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת']
 
