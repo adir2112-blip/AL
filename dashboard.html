@@ -1031,6 +1031,10 @@
               <span class="side-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.5"/><path d="M6 10v5M18 10v5"/></svg></span>
               <span class="side-txt"><b>הכנסות והוצאות</b><small>כל המוצרים, כל חודש</small></span>
             </a>
+            <a href="#trips" class="side-link" data-panel="trips">
+              <span class="side-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15.5v-1.8l-8-5V4a1.5 1.5 0 0 0-3 0v4.7l-8 5v1.8l8-2.4V18l-2 1.4V21l3.5-1 3.5 1v-1.6L13 18v-4.9z"/></svg></span>
+              <span class="side-txt"><b>טיולים</b><small>ממשק טיול להורים (זמני)</small></span>
+            </a>
             <div class="side-group">מערכת</div>
             <a href="#settings" class="side-link" data-panel="settings">
               <span class="side-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span>
@@ -1402,6 +1406,12 @@
           <div id="partnersTomApp"></div>
         </div>
 
+        <!-- PANEL: TRIPS (TEMPORARY 25.12.2026, trip/admin.js; public page /trip/?k=<token>) -->
+        <div id="trips" class="dash-panel" data-panel="trips">
+          <div class="panel-head"><div><p class="eyebrow">טיולים</p><h2>ממשק טיול להורים</h2><p>עורכים את מה שההורים רואים בקישור: טיסות, מלון, ביטוח, לו"ז ומסמכים. הקישור נכנס בלי סיסמה, ומפסיק לעבוד בתאריך התפוגה.</p></div></div>
+          <div id="tripsApp"></div>
+        </div>
+
         <!-- PANEL: MONEY (income / expenses per product and month) -->
         <div id="money" class="dash-panel" data-panel="money">
           <div class="panel-head">
@@ -1703,7 +1713,7 @@
     if (lm) { name = 'leads'; const id = +lm[1]; let n = 0; (function tryOpen(){ if (!openLead(id) && ++n < 20) setTimeout(tryOpen, 300); })(); }
     const pm = /^proj-([a-z0-9-]+)$/.exec(name || '');
     if (pm) { name = 'today'; const id = pm[1]; let n = 0; (function tryOpen(){ if (!(typeof openProject === 'function' && openProject(id)) && ++n < 20) setTimeout(tryOpen, 400); })(); }
-    if (!['today', 'leads', 'seo', 'settings', 'social', 'consult', 'opps', 'studio', 'sales', 'tools', 'growth', 'routine', 'partners', 'partnersTom', 'money'].includes(name)) name = 'today';
+    if (!['today', 'leads', 'seo', 'settings', 'social', 'consult', 'opps', 'studio', 'sales', 'tools', 'growth', 'routine', 'partners', 'partnersTom', 'money', 'trips'].includes(name)) name = 'today';
     if (dashOn) { lazyLoad(name); if (name === 'today') loadToday(); }
     if (name === 'routine') loadRoutine();
     if (name === 'growth') { loadGrowth(); loadWeekly(); loadTargets(['al', 'tools', 'callio', 'stopzkor', 'parkingcar'], 'tgAllSum', 'tgAll'); }
@@ -1743,6 +1753,7 @@
     partners: () => [window.ALPartners && window.ALPartners.load()],
     partnersTom: () => [window.ALTom && window.ALTom.load()],
     money: () => [loadMoney()],
+    trips: () => [window.ALTrips && window.ALTrips.load()],
   };
   function lazyLoad(name){
     if (!LAZY[name] || lazyDone.has(name)) return;
@@ -4595,5 +4606,6 @@
 <script src="js/sales-admin.js?v=5"></script>
 <script src="js/partners.js?v=4"></script>
 <script src="js/partners-tom.js?v=1"></script>
+<script src="trip/admin.js?v=1"></script>
 </body>
 </html>

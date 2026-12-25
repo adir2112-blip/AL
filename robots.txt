@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /trip/
 
 Sitemap: https://al-systems.co.il/sitemap.xml
