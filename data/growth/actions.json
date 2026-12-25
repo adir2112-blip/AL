@@ -1092,7 +1092,7 @@
  {
   "id": "2026-12-25-al-image-to-pdf-howto-title",
   "date": "2026-12-25",
-  "type": "title_meta",
+  "type": "ctr_fix",
   "product": "al",
   "track": "tools",
   "page": "/tools/image-to-pdf.html",
