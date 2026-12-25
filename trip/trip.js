@@ -174,7 +174,7 @@
     } else if (!isNaN(t.dep) && now < t.dep) {
       var hrs = (t.dep - now) / 36e5;
       var left = !isNaN(Date.parse(v(o.leave_at))) && now >= Date.parse(o.leave_at);
-      x = '<p class="phase">' + (left ? 'בדרך · הטיסה ב-' + esc(dm(o.date)) + ' ב-' + esc(o.dep_time) : hrs < 14 ? 'הלילה טסים' : 'מחר טסים') + '</p><h2>להיות בנתב"ג עד ' + num(o.airport_by || '') + '</h2>' +
+      x = '<p class="phase">' + (now >= at(o.date, o.airport_by, o.dep_tz || '+02:00') ? 'בנתב"ג' + (v(o.boarding) ? ' · עלייה למטוס ב-' + esc(o.boarding) : '') : left ? 'בדרך לנתב"ג' : hrs < 20 ? 'הלילה טסים' : 'מחר טסים') + '</p><h2>להיות בנתב"ג עד ' + num(o.airport_by || '') + '</h2>' +
         (!left && v(o.leave_note) ? '<p>' + esc(o.leave_note) + '</p>' : !left && v(o.leave_home) ? '<p>יוצאים מהבית בערך ב-<b class="num">' + esc(o.leave_home) + '</b>.</p>' : '') +
         '<div class="facts"><div class="f"><p class="k">המראה</p><p class="v">' + esc(o.dep_time) + '</p></div><div class="f"><p class="k">טרמינל</p><p class="v">' + esc(o.dep_terminal || '') + '</p></div><div class="f"><p class="k">טיסה</p><p class="v" style="font-size:17px">' + esc(o.flight_no || '') + '</p></div></div>' +
         (v(o.alert) ? '<div class="alert">' + esc(o.alert) + '</div>' : '') +
