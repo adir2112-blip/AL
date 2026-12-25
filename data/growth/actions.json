@@ -1088,5 +1088,44 @@
   "pr": 357,
   "by": "claude",
   "rollback": "להסיר את הקישורים מ-index.html, systems.html, merge-pdf, split-pdf ו-image-to-pdf"
+ },
+ {
+  "id": "2026-12-25-al-image-to-pdf-howto-title",
+  "date": "2026-12-25",
+  "type": "ctr_fix",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/image-to-pdf.html",
+  "metric": "page",
+  "what": "תמונה ל-PDF: כותרת, תיאור ו-H1 לפי ״איך הופכים תמונה ל-PDF״ ו״פי די אף״. בסיס 28 יום עד 23.12: 46 הופעות, 0 קליקים, מקום 70.6. ״איך הופכים תמונה לקובץ״ 35.2, ״איך הופכים תמונה לפי די אף״ 54.3, ״איך הופכים תמונה ל pdf״ 73.7. גוגל סרק את העמוד לאחרונה ב-4.12, ולכן השינויים מ-PR 298 עדיין לא נמדדו לבד",
+  "pr": 359,
+  "by": "claude",
+  "rollback": "להחזיר את הכותרת הקודמת: המרת תמונה ל-PDF חינם - JPG ו-PNG לקובץ PDF"
+ },
+ {
+  "id": "2026-12-25-al-image-to-pdf-combine",
+  "date": "2026-12-25",
+  "type": "strengthen_page",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/image-to-pdf.html",
+  "metric": "page",
+  "what": "פרק ״איך מאחדים כמה תמונות לקובץ PDF אחד״ עם טבלה + 2 שאלות נפוצות. בסיס: ״איחוד תמונות לקובץ pdf״ 74, ״מיזוג תמונות לקובץ pdf״ 71, ״איחוד קבצי תמונה ל pdf״ 72.5",
+  "pr": 359,
+  "by": "claude",
+  "rollback": "להסיר את הפרק ואת 2 השאלות (PR 359)"
+ },
+ {
+  "id": "2026-12-25-al-image-to-pdf-links",
+  "date": "2026-12-25",
+  "type": "cross_link",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/image-to-pdf.html",
+  "metric": "page",
+  "what": "קישורים פנימיים לכלי מדף הבית, מעמוד המערכות ומתוך הטקסט באיחוד PDF ובהמרת PDF לתמונה. לפני: דף הבית ועמוד המערכות לא קישרו לכלי",
+  "pr": 359,
+  "by": "claude",
+  "rollback": "להסיר את הקישורים מ-index.html, systems.html, merge-pdf ו-pdf-to-image"
  }
 ]
