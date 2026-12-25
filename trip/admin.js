@@ -24,7 +24,7 @@
     ['מכתב מאדיר', [['welcome.title', 'כותרת'], ['welcome.text', 'טקסט', 'area'], ['welcome.from', 'חתימה'], ['contact.name', 'איש קשר (שם)'], ['contact.phone', 'טלפון איש קשר']]],
     ['טיסת הלוך', flightFields('flights.out')],
     ['טיסת חזור', flightFields('flights.back')],
-    ['מלון', [['hotel.name', 'שם המלון'], ['hotel.address', 'כתובת מלאה (לווייז ולנהג)'], ['hotel.checkin', 'צ\'ק-אין (שעה)'], ['hotel.checkout', 'צ\'ק-אאוט (שעה)'], ['hotel.breakfast', 'ארוחת בוקר (כלולה / לא)'], ['hotel.phone', 'טלפון המלון'], ['hotel.booking', 'מספר הזמנה'], ['hotel.via', 'הוזמן דרך (Booking...)'], ['hotel.room', 'חדר']]],
+    ['מלון', [['hotel.name', 'שם המלון'], ['hotel.address', 'כתובת מלאה (לווייז ולנהג)'], ['hotel.checkin', 'צ\'ק-אין (שעה)'], ['hotel.checkout', 'צ\'ק-אאוט (שעה)'], ['hotel.breakfast', 'ארוחת בוקר (כלולה / לא)'], ['hotel.phone', 'טלפון המלון'], ['hotel.booking', 'מספר הזמנה'], ['hotel.via', 'הוזמן דרך (Booking...)'], ['hotel.room', 'חדר'], ['hotel.guest', 'על שם'], ['hotel.dates', 'תאריכים']]],
     ['ביטוח', [['insurance.company', 'חברה'], ['insurance.policy', 'מספר פוליסה'], ['insurance.emergency_phone', 'טלפון חירום בחו"ל'], ['insurance.note', 'הערה', 'area']]]
   ];
   function flightFields(p) {
@@ -37,6 +37,7 @@
   var LISTS = [
     ['tasks', 'משימות: בכל שורה  מפתח | משימה | הסבר | מתי  (מפתח באנגלית קטנה, לא לשנות קיים)', ['k', 'title', 'small', 'when']],
     ['phones', 'טלפונים: בכל שורה  שם | טלפון | הערה | כתובת לווייז', ['label', 'phone', 'note', 'address']],
+    ['insurance.lines', 'ביטוח, שורות נוספות: כותרת | ערך | קישור (tel:... או https://...)', ['label', 'value', 'href']],
     ['useful', 'שימושי: בכל שורה  כותרת | ערך | הסבר', ['k', 'v', 'small']],
     ['flights.out.passengers', 'נוסעי הלוך: שם | מושב | כבודה | מזהה מסמך כרטיס', ['name', 'seat', 'bags', 'doc']],
     ['flights.out.way', 'הדרך בהלוך: שעה | מה | הסבר', ['time', 'title', 'desc']],
