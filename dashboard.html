@@ -413,6 +413,9 @@
   .rk-do{ margin-top:9px; padding-top:8px; border-top:1px dashed var(--line); font-size:0.88rem; line-height:1.5; }
   .rk-do b{ color:#1d4f91; } .rk-do .st{ display:inline-block; font-size:0.75rem; border-radius:4px; padding:0 6px; margin-inline-end:5px; background:#e8eef8; color:#1d4f91; }
   .rk-do .st.owner{ background:#fff3d6; color:#8a5a00; }
+  .rk-money{ background:#fffaf0; border:1px solid #f0dfb8; border-radius:var(--radius-sm); padding:12px 14px; margin:0 0 14px; }
+  .rk-money h4{ margin:0 0 8px; font-size:1rem; } .rk-money h4 small{ font-weight:400; color:var(--muted, #667); }
+  .rk-spark{ display:inline-flex; align-items:flex-end; gap:2px; height:24px; } .rk-spark i{ display:block; width:6px; background:#1d4f91; border-radius:2px 2px 0 0; }
   .rk-ov{ margin:0 0 26px; } .rk-ov h3{ margin:0 0 8px; font-size:1.15rem; }
   .rk-ov-table td, .rk-ov-table th{ text-align:center; vertical-align:middle; } .rk-ov-table td:first-child, .rk-ov-table th:first-child{ text-align:right; }
   .rk-ov-table small{ display:block; color:var(--ink-faint); font-size:0.78rem; }
@@ -4507,7 +4510,19 @@
           '<div class="rk-do"><b>מה עושים כדי לעלות:</b>' + acts + next + '</div></div>';
       }).join('');
       const other = p.other && p.other.length ? '<p class="rk-meta" style="margin-top:4px">חיפושים נוספים שגוגל מציג אותנו עליהם: ' + p.other.map(o => esc(o.q) + (o.pos != null ? ' (מקום ' + pl(o.pos) + (o.was != null ? ', היה ' + pl(o.was) : '') + ')' : '')).join(' · ') + '</p>' : '';
-      return '<div class="rk-prod"><div class="rk-prod-head"><h3><a href="' + esc(p.host) + '" target="_blank" rel="noopener">' + esc(p.name) + '</a></h3><span>השבוע: ' + num(t.now.c, t.week.c, 'קליקים') + ' · ' + num(t.now.i, t.week.i, 'הופעות') + '</span></div>' + rows + other + '</div>';
+      // money searches: judged by clicks from Google, not by average place (hub callio-027)
+      const mo = p.money;
+      const sumW = (wk, k, a, b) => (wk || []).slice(a, b).reduce((x, w) => x + (w[k] || 0), 0);
+      const money = !mo ? '' : '<div class="rk-money"><h4>💰 חיפושי הכסף: קליקים מגוגל <small>(זה המדד הקובע, לא המקום הממוצע)</small></h4>' +
+        '<div style="overflow-x:auto"><table class="dash-table rk-ov-table"><thead><tr><th>חיפוש</th><th>קליקים 28 ימים<small>(28 ימים קודמים)</small></th><th>הופעות 28 ימים<small>(28 ימים קודמים)</small></th><th>קליקים השבוע<small>(שבוע קודם)</small></th><th>קליקים בכל שבוע<small>12 שבועות</small></th></tr></thead><tbody>' +
+        mo.groups.map(g => { const wk = g.weekly || [], mx = Math.max(1, ...wk.map(w => w.c));
+          return '<tr><td><b>' + esc(g.name) + '</b>' + (g.now && g.now.top ? '<small>הכי נפוץ השבוע: ' + esc(g.now.top) + '</small>' : '') + '</td>' +
+            '<td>' + num(sumW(wk, 'c', -4), sumW(wk, 'c', -8, -4), '') + '</td><td>' + num(sumW(wk, 'i', -4), sumW(wk, 'i', -8, -4), '') + '</td>' +
+            '<td>' + num(g.now.c, g.week.c, '') + '</td>' +
+            '<td><span class="rk-spark" title="' + wk.map(w => d(w.from) + ': ' + w.c + ' קליקים, ' + w.i + ' הופעות').join(' | ') + '">' + wk.map(w => '<i style="height:' + (w.c ? 4 + Math.round(w.c / mx * 18) : 2) + 'px"></i>').join('') + '</span></td></tr>'; }).join('') +
+        '<tr><td><b>סה"כ</b></td><td>' + num(mo.clicks28, mo.clicks28_prev, '') + '</td><td>' + num(mo.groups.reduce((x, g) => x + sumW(g.weekly, 'i', -4), 0), mo.groups.reduce((x, g) => x + sumW(g.weekly, 'i', -8, -4), 0), '') + '</td><td>' + num(mo.totals.now.c, mo.totals.week.c, '') + '</td><td></td></tr>' +
+        '</tbody></table></div><p class="rk-meta">כל חיפוש כולל את הגרסאות שלו (למשל "תמלול הקלטה לטקסט" נספר ב"תמלול הקלטות"). חיפושים נדירים שגוגל מסתיר לא נספרים. פניות והרשמות לא נמדדות ב-Search Console.</p></div>';
+      return '<div class="rk-prod"><div class="rk-prod-head"><h3><a href="' + esc(p.host) + '" target="_blank" rel="noopener">' + esc(p.name) + '</a></h3><span>השבוע: ' + num(t.now.c, t.week.c, 'קליקים') + ' · ' + num(t.now.i, t.week.i, 'הופעות') + '</span></div>' + money + rows + other + '</div>';
     }).join('');
   }
 
