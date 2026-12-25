@@ -173,8 +173,9 @@
         '<p>המראה ב-' + num(dm(o.date)) + ' בשעה ' + num(o.dep_time) + ' משדה התעופה בן גוריון.</p><div class="btns">' + tasksBtn + '</div>';
     } else if (!isNaN(t.dep) && now < t.dep) {
       var hrs = (t.dep - now) / 36e5;
-      x = '<p class="phase">' + (hrs < 14 ? 'הלילה טסים' : 'מחר טסים') + '</p><h2>להיות בנתב"ג עד ' + num(o.airport_by || '') + '</h2>' +
-        (v(o.leave_home) ? '<p>יוצאים מהבית בערך ב-<b class="num">' + esc(o.leave_home) + '</b>.</p>' : '') +
+      var left = !isNaN(Date.parse(v(o.leave_at))) && now >= Date.parse(o.leave_at);
+      x = '<p class="phase">' + (left ? 'בדרך · הטיסה ב-' + esc(dm(o.date)) + ' ב-' + esc(o.dep_time) : hrs < 14 ? 'הלילה טסים' : 'מחר טסים') + '</p><h2>להיות בנתב"ג עד ' + num(o.airport_by || '') + '</h2>' +
+        (!left && v(o.leave_note) ? '<p>' + esc(o.leave_note) + '</p>' : !left && v(o.leave_home) ? '<p>יוצאים מהבית בערך ב-<b class="num">' + esc(o.leave_home) + '</b>.</p>' : '') +
         '<div class="facts"><div class="f"><p class="k">המראה</p><p class="v">' + esc(o.dep_time) + '</p></div><div class="f"><p class="k">טרמינל</p><p class="v">' + esc(o.dep_terminal || '') + '</p></div><div class="f"><p class="k">טיסה</p><p class="v" style="font-size:17px">' + esc(o.flight_no || '') + '</p></div></div>' +
         (v(o.alert) ? '<div class="alert">' + esc(o.alert) + '</div>' : '') +
         '<div class="btns"><a class="btn lime" href="#/docs">כרטיסי הטיסה</a><a class="btn ghost" href="#/flights">הטיסה</a>' + (l ? '<a class="btn ghost full" href="#/todo">עוד ' + l + ' משימות פתוחות</a>' : '') + '</div>';
@@ -222,9 +223,18 @@
     if (v(c.phone)) h += '<div class="card" style="margin-top:10px"><p class="k">משהו לא ברור?</p><p class="v">' + esc(c.name || '') + ' כאן בשבילכם</p><div class="btns"><a class="btn full" href="' + esc(tel(c.phone)) + '"><span class="row">' + IC.phone + 'חיוג ל' + esc(c.name || '') + '</span></a></div></div>';
     return h + '</div></div>';
   }
+  // Ben Gurion flight board: ?flightType= is the only URL parameter the site has (25.12 check:
+  // the flight-number search is a POST, nothing in the URL), so we open the right board and
+  // show the flight number, plus a Google status search.
+  function board(f) { return 'https://www.iaa.gov.il/airports/ben-gurion/flight-board/?flightType=' + (v(f.to) === 'TLV' ? 'arrivals' : 'departures'); }
+  function boardBtns(f) {
+    if (!v(f.flight_no)) return '';
+    return '<a class="btn" href="' + esc(board(f)) + '"' + EXT + '>לוח הטיסות של נתב"ג<small>' + (v(f.to) === 'TLV' ? 'נחיתות' : 'המראות') + ', לחפש ' + esc(f.flight_no) + '</small></a>' +
+      '<a class="btn line" href="' + esc('https://www.google.com/search?q=' + encodeURIComponent(v(f.flight_no).replace(/\s+/g, ''))) + '"' + EXT + '>סטטוס בגוגל<small>' + esc(f.flight_no) + '</small></a>';
+  }
   function pass(f, home) {
     var ap = home === 'out' ? 'להיות בנתב"ג עד' : 'להיות בשדה עד';
-    return '<article class="pass"><div class="top"><span>' + (v(f.airport_by) ? ap + ' <b class="num">' + esc(f.airport_by) + '</b>' : esc(f.airline || '')) + '</span><span class="tag">' + esc(f.flight_no || '') + '</span></div>' +
+    return '<article class="pass"><div class="top"><span>' + (v(f.airport_by) ? ap + ' <b class="num">' + esc(f.airport_by) + '</b>' : esc(f.airline || '')) + '</span>' + (v(f.flight_no) ? '<a class="tag" style="text-decoration:none" href="' + esc(board(f)) + '"' + EXT + '>' + esc(f.flight_no) + '</a>' : '') + '</div>' +
       '<div class="legs"><div class="p"><div class="cd">' + esc(f.from || '') + '</div><div class="tm">' + soon(f.dep_time, '--:--') + '</div><div class="ct">' + esc(f.from_name || '') + '</div></div>' +
       '<div class="mid">' + IC.legs + esc(f.duration || '') + '</div>' +
       '<div class="p"><div class="cd">' + esc(f.to || '') + '</div><div class="tm">' + soon(f.arr_time, '--:--') + '</div><div class="ct">' + esc(f.to_name || '') + '</div></div></div>' +
@@ -240,6 +250,7 @@
     h += '<div class="card" style="margin-top:12px"><div class="code"><div><p class="k">קוד הזמנה' + (v(f.airline) ? ' ב-' + esc(f.airline) : '') + '</p><p class="c">' + soon(f.booking, '—') + '</p>' +
       (v(f.cabin) ? '<p class="k" style="margin-top:4px">' + esc(f.cabin) + '</p>' : '') + '</div></div>' +
       '<div class="btns">' + (v(f.booking) ? '<button class="btn line" type="button" data-copy="' + esc(f.booking) + '">העתקת הקוד</button>' : '') + (v(f.checkin_url) ? '<a class="btn" href="' + esc(f.checkin_url) + '"' + EXT + '>צ\'ק-אין<small>באתר החברה</small></a>' : '') + '</div>' +
+      '<div class="btns">' + boardBtns(f) + '</div>' +
       (v(f.info) ? '<p class="k" style="margin-top:12px">' + esc(f.info) + '</p>' : '') + '</div>';
     if ((f.way || []).length) {
       h += '<div class="card way" style="margin-top:12px">' + f.way.map(function (s, i, a) {
