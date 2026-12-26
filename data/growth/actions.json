@@ -1205,5 +1205,44 @@
   "pr": 361,
   "by": "claude",
   "rollback": "להסיר את הקישורים מ-index.html ו-systems.html"
+ },
+ {
+  "id": "2026-12-26-al-pdf-to-image-online-jpg-title",
+  "date": "2026-12-26",
+  "type": "ctr_fix",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/pdf-to-image.html",
+  "metric": "page",
+  "what": "PDF לתמונה: כותרת, תיאור ו-H1 עם ״PDF ל-JPG״, ״אונליין״, ״הפיכת PDF לתמונה״ ו״פי די אף״. בסיס 28 יום עד 24.12: 0 הופעות, גוגל עדיין לא מכיר את הדף (בדיקה ב-26.12), ולכן PR 338 ו-PR 367 יימדדו יחד",
+  "pr": 367,
+  "by": "claude",
+  "rollback": "להחזיר את הכותרת הקודמת: המרת PDF לתמונה חינם - PDF ל-JPG או PNG"
+ },
+ {
+  "id": "2026-12-26-al-pdf-to-image-howto-table",
+  "date": "2026-12-26",
+  "type": "strengthen_page",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/pdf-to-image.html",
+  "metric": "page",
+  "what": "פרק ״איך הופכים PDF ל-JPG לפי מה שצריך לקבל״ עם טבלה ו-2 שאלות נפוצות (פי די אף לתמונה בטלפון, הגבלת עמודים). בסיס 28 יום עד 24.12: 0 הופעות, גוגל עדיין לא מכיר את הדף (בדיקה ב-26.12), ולכן PR 338 ו-PR 367 יימדדו יחד",
+  "pr": 367,
+  "by": "claude",
+  "rollback": "להסיר את הפרק ואת 2 השאלות (PR 367)"
+ },
+ {
+  "id": "2026-12-26-al-pdf-to-image-links-split-editor",
+  "date": "2026-12-26",
+  "type": "cross_link",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/pdf-to-image.html",
+  "metric": "page",
+  "what": "קישורים לכלי מתוך הטקסט בעמודי פיצול PDF ועריכת PDF. לפני: שני העמודים קישרו אליו רק בכרטיס בתחתית. בסיס 28 יום עד 24.12: 0 הופעות, גוגל עדיין לא מכיר את הדף (בדיקה ב-26.12), ולכן PR 338 ו-PR 367 יימדדו יחד",
+  "pr": 367,
+  "by": "claude",
+  "rollback": "להסיר את הקישורים מ-split-pdf ומ-pdf-editor"
  }
 ]
