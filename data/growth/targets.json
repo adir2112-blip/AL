@@ -81,14 +81,19 @@
       "d": "2026-12-25",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-26",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-25",
+     "date": "2026-12-26",
      "pos": null,
      "impr": 0,
      "clicks": 0,
-     "prev_pos": 81.7,
+     "prev_pos": 81,
      "delta": null,
      "trend": "nodata"
     }
@@ -98,8 +103,8 @@
     "page": "/blog/how-to-choose-knowledge-management-system.html",
     "added": "2026-12-12",
     "level": 0,
-    "level_since": "2026-12-12",
-    "level_pos": 15.5,
+    "level_since": "2026-12-26",
+    "level_pos": 10.4,
     "start_pos": 15.5,
     "best_pos": 7.7,
     "hist": [
@@ -172,28 +177,42 @@
       "d": "2026-12-25",
       "pos": 10.3,
       "impr": 21
+     },
+     {
+      "d": "2026-12-26",
+      "pos": 10.4,
+      "impr": 20
      }
     ],
     "last": {
-     "date": "2026-12-25",
-     "pos": 10.3,
-     "impr": 21,
+     "date": "2026-12-26",
+     "pos": 10.4,
+     "impr": 20,
      "clicks": 0,
-     "prev_pos": 7.7,
-     "delta": -2.6,
+     "prev_pos": 8.1,
+     "delta": -2.3,
      "trend": "down"
     },
-    "page_was": "/blog/document-management-alerts.html"
+    "page_was": "/blog/document-management-alerts.html",
+    "checks": [
+     {
+      "d": "2026-12-26",
+      "from": 15.5,
+      "to": 10.4,
+      "level": "strengthen_page",
+      "ok": true
+     }
+    ]
    },
    {
     "query": "סוכן ai לעסק",
     "page": "/ai-agent-for-business.html",
     "added": "2026-12-12",
     "level": 0,
-    "level_since": "2026-12-12",
-    "level_pos": 72.9,
+    "level_since": "2026-12-26",
+    "level_pos": 44.8,
     "start_pos": 72.9,
-    "best_pos": 56.7,
+    "best_pos": 44.8,
     "hist": [
      {
       "d": "2026-12-12",
@@ -264,28 +283,42 @@
       "d": "2026-12-25",
       "pos": 56.7,
       "impr": 17
+     },
+     {
+      "d": "2026-12-26",
+      "pos": 44.8,
+      "impr": 12
      }
     ],
     "last": {
-     "date": "2026-12-25",
-     "pos": 56.7,
-     "impr": 17,
+     "date": "2026-12-26",
+     "pos": 44.8,
+     "impr": 12,
      "clicks": 0,
-     "prev_pos": 71.4,
-     "delta": 14.7,
+     "prev_pos": 73.1,
+     "delta": 28.3,
      "trend": "up"
     },
-    "page_was": "/blog/ai-agent-for-small-business-guide.html"
+    "page_was": "/blog/ai-agent-for-small-business-guide.html",
+    "checks": [
+     {
+      "d": "2026-12-26",
+      "from": 72.9,
+      "to": 44.8,
+      "level": "strengthen_page",
+      "ok": true
+     }
+    ]
    },
    {
     "query": "דשבורדים ליזמים",
     "page": "/blog/entrepreneur-dashboards-business-control.html",
     "added": "2026-12-12",
     "level": 0,
-    "level_since": "2026-12-12",
-    "level_pos": 26.2,
+    "level_since": "2026-12-26",
+    "level_pos": 3.9,
     "start_pos": 26.2,
-    "best_pos": 4.1,
+    "best_pos": 3.9,
     "hist": [
      {
       "d": "2026-12-12",
@@ -356,17 +389,31 @@
       "d": "2026-12-25",
       "pos": 4.1,
       "impr": 13
+     },
+     {
+      "d": "2026-12-26",
+      "pos": 3.9,
+      "impr": 14
      }
     ],
     "last": {
-     "date": "2026-12-25",
-     "pos": 4.1,
-     "impr": 13,
+     "date": "2026-12-26",
+     "pos": 3.9,
+     "impr": 14,
      "clicks": 0,
-     "prev_pos": 18.4,
-     "delta": 14.3,
+     "prev_pos": 16.5,
+     "delta": 12.6,
      "trend": "up"
-    }
+    },
+    "checks": [
+     {
+      "d": "2026-12-26",
+      "from": 26.2,
+      "to": 3.9,
+      "level": "strengthen_page",
+      "ok": true
+     }
+    ]
    },
    {
     "query": "כמה עולה אוטומציה",
@@ -417,10 +464,15 @@
       "d": "2026-12-25",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-26",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-25",
+     "date": "2026-12-26",
      "pos": null,
      "impr": 0,
      "clicks": 0,
@@ -478,10 +530,15 @@
       "d": "2026-12-25",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-26",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-25",
+     "date": "2026-12-26",
      "pos": null,
      "impr": 0,
      "clicks": 0,
@@ -539,14 +596,19 @@
       "d": "2026-12-25",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-26",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-25",
+     "date": "2026-12-26",
      "pos": null,
      "impr": 0,
      "clicks": 0,
-     "prev_pos": 82.9,
+     "prev_pos": 82,
      "delta": null,
      "trend": "nodata"
     }
@@ -600,14 +662,19 @@
       "d": "2026-12-25",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-26",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-25",
+     "date": "2026-12-26",
      "pos": null,
      "impr": 0,
      "clicks": 0,
-     "prev_pos": 89,
+     "prev_pos": 90.5,
      "delta": null,
      "trend": "nodata"
     }
@@ -661,14 +728,19 @@
       "d": "2026-12-25",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-26",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-25",
+     "date": "2026-12-26",
      "pos": null,
      "impr": 0,
      "clicks": 0,
-     "prev_pos": 79.1,
+     "prev_pos": 78.8,
      "delta": null,
      "trend": "nodata"
     }
@@ -722,10 +794,15 @@
       "d": "2026-12-25",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-26",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-25",
+     "date": "2026-12-26",
      "pos": null,
      "impr": 0,
      "clicks": 0,
@@ -783,10 +860,15 @@
       "d": "2026-12-25",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-26",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-25",
+     "date": "2026-12-26",
      "pos": null,
      "impr": 0,
      "clicks": 0,
@@ -844,10 +926,15 @@
       "d": "2026-12-25",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-26",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-25",
+     "date": "2026-12-26",
      "pos": null,
      "impr": 0,
      "clicks": 0,
@@ -938,15 +1025,20 @@
       "d": "2026-12-25",
       "pos": 63.3,
       "impr": 4
+     },
+     {
+      "d": "2026-12-26",
+      "pos": 61.2,
+      "impr": 5
      }
     ],
     "last": {
-     "date": "2026-12-25",
-     "pos": 63.3,
-     "impr": 4,
+     "date": "2026-12-26",
+     "pos": 61.2,
+     "impr": 5,
      "clicks": 0,
-     "prev_pos": 42.6,
-     "delta": -20.7,
+     "prev_pos": 43.3,
+     "delta": -17.9,
      "trend": "down"
     },
     "pinned": true
@@ -1030,10 +1122,15 @@
       "d": "2026-12-25",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-26",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-25",
+     "date": "2026-12-26",
      "pos": null,
      "impr": 0,
      "clicks": 0,
@@ -1103,14 +1200,19 @@
       "d": "2026-12-25",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-26",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-25",
+     "date": "2026-12-26",
      "pos": null,
      "impr": 0,
      "clicks": 0,
-     "prev_pos": 40,
+     "prev_pos": null,
      "delta": null,
      "trend": "nodata"
     }
@@ -1194,14 +1296,19 @@
       "d": "2026-12-25",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-26",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-25",
+     "date": "2026-12-26",
      "pos": null,
      "impr": 0,
      "clicks": 0,
-     "prev_pos": 80.4,
+     "prev_pos": 78.5,
      "delta": null,
      "trend": "nodata"
     },
@@ -1256,10 +1363,15 @@
       "d": "2026-12-25",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-26",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-25",
+     "date": "2026-12-26",
      "pos": null,
      "impr": 0,
      "clicks": 0,
@@ -1317,14 +1429,19 @@
       "d": "2026-12-25",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-26",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-25",
+     "date": "2026-12-26",
      "pos": null,
      "impr": 0,
      "clicks": 0,
-     "prev_pos": 68,
+     "prev_pos": null,
      "delta": null,
      "trend": "nodata"
     }
@@ -1378,10 +1495,15 @@
       "d": "2026-12-25",
       "pos": 62.2,
       "impr": 5
+     },
+     {
+      "d": "2026-12-26",
+      "pos": 62.2,
+      "impr": 5
      }
     ],
     "last": {
-     "date": "2026-12-25",
+     "date": "2026-12-26",
      "pos": 62.2,
      "impr": 5,
      "clicks": 0,
@@ -1439,10 +1561,15 @@
       "d": "2026-12-25",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-26",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-25",
+     "date": "2026-12-26",
      "pos": null,
      "impr": 0,
      "clicks": 0,
@@ -1532,10 +1659,15 @@
       "d": "2026-12-25",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-26",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-25",
+     "date": "2026-12-26",
      "pos": null,
      "impr": 0,
      "clicks": 0,
@@ -1623,14 +1755,19 @@
       "d": "2026-12-25",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-26",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-25",
+     "date": "2026-12-26",
      "pos": null,
      "impr": 0,
      "clicks": 0,
-     "prev_pos": 88.5,
+     "prev_pos": null,
      "delta": null,
      "trend": "nodata"
     }
@@ -1714,10 +1851,15 @@
       "d": "2026-12-25",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-26",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-25",
+     "date": "2026-12-26",
      "pos": null,
      "impr": 0,
      "clicks": 0,
@@ -1731,8 +1873,8 @@
     "page": "/call-recording-samsung.html",
     "added": "2026-12-12",
     "level": 0,
-    "level_since": "2026-12-12",
-    "level_pos": 97.8,
+    "level_since": "2026-12-26",
+    "level_pos": 75.6,
     "start_pos": 97.8,
     "best_pos": 73.7,
     "hist": [
@@ -1805,17 +1947,31 @@
       "d": "2026-12-25",
       "pos": 73.7,
       "impr": 3
+     },
+     {
+      "d": "2026-12-26",
+      "pos": 75.6,
+      "impr": 5
      }
     ],
     "last": {
-     "date": "2026-12-25",
-     "pos": 73.7,
-     "impr": 3,
+     "date": "2026-12-26",
+     "pos": 75.6,
+     "impr": 5,
      "clicks": 0,
      "prev_pos": 97.6,
-     "delta": 23.9,
+     "delta": 22,
      "trend": "up"
-    }
+    },
+    "checks": [
+     {
+      "d": "2026-12-26",
+      "from": 97.8,
+      "to": 75.6,
+      "level": "strengthen_page",
+      "ok": true
+     }
+    ]
    },
    {
     "query": "מקליט שיחות טלפון",
@@ -1866,15 +2022,20 @@
       "d": "2026-12-25",
       "pos": 83.2,
       "impr": 6
+     },
+     {
+      "d": "2026-12-26",
+      "pos": 77.1,
+      "impr": 7
      }
     ],
     "last": {
-     "date": "2026-12-25",
-     "pos": 83.2,
-     "impr": 6,
+     "date": "2026-12-26",
+     "pos": 77.1,
+     "impr": 7,
      "clicks": 0,
-     "prev_pos": 69.6,
-     "delta": -13.6,
+     "prev_pos": 69.5,
+     "delta": -7.6,
      "trend": "down"
     }
    },
@@ -1927,10 +2088,15 @@
       "d": "2026-12-25",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-26",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-25",
+     "date": "2026-12-26",
      "pos": null,
      "impr": 0,
      "clicks": 0,
@@ -1947,7 +2113,7 @@
     "level_since": "2026-12-18",
     "level_pos": 94,
     "start_pos": 94,
-    "best_pos": 77.8,
+    "best_pos": 73.3,
     "hist": [
      {
       "d": "2026-12-18",
@@ -1988,16 +2154,47 @@
       "d": "2026-12-25",
       "pos": 77.8,
       "impr": 6
+     },
+     {
+      "d": "2026-12-26",
+      "pos": 73.3,
+      "impr": 8
      }
     ],
     "last": {
-     "date": "2026-12-25",
-     "pos": 77.8,
-     "impr": 6,
+     "date": "2026-12-26",
+     "pos": 73.3,
+     "impr": 8,
      "clicks": 0,
      "prev_pos": 94,
-     "delta": 16.2,
+     "delta": 20.7,
      "trend": "up"
+    }
+   },
+   {
+    "query": "איך מקליטים שיחה אנדרואיד",
+    "page": "/blog/how-to-record-phone-call.html",
+    "added": "2026-12-26",
+    "level": 0,
+    "level_since": "2026-12-26",
+    "level_pos": 54.5,
+    "start_pos": 54.5,
+    "best_pos": 54.5,
+    "hist": [
+     {
+      "d": "2026-12-26",
+      "pos": 54.5,
+      "impr": 4
+     }
+    ],
+    "last": {
+     "date": "2026-12-26",
+     "pos": 54.5,
+     "impr": 4,
+     "clicks": 0,
+     "prev_pos": null,
+     "delta": null,
+     "trend": "new"
     }
    }
   ],
@@ -2052,15 +2249,20 @@
       "d": "2026-12-25",
       "pos": 86.6,
       "impr": 10
+     },
+     {
+      "d": "2026-12-26",
+      "pos": 85.4,
+      "impr": 12
      }
     ],
     "last": {
-     "date": "2026-12-25",
-     "pos": 86.6,
-     "impr": 10,
+     "date": "2026-12-26",
+     "pos": 85.4,
+     "impr": 12,
      "clicks": 0,
-     "prev_pos": 78.7,
-     "delta": -7.9,
+     "prev_pos": 80.5,
+     "delta": -4.9,
      "trend": "down"
     }
    },
@@ -2113,16 +2315,21 @@
       "d": "2026-12-25",
       "pos": 49,
       "impr": 15
+     },
+     {
+      "d": "2026-12-26",
+      "pos": 52.2,
+      "impr": 18
      }
     ],
     "last": {
-     "date": "2026-12-25",
-     "pos": 49,
-     "impr": 15,
+     "date": "2026-12-26",
+     "pos": 52.2,
+     "impr": 18,
      "clicks": 0,
-     "prev_pos": 55.3,
-     "delta": 6.3,
-     "trend": "up"
+     "prev_pos": 51.2,
+     "delta": -1,
+     "trend": "down"
     }
    },
    {
@@ -2174,16 +2381,21 @@
       "d": "2026-12-25",
       "pos": 26,
       "impr": 12
+     },
+     {
+      "d": "2026-12-26",
+      "pos": 26,
+      "impr": 12
      }
     ],
     "last": {
-     "date": "2026-12-25",
+     "date": "2026-12-26",
      "pos": 26,
      "impr": 12,
      "clicks": 0,
-     "prev_pos": 44.3,
-     "delta": 18.3,
-     "trend": "up"
+     "prev_pos": 22.7,
+     "delta": -3.3,
+     "trend": "down"
     }
    },
    {
@@ -2235,15 +2447,20 @@
       "d": "2026-12-25",
       "pos": 70,
       "impr": 9
+     },
+     {
+      "d": "2026-12-26",
+      "pos": 69.4,
+      "impr": 10
      }
     ],
     "last": {
-     "date": "2026-12-25",
-     "pos": 70,
-     "impr": 9,
+     "date": "2026-12-26",
+     "pos": 69.4,
+     "impr": 10,
      "clicks": 0,
-     "prev_pos": 67,
-     "delta": -3,
+     "prev_pos": 68.2,
+     "delta": -1.2,
      "trend": "down"
     }
    },
@@ -2296,10 +2513,15 @@
       "d": "2026-12-25",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-26",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-25",
+     "date": "2026-12-26",
      "pos": null,
      "impr": 0,
      "clicks": 0,
@@ -2357,15 +2579,20 @@
       "d": "2026-12-25",
       "pos": 64,
       "impr": 16
+     },
+     {
+      "d": "2026-12-26",
+      "pos": 65.8,
+      "impr": 19
      }
     ],
     "last": {
-     "date": "2026-12-25",
-     "pos": 64,
-     "impr": 16,
+     "date": "2026-12-26",
+     "pos": 65.8,
+     "impr": 19,
      "clicks": 0,
-     "prev_pos": 74.1,
-     "delta": 10.1,
+     "prev_pos": 74.9,
+     "delta": 9.1,
      "trend": "up"
     }
    },
@@ -2418,15 +2645,20 @@
       "d": "2026-12-25",
       "pos": 79.7,
       "impr": 6
+     },
+     {
+      "d": "2026-12-26",
+      "pos": 78.5,
+      "impr": 8
      }
     ],
     "last": {
-     "date": "2026-12-25",
-     "pos": 79.7,
-     "impr": 6,
+     "date": "2026-12-26",
+     "pos": 78.5,
+     "impr": 8,
      "clicks": 0,
-     "prev_pos": 75.8,
-     "delta": -3.9,
+     "prev_pos": 75.5,
+     "delta": -3,
      "trend": "down"
     }
    },
@@ -2479,15 +2711,20 @@
       "d": "2026-12-25",
       "pos": 80.9,
       "impr": 8
+     },
+     {
+      "d": "2026-12-26",
+      "pos": 81.6,
+      "impr": 11
      }
     ],
     "last": {
-     "date": "2026-12-25",
-     "pos": 80.9,
-     "impr": 8,
+     "date": "2026-12-26",
+     "pos": 81.6,
+     "impr": 11,
      "clicks": 0,
-     "prev_pos": 81.3,
-     "delta": 0.4,
+     "prev_pos": 81.4,
+     "delta": -0.2,
      "trend": "flat"
     }
    },
@@ -2540,15 +2777,20 @@
       "d": "2026-12-25",
       "pos": 83,
       "impr": 17
+     },
+     {
+      "d": "2026-12-26",
+      "pos": 82.3,
+      "impr": 18
      }
     ],
     "last": {
-     "date": "2026-12-25",
-     "pos": 83,
-     "impr": 17,
+     "date": "2026-12-26",
+     "pos": 82.3,
+     "impr": 18,
      "clicks": 0,
-     "prev_pos": 71,
-     "delta": -12,
+     "prev_pos": 75,
+     "delta": -7.3,
      "trend": "down"
     }
    },
@@ -2601,10 +2843,15 @@
       "d": "2026-12-25",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-26",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-25",
+     "date": "2026-12-26",
      "pos": null,
      "impr": 0,
      "clicks": 0,
@@ -2662,10 +2909,15 @@
       "d": "2026-12-25",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-26",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-25",
+     "date": "2026-12-26",
      "pos": null,
      "impr": 0,
      "clicks": 0,
@@ -2723,19 +2975,24 @@
       "d": "2026-12-25",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-26",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-25",
+     "date": "2026-12-26",
      "pos": null,
      "impr": 0,
      "clicks": 0,
-     "prev_pos": 69.5,
+     "prev_pos": 63.3,
      "delta": null,
      "trend": "nodata"
     }
    }
   ]
  },
- "updated": "2026-12-25"
+ "updated": "2026-12-26"
 }
