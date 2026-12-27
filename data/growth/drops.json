@@ -1,0 +1,37 @@
+{
+  "runs": [
+    {
+      "date": "2026-12-27",
+      "key": "stopzkor",
+      "name": "StopZkor",
+      "action": 324,
+      "cur": {
+        "imp": 226,
+        "pos": 29.6
+      },
+      "prev": {
+        "imp": 189,
+        "pos": 22
+      },
+      "base": {
+        "imp": 397,
+        "pos": 21.4
+      }
+    }
+  ],
+  "checks": [
+    {
+      "date": "2026-12-27",
+      "end": "2026-12-24",
+      "drops": [
+        {
+          "key": "stopzkor",
+          "cur": 29.6,
+          "prev": 22,
+          "base": 21.4,
+          "skip": null
+        }
+      ]
+    }
+  ]
+}
