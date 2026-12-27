@@ -82,9 +82,12 @@ async function ask(user: string, schema: unknown, maxTokens = 6000): Promise<any
     betas: ['server-side-fallback-2026-07-01'],
     fallbacks: 'default',
     output_config: { effort: 'low', format: { type: 'json_schema', schema } },
-    system: SYSTEM,
+    // the system prompt (brands + rules) is the same in every call: cached for 5 minutes,
+    // so a batch of emails or a few pastes in a row read it at 5% of the price
+    system: [{ type: 'text', text: SYSTEM, cache_control: { type: 'ephemeral' } }],
     messages: [{ role: 'user', content: user }],
   } as any)
+  console.log('social-opportunities usage', JSON.stringify(msg.usage))
   if (msg.stop_reason === 'refusal') throw new Error('הבקשה נדחתה')
   return JSON.parse(msg.content.filter((b: any) => b.type === 'text').map((b: any) => b.text).join(''))
 }

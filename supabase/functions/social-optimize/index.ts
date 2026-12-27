@@ -357,9 +357,14 @@ Deno.serve(async (req) => {
       betas: ['server-side-fallback-2026-07-01'],
       fallbacks: 'default',
       output_config: { effort: 'medium', format: { type: 'json_schema', schema: SCHEMA } },
-      system: `אתה מנהל הסושיאל של A.L Systems. אתה מכין לכל סרטון גרסה מותאמת לכל רשת, כדי שיגיע לכמה שיותר אנשים מהקהל הנכון. אדיר מאשר כל טקסט לפני פרסום.\n\n${RULES}`,
+      // the system prompt (rules per network) is the same in every call: cached for 5 minutes
+      system: [{
+        type: 'text', cache_control: { type: 'ephemeral' },
+        text: `אתה מנהל הסושיאל של A.L Systems. אתה מכין לכל סרטון גרסה מותאמת לכל רשת, כדי שיגיע לכמה שיותר אנשים מהקהל הנכון. אדיר מאשר כל טקסט לפני פרסום.\n\n${RULES}`,
+      }],
       messages: [{ role: 'user', content }],
     })
+    console.log('social-optimize usage', JSON.stringify(msg.usage))
     if (msg.stop_reason === 'refusal') return json({ ok: false, error: 'הבקשה נדחתה. נסה לנסח את התיאור אחרת.' }, 422)
     const text = msg.content.filter((b: any) => b.type === 'text').map((b: any) => b.text).join('')
     const out = JSON.parse(text)
