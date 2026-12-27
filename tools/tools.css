@@ -146,6 +146,21 @@
 .pr-qr{ width:104px; height:104px; background:#fff; border-radius:10px; padding:6px; margin-bottom:10px; }
 .pr-qr svg{ width:100%; height:100%; display:block; }
 .pr-links{ display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+/* lead card after a download (iPhone + desktop), 27.12.2026 */
+.pr-lead .pr-body h3{ font-size:1.15rem; }
+.pr-form{ display:flex; flex-direction:column; gap:8px; }
+.pr-row{ display:flex; gap:8px; }
+.pr-form input[type=text], .pr-form input[type=tel]{ flex:1; min-width:0; padding:10px 12px; border-radius:10px; border:1px solid rgba(255,255,255,.22); background:rgba(255,255,255,.06); color:#fff; font:inherit; font-size:16px; }
+.pr-form input::placeholder{ color:rgba(243,239,230,.55); }
+.pr-form input:focus{ outline:2px solid var(--gold-bright, #e6c27a); outline-offset:1px; }
+.pr-consent{ display:flex; gap:8px; align-items:flex-start; font-size:.8rem; color:rgba(243,239,230,.75); line-height:1.4; }
+.pr-consent input{ margin-top:2px; accent-color:#c69a4e; }
+.pr-form .btn{ align-self:flex-start; }
+.pr-note{ margin:0 !important; font-size:.76rem !important; color:rgba(243,239,230,.6) !important; }
+.pr-note a, .pr-msg a{ color:inherit; text-decoration:underline; }
+.pr-msg{ margin:0 !important; font-size:.85rem !important; min-height:1em; }
+.pr-msg.err{ color:#ff9b8f !important; }
+.pr-hp{ position:absolute !important; left:-9999px; width:1px; height:1px; opacity:0; }
 .pr-site{ color:rgba(243,239,230,.75); font-size:.85rem; text-decoration:underline; text-underline-offset:3px; }
 @media (max-width:560px){
   .pr-card{ left:0; right:0; bottom:0; width:auto; border-radius:20px 20px 0 0; padding-bottom:calc(18px + env(safe-area-inset-bottom)); }

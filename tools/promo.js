@@ -1,9 +1,14 @@
-// Product offer shown AFTER a tool finished its job (download / copy). Never blocks the result.
+// Offer shown AFTER a tool finished its job (download / copy). Never blocks the result.
 // Shown at most once every 7 days per browser. Content depends on the device:
-//   Android -> StopZkor on Google Play, iPhone -> StopZkor iPhone waitlist, desktop -> QR + Play link.
-// GA4: promo_view, promo_click, promo_close.
+//   Android -> StopZkor on Google Play.
+//   iPhone / desktop -> a short "we build this as a system for your business" card with a
+//   name + phone form (27.12.2026). The lead goes to the site's contact endpoint
+//   (al-contact-form -> public.leads, owner email + WhatsApp). After a sent lead the card
+//   never shows again in that browser.
+// GA4: promo_view, promo_click, promo_close, generate_lead.
 (function () {
-  var KEY = 'al_promo_seen', DAYS = 7;
+  var KEY = 'al_promo_seen', DAYS = 7, SENT = 'al_lead_sent';
+  var LEAD_URL = 'https://iwixjlfbifsbxtyppvqb.supabase.co/functions/v1/al-contact-form';
   var PKG = 'com.azriasolutions.stopzkor';
   var IMG = '../assets/systems/stopzkor-app-summary-400.webp';
   var QR_LIB = 'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';
@@ -58,8 +63,72 @@
   }
   function onKey(e) { if (e.key === 'Escape') close('esc'); }
 
+  // ---- lead card (iPhone + desktop) ----
+  var PDF = { h: 'מחתימים לקוחות על מסמכים?', t: 'אנחנו בונים לעסקים מערכת ששולחת ללקוח מסמך לחתימה בטלפון, ומחזירה אליכם את המסמך החתום, שמור ומסודר לפי לקוח.' };
+  var LEADS = { h: 'מקבלים פניות מלקוחות בוואטסאפ?', t: 'אנחנו בונים לעסקים מערכת לניהול לידים: כל פנייה נשמרת, יש תזכורת לחזור, ואף לקוח לא נופל בין הכיסאות.' };
+  var PITCH = {
+    'quote-generator': { h: 'שולחים הצעות מחיר כל שבוע?', t: 'אנחנו בונים לעסקים מערכת שבה הצעת המחיר נוצרת בקליק, נשלחת ללקוח לאישור ונשמרת יחד עם כל הלקוחות במקום אחד.' },
+    'work-hours-calculator': { h: 'מנהלים עובדים במשמרות?', t: 'אנחנו בונים לעסקים מערכת לסידור עבודה ונוכחות: העובדים מדווחים שעות בטלפון, והסיכום לשכר יוצא לבד.' },
+    'vat-calculator': { h: 'מנהלים את העסק באקסל ובפתקים?', t: 'אנחנו בונים לעסקים מערכת שמרכזת לקוחות, הצעות מחיר ותשלומים במקום אחד, ומחשבת הכל לבד.' },
+    'pdf-editor': PDF, 'merge-pdf': PDF, 'split-pdf': PDF, 'image-to-pdf': PDF, 'pdf-to-image': PDF,
+    'whatsapp-link-generator': LEADS, 'digital-business-card': LEADS, 'barcode-generator': LEADS
+  };
+  function leadSent() { try { return !!localStorage.getItem(SENT); } catch (e) { return false; } }
+
+  function showLead(dev) {
+    var p = PITCH[tool()] || LEADS;
+    var el = document.createElement('aside');
+    el.id = 'alPromo'; el.className = 'pr-card pr-lead pr-' + dev;
+    el.setAttribute('role', 'dialog'); el.setAttribute('aria-labelledby', 'prTitle');
+    el.innerHTML =
+      '<button type="button" class="pr-x" aria-label="סגירה">×</button>' +
+      '<p class="pr-done">✓ הקובץ שלכם מוכן</p>' +
+      '<div class="pr-body"><span class="pr-brand">A.L Systems</span><h3 id="prTitle">' + p.h + '</h3><p>' + p.t + ' רוצים לשמוע איך זה ייראה אצלכם?</p>' +
+      '<form class="pr-form" novalidate>' +
+        '<input type="text" name="website" tabindex="-1" autocomplete="off" class="pr-hp" aria-hidden="true">' +
+        '<div class="pr-row"><input name="name" type="text" required maxlength="120" autocomplete="name" placeholder="שם" aria-label="שם">' +
+        '<input name="phone" type="tel" required maxlength="30" autocomplete="tel" inputmode="tel" placeholder="טלפון" aria-label="טלפון"></div>' +
+        '<label class="pr-consent"><input type="checkbox" name="consent"> אשמח לקבל מדי פעם עדכונים והצעות מ-A.L Systems</label>' +
+        '<button type="submit" class="btn btn-gold">חזרו אליי</button>' +
+        '<p class="pr-note">נחזור אליכם בטלפון או בוואטסאפ, בלי התחייבות. <a href="../privacy.html" target="_blank" rel="noopener">פרטיות</a></p>' +
+        '<p class="pr-msg" role="status" aria-live="polite"></p>' +
+      '</form></div>';
+    document.body.appendChild(el);
+    requestAnimationFrame(function () { el.classList.add('in'); });
+    el.querySelector('.pr-x').addEventListener('click', function () { close('x'); });
+    document.addEventListener('keydown', onKey);
+    var f = el.querySelector('form'), msg = el.querySelector('.pr-msg'), btn = f.querySelector('button');
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = f.name.value.trim(), phone = f.phone.value.trim();
+      if (!name || phone.replace(/\D/g, '').length < 9) { msg.textContent = 'נא למלא שם ומספר טלפון.'; msg.className = 'pr-msg err'; return; }
+      btn.disabled = true; msg.textContent = 'שולח...'; msg.className = 'pr-msg';
+      fetch(LEAD_URL, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name, phone: phone, website: f.website.value,
+          message: 'השאיר/ה פרטים אחרי שימוש בכלי החינמי: ' + tool() + ' (' + p.h + ')',
+          marketing_consent: f.consent.checked, source: 'contact', page_path: location.pathname,
+          attribution: window.alAttribution ? window.alAttribution() : null
+        })
+      }).then(function (r) { return r.json().then(function (d) { if (!r.ok || !d.ok) throw 0; }); }).then(function () {
+        try { localStorage.setItem(SENT, String(Date.now())); } catch (e2) {}
+        ev('promo_click', { target: 'lead-submit' });
+        try { gtag('event', 'generate_lead', { lead_source: 'free-tool', tool_name: tool(), device: dev }); } catch (e3) {}
+        el.querySelector('.pr-body').innerHTML = '<span class="pr-brand">A.L Systems</span><h3>תודה, ' + name.replace(/[<>&"]/g, '') + '!</h3><p>קיבלנו את הפרטים ונחזור אליכם בקרוב.</p>';
+        setTimeout(function () { close(); }, 6000);
+      }).catch(function () {
+        btn.disabled = false; msg.className = 'pr-msg err';
+        msg.innerHTML = 'משהו השתבש בשליחה. אפשר לנסות שוב, או <a href="https://wa.me/972509143496" target="_blank" rel="noopener">לכתוב לנו בוואטסאפ</a>.';
+      });
+    });
+    markSeen(); ev('promo_view', { target: 'lead' });
+  }
+
   function show() {
-    var dev = device(), b = body(dev);
+    var dev = device();
+    if (dev !== 'android') { if (!leadSent()) showLead(dev); return; }
+    var b = body(dev);
     var el = document.createElement('aside');
     el.id = 'alPromo'; el.className = 'pr-card pr-' + dev;
     el.setAttribute('role', 'dialog'); el.setAttribute('aria-labelledby', 'prTitle');
