@@ -2615,7 +2615,7 @@
     "avgPosition": 44.8,
     "clicks": 0,
     "impressions": 110,
-    "provisional": true,
+    "provisional": false,
     "queries": 41,
     "top10": 4,
     "topQueries": [
@@ -2648,6 +2648,47 @@
         "clicks": 0,
         "impressions": 3,
         "position": 10.3
+      }
+    ]
+  },
+  {
+    "date": "2026-12-25",
+    "avgPosition": 52.9,
+    "clicks": 1,
+    "impressions": 104,
+    "provisional": true,
+    "queries": 49,
+    "top10": 6,
+    "topQueries": [
+      {
+        "query": "איך בוחרים מערכת ניהול מסמכים",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 6.5
+      },
+      {
+        "query": "תוכנה למילוי טפסים",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 80.8
+      },
+      {
+        "query": "איך מחשבים שעות עבודה",
+        "clicks": 0,
+        "impressions": 3,
+        "position": 46
+      },
+      {
+        "query": "מחשבון שעות ודקות",
+        "clicks": 0,
+        "impressions": 3,
+        "position": 49.3
+      },
+      {
+        "query": "איחוד pdf חינם",
+        "clicks": 0,
+        "impressions": 2,
+        "position": 59
       }
     ]
   }

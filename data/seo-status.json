@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T08:10:28.364Z",
+  "generatedAt": "2026-12-27T08:12:27.437Z",
   "windowDays": 90,
   "queries": [
     {
@@ -29,8 +29,8 @@
     {
       "query": "מחשבון שעות עבודה",
       "clicks": 1,
-      "impressions": 50,
-      "position": 71.3
+      "impressions": 52,
+      "position": 71
     },
     {
       "query": "1500 + מעמ",
@@ -149,7 +149,7 @@
     {
       "query": "crm לעסקים קטנים",
       "clicks": 0,
-      "impressions": 228,
+      "impressions": 229,
       "position": 85.3
     }
   ],
@@ -157,8 +157,8 @@
     {
       "page": "https://al-systems.co.il/blog/crm-recommended-small-business-comparison.html",
       "clicks": 0,
-      "impressions": 803,
-      "position": 73,
+      "impressions": 806,
+      "position": 72.9,
       "topQueries": [
         {
           "query": "al systems",
@@ -195,8 +195,8 @@
     {
       "page": "https://al-systems.co.il/blog/business-document-management-system-crm.html",
       "clicks": 3,
-      "impressions": 447,
-      "position": 62.8,
+      "impressions": 448,
+      "position": 62.7,
       "topQueries": [
         {
           "query": "מערכת לניהול מסמכים",
@@ -232,9 +232,9 @@
     },
     {
       "page": "https://al-systems.co.il/",
-      "clicks": 25,
-      "impressions": 390,
-      "position": 8.7,
+      "clicks": 26,
+      "impressions": 392,
+      "position": 8.6,
       "topQueries": [
         {
           "query": "al systems",
@@ -271,14 +271,20 @@
     {
       "page": "https://al-systems.co.il/tools/work-hours-calculator.html",
       "clicks": 1,
-      "impressions": 290,
-      "position": 67.1,
+      "impressions": 320,
+      "position": 65.3,
       "topQueries": [
         {
           "query": "מחשבון שעות עבודה",
           "clicks": 1,
-          "impressions": 50,
-          "position": 71.3
+          "impressions": 52,
+          "position": 71
+        },
+        {
+          "query": "איך מחשבים שעות עבודה",
+          "clicks": 0,
+          "impressions": 3,
+          "position": 46
         },
         {
           "query": "בדיקת שעות עבודה",
@@ -295,22 +301,16 @@
         {
           "query": "חישוב הפרש שעות",
           "clicks": 0,
-          "impressions": 3,
-          "position": 6.7
-        },
-        {
-          "query": "חישוב ימי עבודה",
-          "clicks": 0,
-          "impressions": 5,
-          "position": 87.2
+          "impressions": 4,
+          "position": 6
         }
       ]
     },
     {
       "page": "https://al-systems.co.il/tools/vat-calculator.html",
       "clicks": 0,
-      "impressions": 286,
-      "position": 53.7,
+      "impressions": 295,
+      "position": 54,
       "topQueries": [
         {
           "query": "1500 + מעמ",
@@ -347,8 +347,8 @@
     {
       "page": "https://al-systems.co.il/blog/document-management-alerts.html",
       "clicks": 2,
-      "impressions": 280,
-      "position": 66.9,
+      "impressions": 283,
+      "position": 66.2,
       "topQueries": [
         {
           "query": "מערכת לניהול מסמכים",
@@ -359,8 +359,8 @@
         {
           "query": "איך בוחרים מערכת ניהול מסמכים",
           "clicks": 0,
-          "impressions": 25,
-          "position": 51
+          "impressions": 28,
+          "position": 46.1
         },
         {
           "query": "מערכות ניהול מסמכים",
@@ -385,8 +385,8 @@
     {
       "page": "https://al-systems.co.il/tools/merge-pdf.html",
       "clicks": 0,
-      "impressions": 112,
-      "position": 67.1,
+      "impressions": 128,
+      "position": 67,
       "topQueries": [
         {
           "query": "nhzud",
@@ -423,14 +423,14 @@
     {
       "page": "https://al-systems.co.il/tools/barcode-generator.html",
       "clicks": 0,
-      "impressions": 97,
-      "position": 62.4,
+      "impressions": 105,
+      "position": 62.6,
       "topQueries": [
         {
           "query": "ברקוד",
           "clicks": 0,
-          "impressions": 2,
-          "position": 90.5
+          "impressions": 3,
+          "position": 91.7
         },
         {
           "query": "ברקוד בחינם",
@@ -451,17 +451,55 @@
           "position": 71
         },
         {
-          "query": "ברקודים לסריקה",
+          "query": "ברקודים למוצרים",
           "clicks": 0,
           "impressions": 1,
-          "position": 84
+          "position": 80
+        }
+      ]
+    },
+    {
+      "page": "https://al-systems.co.il/blog/how-to-choose-knowledge-management-system.html",
+      "clicks": 0,
+      "impressions": 96,
+      "position": 23.9,
+      "topQueries": [
+        {
+          "query": "איך בוחרים מערכת ניהול מסמכים",
+          "clicks": 0,
+          "impressions": 73,
+          "position": 13.1
+        },
+        {
+          "query": "מערכות ניהול ידע",
+          "clicks": 0,
+          "impressions": 5,
+          "position": 80.4
+        },
+        {
+          "query": "מערכת לניהול ידע",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 87
+        },
+        {
+          "query": "מערכת ניהול ידע",
+          "clicks": 0,
+          "impressions": 10,
+          "position": 61.3
+        },
+        {
+          "query": "מערכת ניהול ידע חינם",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 54
         }
       ]
     },
     {
       "page": "https://al-systems.co.il/about.html",
       "clicks": 1,
-      "impressions": 94,
+      "impressions": 95,
       "position": 12,
       "topQueries": [
         {
@@ -489,49 +527,11 @@
           "position": 86
         }
       ]
-    },
-    {
-      "page": "https://al-systems.co.il/blog/how-to-choose-knowledge-management-system.html",
-      "clicks": 0,
-      "impressions": 92,
-      "position": 22.8,
-      "topQueries": [
-        {
-          "query": "איך בוחרים מערכת ניהול מסמכים",
-          "clicks": 0,
-          "impressions": 71,
-          "position": 13
-        },
-        {
-          "query": "מערכות ניהול ידע",
-          "clicks": 0,
-          "impressions": 3,
-          "position": 81.3
-        },
-        {
-          "query": "מערכת לניהול ידע",
-          "clicks": 0,
-          "impressions": 1,
-          "position": 87
-        },
-        {
-          "query": "מערכת ניהול ידע",
-          "clicks": 0,
-          "impressions": 10,
-          "position": 61.3
-        },
-        {
-          "query": "מערכת ניהול ידע חינם",
-          "clicks": 0,
-          "impressions": 1,
-          "position": 54
-        }
-      ]
     }
   ],
   "totals": {
-    "clicks": 35,
-    "impressions": 3701
+    "clicks": 36,
+    "impressions": 3808
   },
   "indexedPagesWithTraffic": 46,
   "avgPosition": 74.2,
@@ -3152,7 +3152,7 @@
       "clicks": 0,
       "impressions": 110,
       "position": 44.8,
-      "provisional": true,
+      "provisional": false,
       "queries": 41,
       "top10": 4,
       "topQueries": [
@@ -3187,40 +3187,81 @@
           "position": 10.3
         }
       ]
+    },
+    {
+      "date": "2026-12-25",
+      "clicks": 1,
+      "impressions": 104,
+      "position": 52.9,
+      "provisional": true,
+      "queries": 49,
+      "top10": 6,
+      "topQueries": [
+        {
+          "query": "איך בוחרים מערכת ניהול מסמכים",
+          "clicks": 0,
+          "impressions": 4,
+          "position": 6.5
+        },
+        {
+          "query": "תוכנה למילוי טפסים",
+          "clicks": 0,
+          "impressions": 4,
+          "position": 80.8
+        },
+        {
+          "query": "איך מחשבים שעות עבודה",
+          "clicks": 0,
+          "impressions": 3,
+          "position": 46
+        },
+        {
+          "query": "מחשבון שעות ודקות",
+          "clicks": 0,
+          "impressions": 3,
+          "position": 49.3
+        },
+        {
+          "query": "איחוד pdf חינם",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 59
+        }
+      ]
     }
   ],
   "weekly": {
     "current": {
-      "from": "2026-12-17",
-      "to": "2026-12-23",
-      "clicks": 1,
-      "impressions": 373,
-      "queries": 110,
+      "from": "2026-12-18",
+      "to": "2026-12-24",
+      "clicks": 0,
+      "impressions": 376,
+      "queries": 121,
       "top10": 17,
-      "top20": 21
+      "top20": 23
     },
     "previous": {
-      "from": "2026-12-10",
-      "to": "2026-12-16",
-      "clicks": 5,
-      "impressions": 522,
-      "queries": 131,
-      "top10": 14,
-      "top20": 23
+      "from": "2026-12-11",
+      "to": "2026-12-17",
+      "clicks": 2,
+      "impressions": 504,
+      "queries": 120,
+      "top10": 13,
+      "top20": 20
     }
   },
   "tracked": [
     {
       "query": "סוכן ai לעסק",
       "current": {
-        "impressions": 12,
+        "impressions": 6,
         "clicks": 0,
-        "position": 44.8
+        "position": 34.8
       },
       "previous": {
-        "impressions": 48,
+        "impressions": 47,
         "clicks": 0,
-        "position": 73.1
+        "position": 71.7
       }
     },
     {
@@ -3261,9 +3302,9 @@
     {
       "query": "בוט וואטסאפ לעסק",
       "current": {
-        "impressions": 4,
+        "impressions": 7,
         "clicks": 0,
-        "position": 94
+        "position": 94.4
       },
       "previous": null
     },
@@ -3282,10 +3323,10 @@
       "kind": "strengthen",
       "page": "https://al-systems.co.il/blog/how-to-choose-knowledge-management-system.html",
       "query": "איך בוחרים מערכת ניהול מסמכים",
-      "position": 13.1,
-      "impressions": 68,
+      "position": 13,
+      "impressions": 71,
       "clicks": 0,
-      "score": 539
+      "score": 571
     },
     {
       "kind": "strengthen",
@@ -3318,10 +3359,10 @@
       "kind": "ctr",
       "page": "https://al-systems.co.il/blog/entrepreneur-dashboards-business-control.html",
       "query": "דשבורדים ליזמים",
-      "position": 7.7,
-      "impressions": 35,
+      "position": 7.5,
+      "impressions": 36,
       "clicks": 0,
-      "score": 52.5
+      "score": 54
     },
     {
       "kind": "strengthen",
@@ -3331,15 +3372,6 @@
       "impressions": 7,
       "clicks": 2,
       "score": 52
-    },
-    {
-      "kind": "strengthen",
-      "page": "https://al-systems.co.il/blog/crm-recommended-small-business-comparison.html",
-      "query": "מערכת לניהול לקוחות",
-      "position": 17.1,
-      "impressions": 9,
-      "clicks": 0,
-      "score": 35
     },
     {
       "kind": "strengthen",
@@ -3366,20 +3398,20 @@
       "page": "https://al-systems.co.il/blog/crm-recommended-small-business-comparison.html",
       "query": "מערכת crm לעסקים קטנים",
       "words": 4,
-      "position": 89.1,
-      "impressions": 61,
+      "position": 88.6,
+      "impressions": 57,
       "clicks": 0,
-      "score": 67.8
+      "score": 63.4
     },
     {
       "kind": "longtail",
       "page": "https://al-systems.co.il/blog/crm-recommended-small-business-comparison.html",
       "query": "תוכנת crm לעסק קטן",
       "words": 4,
-      "position": 92.6,
-      "impressions": 29,
+      "position": 92.3,
+      "impressions": 27,
       "clicks": 0,
-      "score": 32.1
+      "score": 29.9
     },
     {
       "kind": "longtail",
@@ -3396,10 +3428,10 @@
       "page": "https://al-systems.co.il/blog/business-document-management-system-crm.html",
       "query": "מערכת ניהול מסמכים עסקיים",
       "words": 4,
-      "position": 49.9,
-      "impressions": 15,
+      "position": 53.6,
+      "impressions": 10,
       "clicks": 0,
-      "score": 18
+      "score": 11.9
     },
     {
       "kind": "longtail",
@@ -3446,17 +3478,7 @@
       "page": "https://al-systems.co.il/blog/business-document-management-system-crm.html",
       "query": "ניהול משותף של מסמכים",
       "words": 4,
-      "position": 77.6,
-      "impressions": 7,
-      "clicks": 0,
-      "score": 7.9
-    },
-    {
-      "kind": "longtail",
-      "page": "https://al-systems.co.il/blog/business-document-management-system-crm.html",
-      "query": "מערכת ניהול מסמכים דרישות",
-      "words": 4,
-      "position": 76.5,
+      "position": 74.3,
       "impressions": 6,
       "clicks": 0,
       "score": 6.8
@@ -3473,10 +3495,10 @@
     },
     {
       "kind": "longtail",
-      "page": "https://al-systems.co.il/blog/electronic-document-management.html",
-      "query": "מערכת ניהול מסמכים אלקטרונית",
+      "page": "https://al-systems.co.il/blog/business-document-management-system-crm.html",
+      "query": "מערכת ניהול מסמכים דרישות",
       "words": 4,
-      "position": 72.6,
+      "position": 75,
       "impressions": 5,
       "clicks": 0,
       "score": 5.7
