@@ -283,7 +283,7 @@
   .pos-b.go{ background:linear-gradient(135deg,#7c6fff,#5b4dff); color:#fff; border-color:transparent; } .pos-b:disabled{ opacity:.6; cursor:default; }
   .td-pos tr.pos-acts td{ background:#f8f9fc; font-size:.8rem; text-align:right; } .td-pos tr.pos-acts ul{ margin:4px 0; padding-inline-start:18px; } .td-pos tr.pos-acts li{ margin:3px 0; line-height:1.5; }
   .td-pos td b{ font-variant-numeric:tabular-nums; } .td-pos td.pos-na{ color:var(--ink-faint); }
-  .td-posbox{ margin:18px 0; } .td-pos tr.pos-tool td:first-child{ padding-inline-start:22px; }
+  .td-posbox{ margin:18px 0; } .pos-mv{ font-size:.72rem; font-weight:800; margin-inline-start:4px; } .pos-mv.up{ color:#1e7d3a; } .pos-mv.down{ color:#b3261e; } .pos-mv.flat{ color:var(--ink-faint); } .td-pos tr.pos-tool td:first-child{ padding-inline-start:22px; }
   .td-off{ display:none !important; }
   .td-subnav{ display:flex; gap:6px; flex-wrap:wrap; margin:4px 0 16px; }
   .td-subnav a{ text-decoration:none; font-weight:700; font-size:.86rem; padding:7px 14px; border-radius:10px; border:1px solid var(--line); background:#fff; color:var(--ink); }
@@ -2082,15 +2082,24 @@
       fetch('data/growth/actions.json?t=' + Date.now()).then(r => r.ok ? r.json() : []).catch(() => [])]);
     posActs = Array.isArray(acts) ? acts : [];
     if (!h || !h.days) { el.innerHTML = '<tbody><tr><td>אין נתונים מגוגל כרגע.</td></tr></tbody>'; return; }
-    const end = dayAdd(ilDay(), -3), W = [['שבוע אחרון', 0, 6], ['חודש אחרון', 0, 27], ['לפני חודשיים', 28, 55], ['לפני 3 חודשים', 56, 83]];
+    const end = dayAdd(ilDay(), -3), W = [['השבוע', 0, 6], ['שבוע קודם', 7, 13], ['חודש אחרון', 0, 27], ['לפני חודשיים', 28, 55], ['לפני 3 חודשים', 56, 83]];
     const avg = (k, a, b) => { let imp = 0, sum = 0; for (let i = a; i <= b; i++) { const d = h.days[dayAdd(end, -i)] || {}, tp = posTool(k), v = tp ? (d.al_tool_pages || {})[tp] : d[k]; if (v && v.impressions) { imp += v.impressions; sum += v.position * v.impressions; } } return imp ? sum / imp : null; };
+    const impOf = (k, a, b) => { let imp = 0; for (let i = a; i <= b; i++) { const d = h.days[dayAdd(end, -i)] || {}, tp = posTool(k), v = tp ? (d.al_tool_pages || {})[tp] : d[k]; if (v && v.impressions) imp += v.impressions; } return imp; };
+    // this week vs last week: lower position = better; under 5 impressions in either week is too thin to call
+    const move = (k, cur, prev) => {
+      if (cur == null || prev == null) return '';
+      if (impOf(k, 0, 6) < 5 || impOf(k, 7, 13) < 5) return ' <small class="pos-mv flat" title="מעט מדי הופעות כדי לקבוע">·</small>';
+      const diff = Math.round((prev - cur) * 10) / 10;
+      if (Math.abs(diff) < 0.5) return ' <small class="pos-mv flat" title="ללא שינוי מהשבוע הקודם">=</small>';
+      return ' <small class="pos-mv ' + (diff > 0 ? 'up' : 'down') + '" title="' + (diff > 0 ? 'עלינו ' : 'ירדנו ') + Math.abs(diff) + ' מקומות מהשבוע הקודם">' + (diff > 0 ? '▲' : '▼') + Math.abs(diff) + '</small>';
+    };
     const cell = v => v == null ? '<td class="pos-na">—</td>' : '<td><b>' + v.toFixed(1) + '</b></td>';
-    el.innerHTML = '<thead><tr><th>שם מוצר</th>' + W.map(w => '<th>מיקום ממוצע ' + w[0] + '</th>').join('') + '<th></th></tr></thead><tbody>' +
+    el.innerHTML = '<thead><tr><th>שם מוצר</th>' + W.map(w => '<th>' + (w[1] < 7 && w[2] === 6 ? 'מיקום ' : w[1] === 7 ? '' : 'מיקום ממוצע ') + w[0] + '</th>').join('') + '<th></th></tr></thead><tbody>' +
       POS_ROWS.map(([k, name]) => { const v = W.map(([, a, b]) => avg(k, a, b)), n = posActsOf(k).length;
-        return '<tr' + (posTool(k) ? ' class="pos-tool"' : '') + '><td>' + esc(name) + '</td>' + v.map(cell).join('') +
+        return '<tr' + (posTool(k) ? ' class="pos-tool"' : '') + '><td>' + esc(name) + '</td>' + v.map((x, i) => i === 0 && x != null ? '<td><b>' + x.toFixed(1) + '</b>' + move(k, v[0], v[1]) + '</td>' : cell(x)).join('') +
           '<td class="pos-btns"><button type="button" class="pos-b" data-posacts="' + k + '" title="מה עשיתי לאחרונה כדי לשפר את הדפים והמיקום">📋 פעולות (' + n + ')</button>' +
           '<button type="button" class="pos-b go" data-poscheck="' + k + '" data-name="' + esc(name) + '" title="קלוד בודק מה אפשר לשפר, מבצע בעצמו שיפורי תוכן וקידום ורושם אותם במנוע הצמיחה">🔎 בדוק מה לשפר</button>' + posCheckStatus(name) + '</td></tr>' +
-          '<tr class="pos-acts" data-for="' + k + '" hidden><td colspan="6"></td></tr>'; }).join('') + '</tbody>';
+          '<tr class="pos-acts" data-for="' + k + '" hidden><td colspan="7"></td></tr>'; }).join('') + '</tbody>';
   }
   document.getElementById('tdPos').addEventListener('click', async e => {
     const a = e.target.closest('[data-posacts]'), c = e.target.closest('[data-poscheck]');
