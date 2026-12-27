@@ -9,6 +9,7 @@
 // (the WhatsApp text). Never edits the site itself: automated changes go through their own PR bots.
 import { google } from "googleapis";
 import Anthropic from "@anthropic-ai/sdk";
+import { llmClient, llmAvailable } from "../lib/llm.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { SITES, loadHistory } from "./snapshot.mjs";
@@ -269,8 +270,8 @@ const PLAN_TOOL = {
 };
 
 async function plan(score, opps, lessons, recent, past, tools, learn = {}, tg = {}) {
-  if (!process.env.ANTHROPIC_API_KEY) return null;
-  const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+  if (!llmAvailable()) return null;
+  const anthropic = llmClient(Anthropic);
   const prompt = `אתה מנהל הצמיחה של ארבעה מוצרים של אדיר לוי: A.L Systems (al-systems.co.il, מערכות לעסקים + כלים חינמיים), Callio (callio-ai.com, ניתוח שיחות למוקדים), StopZkor (stopzkor.co.il + אפליקציית אנדרואיד להקלטת ותמלול שיחות), ParkingCar (אפליקציה חדשה שהושקה בדצמבר 2026: שכנים משכירים זה לזה חניות פנויות בחניון המשותף של הבניין לפי שעה; parkingcar-9mp.pages.dev). ל-ParkingCar אין עדיין נתוני בסיס, והאתר שלו פתוח לגוגל רק מ-11.12.2026 (לפני כן היה חסום לאינדוקס), כך שאפס הופעות לפני כן הוא לא כישלון; המטרה בה: להופיע בגוגל על חיפושי חנייה לפי שעה והשכרת חנייה, ולהביא הרשמות.
 המטרה: יותר לידים, הרשמות והתקנות, ולא רק כניסות. בחר עד 3 פעולות להיום עם ההשפעה הגדולה ביותר.
 

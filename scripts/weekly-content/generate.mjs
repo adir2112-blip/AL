@@ -21,6 +21,7 @@
 
 import { google } from "googleapis";
 import Anthropic from "@anthropic-ai/sdk";
+import { llmClient, llmAvailable } from "../lib/llm.mjs";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -518,7 +519,7 @@ const BUYER_QUESTIONS = [
 ];
 
 async function selectTopic(lowRankQueries, autocompleteSuggestions, bingKeywords, takenTopics, weeklyDemand = []) {
-  const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+  const anthropic = llmClient(Anthropic);
 
   const weeklyBlock = weeklyDemand.length
     ? weeklyDemand.map((q) => {
@@ -688,7 +689,7 @@ const POST_TOOL = {
 };
 
 async function draftPost(topic) {
-  const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+  const anthropic = llmClient(Anthropic);
   const prod = PRODUCTS[topic.product];
 
   const prompt = `אתה כותב פוסט בלוג עבור A.L Systems (אדיר לוי, שדרות), ממוקד בשאילתת החיפוש: "${topic.target_query}".
@@ -1300,7 +1301,7 @@ function plainText(html) {
 }
 
 async function draftRefresh(candidate, takenTopics, extraContext = "") {
-  const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+  const anthropic = llmClient(Anthropic);
   const mainHtml = candidate.html.match(/<main[^>]*>([\s\S]*?)<\/main>/)?.[1] || candidate.html;
   const title = candidate.html.match(/<h1>([^<]+)<\/h1>/)?.[1] || candidate.slug;
   const queriesBlock = candidate.queries

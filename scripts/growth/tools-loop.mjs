@@ -9,6 +9,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import Anthropic from "@anthropic-ai/sdk";
+import { llmClient, llmAvailable } from "../lib/llm.mjs";
 import { google } from "googleapis";
 import { competitorBrief, briefText } from "./serp.mjs";
 
@@ -102,7 +103,7 @@ async function draft(page, html, targets, queries, otherTools) {
   // improvement 1: look at the pages that rank before writing (main target = most impressions)
   const main = [...targets].sort((a, b) => b.impr - a.impr)[0];
   let brief = null; try { brief = await competitorBrief(main.q, "https://al-systems.co.il" + page, plain(html)); } catch (e) { console.warn("brief:", e.message); }
-  const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+  const anthropic = llmClient(Anthropic);
   const title = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1]?.replace(/<[^>]+>/g, "").trim() || page;
   const prompt = `אתה מחזק עמוד של כלי חינמי באתר A.L Systems (al-systems.co.il). הכלי עצמו עובד; אתה מוסיף רק טקסט הסבר ושאלות נפוצות, כדי שהעמוד יעלה בגוגל בחיפושים שבהם הוא כבר מופיע.
 

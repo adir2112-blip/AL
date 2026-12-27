@@ -7,6 +7,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import Anthropic from "@anthropic-ai/sdk";
+import { llmClient, llmAvailable } from "../lib/llm.mjs";
 
 const DIR = path.resolve(import.meta.dirname, "..", "..", "data", "growth");
 const FILE = path.join(DIR, "links.json");
@@ -53,11 +54,11 @@ async function find(client, g, known) {
 
 export async function runSwaps() {
   const led = readJson(FILE, { updated: null, cursor: 0, items: [] });
-  if (!process.env.ANTHROPIC_API_KEY) { console.log("swaps: no API key"); return; }
+  if (!llmAvailable()) { console.log("swaps: no API key"); return; }
   const g = GUIDES[(led.swapCursor || 0) % GUIDES.length];
   const known = new Set(led.items.map((x) => x.domain || domainOf(x.url)).filter(Boolean));
   known.add("al-systems.co.il"); known.add("callio-ai.com"); known.add("stopzkor.co.il");
-  const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+  const client = llmClient(Anthropic);
   let found = [];
   try { found = await find(client, g, known); } catch (e) { console.warn("swaps", g.topic, e.message); }
   let added = 0;
