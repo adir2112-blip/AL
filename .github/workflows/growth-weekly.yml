@@ -40,7 +40,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GOOGLE_SERVICE_ACCOUNT_KEY: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_KEY }}
         run: node scripts/growth/demand.mjs
-      - name: Drop detector (Sunday): open a Claude check for a product whose Google position really fell
+      - name: "Drop detector (Sunday) - open a Claude check for a product whose Google position really fell"
         if: inputs.only == 'drops' || (github.event_name == 'schedule' && steps.dow.outputs.dow == '7')
         env:
           GROWTH_KEY: ${{ secrets.GROWTH_KEY }}
