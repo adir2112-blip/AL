@@ -3782,7 +3782,7 @@
   }
 
   // ---------- weekly: missing demand + link opportunities (data/growth/demand.json, links.json) ----------
-  const LK_STATUS = { new: 'מחכה לשליחה', sent: 'נשלח', replied: '<b>ענו</b>', linked: '<span class="gr-up">קיבלנו קישור</span>', rejected: 'נדחה', no_reply: 'לא ענו' };
+  const LK_STATUS = { pending_approval: '<b>מחכה לאישור שלך</b>', new: 'מחכה לשליחה', sent: 'נשלח', replied: '<b>ענו</b>', linked: '<span class="gr-up">קיבלנו קישור</span>', rejected: 'נדחה', no_reply: 'לא ענו' };
   async function loadWeekly(){
     const get = f => fetch('data/growth/' + f + '?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null);
     const [dm, lk] = await Promise.all([get('demand.json'), get('links.json')]);
@@ -3795,16 +3795,25 @@
     const items = lk ? lk.items || [] : [];
     if (!items.length) { ls.innerHTML = ''; lt.innerHTML = '<tbody><tr><td>החיפוש הראשון ירוץ ביום שני הקרוב.</td></tr></tbody>'; return; }
     const c = st => items.filter(x => x.status === st).length;
-    ls.innerHTML = '<span>מחכות לשליחה: ' + c('new') + '</span><span>נשלחו: ' + c('sent') + '</span><span class="gr-up">קישורים שהתקבלו: ' + c('linked') + '</span>';
-    const order = { new: 0, replied: 1, sent: 2, linked: 3, no_reply: 4, rejected: 5 };
+    ls.innerHTML = (c('pending_approval') ? '<span><b>שת"פ מחכים לאישור שלך: ' + c('pending_approval') + '</b></span>' : '') + '<span>מחכות לשליחה: ' + c('new') + '</span><span>נשלחו: ' + c('sent') + '</span><span class="gr-up">קישורים שהתקבלו: ' + c('linked') + '</span>';
+    const order = { pending_approval: -1, new: 0, replied: 1, sent: 2, linked: 3, no_reply: 4, rejected: 5 };
     lt.innerHTML = '<thead><tr><th>אתר</th><th>לעמוד שלנו</th><th>למה מתאים</th><th>טיוטת פנייה</th><th>מצב</th></tr></thead><tbody>' +
       items.slice().sort((a, b) => (order[a.status] ?? 9) - (order[b.status] ?? 9) || b.date.localeCompare(a.date)).map(x =>
         '<tr><td><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.site || x.domain) + '</a><small>' + esc(x.kind || '') + (x.contact ? ' · ' + esc(x.contact) : ' · אין פרטי קשר גלויים') + '</small></td>' +
         '<td>' + esc(TG_NAMES[x.product] || x.product) + '<small>' + esc(x.page) + '</small><small>״' + esc(x.query) + '״</small></td>' +
         '<td>' + esc(x.why || '') + '</td>' +
         '<td><b>' + esc(x.subject || '') + '</b><small style="white-space:pre-wrap">' + esc(x.draft || '') + '</small></td>' +
-        '<td>' + (LK_STATUS[x.status] || esc(x.status)) + '</td></tr>').join('') + '</tbody>';
+        '<td>' + (LK_STATUS[x.status] || esc(x.status)) + (x.status === 'pending_approval' ? '<div class="lk-acts"><button type="button" class="pos-b go" data-lkok="' + esc(x.id) + '">✓ לשלוח</button><button type="button" class="pos-b" data-lkno="' + esc(x.id) + '">✗ לא</button></div>' : '') + '</td></tr>').join('') + '</tbody>';
   }
+
+  // partnership offers (kind swap) wait for Adir: ✓ -> status new (the link-send routine sends it), ✗ -> rejected
+  document.getElementById('lkTable').addEventListener('click', async e => {
+    const b = e.target.closest('[data-lkok],[data-lkno]'); if (!b) return;
+    const ok = !!b.dataset.lkok, id = b.dataset.lkok || b.dataset.lkno;
+    b.disabled = true;
+    const text = (ok ? 'אישור הצעת שת"פ קישורים: ' : 'דחיית הצעת שת"פ קישורים: ') + 'ב-data/growth/links.json לשנות את הפריט ' + id + ' ל-status ' + (ok ? '"new" (שגרת link-send תשלח אותו כמו שהוא)' : '"rejected" עם note "אדיר דחה"') + ', לשמור, לעשות commit ו-push ל-main.';
+    if (await addAction({ kind: 'run', project: 'al-site', text })) { b.parentNode.innerHTML = ok ? '✓ אושר, יישלח' : '✗ נדחה'; } else b.disabled = false;
+  });
 
   // ---------- routine table (data/ops/routines.json + Supabase ops_runs, owner 18.12.2026) ----------
   const ilDay = (d = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem' }).format(d);
