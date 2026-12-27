@@ -4377,6 +4377,16 @@
     else txt = (good ? '▲ ' : '▼ ') + '<bdi dir="ltr">' + (diff > 0 ? '+' : '') + diff + (prev > 0 ? ' (' + (diff > 0 ? '+' : '') + Math.round(diff / prev * 100) + '%)' : '') + '</bdi>';
     return '<span class="delta ' + (good ? 'up' : 'down') + '">' + txt + '</span>';
   }
+  // "this week / last week / change" cells for the query and page tables.
+  // A week with under 3 impressions is too thin to call a move either way.
+  function weekCells(w){
+    if (!w) return '<td>—</td><td>—</td><td><span class="delta flat">—</span></td>';
+    const c = w.current, p = w.previous;
+    const cp = c ? c.position : null, pp = p ? p.position : null;
+    const thin = (c && c.impressions < 3) || (p && p.impressions < 3);
+    const delta = (cp != null && pp != null && thin) ? '<span class="delta flat" title="מעט מדי הופעות כדי לקבוע">מעט נתונים</span>' : deltaHtml(cp, pp, true);
+    return '<td>' + (cp ?? '—') + '</td><td>' + (pp ?? '—') + '</td><td>' + delta + '</td>';
+  }
   function renderWeekly(data){
     const wrap = document.getElementById('weekWrap');
     const w = data.weekly;
@@ -4568,9 +4578,9 @@
       if (!queries.length) {
         wrap.innerHTML = '<p class="dash-empty">עדיין אין נתוני שאילתות (ייתכן שהאתר עדיין נאסף לאינדקס).</p>';
       } else {
-        let html = '<table class="dash-table"><thead><tr><th>שאילתה</th><th>הופעות</th><th>קליקים</th><th>מיקום ממוצע</th></tr></thead><tbody>';
+        let html = '<table class="dash-table"><thead><tr><th>שאילתה</th><th>מיקום השבוע</th><th>שבוע קודם</th><th>שינוי</th><th>הופעות</th><th>קליקים</th><th>מיקום ממוצע (90 יום)</th></tr></thead><tbody>';
         queries.forEach(q => {
-          html += `<tr><td>${escapeHtml(q.query)}</td><td>${q.impressions}</td><td>${q.clicks}</td><td>${q.position}</td></tr>`;
+          html += `<tr><td>${escapeHtml(q.query)}</td>${weekCells(q.week)}<td>${q.impressions}</td><td>${q.clicks}</td><td>${q.position}</td></tr>`;
         });
         html += '</tbody></table>';
         wrap.innerHTML = html;
@@ -4582,12 +4592,12 @@
         pageWrap.innerHTML = '<p class="dash-empty">עדיין אין נתוני דפים.</p>';
         return;
       }
-      let pageHtml = '<table class="dash-table"><thead><tr><th>דף</th><th>מיקום ממוצע</th><th>הופעות</th><th>קליקים</th><th>שאילתות מובילות</th></tr></thead><tbody>';
+      let pageHtml = '<table class="dash-table"><thead><tr><th>דף</th><th>מיקום השבוע</th><th>שבוע קודם</th><th>שינוי</th><th>מיקום ממוצע (90 יום)</th><th>הופעות</th><th>קליקים</th><th>שאילתות מובילות</th></tr></thead><tbody>';
       pages.forEach(p => {
         const label = p.page.replace('https://al-systems.co.il/', '') || 'דף הבית';
         const posClass = p.position <= 10 ? 'color:#2f7a4f;font-weight:600;' : (p.position <= 20 ? 'color:#b3863a;font-weight:600;' : '');
         const qs = (p.topQueries || []).map(q => escapeHtml(q.query)).join(', ') || '—';
-        pageHtml += `<tr><td>${escapeHtml(label)}</td><td style="${posClass}">${p.position}</td><td>${p.impressions}</td><td>${p.clicks}</td><td>${qs}</td></tr>`;
+        pageHtml += `<tr><td>${escapeHtml(label)}</td>${weekCells(p.week)}<td style="${posClass}">${p.position}</td><td>${p.impressions}</td><td>${p.clicks}</td><td>${qs}</td></tr>`;
       });
       pageHtml += '</tbody></table>';
       pageWrap.innerHTML = pageHtml;
