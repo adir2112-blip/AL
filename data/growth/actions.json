@@ -1244,5 +1244,17 @@
   "pr": 367,
   "by": "claude",
   "rollback": "להסיר את הקישורים מ-split-pdf ומ-pdf-editor"
+ },
+ {
+  "id": "2026-12-27-stopzkor-home-keywords-iphone",
+  "date": "2026-12-27",
+  "type": "strengthen_page",
+  "product": "stopzkor",
+  "page": "/",
+  "metric": "page",
+  "what": "עמוד הבית: הוסר 'הקלטת שיחות אייפון' ממילות המפתח (meta keywords), כי האפליקציה לאנדרואיד בלבד. הטקסט הגלוי לא השתנה. שינוי קטן, ולכן יימדד יחד עם PR 156 מ-24.12",
+  "pr": "https://github.com/azriasolutions-coder/stopzkor/pull/163",
+  "by": "claude",
+  "rollback": "להחזיר את PR 163 (revert)"
  }
 ]
