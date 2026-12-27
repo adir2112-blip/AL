@@ -35,16 +35,24 @@ jobs:
         working-directory: scripts/growth
         run: npm install --no-save
 
+      - name: Install Claude Code CLI (only when the subscription token secret exists)
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          if [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ]; then npm install -g @anthropic-ai/claude-code && claude --version; else echo "No CLAUDE_CODE_OAUTH_TOKEN: scripts use ANTHROPIC_API_KEY"; fi
+
       - name: Competitor brief test
         if: inputs.brief_query != ''
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: node scripts/growth/serp.mjs "${{ inputs.brief_query }}" "https://al-systems.co.il/tools/vat-calculator.html"
 
       - name: Sync, pick tool pages, draft additions
         if: inputs.brief_query == ''
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           GOOGLE_SERVICE_ACCOUNT_KEY: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_KEY }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/growth/tools-loop.mjs

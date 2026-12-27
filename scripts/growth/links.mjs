@@ -10,6 +10,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import Anthropic from "@anthropic-ai/sdk";
+import { llmClient, llmAvailable } from "../lib/llm.mjs";
 
 const DIR = path.resolve(import.meta.dirname, "..", "..", "data", "growth");
 const FILE = path.join(DIR, "links.json");
@@ -69,14 +70,14 @@ async function checkLinked(x) {
 export async function runLinks() {
   const led = readJson(FILE, { updated: null, cursor: 0, items: [] });
   for (const x of led.items) if (x.status === "sent" && (await checkLinked(x))) { x.status = "linked"; x.linked = today(); }
-  if (!process.env.ANTHROPIC_API_KEY) { fs.writeFileSync(FILE, JSON.stringify(led, null, 1) + "\n"); return led; }
+  if (!llmAvailable()) { fs.writeFileSync(FILE, JSON.stringify(led, null, 1) + "\n"); return led; }
   const t = readJson(path.join(DIR, "targets.json"), { products: {} });
   // the searches closest to page 1 first (pos 4-40), one list per product, round-robin
   const lists = Object.entries(t.products || {}).map(([p, l]) => l.filter((x) => x.last?.pos != null && x.last.pos > 3 && x.last.pos <= 60).sort((a, b) => a.last.pos - b.last.pos).map((x) => ({ p, x })));
   const queue = [];
   for (let i = 0; queue.length < 60 && lists.some((l) => l[i]); i++) for (const l of lists) if (l[i]) queue.push(l[i]);
   if (!queue.length) { fs.writeFileSync(FILE, JSON.stringify(led, null, 1) + "\n"); return led; }
-  const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+  const client = llmClient(Anthropic);
   const known = new Set(led.items.map((x) => domainOf(x.url)));
   let added = 0;
   for (let k = 0; k < PER_RUN; k++) {

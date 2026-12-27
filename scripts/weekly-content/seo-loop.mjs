@@ -17,6 +17,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import Anthropic from "@anthropic-ai/sdk";
+import { llmClient, llmAvailable } from "../lib/llm.mjs";
 import { findOpportunities, findLongTail } from "./opportunities.mjs";
 
 process.env.SKIP_MAIN = "1";
@@ -188,7 +189,7 @@ async function actCtr(opp, state) {
   const queries = (await gscRows(daysAgo(31), daysAgo(SETTLE_DAYS), ["query"], [{ dimension: "page", operator: "equals", expression: opp.page }]))
     .sort((a, b) => b.impressions - a.impressions).slice(0, 10)
     .map((r) => `- "${r.keys[0]}" — ${r.impressions} הופעות, ${r.clicks} קליקים, מיקום ${round1(r.position)}`).join("\n");
-  const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+  const anthropic = llmClient(Anthropic);
   const prompt = `אתה משפר את התצוגה בגוגל של עמוד באתר A.L Systems (אדיר לוי, שדרות — מערכות AI לעסקים).
 העמוד מופיע בגוגל במיקום ממוצע ${opp.position}, קיבל ${opp.impressions} הופעות ב-28 ימים אבל רק ${opp.clicks} קליקים. כלומר אנשים רואים אותו ולא לוחצים.
 
@@ -319,7 +320,7 @@ async function main() {
 
   let summary = { act: false };
   const pending = await G.fetchPendingAutoPRHeads();
-  if (!gsc || !process.env.ANTHROPIC_API_KEY) {
+  if (!gsc || !llmAvailable()) {
     summary.reason = "missing credentials";
   } else if (pending.filter((h) => h.startsWith("auto/loop-")).length >= MAX_PENDING_PRS) {
     summary.reason = "loop changes already waiting for review";
