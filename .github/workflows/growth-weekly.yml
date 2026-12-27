@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       only:
-        description: "Run only one part: demand | links (empty = both)"
+        description: "Run only one part: demand | links | drops (empty = demand+links)"
         required: false
         default: ""
 
@@ -35,13 +35,18 @@ jobs:
         id: dow
         run: echo "dow=$(TZ=Asia/Jerusalem date +%u)" >> "$GITHUB_OUTPUT"
       - name: Missing demand (autocomplete minus Search Console)
-        if: inputs.only == 'demand' || (inputs.only != 'links' && (github.event_name != 'schedule' || steps.dow.outputs.dow == '1'))
+        if: inputs.only == 'demand' || (inputs.only != 'links' && inputs.only != 'drops' && (github.event_name != 'schedule' || steps.dow.outputs.dow == '1'))
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GOOGLE_SERVICE_ACCOUNT_KEY: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_KEY }}
         run: node scripts/growth/demand.mjs
+      - name: Drop detector (Sunday): open a Claude check for a product whose Google position really fell
+        if: inputs.only == 'drops' || (github.event_name == 'schedule' && steps.dow.outputs.dow == '7')
+        env:
+          GROWTH_KEY: ${{ secrets.GROWTH_KEY }}
+        run: node scripts/growth/drops.mjs
       - name: Link opportunities
-        if: inputs.only != 'demand'
+        if: inputs.only != 'demand' && inputs.only != 'drops'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: node scripts/growth/links.mjs
@@ -49,7 +54,7 @@ jobs:
         run: |
           git config user.name "al-growth-weekly"
           git config user.email "actions@users.noreply.github.com"
-          for f in data/growth/demand.json data/growth/links.json; do [ -f "$f" ] && git add "$f"; done
+          for f in data/growth/demand.json data/growth/links.json data/growth/drops.json; do [ -f "$f" ] && git add "$f"; done
           if ! git diff --cached --quiet; then
             git commit -m "Growth engine: link opportunities (daily) + missing demand"
             git pull --rebase origin main
