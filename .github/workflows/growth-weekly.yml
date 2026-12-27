@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       only:
-        description: "Run only one part: demand | links | drops (empty = demand+links)"
+        description: "Run only one part: demand | links | drops | swaps (empty = demand+links)"
         required: false
         default: ""
 
@@ -35,7 +35,7 @@ jobs:
         id: dow
         run: echo "dow=$(TZ=Asia/Jerusalem date +%u)" >> "$GITHUB_OUTPUT"
       - name: Missing demand (autocomplete minus Search Console)
-        if: inputs.only == 'demand' || (inputs.only != 'links' && inputs.only != 'drops' && (github.event_name != 'schedule' || steps.dow.outputs.dow == '1'))
+        if: inputs.only == 'demand' || (inputs.only != 'links' && inputs.only != 'drops' && inputs.only != 'swaps' && (github.event_name != 'schedule' || steps.dow.outputs.dow == '1'))
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GOOGLE_SERVICE_ACCOUNT_KEY: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_KEY }}
@@ -45,8 +45,13 @@ jobs:
         env:
           GROWTH_KEY: ${{ secrets.GROWTH_KEY }}
         run: node scripts/growth/drops.mjs
+      - name: "Partnership swaps (Wednesday) - vendors for our comparison guides, each waits for Adir approval"
+        if: inputs.only == 'swaps' || (github.event_name == 'schedule' && steps.dow.outputs.dow == '3')
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node scripts/growth/swaps.mjs
       - name: Link opportunities
-        if: inputs.only != 'demand' && inputs.only != 'drops'
+        if: inputs.only != 'demand' && inputs.only != 'drops' && inputs.only != 'swaps'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: node scripts/growth/links.mjs
