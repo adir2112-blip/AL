@@ -255,6 +255,11 @@
   .td-health.gray{ background:var(--gold-wash); color:var(--ink-faint); }
   .td-health.red{ background:#fbe4e1; color:#8f2f25; border:1px solid #f0b8b0; }
   .td-health span{ background:#fff; border-radius:20px; padding:2px 10px; }
+  .td-mech{ margin:-8px 0 18px; } .td-mech > button.mech-sum{ width:100%; text-align:right; font:inherit; font-family:var(--font-label); font-size:.86rem; border-radius:14px; padding:10px 16px; cursor:pointer; border:1px solid transparent; }
+  .td-mech > button.mech-sum.ok{ background:#eaf5ec; color:#245c33; } .td-mech > button.mech-sum.red{ background:#fbe4e1; color:#8f2f25; border-color:#f0b8b0; } .td-mech > button.mech-sum.gray{ background:var(--gold-wash); color:var(--ink-faint); }
+  .td-mech table{ width:100%; border-collapse:collapse; margin-top:8px; font-size:.82rem; background:#fff; border-radius:12px; overflow:hidden; }
+  .td-mech th, .td-mech td{ padding:7px 10px; border-bottom:1px solid var(--line); text-align:right; vertical-align:top; } .td-mech th{ background:#f8f9fc; font-weight:700; }
+  .td-mech tr.grp td{ background:#f3f4f8; font-weight:800; font-size:.78rem; } .td-mech .m-ok{ color:#1e7d3a; font-weight:800; } .td-mech .m-bad{ color:#b3261e; font-weight:800; } .td-mech-wrap{ overflow-x:auto; }
   .td-sec-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:10px; flex-wrap:wrap; margin:26px 0 12px; }
   .td-sec-head .td-h{ margin:0; }
   .td-h small{ font-family:var(--font-label); font-size:.76rem; font-weight:400; color:var(--ink-faint); margin-inline-start:8px; }
@@ -1070,6 +1075,7 @@
           <nav class="td-subnav"><a href="#today" data-tdsub="main">מחכה לך והשגרה</a><a href="#today-google" data-tdsub="google">מיקום בגוגל</a><a href="#today-proj" data-tdsub="proj">הפרויקטים</a><a href="#today-week" data-tdsub="week">השבוע במספרים</a><a href="#today-areas" data-tdsub="areas">כל האזורים</a></nav>
           <div class="td-kpis" id="tdKpis" data-tdsec="main"></div>
           <div class="td-health gray" id="tdHealth" data-tdsec="main">בודק תקינות...</div>
+          <div class="td-mech" id="tdMech" data-tdsec="main"></div>
           <div class="td-cols" data-tdsec="main">
             <section class="td-box">
               <div class="td-box-head"><h3>מחכה לך</h3><div class="td-chips" id="tdChips"></div></div>
@@ -2151,9 +2157,31 @@
     if (actions.some(a => a.status === 'pending' || a.status === 'running')) pollActions();
     if (tdBoard.openProj) openProject(tdBoard.openProj, true);
   }
+  // every mechanism that runs by itself (owner 27.12.2026), from C:\ClaudeHub\ops\mechanisms.mjs via ops_health "mech:" rows
+  let mechOpen = false;
+  function renderMech(){
+    const el = document.getElementById('tdMech'); if (!el) return;
+    const M = tdBoard.health.filter(x => String(x.id).startsWith('mech:')).map(x => { const [last, res, url, every] = String(x.detail || '').split('|'); return { ...x, last, res, url, every }; });
+    if (!M.length) { el.innerHTML = '<button type="button" class="mech-sum gray" disabled>⚙ טבלת המנגנונים תתמלא בבדיקה הבאה מהמחשב (עד 30 דקות)</button>'; return; }
+    const bad = M.filter(x => !x.ok), checked = M.reduce((m, x) => Math.max(m, new Date(x.checked_at).getTime()), 0);
+    const age = s => { if (!s) return '—'; const t = new Date(s).getTime(), m = Math.round((Date.now() - t) / 60000); return m < 60 ? 'לפני ' + m + ' דק׳' : m < 1440 ? 'לפני ' + Math.round(m / 60) + ' שע׳' : ddmm(new Date(t).toLocaleDateString('en-CA', { timeZone: 'Asia/Jerusalem' })) + ' (לפני ' + Math.round(m / 1440) + ' ימים)'; };
+    let html = '<button type="button" class="mech-sum ' + (bad.length ? 'red' : 'ok') + '" data-mech>' + (bad.length
+      ? '⚙ <b>' + bad.length + ' מתוך ' + M.length + ' מנגנונים דורשים טיפול:</b> ' + bad.map(x => esc(x.name)).join(' · ')
+      : '⚙ כל ' + M.length + ' המנגנונים רצים כמו שצריך') + ' · נבדק ' + tdAge(checked) + ' · ' + (mechOpen ? 'הסתר ▲' : 'לפירוט ▼') + '</button>';
+    if (mechOpen) {
+      const groups = [...new Set(M.map(x => x.project))];
+      html += '<div class="td-mech-wrap"><table><thead><tr><th>מנגנון</th><th>כל כמה</th><th>ריצה אחרונה</th><th>תוצאה</th><th>מצב</th></tr></thead><tbody>' +
+        groups.map(g => '<tr class="grp"><td colspan="5">' + esc(g) + '</td></tr>' + M.filter(x => x.project === g).sort((a, b) => a.ok - b.ok).map(x =>
+          '<tr><td>' + (x.url ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.name) + '</a>' : esc(x.name)) + '</td><td>' + esc(x.every || '') + '</td><td>' + age(x.last) + '</td><td>' + esc(x.res || '—') + '</td><td class="' + (x.ok ? 'm-ok">✓ תקין' : 'm-bad">✗ לבדוק') + '</td></tr>').join('')).join('') +
+        '</tbody></table></div>';
+    }
+    el.innerHTML = html;
+  }
+  document.getElementById('tdMech').addEventListener('click', e => { if (e.target.closest('[data-mech]')) { mechOpen = !mechOpen; renderMech(); } });
   function renderProjBoard(){
     // is everything up
-    const hEl = document.getElementById('tdHealth'), h = tdBoard.health, bad = h.filter(x => !x.ok);
+    const hEl = document.getElementById('tdHealth'), h = tdBoard.health.filter(x => !String(x.id).startsWith('mech:')), bad = h.filter(x => !x.ok);
+    renderMech();
     const last = h.reduce((m, x) => Math.max(m, new Date(x.checked_at).getTime()), 0), stale = last && Date.now() - last > 40 * 60000;
     hEl.className = 'td-health ' + (!h.length ? 'gray' : bad.length ? 'red' : stale ? 'gray' : 'ok');
     hEl.innerHTML = !h.length ? 'בדיקת התקינות עוד לא רצה.'
