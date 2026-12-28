@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>הדגמה: מערכת למשרד רואה חשבון | A.L Systems</title>
+<script src="../demo-analytics.js"></script>
+<meta name="robots" content="noindex, follow">
+<meta name="description" content="הדגמה חיה של מערכת למשרד רואה חשבון: איסוף מסמכים מלקוחות בוואטסאפ, מעקב מי שלח ומי לא, מועדי הגשה ותיק לקוח. כל הנתונים מדומים.">
+<link rel="icon" href="../crm/logo.webp">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap');
+:root{--bg:#f3f3f1;--card:#fff;--line:#e0deeb;--line2:#cbc8db;--tx:#111827;--tx2:#4b5568;--tx3:#9ca3af;
+--ac:#0f766e;--ac-lt:#f0fdfa;--ac-dk:#115e59;--green:#15803d;--green-lt:#f0fdf4;--amber:#b45309;--amber-lt:#fffbeb;
+--red:#b91c1c;--red-lt:#fef2f2;--blue:#1d4ed8;--blue-lt:#eff4ff;--teal:#0f766e;--teal-lt:#f0fdfa;
+--r:12px;--sh:0 1px 3px rgba(15,23,42,.06),0 2px 8px rgba(15,23,42,.04);--sh2:0 8px 32px rgba(15,23,42,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:'Heebo',sans-serif;background:var(--bg);color:var(--tx);font-size:14px;line-height:1.5;direction:rtl}
+button{font-family:inherit;cursor:pointer}
+input,select{font-family:inherit;font-size:14px}
+.demo-bar{background:#fef3c7;color:#78350f;text-align:center;font-size:13px;padding:7px 12px;border-bottom:1px solid #fde68a}
+.top{height:58px;background:linear-gradient(135deg,#1f2937 0%,#134e4a 55%,#0f766e 100%);display:flex;align-items:center;padding:0 18px;gap:4px;position:sticky;top:0;z-index:20;box-shadow:0 2px 14px rgba(15,23,42,.35);overflow-x:auto}
+.brand{color:#fff;font-weight:800;font-size:16px;margin-left:12px;padding-left:14px;border-left:1px solid rgba(255,255,255,.2);white-space:nowrap;display:flex;align-items:center;gap:8px}
+.brand i{width:8px;height:8px;border-radius:50%;background:#5eead4;box-shadow:0 0 6px #5eead4;display:inline-block}
+.nav{color:rgba(255,255,255,.82);background:none;border:0;padding:8px 12px;border-radius:8px;font-size:14px;font-weight:500;white-space:nowrap}
+.nav:hover{background:rgba(255,255,255,.1);color:#fff}
+.nav.on{background:rgba(255,255,255,.2);color:#fff;font-weight:700}
+.nav .cnt{background:#f87171;color:#fff;border-radius:9px;font-size:11px;padding:0 6px;margin-right:4px}
+.types{display:flex;gap:6px;justify-content:center;padding:10px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap;font-size:13px;align-items:center}
+.types button{border:1px solid var(--line2);background:#fff;border-radius:20px;padding:4px 14px;font-size:13px}
+.types button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{max-width:1180px;margin:0 auto;padding:22px 18px 90px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.head h1{font-size:22px;font-weight:800}
+.head .s{color:var(--tx2);font-size:13px}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-weight:600;font-size:14px}
+.btn:hover{background:var(--ac-dk)}
+.btn.g{background:#fff;color:var(--tx);border:1px solid var(--line2)}
+.btn.sm{padding:5px 10px;font-size:13px}
+.btn.wa{background:#16a34a}
+.grid{display:grid;gap:14px}
+.k4{grid-template-columns:repeat(4,1fr)}
+.k2{grid-template-columns:1.4fr 1fr}
+@media(max-width:900px){.k4{grid-template-columns:repeat(2,1fr)}.k2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:16px}
+.card h3{font-size:15px;font-weight:700;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.kpi .v{font-size:28px;font-weight:800}
+.kpi .l{color:var(--tx2);font-size:13px}
+.kpi .d{font-size:12px;margin-top:2px}
+.up{color:var(--green)}.dn{color:var(--red)}
+table{width:100%;border-collapse:collapse}
+th{text-align:right;font-size:12px;color:var(--tx3);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid #f3f2f8;vertical-align:middle}
+tr.click:hover td{background:#faf9fd;cursor:pointer}
+.tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:12px;font-weight:600;white-space:nowrap}
+.t-new{background:var(--blue-lt);color:var(--blue)}
+.t-work{background:var(--amber-lt);color:var(--amber)}
+.t-ok{background:var(--green-lt);color:var(--green)}
+.t-late{background:var(--red-lt);color:var(--red)}
+.t-ac{background:var(--ac-lt);color:var(--ac)}
+.t-src{background:#f1f5f9;color:#334155}
+.muted{color:var(--tx3);font-size:12px}
+.late{color:var(--red);font-weight:600}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid var(--line2);background:#fff;border-radius:20px;padding:4px 12px;font-size:13px}
+.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.kan{grid-template-columns:repeat(4,1fr);align-items:start}
+@media(max-width:900px){.kan{grid-template-columns:1fr}}
+.col{background:#faf9fd;border:1px solid var(--line);border-radius:var(--r);padding:10px;min-height:120px}
+.col h4{font-size:13px;margin-bottom:8px;display:flex;justify-content:space-between}
+.deal{background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px;margin-bottom:8px;font-size:13px;box-shadow:var(--sh)}
+.deal b{display:block}
+.cal .slot{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #f3f2f8;align-items:center}
+.cal .h{font-weight:800;color:var(--ac);width:48px;flex-shrink:0}
+.feed div{padding:8px 0;border-bottom:1px solid #f3f2f8;font-size:13px}
+#modal{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:14px}
+#modal.on{display:flex}
+.mbox{background:#fff;border-radius:16px;box-shadow:var(--sh2);width:min(560px,100%);max-height:90vh;overflow:auto;padding:20px}
+.mbox h2{font-size:18px;margin-bottom:12px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f label{font-size:12px;color:var(--tx2);display:block;margin-bottom:3px}
+.f input,.f select{width:100%;border:1px solid var(--line2);border-radius:8px;padding:8px}
+.wa-box{background:#e7fbe9;border:1px solid #bbf7d0;border-radius:10px;padding:12px;white-space:pre-line;font-size:13px;margin:10px 0}
+#toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%) translateY(20px);background:#111827;color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;transition:.25s;z-index:60;pointer-events:none}
+#toast.on{opacity:1;transform:translateX(-50%)}
+.cta{position:fixed;bottom:0;left:0;right:0;background:#111827;color:#fff;display:flex;justify-content:center;align-items:center;gap:14px;padding:11px 14px;z-index:30;flex-wrap:wrap;font-size:14px}
+.cta a{background:#2dd4bf;color:#042f2e;font-weight:800;text-decoration:none;border-radius:8px;padding:7px 14px}
+.tip{background:var(--ac-lt);border:1px solid #99f6e4;color:#134e4a;border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:14px}
+
+.cta a.tel{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
+.kan5{grid-template-columns:repeat(5,1fr)}@media(max-width:1000px){.kan5{grid-template-columns:1fr}}.plate{display:inline-block;background:#facc15;color:#111;border:1px solid #a16207;border-radius:4px;padding:0 6px;font-weight:800;font-size:12px;letter-spacing:.5px;direction:ltr}
+.prog{height:6px;background:#eef2f1;border-radius:4px;overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;background:var(--ac)}
+.doc{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #f3f2f8;font-size:13px}
+</style>
+</head>
+<body>
+<div class="demo-bar"><b>מצב הדגמה</b> · מערכת לדוגמה למשרד רואה חשבון. כל השמות, המסמכים והסכומים מדומים, ושום הודעה לא נשלחת באמת.</div>
+<div class="top" id="top"></div>
+<main id="app"></main>
+<div id="modal"><div class="mbox" id="mbox"></div></div>
+<div id="toast"></div>
+<div class="cta">רוצים מערכת כזאת, מותאמת למשרד שלכם? אפיון וגרסה ראשונה בלי עלות. <a href="https://wa.me/972509143496?text=%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%93%D7%9E%D7%95%20%D7%9C%D7%A8%D7%95%D7%90%D7%94%20%D7%97%D7%A9%D7%91%D7%95%D7%9F" target="_blank" rel="noopener">וואטסאפ</a><a class="tel" href="tel:0509143496">התקשרו: 050-9143496</a></div>
+<script>
+(function(){
+var DEMO='cheshbon';
+var $=function(s){return document.querySelector(s)};
+var NOW=new Date();
+var DAYS=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+function dd(off){var x=new Date(NOW.getTime()+off*864e5);return ('0'+x.getDate()).slice(-2)+'.'+('0'+(x.getMonth()+1)).slice(-2)}
+function esc(s){return String(s).replace(/[<>&"]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]})}
+var ils=function(n){return n.toLocaleString('he-IL')+' ₪'};
+function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},2800)}
+function kpi(v,l,d){return '<div class="card kpi"><div class="v">'+v+'</div><div class="l">'+l+'</div><div class="d">'+d+'</div></div>'}
+var BRAND='משרד כהן ושות׳ - רואי חשבון';
+var STAGES=['מחכים למסמכים','התקבל חלקית','בעבודה','מוכן לחתימת הלקוח','דווח'];
+var CL=[
+ {id:1,n:'אורי מלכה',biz:'חשמלאי, עוסק מורשה',ph:'052-4418230',task:'דוח מע״מ דו-חודשי',st:0,due:4,docs:[['חשבוניות הכנסה',0],['קבלות הוצאות',0],['דפי בנק',0]],pings:2,fee:450},
+ {id:2,n:'שירן לוי',biz:'מספרה, עוסק מורשה',ph:'050-7712093',task:'דוח מע״מ דו-חודשי',st:1,due:4,docs:[['חשבוניות הכנסה',1],['קבלות הוצאות',0],['דפי בנק',1]],pings:1,fee:450},
+ {id:3,n:'גלעד אברהם',biz:'יועץ, עוסק פטור',ph:'054-3390125',task:'דוח שנתי',st:1,due:21,docs:[['טופס 106',1],['אישור ניכוי מס',0],['קבלות תרומה',0],['דוח הכנסות',1]],pings:0,fee:1200},
+ {id:4,n:'בניה ושיפוצים י.ד בע״מ',biz:'חברה בע״מ',ph:'053-6620471',task:'מקדמות + ניכויים',st:2,due:4,docs:[['דוח שכר',1],['חשבוניות',1]],pings:0,fee:900},
+ {id:5,n:'נטלי ביטון',biz:'קוסמטיקאית, עוסק פטור',ph:'058-4471902',task:'הצהרת הכנסות שנתית',st:3,due:9,docs:[['קבלות',1],['דפי בנק',1]],pings:0,fee:350},
+ {id:6,n:'דוד עמר',biz:'פיצרייה, עוסק מורשה',ph:'052-8803317',task:'דוח מע״מ חודשי',st:0,due:4,docs:[['דוח קופה',0],['חשבוניות ספקים',0]],pings:3,fee:600},
+ {id:7,n:'רון שטרית',biz:'שכיר + השכרת דירה',ph:'054-7718823',task:'החזר מס',st:4,due:0,docs:[['טופס 106',1],['חוזה שכירות',1]],pings:0,fee:500}
+];
+var DL=[
+ {d:4,t:'דוחות מע״מ ומקדמות',c:'4 לקוחות',ok:1},
+ {d:9,t:'הצהרות הכנסה של עוסקים פטורים',c:'2 לקוחות',ok:1},
+ {d:12,t:'דוח ניכויים (102)',c:'3 חברות',ok:2},
+ {d:21,t:'דוחות שנתיים, סבב ראשון',c:'11 לקוחות',ok:4},
+ {d:34,t:'אישורי ניהול ספרים לחידוש',c:'5 לקוחות',ok:0}
+];
+var FEED=['10:40 · שירן לוי שלחה 2 צילומי חשבוניות בוואטסאפ, נשמרו בתיק','10:05 · גלעד אברהם שלח טופס 106','09:30 · נשלחה תזכורת שנייה לדוד עמר על דוח הקופה','08:30 · 4 דוחות מע״מ בעוד 4 ימים, 2 עדיין בלי מסמכים','אתמול · נטלי ביטון: הדוח מוכן לחתימה, נשלח לה קישור'];
+var view='dash';
+var VIEWS=[['dash','לוח בקרה'],['board','לקוחות לפי שלב'],['dl','מועדי הגשה'],['docs','מסמכים חסרים']];
+function missing(c){return c.docs.filter(function(d){return !d[1]}).length}
+function stuck(){return CL.filter(function(c){return c.st<2&&missing(c)})}
+function nav(){$('#top').innerHTML='<div class="brand"><i></i>'+BRAND+'</div>'+VIEWS.map(function(x){var c=x[0]==='docs'?stuck().length:0;return '<button class="nav'+(view===x[0]?' on':'')+'" data-v="'+x[0]+'">'+x[1]+(c?'<span class="cnt">'+c+'</span>':'')+'</button>'}).join('')}
+function dueTxt(c){return c.due?('<span class="'+(c.due<=5?'late':'')+'">'+dd(c.due)+' · עוד '+c.due+' ימים</span>'):'<span class="tag t-ok">דווח</span>'}
+function V_dash(){
+ var m=CL.reduce(function(a,c){return a+missing(c)},0);
+ return '<div class="head"><div><h1>בוקר טוב, משרד כהן</h1><div class="s">יום '+DAYS[NOW.getDay()]+' '+dd(0)+' · זה מה שמחכה היום</div></div><button class="btn" id="addC">+ לקוח חדש</button></div>'+
+ '<div class="grid k4">'+
+ kpi(stuck().length,'לקוחות שעוד לא שלחו הכול','<span class="dn">'+m+' מסמכים חסרים</span>')+
+ kpi(CL.filter(function(c){return c.due&&c.due<=5}).length,'דיווחים בעוד 5 ימים','<span class="dn">מועד: '+dd(4)+'</span>')+
+ kpi(CL.filter(function(c){return c.st===3}).length,'מוכנים לחתימת לקוח','<span class="muted">קישור לחתימה נשלח</span>')+
+ kpi(ils(CL.reduce(function(a,c){return a+c.fee},0)),'שכר טרחה החודש','<span class="up">'+CL.filter(function(c){return c.st===4}).length+' שולמו</span>')+
+ '</div><div class="grid k2" style="margin-top:14px">'+
+ '<div class="card"><h3>לטפל עכשיו <button class="btn sm wa" id="pingAll">תזכורת לכל מי שחסר לו</button></h3><table>'+stuck().map(function(c){return '<tr class="click" data-c="'+c.id+'"><td><b>'+c.n+'</b><div class="muted">'+c.task+'</div></td><td><span class="tag t-late">חסרים '+missing(c)+'</span></td><td>'+dueTxt(c)+'</td></tr>'}).join('')+'</table></div>'+
+ '<div class="card"><h3>מה קרה הבוקר</h3><div class="feed">'+FEED.map(function(f){return '<div>'+f+'</div>'}).join('')+'</div></div></div>'}
+function V_board(){
+ return '<div class="head"><div><h1>לקוחות לפי שלב</h1><div class="s">כל לקוח והדיווח הבא שלו. לחיצה פותחת את התיק עם המסמכים שהתקבלו ומה עוד חסר</div></div><button class="btn" id="addC">+ לקוח חדש</button></div>'+
+ '<div class="grid kan5">'+STAGES.map(function(s,i){var L=CL.filter(function(c){return c.st===i});return '<div class="col"><h4>'+s+'<span class="muted">'+L.length+'</span></h4>'+L.map(function(c){var have=c.docs.length-missing(c);return '<div class="deal click" data-c="'+c.id+'" style="cursor:pointer"><b>'+c.n+'</b><div class="muted">'+c.task+'</div><div class="muted">'+dueTxt(c)+'</div><div class="prog"><i style="width:'+Math.round(have/c.docs.length*100)+'%"></i></div><div class="muted">'+have+' מתוך '+c.docs.length+' מסמכים</div></div>'}).join('')+'</div>'}).join('')+'</div>'}
+function V_dl(){
+ return '<div class="head"><div><h1>מועדי הגשה</h1><div class="s">כל המועדים של כל הלקוחות במקום אחד, עם כמה כבר מוכנים</div></div></div>'+
+ '<div class="card cal">'+DL.map(function(a){var n=parseInt(a.c);return '<div class="slot"><div class="h">'+dd(a.d)+'</div><div style="flex:1"><b>'+a.t+'</b><div class="muted">'+a.c+' · '+a.ok+' מוכנים</div><div class="prog"><i style="width:'+Math.round(a.ok/n*100)+'%"></i></div></div><span class="tag '+(a.d<=5?'t-late':a.d<=14?'t-work':'t-src')+'">עוד '+a.d+' ימים</span></div>'}).join('')+'</div>'}
+function V_docs(){
+ return '<div class="head"><div><h1>מסמכים חסרים</h1><div class="s">המערכת יודעת מה כל לקוח צריך לשלוח, ומזכירה לו בוואטסאפ עד שהכול מגיע. בלי לרדוף אחרי אף אחד בטלפון</div></div><button class="btn wa" id="pingAll">תזכורת לכולם</button></div>'+
+ '<div class="tip">הלקוח מצלם את החשבונית בטלפון ושולח בוואטסאפ, והיא נשמרת אוטומטית בתיק שלו לפי חודש.</div>'+
+ '<div class="card" style="padding:6px 6px 0;overflow-x:auto"><table><tr><th>לקוח</th><th>מה חסר</th><th>מועד</th><th>תזכורות</th><th></th></tr>'+
+ stuck().map(function(c){return '<tr><td><b>'+c.n+'</b><div class="muted">'+c.biz+'</div></td><td>'+c.docs.filter(function(d){return !d[1]}).map(function(d){return d[0]}).join(', ')+'</td><td>'+dueTxt(c)+'</td><td>'+(c.pings?c.pings+' נשלחו':'—')+'</td><td><button class="btn sm wa" data-ping="'+c.id+'">הזכר בוואטסאפ</button></td></tr>'}).join('')+'</table></div>'}
+function openModal(h){$('#mbox').innerHTML=h;$('#modal').classList.add('on')}
+function closeModal(){$('#modal').classList.remove('on')}
+$('#modal').onclick=function(e){if(e.target.id==='modal')closeModal()};
+function C(id){return CL.filter(function(x){return x.id==id})[0]}
+function pingText(c){var first=c.n.split(' ')[0];return 'היי '+first+', כאן '+BRAND.split(' - ')[0]+' 📄\nל'+c.task+' (מועד '+dd(c.due)+') חסרים לנו עדיין:\n'+c.docs.filter(function(d){return !d[1]}).map(function(d){return '• '+d[0]}).join('\n')+'\nאפשר פשוט לצלם ולשלוח כאן. תודה!'}
+function cModal(id){var c=C(id);
+ var h='<h2>'+c.n+'</h2><div class="muted" style="margin-bottom:8px">'+c.biz+' · '+c.ph+' · שלב: <b>'+STAGES[c.st]+'</b></div><div class="card" style="box-shadow:none;margin-bottom:10px"><b>'+c.task+'</b> · '+dueTxt(c)+'</div><b>מסמכים</b>'+
+ c.docs.map(function(d,i){return '<div class="doc"><span>'+d[0]+'</span>'+(d[1]?'<span class="tag t-ok">התקבל</span>':'<button class="btn sm g" data-got="'+c.id+'_'+i+'">סמן שהתקבל</button>')+'</div>'}).join('');
+ if(missing(c)&&c.st<2)h+='<b style="display:block;margin-top:12px">התזכורת שהלקוח יקבל</b><div class="wa-box">'+pingText(c)+'</div><div class="row"><button class="btn wa" data-ping="'+c.id+'">שלח תזכורת</button><button class="btn g" id="cl">סגור</button></div>';
+ else if(c.st<3)h+='<div class="row" style="margin-top:12px"><button class="btn" data-ready="'+c.id+'">הדוח מוכן: שלח ללקוח לחתימה</button><button class="btn g" id="cl">סגור</button></div>';
+ else if(c.st===3)h+='<div class="wa-box">היי '+c.n.split(' ')[0]+', הדוח מוכן ✍️\nאפשר לעבור ולחתום כאן: (קישור)\nאחרי החתימה נגיש אותו.</div><div class="row"><button class="btn" data-sent="'+c.id+'">הלקוח חתם: סמן כדווח</button><button class="btn g" id="cl">סגור</button></div>';
+ else h+='<div class="row" style="margin-top:12px"><button class="btn g" id="cl">סגור</button></div>';
+ h+='<div class="muted" style="margin-top:8px">בהדגמה ההודעות לא נשלחות באמת.</div>';openModal(h)}
+function addModal(){openModal('<h2>לקוח חדש</h2><div class="f"><div><label>שם הלקוח או העסק</label><input id="nN" placeholder="שם"></div><div><label>טלפון</label><input id="nP" placeholder="05X-XXXXXXX"></div><div><label>סוג</label><select id="nB"><option>עוסק פטור</option><option>עוסק מורשה</option><option>חברה בע״מ</option><option>שכיר</option></select></div><div><label>דיווח</label><select id="nT"><option>דוח מע״מ דו-חודשי</option><option>דוח שנתי</option><option>החזר מס</option></select></div></div><div class="row" style="margin-top:14px"><button class="btn" id="saveC">הוסף לקוח</button><button class="btn g" id="cl">ביטול</button></div><div class="muted" style="margin-top:8px">הלקוח מקבל בוואטסאפ רשימה של המסמכים שצריך לשלוח (בהדגמה לא נשלח).</div>')}
+function track(){var i=0;VIEWS.forEach(function(v,j){if(v[0]===view)i=j});if(window.demoTrack)try{demoTrack(DEMO,i+1,VIEWS[i][1])}catch(e){}}
+document.addEventListener('click',function(e){var t=e.target.closest('[data-v],[data-c],[data-got],[data-ping],[data-ready],[data-sent],#cl,#addC,#saveC,#pingAll');if(!t)return;
+ if(t.dataset.v){view=t.dataset.v;render();track();return}
+ if(t.id==='cl')return closeModal();
+ if(t.id==='addC')return addModal();
+ if(t.id==='saveC'){var tk=$('#nT').value;var docs=tk==='דוח שנתי'?[['טופס 106',0],['אישורי ניכוי',0],['קבלות תרומה',0]]:tk==='החזר מס'?[['טופס 106',0],['אישורים נוספים',0]]:[['חשבוניות הכנסה',0],['קבלות הוצאות',0]];var c={id:Date.now(),n:esc($('#nN').value.trim()||'לקוח חדש'),biz:esc($('#nB').value),ph:esc($('#nP').value||'—'),task:tk,st:0,due:14,docs:docs,pings:0,fee:450};CL.unshift(c);FEED.unshift('עכשיו · נפתח תיק ל'+c.n+', נשלחה רשימת מסמכים');closeModal();view='board';render();track();return cModal(c.id)}
+ if(t.dataset.c)return cModal(t.dataset.c);
+ if(t.dataset.got){var p=t.dataset.got.split('_');var c1=C(p[0]);c1.docs[+p[1]][1]=1;if(!missing(c1)&&c1.st<2){c1.st=2;toast('כל המסמכים התקבלו. התיק עבר ל"בעבודה"')}else if(c1.st===0)c1.st=1;FEED.unshift('עכשיו · '+c1.n+': התקבל '+c1.docs[+p[1]][0]);render();return cModal(c1.id)}
+ if(t.dataset.ping){var c2=C(t.dataset.ping);c2.pings++;FEED.unshift('עכשיו · נשלחה תזכורת ל'+c2.n);render();closeModal();toast('נשלחה תזכורת ל'+c2.n+' (בהדגמה)');return}
+ if(t.id==='pingAll'){var n=stuck().length;stuck().forEach(function(c){c.pings++});render();toast('נשלחו '+n+' תזכורות, כל לקוח עם הרשימה שלו (בהדגמה)');return}
+ if(t.dataset.ready){var c3=C(t.dataset.ready);c3.st=3;FEED.unshift('עכשיו · '+c3.n+': נשלח קישור לחתימה');render();toast('הלקוח קיבל קישור לחתימה (בהדגמה)');return cModal(c3.id)}
+ if(t.dataset.sent){var c4=C(t.dataset.sent);c4.st=4;c4.due=0;FEED.unshift('עכשיו · '+c4.n+': דווח');render();closeModal();toast('דווח. הלקוח קיבל אישור ובקשה לשכר טרחה (בהדגמה)');return}
+});
+function render(){nav();$('#app').innerHTML={dash:V_dash,board:V_board,dl:V_dl,docs:V_docs}[view]()}
+render();track();
+})();
+</script>
+</body>
+</html>
