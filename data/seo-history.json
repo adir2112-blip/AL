@@ -2656,7 +2656,7 @@
     "avgPosition": 52.9,
     "clicks": 1,
     "impressions": 104,
-    "provisional": true,
+    "provisional": false,
     "queries": 49,
     "top10": 6,
     "topQueries": [
@@ -2689,6 +2689,47 @@
         "clicks": 0,
         "impressions": 2,
         "position": 59
+      }
+    ]
+  },
+  {
+    "date": "2026-12-26",
+    "avgPosition": 52.6,
+    "clicks": 0,
+    "impressions": 102,
+    "provisional": true,
+    "queries": 38,
+    "top10": 3,
+    "topQueries": [
+      {
+        "query": "crm לעסקים קטנים",
+        "clicks": 0,
+        "impressions": 14,
+        "position": 75.4
+      },
+      {
+        "query": "איך בוחרים מערכת ניהול מסמכים",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 10.3
+      },
+      {
+        "query": "חישוב מעמ",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 75
+      },
+      {
+        "query": "שעון שעות עבודה",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 52.8
+      },
+      {
+        "query": "תוכנת crm לעסק קטן",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 73.8
       }
     ]
   }
