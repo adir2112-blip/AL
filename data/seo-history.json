@@ -2697,7 +2697,7 @@
     "avgPosition": 52.6,
     "clicks": 0,
     "impressions": 102,
-    "provisional": true,
+    "provisional": false,
     "queries": 38,
     "top10": 3,
     "topQueries": [
@@ -2730,6 +2730,47 @@
         "clicks": 0,
         "impressions": 4,
         "position": 73.8
+      }
+    ]
+  },
+  {
+    "date": "2026-12-27",
+    "avgPosition": 52.9,
+    "clicks": 1,
+    "impressions": 95,
+    "provisional": true,
+    "queries": 35,
+    "top10": 4,
+    "topQueries": [
+      {
+        "query": "crm לעסקים קטנים",
+        "clicks": 0,
+        "impressions": 13,
+        "position": 76.7
+      },
+      {
+        "query": "תוכנה למילוי טפסים",
+        "clicks": 0,
+        "impressions": 5,
+        "position": 83.8
+      },
+      {
+        "query": "חישוב מעמ",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 64.3
+      },
+      {
+        "query": "מערכת crm לעסקים קטנים",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 81.3
+      },
+      {
+        "query": "מחיר השכרת חניה בבית משותף",
+        "clicks": 1,
+        "impressions": 3,
+        "position": 4
       }
     ]
   }
