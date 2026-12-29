@@ -1272,5 +1272,17 @@
   "pr": "https://github.com/azriasolutions-coder/stopzkor/pull/163",
   "by": "claude",
   "rollback": "להחזיר את PR 163 (revert)"
+ },
+ {
+  "id": "2026-12-29-parkingcar-new_page--chanaya-pratit-bebinyan-meshutaf",
+  "date": "2026-12-29",
+  "type": "new_page",
+  "product": "parkingcar",
+  "page": "/chanaya-pratit-bebinyan-meshutaf",
+  "metric": "page",
+  "what": "לבנות באתר ParkingCar עמוד ״חניה פרטית בבניין משותף: האם מותר להשכיר אותה לשכנים ומה לבדוק בתקנון הבית״. העמוד ייפתח בתשובה ישירה של שתי שורות, ויכלול: ההבדל בין חניה צמודה לחניה ברכוש המשותף, מה לבדוק בתקנון ומול ועד הבית, ואיך מתאמים עם השכנים. בעמוד יופיעו קישורים ל-/haskarat-chanaya-pratit (עוגן ״השכרת חניה פרטית״) ול-/kama-ole-lehaskir-chanaya-bebinyan (עוגן ״כמה עולה להשכיר חניה בבניין״), כפתור הרשמה לבעלי חניה בראש העמוד ובסופו, וציון שהשירות מתחיל באשקלון. העמוד יתווסף ל-sitemap. בלי פרק צעדי השכרה, כדי שלא יתחרה בעמוד ההשכרה הקיים, ובלי ייעוץ משפטי מומצא.",
+  "pr": "https://github.com/adir2112-blip/ParkingCar/pull/13",
+  "by": "executor",
+  "rollback": "להחזיר את ה-PR (revert)"
  }
 ]
