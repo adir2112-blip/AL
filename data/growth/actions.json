@@ -316,7 +316,23 @@
   "what": "להוסיף בראש העמוד פרק קצר ״מה זה ניתוח לקוחות ולמה להתחיל מהשיחות״ עם הגדרה ישירה. במקביל, בעמוד /blog/call-analysis-phone-sales-businesses להוסיף קישור אליו עם העוגן ״ניתוח לקוחות״, כדי ששני העמודים יפסיקו להתחרות על אותו חיפוש.",
   "pr": "https://github.com/adir2112-blip/callio/pull/96",
   "by": "executor",
-  "rollback": "להחזיר את ה-PR (revert)"
+  "rollback": "להחזיר את ה-PR (revert)",
+  "check14": {
+   "at": "2026-12-29",
+   "before": {
+    "clicks": 0,
+    "impressions": 5,
+    "position": 33.8,
+    "scope": "page"
+   },
+   "after": {
+    "clicks": 0,
+    "impressions": 3,
+    "position": 15,
+    "scope": "page"
+   },
+   "verdict": "flat"
+  }
  },
  {
   "id": "2026-12-13-callio-strengthen_page--blog-remote-support-troubleshooting-cal",

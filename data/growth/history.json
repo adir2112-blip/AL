@@ -2743,6 +2743,68 @@
    "tools": {
     "cta": 1,
     "promo_view": 1
+   },
+   "al": {
+    "clicks": 1,
+    "impressions": 95,
+    "position": 52.9
+   },
+   "callio": {
+    "clicks": 0,
+    "impressions": 31,
+    "position": 17.5
+   },
+   "stopzkor": {
+    "clicks": 0,
+    "impressions": 64,
+    "position": 17.8
+   },
+   "parkingcar": {
+    "clicks": 0,
+    "impressions": 0,
+    "position": 0
+   },
+   "al_tools": {
+    "clicks": 0,
+    "impressions": 40,
+    "position": 60.7
+   },
+   "al_tool_pages": {
+    "/tools/barcode-generator.html": {
+     "clicks": 0,
+     "impressions": 2,
+     "position": 31
+    },
+    "/tools/digital-business-card.html": {
+     "clicks": 0,
+     "impressions": 1,
+     "position": 10
+    },
+    "/tools/merge-pdf.html": {
+     "clicks": 0,
+     "impressions": 4,
+     "position": 70.8
+    },
+    "/tools/pdf-editor.html": {
+     "clicks": 0,
+     "impressions": 6,
+     "position": 83.5
+    },
+    "/tools/split-pdf.html": {
+     "clicks": 0,
+     "impressions": 1,
+     "position": 27
+    },
+    "/tools/vat-calculator.html": {
+     "clicks": 0,
+     "impressions": 14,
+     "position": 64.7
+    },
+    "/tools/work-hours-calculator.html": {
+     "clicks": 0,
+     "impressions": 12,
+     "position": 53.3
+    }
    }
   },
   "2026-12-28": {
@@ -2750,6 +2812,14 @@
     "al": 0,
     "callio": 6390,
     "stopzkor": 11745,
+    "parkingcar": 171
+   }
+  },
+  "2026-12-29": {
+   "social_total": {
+    "al": 0,
+    "callio": 6593,
+    "stopzkor": 12221,
     "parkingcar": 171
    }
   }
@@ -2761,5 +2831,5 @@
   "db": "ok",
   "parkingcar": "ok"
  },
- "updated": "2026-12-28T05:00:32.101Z"
+ "updated": "2026-12-29T05:00:27.826Z"
 }

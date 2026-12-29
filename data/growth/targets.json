@@ -96,15 +96,20 @@
       "d": "2026-12-28",
       "pos": 73,
       "impr": 1
+     },
+     {
+      "d": "2026-12-29",
+      "pos": 75.2,
+      "impr": 15
      }
     ],
     "last": {
-     "date": "2026-12-28",
-     "pos": 73,
-     "impr": 1,
+     "date": "2026-12-29",
+     "pos": 75.2,
+     "impr": 15,
      "clicks": 0,
-     "prev_pos": 81.6,
-     "delta": 8.6,
+     "prev_pos": 85.3,
+     "delta": 10.1,
      "trend": "up"
     },
     "checks": [
@@ -211,15 +216,20 @@
       "d": "2026-12-28",
       "pos": 9.7,
       "impr": 22
+     },
+     {
+      "d": "2026-12-29",
+      "pos": 9.8,
+      "impr": 24
      }
     ],
     "last": {
-     "date": "2026-12-28",
-     "pos": 9.7,
-     "impr": 22,
+     "date": "2026-12-29",
+     "pos": 9.8,
+     "impr": 24,
      "clicks": 0,
-     "prev_pos": 8.8,
-     "delta": -0.9,
+     "prev_pos": 9,
+     "delta": -0.8,
      "trend": "down"
     },
     "page_was": "/blog/document-management-alerts.html",
@@ -327,15 +337,20 @@
       "d": "2026-12-28",
       "pos": 9.5,
       "impr": 2
+     },
+     {
+      "d": "2026-12-29",
+      "pos": 11,
+      "impr": 1
      }
     ],
     "last": {
-     "date": "2026-12-28",
-     "pos": 9.5,
-     "impr": 2,
+     "date": "2026-12-29",
+     "pos": 11,
+     "impr": 1,
      "clicks": 0,
-     "prev_pos": 73,
-     "delta": 63.5,
+     "prev_pos": 68.6,
+     "delta": 57.6,
      "trend": "up"
     },
     "page_was": "/blog/ai-agent-for-small-business-guide.html",
@@ -357,7 +372,7 @@
     "level_since": "2026-12-26",
     "level_pos": 3.9,
     "start_pos": 26.2,
-    "best_pos": 3.2,
+    "best_pos": 1,
     "hist": [
      {
       "d": "2026-12-12",
@@ -443,16 +458,21 @@
       "d": "2026-12-28",
       "pos": 3.2,
       "impr": 12
+     },
+     {
+      "d": "2026-12-29",
+      "pos": 1,
+      "impr": 7
      }
     ],
     "last": {
-     "date": "2026-12-28",
-     "pos": 3.2,
-     "impr": 12,
+     "date": "2026-12-29",
+     "pos": 1,
+     "impr": 7,
      "clicks": 0,
-     "prev_pos": 12.9,
-     "delta": 9.7,
-     "trend": "up"
+     "prev_pos": 4.1,
+     "delta": 3.1,
+     "trend": "top"
     },
     "checks": [
      {
@@ -528,12 +548,17 @@
       "d": "2026-12-28",
       "pos": 65.5,
       "impr": 2
+     },
+     {
+      "d": "2026-12-29",
+      "pos": 64.5,
+      "impr": 4
      }
     ],
     "last": {
-     "date": "2026-12-28",
-     "pos": 65.5,
-     "impr": 2,
+     "date": "2026-12-29",
+     "pos": 64.5,
+     "impr": 4,
      "clicks": 0,
      "prev_pos": null,
      "delta": null,
@@ -604,14 +629,19 @@
       "d": "2026-12-28",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-29",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-28",
+     "date": "2026-12-29",
      "pos": null,
      "impr": 0,
      "clicks": 0,
-     "prev_pos": 83,
+     "prev_pos": 83.7,
      "delta": null,
      "trend": "nodata"
     }
@@ -680,14 +710,19 @@
       "d": "2026-12-28",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-29",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-28",
+     "date": "2026-12-29",
      "pos": null,
      "impr": 0,
      "clicks": 0,
-     "prev_pos": 80.5,
+     "prev_pos": 92,
      "delta": null,
      "trend": "nodata"
     }
@@ -700,7 +735,7 @@
     "level_since": "2026-12-18",
     "level_pos": 89,
     "start_pos": 89,
-    "best_pos": 81,
+    "best_pos": 73.8,
     "hist": [
      {
       "d": "2026-12-18",
@@ -756,16 +791,21 @@
       "d": "2026-12-28",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-29",
+      "pos": 73.8,
+      "impr": 4
      }
     ],
     "last": {
-     "date": "2026-12-28",
-     "pos": null,
-     "impr": 0,
+     "date": "2026-12-29",
+     "pos": 73.8,
+     "impr": 4,
      "clicks": 0,
-     "prev_pos": 88.7,
-     "delta": null,
-     "trend": "nodata"
+     "prev_pos": 90.5,
+     "delta": 16.7,
+     "trend": "up"
     }
    },
    {
@@ -832,14 +872,19 @@
       "d": "2026-12-28",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-29",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-28",
+     "date": "2026-12-29",
      "pos": null,
      "impr": 0,
      "clicks": 0,
-     "prev_pos": 77.7,
+     "prev_pos": 87.5,
      "delta": null,
      "trend": "nodata"
     }
@@ -908,10 +953,15 @@
       "d": "2026-12-28",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-29",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-28",
+     "date": "2026-12-29",
      "pos": null,
      "impr": 0,
      "clicks": 0,
@@ -984,14 +1034,19 @@
       "d": "2026-12-28",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-29",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-28",
+     "date": "2026-12-29",
      "pos": null,
      "impr": 0,
      "clicks": 0,
-     "prev_pos": 69.3,
+     "prev_pos": 71,
      "delta": null,
      "trend": "nodata"
     }
@@ -1060,14 +1115,19 @@
       "d": "2026-12-28",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-29",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-28",
+     "date": "2026-12-29",
      "pos": null,
      "impr": 0,
      "clicks": 0,
-     "prev_pos": 45,
+     "prev_pos": null,
      "delta": null,
      "trend": "nodata"
     },
@@ -1169,16 +1229,21 @@
       "d": "2026-12-28",
       "pos": 52.5,
       "impr": 10
+     },
+     {
+      "d": "2026-12-29",
+      "pos": 47.9,
+      "impr": 12
      }
     ],
     "last": {
-     "date": "2026-12-28",
-     "pos": 52.5,
-     "impr": 10,
+     "date": "2026-12-29",
+     "pos": 47.9,
+     "impr": 12,
      "clicks": 0,
-     "prev_pos": 51.8,
-     "delta": -0.7,
-     "trend": "down"
+     "prev_pos": 59.1,
+     "delta": 11.2,
+     "trend": "up"
     },
     "pinned": true
    },
@@ -1276,10 +1341,15 @@
       "d": "2026-12-28",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-29",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-28",
+     "date": "2026-12-29",
      "pos": null,
      "impr": 0,
      "clicks": 0,
@@ -1364,10 +1434,15 @@
       "d": "2026-12-28",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-29",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-28",
+     "date": "2026-12-29",
      "pos": null,
      "impr": 0,
      "clicks": 0,
@@ -1470,10 +1545,15 @@
       "d": "2026-12-28",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-29",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-28",
+     "date": "2026-12-29",
      "pos": null,
      "impr": 0,
      "clicks": 0,
@@ -1547,10 +1627,15 @@
       "d": "2026-12-28",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-29",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-28",
+     "date": "2026-12-29",
      "pos": null,
      "impr": 0,
      "clicks": 0,
@@ -1623,10 +1708,15 @@
       "d": "2026-12-28",
       "pos": 76,
       "impr": 1
+     },
+     {
+      "d": "2026-12-29",
+      "pos": 76,
+      "impr": 1
      }
     ],
     "last": {
-     "date": "2026-12-28",
+     "date": "2026-12-29",
      "pos": 76,
      "impr": 1,
      "clicks": 0,
@@ -1699,15 +1789,20 @@
       "d": "2026-12-28",
       "pos": 64.3,
       "impr": 3
+     },
+     {
+      "d": "2026-12-29",
+      "pos": 64,
+      "impr": 2
      }
     ],
     "last": {
-     "date": "2026-12-28",
-     "pos": 64.3,
-     "impr": 3,
+     "date": "2026-12-29",
+     "pos": 64,
+     "impr": 2,
      "clicks": 0,
-     "prev_pos": 59,
-     "delta": -5.3,
+     "prev_pos": 61,
+     "delta": -3,
      "trend": "down"
     }
    },
@@ -1775,10 +1870,15 @@
       "d": "2026-12-28",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-29",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-28",
+     "date": "2026-12-29",
      "pos": null,
      "impr": 0,
      "clicks": 0,
@@ -1883,10 +1983,15 @@
       "d": "2026-12-28",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-29",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-28",
+     "date": "2026-12-29",
      "pos": null,
      "impr": 0,
      "clicks": 0,
@@ -1989,10 +2094,15 @@
       "d": "2026-12-28",
       "pos": 54,
       "impr": 2
+     },
+     {
+      "d": "2026-12-29",
+      "pos": 54,
+      "impr": 2
      }
     ],
     "last": {
-     "date": "2026-12-28",
+     "date": "2026-12-29",
      "pos": 54,
      "impr": 2,
      "clicks": 0,
@@ -2104,10 +2214,15 @@
       "d": "2026-12-28",
       "pos": 6,
       "impr": 1
+     },
+     {
+      "d": "2026-12-29",
+      "pos": 6,
+      "impr": 1
      }
     ],
     "last": {
-     "date": "2026-12-28",
+     "date": "2026-12-29",
      "pos": 6,
      "impr": 1,
      "clicks": 0,
@@ -2219,15 +2334,20 @@
       "d": "2026-12-28",
       "pos": 74.4,
       "impr": 8
+     },
+     {
+      "d": "2026-12-29",
+      "pos": 76,
+      "impr": 10
      }
     ],
     "last": {
-     "date": "2026-12-28",
-     "pos": 74.4,
-     "impr": 8,
+     "date": "2026-12-29",
+     "pos": 76,
+     "impr": 10,
      "clicks": 0,
      "prev_pos": 97,
-     "delta": 22.6,
+     "delta": 21,
      "trend": "up"
     },
     "checks": [
@@ -2248,7 +2368,7 @@
     "level_since": "2026-12-18",
     "level_pos": 69.6,
     "start_pos": 69.6,
-    "best_pos": 62,
+    "best_pos": 53.4,
     "hist": [
      {
       "d": "2026-12-18",
@@ -2304,15 +2424,20 @@
       "d": "2026-12-28",
       "pos": 62,
       "impr": 8
+     },
+     {
+      "d": "2026-12-29",
+      "pos": 53.4,
+      "impr": 8
      }
     ],
     "last": {
-     "date": "2026-12-28",
-     "pos": 62,
+     "date": "2026-12-29",
+     "pos": 53.4,
      "impr": 8,
      "clicks": 0,
-     "prev_pos": 88.3,
-     "delta": 26.3,
+     "prev_pos": 94,
+     "delta": 40.6,
      "trend": "up"
     }
    },
@@ -2380,14 +2505,19 @@
       "d": "2026-12-28",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-29",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-28",
+     "date": "2026-12-29",
      "pos": null,
      "impr": 0,
      "clicks": 0,
-     "prev_pos": 79,
+     "prev_pos": 81,
      "delta": null,
      "trend": "nodata"
     }
@@ -2456,15 +2586,20 @@
       "d": "2026-12-28",
       "pos": 65.6,
       "impr": 13
+     },
+     {
+      "d": "2026-12-29",
+      "pos": 68.1,
+      "impr": 15
      }
     ],
     "last": {
-     "date": "2026-12-28",
-     "pos": 65.6,
-     "impr": 13,
+     "date": "2026-12-29",
+     "pos": 68.1,
+     "impr": 15,
      "clicks": 0,
-     "prev_pos": 94,
-     "delta": 28.4,
+     "prev_pos": 100,
+     "delta": 31.9,
      "trend": "up"
     }
    },
@@ -2492,10 +2627,15 @@
       "d": "2026-12-28",
       "pos": 54.5,
       "impr": 4
+     },
+     {
+      "d": "2026-12-29",
+      "pos": 54.5,
+      "impr": 4
      }
     ],
     "last": {
-     "date": "2026-12-28",
+     "date": "2026-12-29",
      "pos": 54.5,
      "impr": 4,
      "clicks": 0,
@@ -2515,7 +2655,7 @@
     "level_since": "2026-12-18",
     "level_pos": 78.7,
     "start_pos": 78.7,
-    "best_pos": 78.2,
+    "best_pos": 72.9,
     "hist": [
      {
       "d": "2026-12-18",
@@ -2571,15 +2711,20 @@
       "d": "2026-12-28",
       "pos": 78.2,
       "impr": 13
+     },
+     {
+      "d": "2026-12-29",
+      "pos": 72.9,
+      "impr": 14
      }
     ],
     "last": {
-     "date": "2026-12-28",
-     "pos": 78.2,
-     "impr": 13,
+     "date": "2026-12-29",
+     "pos": 72.9,
+     "impr": 14,
      "clicks": 0,
-     "prev_pos": 81.4,
-     "delta": 3.2,
+     "prev_pos": 81.3,
+     "delta": 8.4,
      "trend": "up"
     }
    },
@@ -2647,15 +2792,20 @@
       "d": "2026-12-28",
       "pos": 57.6,
       "impr": 19
+     },
+     {
+      "d": "2026-12-29",
+      "pos": 58.3,
+      "impr": 19
      }
     ],
     "last": {
-     "date": "2026-12-28",
-     "pos": 57.6,
+     "date": "2026-12-29",
+     "pos": 58.3,
      "impr": 19,
      "clicks": 0,
-     "prev_pos": 45.9,
-     "delta": -11.7,
+     "prev_pos": 51.9,
+     "delta": -6.4,
      "trend": "down"
     }
    },
@@ -2723,15 +2873,20 @@
       "d": "2026-12-28",
       "pos": 36.4,
       "impr": 7
+     },
+     {
+      "d": "2026-12-29",
+      "pos": 56.6,
+      "impr": 8
      }
     ],
     "last": {
-     "date": "2026-12-28",
-     "pos": 36.4,
-     "impr": 7,
+     "date": "2026-12-29",
+     "pos": 56.6,
+     "impr": 8,
      "clicks": 0,
-     "prev_pos": 21.7,
-     "delta": -14.7,
+     "prev_pos": 24.6,
+     "delta": -32,
      "trend": "down"
     }
    },
@@ -2799,16 +2954,21 @@
       "d": "2026-12-28",
       "pos": 69.2,
       "impr": 6
+     },
+     {
+      "d": "2026-12-29",
+      "pos": 68.3,
+      "impr": 6
      }
     ],
     "last": {
-     "date": "2026-12-28",
-     "pos": 69.2,
+     "date": "2026-12-29",
+     "pos": 68.3,
      "impr": 6,
      "clicks": 0,
-     "prev_pos": 67.6,
-     "delta": -1.6,
-     "trend": "down"
+     "prev_pos": 67.9,
+     "delta": -0.4,
+     "trend": "flat"
     }
    },
    {
@@ -2875,10 +3035,15 @@
       "d": "2026-12-28",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-29",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-28",
+     "date": "2026-12-29",
      "pos": null,
      "impr": 0,
      "clicks": 0,
@@ -2895,7 +3060,7 @@
     "level_since": "2026-12-18",
     "level_pos": 74.1,
     "start_pos": 74.1,
-    "best_pos": 64,
+    "best_pos": 63.4,
     "hist": [
      {
       "d": "2026-12-18",
@@ -2951,15 +3116,20 @@
       "d": "2026-12-28",
       "pos": 65.5,
       "impr": 23
+     },
+     {
+      "d": "2026-12-29",
+      "pos": 63.4,
+      "impr": 23
      }
     ],
     "last": {
-     "date": "2026-12-28",
-     "pos": 65.5,
+     "date": "2026-12-29",
+     "pos": 63.4,
      "impr": 23,
      "clicks": 0,
-     "prev_pos": 78,
-     "delta": 12.5,
+     "prev_pos": 78.8,
+     "delta": 15.4,
      "trend": "up"
     }
    },
@@ -3027,15 +3197,20 @@
       "d": "2026-12-28",
       "pos": 75.8,
       "impr": 12
+     },
+     {
+      "d": "2026-12-29",
+      "pos": 75.7,
+      "impr": 13
      }
     ],
     "last": {
-     "date": "2026-12-28",
-     "pos": 75.8,
-     "impr": 12,
+     "date": "2026-12-29",
+     "pos": 75.7,
+     "impr": 13,
      "clicks": 0,
-     "prev_pos": 76.9,
-     "delta": 1.1,
+     "prev_pos": 78,
+     "delta": 2.3,
      "trend": "up"
     }
    },
@@ -3047,7 +3222,7 @@
     "level_since": "2026-12-18",
     "level_pos": 81.3,
     "start_pos": 81.3,
-    "best_pos": 79.7,
+    "best_pos": 76.8,
     "hist": [
      {
       "d": "2026-12-18",
@@ -3103,15 +3278,20 @@
       "d": "2026-12-28",
       "pos": 79.7,
       "impr": 13
+     },
+     {
+      "d": "2026-12-29",
+      "pos": 76.8,
+      "impr": 13
      }
     ],
     "last": {
-     "date": "2026-12-28",
-     "pos": 79.7,
+     "date": "2026-12-29",
+     "pos": 76.8,
      "impr": 13,
      "clicks": 0,
-     "prev_pos": 81,
-     "delta": 1.3,
+     "prev_pos": 81.1,
+     "delta": 4.3,
      "trend": "up"
     }
    },
@@ -3179,15 +3359,20 @@
       "d": "2026-12-28",
       "pos": 83.1,
       "impr": 23
+     },
+     {
+      "d": "2026-12-29",
+      "pos": 82.8,
+      "impr": 20
      }
     ],
     "last": {
-     "date": "2026-12-28",
-     "pos": 83.1,
-     "impr": 23,
+     "date": "2026-12-29",
+     "pos": 82.8,
+     "impr": 20,
      "clicks": 0,
-     "prev_pos": 70.8,
-     "delta": -12.3,
+     "prev_pos": 76,
+     "delta": -6.8,
      "trend": "down"
     }
    },
@@ -3255,10 +3440,15 @@
       "d": "2026-12-28",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-29",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-28",
+     "date": "2026-12-29",
      "pos": null,
      "impr": 0,
      "clicks": 0,
@@ -3331,10 +3521,15 @@
       "d": "2026-12-28",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-29",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-28",
+     "date": "2026-12-29",
      "pos": null,
      "impr": 0,
      "clicks": 0,
@@ -3407,10 +3602,15 @@
       "d": "2026-12-28",
       "pos": null,
       "impr": 0
+     },
+     {
+      "d": "2026-12-29",
+      "pos": null,
+      "impr": 0
      }
     ],
     "last": {
-     "date": "2026-12-28",
+     "date": "2026-12-29",
      "pos": null,
      "impr": 0,
      "clicks": 0,
@@ -3421,5 +3621,5 @@
    }
   ]
  },
- "updated": "2026-12-28"
+ "updated": "2026-12-29"
 }
