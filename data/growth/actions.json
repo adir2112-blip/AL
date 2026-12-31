@@ -1284,5 +1284,41 @@
   "pr": "https://github.com/adir2112-blip/ParkingCar/pull/13",
   "by": "executor",
   "rollback": "להחזיר את ה-PR (revert)"
+ },
+ {
+  "id": "2026-12-31-al-choose-dms-steps-table",
+  "date": "2026-12-31",
+  "type": "strengthen_page",
+  "product": "al",
+  "metric": "page",
+  "pr": "https://github.com/adir2112-blip/AL/pull/383",
+  "by": "claude",
+  "page": "/blog/how-to-choose-knowledge-management-system.html",
+  "what": "מדריך ״איך בוחרים מערכת ניהול מסמכים״: תשובה ישירה בפתיחה, 6 צעדים וטבלת שאלות לספק בראש העמוד, סוגי המערכות הועלו למעלה, ו-3 קישורים פנימיים (מדריך ניהול מסמכים, מאגר ידע, עמוד המערכות). הכותרת מ-PR 300 לא שונתה. בסיס 28 יום עד 29.12: העמוד 92 הופעות, 0 קליקים, מקום 20.5; החיפוש עצמו מקום 11.1 עם 97 הופעות בכל האתר. גוגל סרק את העמוד לאחרונה ב-23.11, לכן PR 300 ו-PR 383 יימדדו יחד",
+  "rollback": "להחזיר את השינוי בעמוד ואת 3 הקישורים מ-PR 383. השינוי ב-PR כולל עוד 2 עמודים, לכן לא revert מלא"
+ },
+ {
+  "id": "2026-12-31-al-parking-price-page",
+  "date": "2026-12-31",
+  "type": "strengthen_page",
+  "product": "al",
+  "metric": "page",
+  "pr": "https://github.com/adir2112-blip/AL/pull/383",
+  "by": "claude",
+  "page": "/blog/how-much-to-charge-renting-parking-spot-apartment-building.html",
+  "what": "מחיר השכרת חניה בבניין משותף: כותרת לפי החיפוש ״מחיר השכרת חניה בבית משותף״, טבלת מחירים מבוקשים ממודעות יד2 (31.12) במקום טווחים בלי מקור, 4 צעדים לתמחור, חניה צמודה מול רכוש משותף, מה לכתוב בהסכם. הוסרו יכולות של ParkingCar שלא קיימות (ניהול תשלומים חודשי). בסיס 28 יום עד 29.12: 62 הופעות, קליק 1, מקום 6.5",
+  "rollback": "להחזיר את העמוד לגרסה שלפני PR 383. השינוי ב-PR כולל עוד 2 עמודים, לכן לא revert מלא"
+ },
+ {
+  "id": "2026-12-31-al-shift-excel-template",
+  "date": "2026-12-31",
+  "type": "strengthen_page",
+  "product": "al",
+  "metric": "page",
+  "pr": "https://github.com/adir2112-blip/AL/pull/383",
+  "by": "claude",
+  "page": "/blog/shift-scheduling-excel-breaks.html",
+  "what": "סידור עבודה: תבנית Excel להורדה חינם (5 שבועות, 20 עובדים, סיכום שעות, סימון חוסרים, סיכום חודשי), כותרת ו-H1 חדשים ״טבלת סידור עבודה באקסל: תבנית מוכנה להורדה חינם״, שאלה נפוצה חדשה ועוגנים מעודכנים בדף הבית ובעמוד המערכות. בסיס 28 יום עד 29.12: 18 הופעות, קליק 1, מקום 29.9; ״סידור עבודה שבועי״ 67.5, ״טבלה לסידור עבודה״ 51, ״סידור עבודה חודשי״ 61",
+  "rollback": "להחזיר את העמוד לגרסה שלפני PR 383 ולמחוק את tools/files/shift-schedule-template.xlsx. השינוי ב-PR כולל עוד 2 עמודים, לכן לא revert מלא"
  }
 ]
