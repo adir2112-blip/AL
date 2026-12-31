@@ -1346,6 +1346,42 @@
   "rollback": "להסיר את הקישורים מ-3 הפוסטים (callio#122)"
  },
  {
+  "id": "2026-12-31-stopzkor-pr166-internal-links",
+  "date": "2026-12-31",
+  "product": "stopzkor",
+  "metric": "page",
+  "by": "claude",
+  "pr": "https://github.com/azriasolutions-coder/stopzkor/pull/166",
+  "type": "technical",
+  "page": "/call-recording-apps-israel.html",
+  "what": "כיבוי Pretty URLs ב-Netlify: כל הקישורים הפנימיים באתר מובילים ישר לכתובת עם .html ולא דרך הפניה. לפני: גוגל הציג את הכתובת הישנה בלי .html (116 הופעות ב-7 ימים, מקום 20.4), והכתובת הנכונה עוד לא נסרקה",
+  "rollback": "למחוק את netlify.toml בריפו StopZkor ולפרוס מחדש"
+ },
+ {
+  "id": "2026-12-31-stopzkor-pr166-law",
+  "date": "2026-12-31",
+  "product": "stopzkor",
+  "metric": "page",
+  "by": "claude",
+  "pr": "https://github.com/azriasolutions-coder/stopzkor/pull/166",
+  "type": "strengthen_page",
+  "page": "/call-recording-law-israel.html",
+  "what": "דף החוק: כותרת לפי החיפוש 'האם מותר להקליט שיחה ללא ידיעת הצד השני', טבלת מותר/אסור לפי מצבים, חריג סעיף 3, עונש מדויק ומקור. לפני (28 יום): 6 הופעות, 0 לחיצות, מקום 79",
+  "rollback": "להחזיר את הקובץ landing/call-recording-law-israel.html לגרסה שלפני PR 166"
+ },
+ {
+  "id": "2026-12-31-stopzkor-pr166-transcription",
+  "date": "2026-12-31",
+  "product": "stopzkor",
+  "metric": "page",
+  "by": "claude",
+  "pr": "https://github.com/azriasolutions-coder/stopzkor/pull/166",
+  "type": "strengthen_page",
+  "page": "/blog/hebrew-call-transcription.html",
+  "what": "דף תמלול שיחות טלפון בעברית: 3 דרכים לתמלל, טבלת התאמה, שלבים להקלטה קיימת וקישור לתמלול החינמי של Callio. לפני: לא הופיע ברשימת הדפים ב-28 הימים האחרונים",
+  "rollback": "להחזיר את הקובץ landing/blog/hebrew-call-transcription.html לגרסה שלפני PR 166"
+ },
+ {
   "id": "2026-12-31-al-vat-2027-refresh",
   "type": "strengthen_page",
   "date": "2026-12-31",
