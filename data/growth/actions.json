@@ -1320,5 +1320,29 @@
   "page": "/blog/shift-scheduling-excel-breaks.html",
   "what": "סידור עבודה: תבנית Excel להורדה חינם (5 שבועות, 20 עובדים, סיכום שעות, סימון חוסרים, סיכום חודשי), כותרת ו-H1 חדשים ״טבלת סידור עבודה באקסל: תבנית מוכנה להורדה חינם״, שאלה נפוצה חדשה ועוגנים מעודכנים בדף הבית ובעמוד המערכות. בסיס 28 יום עד 29.12: 18 הופעות, קליק 1, מקום 29.9; ״סידור עבודה שבועי״ 67.5, ״טבלה לסידור עבודה״ 51, ״סידור עבודה חודשי״ 61",
   "rollback": "להחזיר את העמוד לגרסה שלפני PR 383 ולמחוק את tools/files/shift-schedule-template.xlsx. השינוי ב-PR כולל עוד 2 עמודים, לכן לא revert מלא"
+ },
+ {
+  "id": "2026-12-31-callio-new_page--tamlul-hodaot-whatsapp",
+  "date": "2026-12-31",
+  "product": "callio",
+  "metric": "page",
+  "pr": "https://github.com/adir2112-blip/callio/pull/122",
+  "by": "claude",
+  "type": "new_page",
+  "page": "/tamlul-hodaot-whatsapp",
+  "what": "עמוד חדש ״תמלול הודעות קוליות בוואטסאפ בעברית״: כלי תמלול חינמי, הוראות לאייפון, אנדרואיד ומחשב, השוואה לתמלול המובנה ושאלות נפוצות. לפני: ביקוש גבוה בהשלמה האוטומטית של גוגל (ציון 21), אף עמוד שלנו לא הופיע.",
+  "rollback": "revert ל-callio#122 והפניה 308 ל-/tamlul-audio-letext"
+ },
+ {
+  "id": "2026-12-31-callio-cross_link--tamlul-audio-letext",
+  "date": "2026-12-31",
+  "product": "callio",
+  "metric": "page",
+  "pr": "https://github.com/adir2112-blip/callio/pull/122",
+  "by": "claude",
+  "type": "cross_link",
+  "page": "/tamlul-audio-letext",
+  "what": "קישורים בתוך הטקסט ל-/tamlul-audio-letext מ-3 פוסטים (ניתוח תמלולי שיחות, מרכזייה בענן, מדריך AI למוקד). לפני: 96 הופעות, מקום 23.4, קליק אחד (28 יום עד 29.12); ״תמלול הקלטות״ מקום 33.5, ״תמלול אודיו לטקסט״ מקום 34.8.",
+  "rollback": "להסיר את הקישורים מ-3 הפוסטים (callio#122)"
  }
 ]
