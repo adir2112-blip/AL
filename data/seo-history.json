@@ -2779,7 +2779,7 @@
     "avgPosition": 55.2,
     "clicks": 1,
     "impressions": 109,
-    "provisional": true,
+    "provisional": false,
     "queries": 40,
     "top10": 3,
     "topQueries": [
@@ -2812,6 +2812,47 @@
         "clicks": 0,
         "impressions": 4,
         "position": 86.8
+      }
+    ]
+  },
+  {
+    "date": "2026-12-29",
+    "avgPosition": 59.1,
+    "clicks": 0,
+    "impressions": 98,
+    "provisional": true,
+    "queries": 40,
+    "top10": 1,
+    "topQueries": [
+      {
+        "query": "crm לעסקים קטנים",
+        "clicks": 0,
+        "impressions": 12,
+        "position": 74.3
+      },
+      {
+        "query": "סוכן ai לעסק",
+        "clicks": 0,
+        "impressions": 6,
+        "position": 82.8
+      },
+      {
+        "query": "הורדת מעמ",
+        "clicks": 0,
+        "impressions": 5,
+        "position": 53.6
+      },
+      {
+        "query": "חישוב מעמ",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 78.5
+      },
+      {
+        "query": "השכרת חניה בבניין משותף",
+        "clicks": 0,
+        "impressions": 3,
+        "position": 21
       }
     ]
   }
