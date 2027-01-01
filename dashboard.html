@@ -544,6 +544,13 @@
   .lead-actions select{ font-size:0.85rem; padding:5px 8px; border:1px solid var(--line); border-radius:8px; background:#fff; }
   .lead-notes{ grid-column:1/-1; }
   .lead-notes textarea{ width:100%; min-height:44px; font-size:0.88rem; padding:7px 10px; border:1px solid var(--line); border-radius:8px; resize:vertical; font-family:inherit; }
+  .lead-next{ display:flex; align-items:center; gap:8px; }
+  .lead-next label{ font-family:var(--font-label); font-size:.8rem; font-weight:700; color:var(--gold-deep); white-space:nowrap; }
+  .lead-next input{ flex:1; font-size:.88rem; padding:6px 10px; border:1px solid var(--line); border-radius:8px; font-family:inherit; }
+  .lb-card small.lb-next{ color:var(--ink-soft); font-weight:700; }
+  .lead-add{ display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:8px; margin-top:14px; background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-sm); padding:12px; }
+  .lead-add input, .lead-add select, .lead-add textarea{ font-size:.88rem; padding:7px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; font-family:inherit; }
+  .lead-add .wide{ grid-column:1/-1; }
   .lead-saved{ font-family:var(--font-label); font-size:0.74rem; color:#3a8a5c; margin-right:6px; }
   @media (max-width:700px){ .lead-stats{ grid-template-columns:repeat(2,1fr); } .lead-card{ grid-template-columns:1fr; } .lead-actions{ justify-content:flex-start; } }
   /* ---- business consulting (field visits) ---- */
@@ -1110,8 +1117,21 @@
               <h2>הלידים שלך <span id="leadsNewBadge" class="lead-badge dash-hidden"></span></h2>
               <p>כל מי שהשאיר פרטים באתר או בהדגמות. גוררים כרטיס בין שלבים, לוחצים עליו לפרטים, הערות ותזכורת חזרה.</p>
             </div>
-            <button id="leadsRefresh" class="btn btn-ghost" type="button" style="padding:7px 16px; font-size:0.85rem;">↻ רענון</button>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button id="leadAddBtn" class="btn btn-gold" type="button" style="padding:7px 16px; font-size:0.85rem;">+ הוספה ידנית</button>
+              <button id="leadsRefresh" class="btn btn-ghost" type="button" style="padding:7px 16px; font-size:0.85rem;">↻ רענון</button>
+            </div>
           </div>
+          <form id="leadAddForm" class="lead-add dash-hidden" autocomplete="off">
+            <input name="name" required maxlength="120" placeholder="שם (אדם או עסק)">
+            <select name="source"><option value="manual">לקוח בטיפול</option><option value="partner">שת"פ</option></select>
+            <input name="phone" maxlength="30" placeholder="טלפון (לא חובה)" dir="ltr">
+            <input name="email" type="email" maxlength="200" placeholder="מייל (לא חובה)" dir="ltr">
+            <select name="status"><option value="contacted">חזרתי אליו</option><option value="meeting">נקבעה פגישה</option><option value="proposal">נשלחה הצעה</option><option value="new">חדש</option></select>
+            <input name="next_step" maxlength="300" placeholder="המשימה הבאה" class="wide">
+            <textarea name="notes" maxlength="4000" placeholder="הערות: מי זה, מה סוכם" class="wide"></textarea>
+            <div class="wide"><button class="btn btn-gold" type="submit" style="padding:7px 16px; font-size:0.85rem;">שמירה</button> <button class="btn btn-ghost" type="button" data-add-cancel style="padding:7px 16px; font-size:0.85rem;">ביטול</button></div>
+          </form>
           <div class="lead-stats">
             <div><b id="lsNew">—</b><span>חדשים, עוד לא טופלו</span></div>
             <div><b id="lsWeek">—</b><span>ב-7 הימים האחרונים</span></div>
@@ -1878,7 +1898,7 @@
     const today = ilDay(), yest = dayAdd(today, -1), weekAgo = Date.now() - 7 * 864e5;
     const q = (pr) => Promise.resolve(pr).then(r => (r && r.data) || []).catch(() => []);
     const [ls, posts, opps, reg, runs, wait, seo, prs, cons] = await Promise.all([
-      q(sb.from('leads').select('id,name,status,created_at,source,demo_name,remind_at').order('created_at', { ascending: false }).limit(500)),
+      q(sb.from('leads').select('id,name,status,created_at,source,demo_name,remind_at,next_step').order('created_at', { ascending: false }).limit(500)),
       q(sb.from('social_posts').select('id,brand,title,status,scheduled_at,created_at').in('status', ['review', 'scheduled', 'publishing']).limit(100)),
       q(sb.from('social_opportunities').select('id,brand,created_at').eq('status', 'new').limit(300)),
       fetch('data/ops/routines.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null),
@@ -1893,7 +1913,7 @@
     newLeads.forEach(l => items.push({ id: 'lead-' + l.id, cat: 'leads', urgent: true, title: 'ליד חדש: ' + l.name, meta: sourceLabel(l), at: new Date(l.created_at).getTime(), href: '#leads', act: 'לטיפול' }));
     const endToday = new Date(today + 'T23:59:59+02:00').getTime();
     ls.filter(l => l.remind_at && !['won', 'lost'].includes(l.status) && new Date(l.remind_at).getTime() <= endToday).forEach(l => { const t = new Date(l.remind_at).getTime();
-      items.push({ id: 'rem-' + l.id + '-' + l.remind_at + (t <= Date.now() ? '-due' : ''), cat: 'leads', urgent: t <= Date.now(), title: 'תזכורת: לחזור ל' + l.name, meta: LEAD_STATUS[l.status] + ' · ' + remFmt(l.remind_at), at: t,
+      items.push({ id: 'rem-' + l.id + '-' + l.remind_at + (t <= Date.now() ? '-due' : ''), cat: 'leads', urgent: t <= Date.now(), title: 'תזכורת: לחזור ל' + l.name, meta: (l.next_step ? l.next_step + ' · ' : '') + LEAD_STATUS[l.status] + ' · ' + remFmt(l.remind_at), at: t,
         ageText: t > Date.now() ? 'היום ' + new Date(t).toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' }) : '', href: '#lead-' + l.id, act: 'פתח' }); });
     if (opps.length) items.push({ id: 'opps-' + opps.length, cat: 'leads', title: opps.length + ' פוסטים ברשתות שכדאי להגיב עליהם', meta: 'טיוטות תגובה מוכנות', at: Math.min(...opps.map(o => new Date(o.created_at).getTime())), href: '#opps', act: 'פתח' });
     posts.filter(p => p.status === 'review').forEach(p => items.push({ id: 'soc-' + p.id, cat: 'approve', title: 'סרטון מחכה לאישור שלך: ' + (p.title || OP_BRAND[p.brand] || p.brand), meta: 'פרסומים · ' + (OP_BRAND[p.brand] || p.brand || ''), at: new Date(p.created_at).getTime(), href: '#social', act: 'לאישור' }));
@@ -3813,7 +3833,7 @@
     if (a.pages && a.pages.length) bits.push(a.pages.length + ' עמודים');
     return bits.length ? '<div class="lead-trail">' + bits.join(' · ') + '</div>' : '';
   }
-  function sourceLabel(l){ return l.source === 'demo' ? 'דמו ' + (DEMO_LABEL[l.demo_name] || l.demo_name || '') : 'טופס צור קשר'; }
+  function sourceLabel(l){ if (l.source === 'partner') return 'שת"פ'; if (l.source === 'manual') return 'לקוח בטיפול'; return l.source === 'demo' ? 'דמו ' + (DEMO_LABEL[l.demo_name] || l.demo_name || '') : 'טופס צור קשר'; }
 
   // ---------- growth engine (data/growth/*.json, written daily by growth-daily.yml) ----------
   const GR_NAMES = { al: 'A.L Systems', callio: 'Callio', stopzkor: 'StopZkor', parkingcar: 'ParkingCar' };
@@ -4125,11 +4145,12 @@
   function leadCardHtml(l){
       const wa = 'https://wa.me/' + intlPhone(l.phone) + '?text=' + encodeURIComponent('היי ' + String(l.name).split(' ')[0] + ', כאן אדיר מ-A.L Systems. ראיתי שהשארת פרטים ' + (l.source === 'demo' ? 'אחרי ההדגמה של ' + (DEMO_LABEL[l.demo_name] || 'המערכת') : 'באתר') + '. מתי נוח לדבר?');
       return '<div class="lead-card' + (l.status === 'new' ? ' is-new' : '') + '" data-id="' + l.id + '">' +
-        '<div><h4>' + esc(l.name) + '</h4><div class="lead-meta">' + (l.channel ? '<span class="lead-chan">' + esc(CHANNEL_LABEL[l.channel] || l.channel) + '</span>' : '') + '<span class="lead-src">' + esc(sourceLabel(l)) + '</span><bdi dir="ltr">' + esc(l.phone) + '</bdi>' + (l.email ? ' · <bdi dir="ltr">' + esc(l.email) + '</bdi>' : '') + ' · ' + ago(l.created_at) +
+        '<div><h4>' + esc(l.name) + '</h4><div class="lead-meta">' + (l.channel ? '<span class="lead-chan">' + esc(CHANNEL_LABEL[l.channel] || l.channel) + '</span>' : '') + '<span class="lead-src">' + esc(sourceLabel(l)) + '</span>' + (l.phone ? '<bdi dir="ltr">' + esc(l.phone) + '</bdi>' : '') + (l.email ? ' · <bdi dir="ltr">' + esc(l.email) + '</bdi>' : '') + ' · ' + ago(l.created_at) +
         (l.page_path ? ' · <bdi dir="ltr">' + esc(l.page_path) + '</bdi>' : '') + (l.marketing_consent ? ' · ✓ מאשר דיוור' : '') + '</div>' + trailHtml(l) + '</div>' +
-        '<div class="lead-actions"><a class="call" href="tel:' + esc(l.phone) + '"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-left:4px"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>חיוג</a><a class="wa" href="' + wa + '" target="_blank" rel="noopener">וואטסאפ</a>' +
+        '<div class="lead-actions">' + (l.phone ? '<a class="call" href="tel:' + esc(l.phone) + '"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-left:4px"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>חיוג</a><a class="wa" href="' + wa + '" target="_blank" rel="noopener">וואטסאפ</a>' : (l.email ? '<a class="call" href="mailto:' + esc(l.email) + '">מייל</a>' : '')) +
         '<select data-status>' + Object.keys(LEAD_STATUS).map(k => '<option value="' + k + '"' + (k === l.status ? ' selected' : '') + '>' + LEAD_STATUS[k] + '</option>').join('') + '</select></div>' +
         (l.message ? '<div class="lead-msg">' + esc(l.message) + '</div>' : '') +
+        '<div class="lead-notes lead-next"><label>המשימה הבאה</label><input type="text" data-next maxlength="300" value="' + esc(l.next_step || '') + '" placeholder="מה הצעד הבא ומי עושה אותו"></div>' +
         '<div class="lead-notes"><textarea data-notes placeholder="הערות: מה דיברנו, מתי לחזור...">' + esc(l.notes || '') + '</textarea></div>' +
         leadCrmHtml(l) +
         '</div>';
@@ -4150,7 +4171,7 @@
     const now = new Date();
     document.getElementById('leadList').innerHTML = '<div class="lb-board">' + BOARD_COLS.map(st => { const cs = shown.filter(l => l.status === st);
       return '<div class="lb-col' + (st === 'lost' ? ' lost' : '') + '" data-col="' + st + '"><div class="lb-head">' + LEAD_STATUS[st] + '<span>' + cs.length + '</span></div>' +
-        (cs.length ? cs.map(l => '<button type="button" class="lb-card' + (l.status === 'new' ? ' is-new' : '') + '" draggable="true" data-lead="' + l.id + '"><b>' + esc(l.name) + '</b><small>' + esc(sourceLabel(l)) + ' · ' + ago(l.created_at) + '</small>' +
+        (cs.length ? cs.map(l => '<button type="button" class="lb-card' + (l.status === 'new' ? ' is-new' : '') + '" draggable="true" data-lead="' + l.id + '"><b>' + esc(l.name) + '</b><small>' + esc(sourceLabel(l)) + ' · ' + ago(l.created_at) + '</small>' + (l.next_step ? '<small class="lb-next">➜ ' + esc(l.next_step) + '</small>' : '') +
           (l.remind_at ? '<span class="lb-rem' + (new Date(l.remind_at) < now ? ' late' : '') + '">⏰ ' + remFmt(l.remind_at) + '</span>' : '') + '</button>').join('') : '<div class="lb-empty">גררו לכאן</div>') + '</div>'; }).join('') + '</div>';
   }
   let drawerId = null;
@@ -4192,6 +4213,7 @@
     const card = e.target.closest('.lead-card'); if (!card) return;
     const id = Number(card.dataset.id), l = leads.find(x => x.id === id);
     if (e.target.matches('[data-status]')) setStatus(id, e.target.value, card);
+    else if (e.target.matches('[data-next]')) { await updateLead(id, withAct(l, 'משימה הבאה: ' + e.target.value.slice(0, 300), { next_step: e.target.value.slice(0, 300) || null }), card); setTimeout(refreshLeadsUI, 700); }
     else if (e.target.matches('[data-notes]')) await updateLead(id, withAct(l, 'עודכנו ההערות', { notes: e.target.value.slice(0, 4000) }), card);
     else if (e.target.matches('[data-remind-at]') && e.target.value) setReminder(id, new Date(e.target.value).toISOString(), card);
   });
@@ -4207,7 +4229,7 @@
     // a call or WhatsApp goes into the history; the first one on a new lead marks it "חזרתי אליו"
     const a = e.target.closest('.lead-actions a'); if (!a) return;
     const card = a.closest('.lead-card'), id = Number(card.dataset.id), l = leads.find(x => x.id === id); if (!l) return;
-    const what = a.classList.contains('wa') ? 'נשלח וואטסאפ' : 'חיוג';
+    const what = a.classList.contains('wa') ? 'נשלח וואטסאפ' : a.href.startsWith('mailto:') ? 'נשלח מייל' : 'חיוג';
     const patch = withAct(l, what, l.status === 'new' ? { status: 'contacted', contacted_at: new Date().toISOString() } : {});
     updateLead(id, patch, card).then(ok => ok && setTimeout(refreshLeadsUI, 700));
   });
@@ -4231,6 +4253,18 @@
   });
   document.getElementById('leadSearch').addEventListener('input', (e) => { leadQuery = e.target.value; renderLeads(); });
   document.getElementById('leadsRefresh').addEventListener('click', loadLeads);
+  const leadAddForm = document.getElementById('leadAddForm');
+  document.getElementById('leadAddBtn').addEventListener('click', () => { leadAddForm.classList.toggle('dash-hidden'); if (!leadAddForm.classList.contains('dash-hidden')) leadAddForm.elements.name.focus(); });
+  leadAddForm.querySelector('[data-add-cancel]').addEventListener('click', () => { leadAddForm.reset(); leadAddForm.classList.add('dash-hidden'); });
+  leadAddForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const f = new FormData(leadAddForm), v = k => String(f.get(k) || '').trim() || null;
+    const row = { name: v('name'), source: v('source'), phone: v('phone'), email: v('email'), status: v('status'), next_step: v('next_step'), notes: v('notes'),
+      contacted_at: v('status') === 'new' ? null : new Date().toISOString(), activity: [{ at: new Date().toISOString(), t: 'נוסף ידנית' }] };
+    const { error } = await sb.from('leads').insert(row);
+    if (error) { alert('השמירה נכשלה: ' + error.message); return; }
+    leadAddForm.reset(); leadAddForm.classList.add('dash-hidden'); loadLeads();
+  });
 
   // Domain migrated to al-systems.co.il and GSC data only stabilized around
   // 2026-10-23 (see docs/seo-measurement.md) — points before that are noise
