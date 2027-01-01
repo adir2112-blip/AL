@@ -1870,5 +1870,17 @@
   "pr": "https://github.com/adir2112-blip/AL/pull/398",
   "by": "claude",
   "rollback": "להסיר את שני הקישורים"
+ },
+ {
+  "id": "2027-01-01-al-about-what-is-al",
+  "date": "2027-01-01",
+  "type": "strengthen_page",
+  "product": "al",
+  "page": "/about.html",
+  "metric": "page",
+  "what": "אודות: פרק ״מה זה A.L Systems?״ עם משפט מדויק על כל מערכת (StopZkor לאנדרואיד בלבד, FileManager לניהול פניות). יעד: לתקן את תשובת ה-AI של גוגל ל״מה זה A.L Systems שדרות״. כרטיס B144 עדיין שגוי ומחכה לתיקון",
+  "pr": "https://github.com/adir2112-blip/AL/pull/399",
+  "by": "claude",
+  "rollback": "להסיר את הפרק what-is-al-systems מעמוד אודות"
  }
 ]
