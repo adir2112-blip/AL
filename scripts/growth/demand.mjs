@@ -10,6 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { google } from "googleapis";
 import Anthropic from "@anthropic-ai/sdk";
+import { llmClient, llmAvailable } from "../lib/llm.mjs";
 import { SITES } from "./snapshot.mjs";
 
 const DIR = path.resolve(import.meta.dirname, "..", "..", "data", "growth");
@@ -30,8 +31,8 @@ const ABOUT = {
 };
 // keep only searches a customer of this product makes (autocomplete brings noise like "מחולל ממים")
 async function relevant(p, rows) {
-  if (!process.env.ANTHROPIC_API_KEY || !rows.length) return rows;
-  const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+  if (!llmAvailable() || !rows.length) return rows;
+  const client = llmClient(Anthropic);
   const prompt = `המוצר: ${ABOUT[p]}
 לפניך חיפושים בגוגל שאנחנו לא מופיעים בהם. סמן רק את אלה שלקוח פוטנציאלי של המוצר מחפש, ושעמוד אצלנו יכול לענות עליהם בכנות (לא מוצר שאין לנו, לא נושא אחר).
 לכל חיפוש מתאים כתוב רעיון קצר: איזה עמוד או כלי חדש, או איזה עמוד קיים לחזק.

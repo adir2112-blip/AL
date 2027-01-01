@@ -276,6 +276,22 @@
     "scope": "page"
    },
    "verdict": "better"
+  },
+  "check28": {
+   "at": "2027-01-01",
+   "before": {
+    "clicks": 0,
+    "impressions": 114,
+    "position": 64.3,
+    "scope": "page"
+   },
+   "after": {
+    "clicks": 2,
+    "impressions": 65,
+    "position": 69.8,
+    "scope": "page"
+   },
+   "verdict": "better"
   }
  },
  {
@@ -288,7 +304,23 @@
   "what": "כרטיס 'תמלול הקלטות בעברית' (Callio) בכל 12 עמודי הכלים ב-AL + קישור מעמוד הבית של AL לעמוד התמלול החינמי",
   "baseline_manual": "28 יום עד 5.12: 201 הופעות, 0 קליקים; 'תמלול הקלטות' מקום 70.3",
   "pr": "",
-  "rollback": "להסיר את הכרטיס tl-c-callio מעמודי הכלים ואת הקישור מעמוד הבית"
+  "rollback": "להסיר את הכרטיס tl-c-callio מעמודי הכלים ואת הקישור מעמוד הבית",
+  "check14": {
+   "at": "2026-12-25",
+   "before": {
+    "clicks": 0,
+    "impressions": 81,
+    "position": 61.4,
+    "scope": "page"
+   },
+   "after": {
+    "clicks": 0,
+    "impressions": 33,
+    "position": 50.6,
+    "scope": "page"
+   },
+   "verdict": "worse"
+  }
  },
  {
   "id": "2026-12-12-callio-strengthen_page--blog-customer-analysis-from-calls",
@@ -300,7 +332,23 @@
   "what": "להוסיף בראש העמוד פרק קצר ״מה זה ניתוח לקוחות ולמה להתחיל מהשיחות״ עם הגדרה ישירה. במקביל, בעמוד /blog/call-analysis-phone-sales-businesses להוסיף קישור אליו עם העוגן ״ניתוח לקוחות״, כדי ששני העמודים יפסיקו להתחרות על אותו חיפוש.",
   "pr": "https://github.com/adir2112-blip/callio/pull/96",
   "by": "executor",
-  "rollback": "להחזיר את ה-PR (revert)"
+  "rollback": "להחזיר את ה-PR (revert)",
+  "check14": {
+   "at": "2026-12-29",
+   "before": {
+    "clicks": 0,
+    "impressions": 5,
+    "position": 33.8,
+    "scope": "page"
+   },
+   "after": {
+    "clicks": 0,
+    "impressions": 3,
+    "position": 15,
+    "scope": "page"
+   },
+   "verdict": "flat"
+  }
  },
  {
   "id": "2026-12-13-callio-strengthen_page--blog-remote-support-troubleshooting-cal",
@@ -314,7 +362,23 @@
   "by": "executor",
   "rollback": "להחזיר את ה-PR (revert)",
   "pr_opened": "2026-12-13",
-  "note": "עלה לאוויר ב-15.12 (המדידה מיום העלייה)"
+  "note": "עלה לאוויר ב-15.12 (המדידה מיום העלייה)",
+  "check14": {
+   "at": "2027-01-01",
+   "before": {
+    "clicks": 0,
+    "impressions": 16,
+    "position": 49.6,
+    "scope": "page"
+   },
+   "after": {
+    "clicks": 0,
+    "impressions": 8,
+    "position": 10.6,
+    "scope": "page"
+   },
+   "verdict": "worse"
+  }
  },
  {
   "id": "2026-12-13-stopzkor-strengthen_page--blog-tirshom-tazkir-li",
@@ -328,7 +392,23 @@
   "by": "executor",
   "rollback": "להחזיר את ה-PR (revert)",
   "pr_opened": "2026-12-13",
-  "note": "עלה לאוויר ב-15.12 (המדידה מיום העלייה)"
+  "note": "עלה לאוויר ב-15.12 (המדידה מיום העלייה)",
+  "check14": {
+   "at": "2027-01-01",
+   "before": {
+    "clicks": 0,
+    "impressions": 5,
+    "position": 12.6,
+    "scope": "page"
+   },
+   "after": {
+    "clicks": 0,
+    "impressions": 0,
+    "position": null,
+    "scope": "page"
+   },
+   "verdict": "flat"
+  }
  },
  {
   "id": "2026-12-15-callio-ctr_fix--contact",
@@ -340,7 +420,23 @@
   "what": "להחליף את הכותרת ״צור קשר · Callio״ ב״Callio - תמלול וניתוח שיחות למוקדים | צור קשר ו-10 דקות חינם״. התיאור ייפתח ב״Callio מתמללת ומנתחת שיחות טלפון בעברית: מעלים הקלטה ומקבלים תמלול, סיכום וציון איכות. 10 דקות חינם, או דברו איתנו בטלפון ובמייל.״",
   "pr": "https://github.com/adir2112-blip/callio/pull/98",
   "by": "executor",
-  "rollback": "להחזיר את ה-PR (revert)"
+  "rollback": "להחזיר את ה-PR (revert)",
+  "check14": {
+   "at": "2027-01-01",
+   "before": {
+    "clicks": 0,
+    "impressions": 5,
+    "position": 7.4,
+    "scope": "page"
+   },
+   "after": {
+    "clicks": 0,
+    "impressions": 1,
+    "position": 33,
+    "scope": "page"
+   },
+   "verdict": "worse"
+  }
  },
  {
   "id": "2026-12-15-stopzkor-new_page--call-recording-android-html",
@@ -352,7 +448,23 @@
   "what": "לאשר ולמזג היום את ה-PR שבתור באתר StopZkor לעמוד ״הקלטת שיחות באנדרואיד: איך מפעילים הקלטה אוטומטית ומקבלים תמלול וסיכום בעברית״, לחיפושים ״הקלטת שיחות אנדרואיד״ ו״הקלטת שיחות בטלפון״. העמוד כולל הוראות לשיאומי, לפיקסל ולסמסונג (עם קישור ל-/call-recording-samsung.html), כפתור התקנה בגוגל פליי בראש העמוד ובסופו, והוספה ל-sitemap.",
   "pr": "https://github.com/azriasolutions-coder/stopzkor/pull/141",
   "by": "executor",
-  "rollback": "להחזיר את ה-PR (revert)"
+  "rollback": "להחזיר את ה-PR (revert)",
+  "check14": {
+   "at": "2027-01-01",
+   "before": {
+    "clicks": 0,
+    "impressions": 0,
+    "position": null,
+    "scope": "page"
+   },
+   "after": {
+    "clicks": 0,
+    "impressions": 0,
+    "position": null,
+    "scope": "page"
+   },
+   "verdict": "flat"
+  }
  },
  {
   "id": "2026-12-15-parkingcar-new_page--hashkarat-chanaya-lefi-shaa",
@@ -378,7 +490,23 @@
   "pr": "https://github.com/adir2112-blip/callio/pull/99",
   "by": "claude",
   "rollback": "revert ל-callio#99",
-  "id": "2026-12-15-callio-new_free_tool--tamlul-hakladot-bechinam"
+  "id": "2026-12-15-callio-new_free_tool--tamlul-hakladot-bechinam",
+  "check14": {
+   "at": "2027-01-01",
+   "before": {
+    "clicks": 0,
+    "impressions": 51,
+    "position": 42.5,
+    "scope": "page"
+   },
+   "after": {
+    "clicks": 0,
+    "impressions": 20,
+    "position": 69.5,
+    "scope": "page"
+   },
+   "verdict": "worse"
+  }
  },
  {
   "date": "2026-12-15",
@@ -390,7 +518,24 @@
   "pr": "https://github.com/adir2112-blip/AL/pull/261",
   "by": "claude",
   "rollback": "revert ל-AL#261",
-  "id": "2026-12-15-callio-cross_link--tamlul-sichot-telefon"
+  "id": "2026-12-15-callio-cross_link--tamlul-sichot-telefon",
+  "check14": {
+   "at": "2027-01-01",
+   "before": {
+    "clicks": 0,
+    "impressions": 12,
+    "position": 50.7,
+    "scope": "page"
+   },
+   "after": {
+    "clicks": 0,
+    "impressions": 9,
+    "position": 76.2,
+    "scope": "page"
+   },
+   "verdict": "worse"
+  },
+  "rollback_pr": "failed: 2027-01-01"
  },
  {
   "id": "2026-12-16-callio-strengthen_page--landing",
@@ -851,7 +996,7 @@
  },
  {
   "id": "2026-12-22-stopzkor-new_page--call-recorder-free-html",
-  "date": "2026-12-22",
+  "date": "2026-12-24",
   "type": "new_page",
   "product": "stopzkor",
   "page": "/call-recorder-free.html",
@@ -859,6 +1004,637 @@
   "what": "לבנות באתר StopZkor עמוד ״מקליט שיחות חינם לאנדרואיד: מה כלול בחינם ומה בתשלום״. העמוד נפתח בתשובה ישירה של שתי שורות על 60 הדקות החינמיות, וכולל: טבלה שקופה של מה כלול בחינם (הקלטה, תמלול, סיכום ותזכורות) ומה בתשלום; ציון כן שהאפליקציה זמינה לאנדרואיד וגרסת אייפון בפיתוח; קישורים ל-/call-recording-android.html בעוגן ״הקלטת שיחות באנדרואיד״ ול-/call-recording-apps-israel.html בעוגן ״מקליט שיחות טלפון״; כפתור התקנה בגוגל פליי בראש העמוד ובסופו; הוספה ל-sitemap.",
   "pr": "https://github.com/azriasolutions-coder/stopzkor/pull/151",
   "by": "executor",
+  "rollback": "להחזיר את ה-PR (revert)",
+  "pr_opened": "2026-12-22",
+  "note": "עלה לאוויר ב-24.12 (המדידה מיום העלייה)"
+ },
+ {
+  "id": "2026-12-24-al-pdf-to-image-discovery",
+  "date": "2026-12-24",
+  "type": "cross_link",
+  "product": "al",
+  "page": "/tools/pdf-to-image.html",
+  "metric": "page",
+  "what": "כלי PDF לתמונה: גוגל לא הכיר את הדף מאז 7.12 (נוסף לעמודי הכלים אחרי הסריקה האחרונה שלהם ב-4.12). נוספו קישורים מדף הבית ומ-systems (נסרקים כל יום-יומיים) ומעמוד איחוד PDF, וגם טבלת איכות, המרה בטלפון, ומה משתנה בהמרה. לפני: 0 הופעות",
+  "pr": "https://github.com/adir2112-blip/AL/pull/338",
+  "by": "claude",
+  "rollback": "להחזיר את PR 338 (revert)"
+ },
+ {
+  "id": "2026-12-24-al-barcode-generator-strengthen",
+  "date": "2026-12-24",
+  "type": "strengthen_page",
+  "product": "al",
+  "page": "/tools/barcode-generator.html",
+  "metric": "page",
+  "what": "מחולל ברקודים לחיפושים ״ייצור ברקוד״ (מקום 80.6, 38 הופעות ב-28 יום) ו״יצירת ברקוד״: H1 חדש, תיאור חדש, 3 צעדים, חישוב ספרת ביקורת, מספור פנימי, טבלת ״הברקוד לא נסרק״, 2 שאלות, קישורים מדף הבית ומ-systems",
+  "pr": "https://github.com/adir2112-blip/AL/pull/338",
+  "by": "claude",
+  "rollback": "להחזיר את PR 338 (revert)"
+ },
+ {
+  "id": "2026-12-24-al-automation-cost-strengthen",
+  "date": "2026-12-24",
+  "type": "strengthen_page",
+  "product": "al",
+  "page": "/blog/hidden-cost-of-no-automation.html",
+  "metric": "page",
+  "what": "הפוסט ממוקד בחיפוש ״כמה עולה אוטומציה״ (מקום 74.6 בנובמבר, 38 בשבוע 8-14.12, ואז נעלם): כותרת ו-H1 לפי החיפוש, התשובה עברה לראש העמוד, טבלת מרכיבי מחיר, חישוב החזר, 2 שאלות",
+  "pr": "https://github.com/adir2112-blip/AL/pull/338",
+  "by": "claude",
+  "rollback": "להחזיר את PR 338 (revert)"
+ },
+ {
+  "id": "2026-12-24-stopzkor-pr156-home",
+  "date": "2026-12-24",
+  "product": "stopzkor",
+  "metric": "page",
+  "by": "claude",
+  "type": "strengthen_page",
+  "page": "/",
+  "what": "עמוד הבית: כותרת 'StopZkor: אפליקציה להקלטת שיחות לאנדרואיד עם סיכום בעברית', H1 ותיאור באותו נושא, פרק 'מה מקבלים מעבר להקלטה' וכפתור גוגל פליי ראשי. לפני (7 ימים עד 22.12): 0 לחיצות, 10 הופעות, מקום 5.8; שבוע קודם 9 לחיצות, 19 הופעות",
+  "pr": "https://github.com/azriasolutions-coder/stopzkor/pull/156",
+  "rollback": "להחזיר את PR 156 (revert)"
+ },
+ {
+  "id": "2026-12-24-stopzkor-pr158-how-to-record",
+  "date": "2026-12-24",
+  "product": "stopzkor",
+  "metric": "page",
+  "by": "claude",
+  "type": "strengthen_page",
+  "page": "/blog/how-to-record-phone-call.html",
+  "what": "מדריך 'איך להקליט שיחה': תשובה קצרה, טבלה לפי סוג טלפון, פרק תקלות ו-2 שאלות נפוצות, ותיקון קישורים שהוצגו כקוד גולמי (גם בדפי אפליקציה מול רשת ומיקום הקלטות בסמסונג). לפני (28 יום): 10 הופעות, 0 לחיצות, מקום 60; 'הקלטת שיחות' מקום 41",
+  "pr": "https://github.com/azriasolutions-coder/stopzkor/pull/158",
+  "rollback": "להחזיר את PR 158 (revert)"
+ },
+ {
+  "id": "2026-12-25-parkingcar-new_page--heskem-haskarat-chanaya",
+  "date": "2026-12-25",
+  "type": "new_page",
+  "product": "parkingcar",
+  "page": "/heskem-haskarat-chanaya",
+  "metric": "page",
+  "what": "לבנות באתר ParkingCar עמוד ״הסכם השכרת חניה פרטית: מה כולל ההסכם בין שכנים ונוסח לדוגמה להורדה״. העמוד נפתח בתשובה ישירה של שתי שורות, ויכלול: מה מכסים תנאי השימוש בפלטפורמה (שעות, תשלום, אחריות וביטול); נוסח הסכם לדוגמה להורדה עם המלצה להתייעץ עם עורך דין במקרה חריג; ציון שהשירות מתחיל באשקלון. בנוסף: קישורים ל-/haskarat-chanaya-pratit (עוגן ״השכרת חניה פרטית״) ול-/kama-ole-lehaskir-chanaya-bebinyan (עוגן ״כמה עולה להשכיר חניה בבניין״); כפתור הרשמה לבעלי חניה בראש העמוד ובסופו; הוספה ל-sitemap.",
+  "pr": "https://github.com/adir2112-blip/ParkingCar/pull/12",
+  "by": "executor",
   "rollback": "להחזיר את ה-PR (revert)"
+ },
+ {
+  "id": "2026-12-21-al-ctr_fix--how-to-choose-dms",
+  "date": "2026-12-21",
+  "type": "ctr_fix",
+  "product": "al",
+  "page": "/blog/how-to-choose-knowledge-management-system.html",
+  "metric": "page",
+  "what": "כותרת, H1 ותיאור חדשים שתואמים לחיפוש \"איך בוחרים מערכת ניהול מסמכים\" (במקום \"מערכת ניהול ידע, לא רק מסמכים\"). לפני (28 יום עד 19.12): 55 הופעות, מיקום 13.7, 0 קליקים. נתון ראשון אחרי (16-22.12): 21 הופעות, מיקום 10.3, 0 קליקים. נרשם באיחור ב-25.12",
+  "pr": "https://github.com/adir2112-blip/AL/pull/300",
+  "by": "claude",
+  "rollback": "להחזיר את ה-PR (revert) של PR 300"
+ },
+ {
+  "id": "2026-12-21-al-tools_work-hours-pr302",
+  "date": "2026-12-21",
+  "type": "strengthen_page",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/work-hours-calculator.html",
+  "metric": "page",
+  "what": "מחשבון שעות עבודה: שבת/חג, משמרת לילה ושכר חודשי בתוך המחשבון, כותרת 2026, 2 קישורים פנימיים (דף סידור עבודה ופוסט דשבורדים). בסיס: מקום 75-81, 181 הופעות בחודש. בדיקת ביניים 25.12: מקום 64 בשבוע 16-22.12 (74.1 שבוע קודם)",
+  "pr": 302,
+  "by": "claude",
+  "rollback": "להחזיר את PR 302 (revert)"
+ },
+ {
+  "id": "2026-12-21-al-whatsapp-bot-pr297",
+  "date": "2026-12-21",
+  "type": "strengthen_page",
+  "product": "al",
+  "page": "/blog/whatsapp-bot-for-business.html",
+  "metric": "page",
+  "what": "חיזוק הפוסט \"בוט וואטסאפ לעסק\" (כותרת ותוכן חדשים, עדכון סייטמאפ). בסיס עד 20.12: 0 הופעות ב-14 יום, מיקום היסטורי 66.8. ביניים 25.12: 5 הופעות ב-22-23.12 (לראשונה אחרי השינוי), מיקום 94.4, 0 קליקים, חיפושים \"בוט וואטסאפ לעסק\" ו\"בוט ווטסאפ לעסק\". נרשם באיחור ב-25.12",
+  "pr": 297,
+  "by": "claude",
+  "rollback": "להחזיר את PR 297 (revert)"
+ },
+ {
+  "id": "2026-12-25-callio-strengthen_page--tamlul-hakladot-bechinam-ai-vs-human",
+  "type": "strengthen_page",
+  "page": "/tamlul-hakladot-bechinam",
+  "date": "2026-12-25",
+  "product": "callio",
+  "metric": "page",
+  "pr": "https://github.com/adir2112-blip/callio/pull/118",
+  "by": "claude",
+  "rollback": "revert ל-callio#118",
+  "what": "פרק חדש ״תמלול הקלטות: AI או מתמלל אנושי?״ עם טבלה (זמן, מחיר, דיוק, תמלול מאושר, למי מתאים) ו-3 שאלות לפני שבוחרים שירות תמלול. לפני (28 יום עד 25.12): ״תמלול הקלטות״ 45 הופעות מקום 52.9 (היה 36.6 ב-16.12); שירותי תמלול / מתמלל מקצועי / חברות תמלול / תמלול הקלטות משפטי במקום 56-100."
+ },
+ {
+  "id": "2026-12-25-callio-cross_link--tamlul-hakladot-bechinam-price-anchor",
+  "type": "cross_link",
+  "page": "/tamlul-hakladot-bechinam",
+  "date": "2026-12-25",
+  "product": "callio",
+  "metric": "page",
+  "pr": "https://github.com/adir2112-blip/callio/pull/118",
+  "by": "claude",
+  "rollback": "revert ל-callio#118",
+  "what": "קישור ״כמה עולה תמלול הקלטות״ מ-/tamlul-sichot-telefon לטבלת המחירים (#mechir) בעמוד ההקלטות, כדי שחיפושי המחיר יתרכזו בעמוד אחד. לפני: עלות/מחיר/כמה עולה תמלול הקלטות מתפצלים בין שני העמודים, מקום 24-48 בעמוד ההקלטות ו-44-54 בעמוד הטלפון, 0 קליקים."
+ },
+ {
+  "id": "2026-12-25-callio-cross_link--tamlul-sichot-telefon-from-page1-posts",
+  "type": "cross_link",
+  "page": "/tamlul-sichot-telefon",
+  "date": "2026-12-25",
+  "product": "callio",
+  "metric": "page",
+  "pr": "https://github.com/adir2112-blip/callio/pull/118",
+  "by": "claude",
+  "rollback": "revert ל-callio#118",
+  "what": "קישורים בתוך הטקסט עם העוגן ״תמלול שיחות טלפון בעברית״ מפוסטים שגוגל כבר מציג בעמוד הראשון (תהליך שיפור מוקד מקום 4.5, FCR מקום 9.8) ומהפוסט החדש על תמלול במוקד שירות. לפני: /tamlul-sichot-telefon 35 הופעות, מקום 49.5, 0 קליקים; ״תמלול שיחות טלפון״ מקום 54."
+ },
+ {
+  "id": "2026-12-25-al-vat-total-tables",
+  "date": "2026-12-25",
+  "type": "strengthen_page",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/vat-calculator.html",
+  "metric": "page",
+  "what": "מחשבון מע״מ: סעיף חדש ״חישוב סכום כולל מע״מ״ (צעדים, כמה שורות בהזמנה), טבלת עזר של 13 סכומים במקום 5, טבלה הפוכה מסכום כולל ללפני מע״מ, שאלה נפוצה חדשה בסכמה. הכותרת וה-H1 של PR 303 לא שונו. יעד: ״חישוב סכום כולל מעמ״ (מקום 67-70), ״הורדת מעמ״ (49), ״חישוב מעמ״ (26), ״מחשבון מעמ״ (73.4)",
+  "pr": 350,
+  "by": "claude",
+  "rollback": "להחזיר את ה-PR (revert)"
+ },
+ {
+  "id": "2026-12-25-al-work-hours-near-page1",
+  "date": "2026-12-25",
+  "type": "strengthen_page",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/work-hours-calculator.html",
+  "metric": "page",
+  "what": "מחשבון שעות עבודה: 3 סעיפים לחיפושים קרובים לעמוד הראשון: חישוב הפרש שעות ושעות ודקות (מקום 6.7 ו-23) עם טבלת דקות לשעות עשרוניות, חישוב שעות עבודה חודשיות (16.5) עם טבלה לפי היקף משרה וקישור לפוסט טבלת סידור עבודה, מחשבון שכר שעתי (11) עם דוגמה. 2 שאלות נפוצות חדשות. כותרת PR 302 לא שונתה. בסיס 28 יום עד 23.12: 268 הופעות, קליק 1, מקום 68.3",
+  "pr": 352,
+  "by": "claude",
+  "rollback": "להחזיר את PR 352 (revert)"
+ },
+ {
+  "id": "2026-12-25-al-quote-form-download",
+  "date": "2026-12-25",
+  "type": "strengthen_page",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/quote-generator.html",
+  "metric": "page",
+  "what": "מחולל הצעת מחיר: (1) כותרת, תיאור ו-H1 לחיפוש ״טופס הצעת מחיר להורדה חינם״ + טופס ריק להורדה ב-Word וב-PDF, (2) הצעת מחיר לדוגמה, 5 צעדים לכתיבה ו-2 שאלות נפוצות, (3) קישורים מדף הבית ומפוסט ה-CRM. בסיס 28 יום עד 23.12: 17 הופעות, 0 קליקים, מקום 55.4. ״טופס הצעת מחיר להורדה חינם״ 63.8, ״טופס הצעת מחיר להורדה״ 29, ״תבנית הצעת מחיר להורדה״ 25, ״הצעת מחיר וורד״ 86",
+  "pr": 354,
+  "by": "claude",
+  "rollback": "להחזיר את PR 354 (revert)"
+ },
+ {
+  "id": "2026-12-25-al-pdf-editor-online-title",
+  "date": "2026-12-25",
+  "type": "strengthen_page",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/pdf-editor.html",
+  "metric": "page",
+  "what": "עורך PDF: (1) כותרת, תיאור ו-H1 עם ״אונליין״, מילוי טפסים וחתימה, (2) פרק ״פתיחת PDF לעריכה״ עם טבלה + 3 שאלות נפוצות, (3) תיקון תגי br שהוצגו כטקסט בעמוד. בסיס 28 יום עד 23.12: 64 הופעות, 2 קליקים, מקום 64.9. ״תוכנה למילוי טפסים״ 80.1, ״עריכת pdf חינם״ 29.8, ״פתיחת pdf לעריכה״ 82.8, ״עריכת פי די אף״ 39.7. גוגל סרק את העמוד לאחרונה ב-4.12, ולכן השינויים מ-PR 298 עדיין לא נמדדו לבד",
+  "pr": 357,
+  "by": "claude",
+  "rollback": "להחזיר את PR 357 (revert)"
+ },
+ {
+  "id": "2026-12-25-al-pdf-editor-home-links",
+  "date": "2026-12-25",
+  "type": "cross_link",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/pdf-editor.html",
+  "metric": "page",
+  "what": "קישורים פנימיים לעורך ה-PDF מדף הבית ומעמוד המערכות (עוגן: עריכת PDF חינם) ומתוך הטקסט בעמודי איחוד PDF, פיצול PDF ותמונה ל-PDF. לפני: דף הבית ועמוד המערכות לא קישרו לכלי",
+  "pr": 357,
+  "by": "claude",
+  "rollback": "להסיר את הקישורים מ-index.html, systems.html, merge-pdf, split-pdf ו-image-to-pdf"
+ },
+ {
+  "id": "2026-12-25-al-image-to-pdf-howto-title",
+  "date": "2026-12-25",
+  "type": "ctr_fix",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/image-to-pdf.html",
+  "metric": "page",
+  "what": "תמונה ל-PDF: כותרת, תיאור ו-H1 לפי ״איך הופכים תמונה ל-PDF״ ו״פי די אף״. בסיס 28 יום עד 23.12: 46 הופעות, 0 קליקים, מקום 70.6. ״איך הופכים תמונה לקובץ״ 35.2, ״איך הופכים תמונה לפי די אף״ 54.3, ״איך הופכים תמונה ל pdf״ 73.7. גוגל סרק את העמוד לאחרונה ב-4.12, ולכן השינויים מ-PR 298 עדיין לא נמדדו לבד",
+  "pr": 359,
+  "by": "claude",
+  "rollback": "להחזיר את הכותרת הקודמת: המרת תמונה ל-PDF חינם - JPG ו-PNG לקובץ PDF"
+ },
+ {
+  "id": "2026-12-25-al-image-to-pdf-combine",
+  "date": "2026-12-25",
+  "type": "strengthen_page",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/image-to-pdf.html",
+  "metric": "page",
+  "what": "פרק ״איך מאחדים כמה תמונות לקובץ PDF אחד״ עם טבלה + 2 שאלות נפוצות. בסיס: ״איחוד תמונות לקובץ pdf״ 74, ״מיזוג תמונות לקובץ pdf״ 71, ״איחוד קבצי תמונה ל pdf״ 72.5",
+  "pr": 359,
+  "by": "claude",
+  "rollback": "להסיר את הפרק ואת 2 השאלות (PR 359)"
+ },
+ {
+  "id": "2026-12-25-al-image-to-pdf-links",
+  "date": "2026-12-25",
+  "type": "cross_link",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/image-to-pdf.html",
+  "metric": "page",
+  "what": "קישורים פנימיים לכלי מדף הבית, מעמוד המערכות ומתוך הטקסט באיחוד PDF ובהמרת PDF לתמונה. לפני: דף הבית ועמוד המערכות לא קישרו לכלי",
+  "pr": 359,
+  "by": "claude",
+  "rollback": "להסיר את הקישורים מ-index.html, systems.html, merge-pdf ו-pdf-to-image"
+ },
+ {
+  "id": "2026-12-25-al-split-pdf-separate-title",
+  "date": "2026-12-25",
+  "type": "ctr_fix",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/split-pdf.html",
+  "metric": "page",
+  "what": "פיצול PDF: כותרת, תיאור ו-H1 עם ״הפרדת דפים״, ״חיתוך״, ״מחיקת עמודים״ ו״פידיאף״. בסיס 28 יום עד 23.12: 31 הופעות, 0 קליקים, מקום 56.8. ״פיצול pdf״ 26, ״איך מפרידים דפים בקובץ pdf״ 47, ״חיתוך קובץ pdf״ 47, ״פיצול פידיאף״ 71.2. גוגל סרק את העמוד לאחרונה ב-4.12",
+  "pr": 360,
+  "by": "claude",
+  "rollback": "להחזיר את הכותרת הקודמת: פיצול PDF חינם - חיתוך PDF, הוצאה ומחיקה של עמודים"
+ },
+ {
+  "id": "2026-12-25-al-split-pdf-separate-delete-sections",
+  "date": "2026-12-25",
+  "type": "strengthen_page",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/split-pdf.html",
+  "metric": "page",
+  "what": "פרק ״איך מפרידים דפים בקובץ PDF״ עם טבלה, פרק ״מחיקת עמוד מקובץ PDF״ ו-2 שאלות נפוצות (פידיאף בטלפון, הפרדה לשני קבצים). בסיס: ״מחיקה מקובץ pdf״ 55.5, ״הפרדת קבצי pdf״ 66, ״פירוק pdf״ 66",
+  "pr": 360,
+  "by": "claude",
+  "rollback": "להסיר את 2 הפרקים ואת 2 השאלות (PR 360)"
+ },
+ {
+  "id": "2026-12-25-al-split-pdf-links",
+  "date": "2026-12-25",
+  "type": "cross_link",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/split-pdf.html",
+  "metric": "page",
+  "what": "קישורים פנימיים לכלי מדף הבית, מעמוד המערכות ומתוך הטקסט באיחוד PDF. לפני: דף הבית ועמוד המערכות לא קישרו לכלי",
+  "pr": 360,
+  "by": "claude",
+  "rollback": "להסיר את הקישורים מ-index.html, systems.html ו-merge-pdf"
+ },
+ {
+  "id": "2026-12-25-al-merge-pdf-online-title",
+  "date": "2026-12-25",
+  "type": "ctr_fix",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/merge-pdf.html",
+  "metric": "page",
+  "what": "איחוד PDF: כותרת, תיאור ו-H1 עם ״אונליין״, ״חיבור״, ״צירוף״ ו״פי די אף״. בסיס 28 יום עד 23.12: 103 הופעות, 0 קליקים, מקום 66.8. ״מיזוג pdf״ 57.4, ״חיבור pdf״ 69.5, ״pdf איחוד קבצים״ 47.7, ״איחוד קבצים״ 38. גוגל סרק את העמוד לאחרונה ב-4.12, לפני PR 269, ולכן שני השינויים יימדדו יחד",
+  "pr": 361,
+  "by": "claude",
+  "rollback": "להחזיר את הכותרת הקודמת: איחוד קבצי PDF חינם - מיזוג PDF לקובץ אחד"
+ },
+ {
+  "id": "2026-12-25-al-merge-pdf-howto-word-sections",
+  "date": "2026-12-25",
+  "type": "strengthen_page",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/merge-pdf.html",
+  "metric": "page",
+  "what": "פרק ״איך לחבר קבצי PDF לפי מה שיש לכם״ עם טבלה, פרק ״מיזוג מסמכים מסוגים שונים: Word, Excel ו-PDF״ ו-2 שאלות נפוצות (פי די אף בטלפון, Word עם PDF). בסיס: ״איך לחבר קבצי pdf״ 53, ״אי לא פי די אף״ 60.7, ״מיזוג מסמכים pdf״ 80, ״מיזוג מסמכים״ 80.5",
+  "pr": 361,
+  "by": "claude",
+  "rollback": "להסיר את 2 הפרקים ואת 2 השאלות (PR 361)"
+ },
+ {
+  "id": "2026-12-25-al-merge-pdf-links",
+  "date": "2026-12-25",
+  "type": "cross_link",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/merge-pdf.html",
+  "metric": "page",
+  "what": "קישורים פנימיים לכלי מדף הבית ומעמוד המערכות. לפני: שני העמודים לא קישרו לכלי",
+  "pr": 361,
+  "by": "claude",
+  "rollback": "להסיר את הקישורים מ-index.html ו-systems.html"
+ },
+ {
+  "id": "2026-12-26-al-pdf-to-image-online-jpg-title",
+  "date": "2026-12-26",
+  "type": "ctr_fix",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/pdf-to-image.html",
+  "metric": "page",
+  "what": "PDF לתמונה: כותרת, תיאור ו-H1 עם ״PDF ל-JPG״, ״אונליין״, ״הפיכת PDF לתמונה״ ו״פי די אף״. בסיס 28 יום עד 24.12: 0 הופעות, גוגל עדיין לא מכיר את הדף (בדיקה ב-26.12), ולכן PR 338 ו-PR 367 יימדדו יחד",
+  "pr": 367,
+  "by": "claude",
+  "rollback": "להחזיר את הכותרת הקודמת: המרת PDF לתמונה חינם - PDF ל-JPG או PNG"
+ },
+ {
+  "id": "2026-12-26-al-pdf-to-image-howto-table",
+  "date": "2026-12-26",
+  "type": "strengthen_page",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/pdf-to-image.html",
+  "metric": "page",
+  "what": "פרק ״איך הופכים PDF ל-JPG לפי מה שצריך לקבל״ עם טבלה ו-2 שאלות נפוצות (פי די אף לתמונה בטלפון, הגבלת עמודים). בסיס 28 יום עד 24.12: 0 הופעות, גוגל עדיין לא מכיר את הדף (בדיקה ב-26.12), ולכן PR 338 ו-PR 367 יימדדו יחד",
+  "pr": 367,
+  "by": "claude",
+  "rollback": "להסיר את הפרק ואת 2 השאלות (PR 367)"
+ },
+ {
+  "id": "2026-12-26-al-pdf-to-image-links-split-editor",
+  "date": "2026-12-26",
+  "type": "cross_link",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/pdf-to-image.html",
+  "metric": "page",
+  "what": "קישורים לכלי מתוך הטקסט בעמודי פיצול PDF ועריכת PDF. לפני: שני העמודים קישרו אליו רק בכרטיס בתחתית. בסיס 28 יום עד 24.12: 0 הופעות, גוגל עדיין לא מכיר את הדף (בדיקה ב-26.12), ולכן PR 338 ו-PR 367 יימדדו יחד",
+  "pr": 367,
+  "by": "claude",
+  "rollback": "להסיר את הקישורים מ-split-pdf ומ-pdf-editor"
+ },
+ {
+  "id": "2026-12-27-stopzkor-home-keywords-iphone",
+  "date": "2026-12-27",
+  "type": "strengthen_page",
+  "product": "stopzkor",
+  "page": "/",
+  "metric": "page",
+  "what": "עמוד הבית: הוסר 'הקלטת שיחות אייפון' ממילות המפתח (meta keywords), כי האפליקציה לאנדרואיד בלבד. הטקסט הגלוי לא השתנה. שינוי קטן, ולכן יימדד יחד עם PR 156 מ-24.12",
+  "pr": "https://github.com/azriasolutions-coder/stopzkor/pull/163",
+  "by": "claude",
+  "rollback": "להחזיר את PR 163 (revert)"
+ },
+ {
+  "id": "2026-12-29-parkingcar-new_page--chanaya-pratit-bebinyan-meshutaf",
+  "date": "2026-12-29",
+  "type": "new_page",
+  "product": "parkingcar",
+  "page": "/chanaya-pratit-bebinyan-meshutaf",
+  "metric": "page",
+  "what": "לבנות באתר ParkingCar עמוד ״חניה פרטית בבניין משותף: האם מותר להשכיר אותה לשכנים ומה לבדוק בתקנון הבית״. העמוד ייפתח בתשובה ישירה של שתי שורות, ויכלול: ההבדל בין חניה צמודה לחניה ברכוש המשותף, מה לבדוק בתקנון ומול ועד הבית, ואיך מתאמים עם השכנים. בעמוד יופיעו קישורים ל-/haskarat-chanaya-pratit (עוגן ״השכרת חניה פרטית״) ול-/kama-ole-lehaskir-chanaya-bebinyan (עוגן ״כמה עולה להשכיר חניה בבניין״), כפתור הרשמה לבעלי חניה בראש העמוד ובסופו, וציון שהשירות מתחיל באשקלון. העמוד יתווסף ל-sitemap. בלי פרק צעדי השכרה, כדי שלא יתחרה בעמוד ההשכרה הקיים, ובלי ייעוץ משפטי מומצא.",
+  "pr": "https://github.com/adir2112-blip/ParkingCar/pull/13",
+  "by": "executor",
+  "rollback": "להחזיר את ה-PR (revert)"
+ },
+ {
+  "id": "2026-12-31-al-choose-dms-steps-table",
+  "date": "2026-12-31",
+  "type": "strengthen_page",
+  "product": "al",
+  "metric": "page",
+  "pr": "https://github.com/adir2112-blip/AL/pull/383",
+  "by": "claude",
+  "page": "/blog/how-to-choose-knowledge-management-system.html",
+  "what": "מדריך ״איך בוחרים מערכת ניהול מסמכים״: תשובה ישירה בפתיחה, 6 צעדים וטבלת שאלות לספק בראש העמוד, סוגי המערכות הועלו למעלה, ו-3 קישורים פנימיים (מדריך ניהול מסמכים, מאגר ידע, עמוד המערכות). הכותרת מ-PR 300 לא שונתה. בסיס 28 יום עד 29.12: העמוד 92 הופעות, 0 קליקים, מקום 20.5; החיפוש עצמו מקום 11.1 עם 97 הופעות בכל האתר. גוגל סרק את העמוד לאחרונה ב-23.11, לכן PR 300 ו-PR 383 יימדדו יחד",
+  "rollback": "להחזיר את השינוי בעמוד ואת 3 הקישורים מ-PR 383. השינוי ב-PR כולל עוד 2 עמודים, לכן לא revert מלא"
+ },
+ {
+  "id": "2026-12-31-al-parking-price-page",
+  "date": "2026-12-31",
+  "type": "strengthen_page",
+  "product": "al",
+  "metric": "page",
+  "pr": "https://github.com/adir2112-blip/AL/pull/383",
+  "by": "claude",
+  "page": "/blog/how-much-to-charge-renting-parking-spot-apartment-building.html",
+  "what": "מחיר השכרת חניה בבניין משותף: כותרת לפי החיפוש ״מחיר השכרת חניה בבית משותף״, טבלת מחירים מבוקשים ממודעות יד2 (31.12) במקום טווחים בלי מקור, 4 צעדים לתמחור, חניה צמודה מול רכוש משותף, מה לכתוב בהסכם. הוסרו יכולות של ParkingCar שלא קיימות (ניהול תשלומים חודשי). בסיס 28 יום עד 29.12: 62 הופעות, קליק 1, מקום 6.5",
+  "rollback": "להחזיר את העמוד לגרסה שלפני PR 383. השינוי ב-PR כולל עוד 2 עמודים, לכן לא revert מלא"
+ },
+ {
+  "id": "2026-12-31-al-shift-excel-template",
+  "date": "2026-12-31",
+  "type": "strengthen_page",
+  "product": "al",
+  "metric": "page",
+  "pr": "https://github.com/adir2112-blip/AL/pull/383",
+  "by": "claude",
+  "page": "/blog/shift-scheduling-excel-breaks.html",
+  "what": "סידור עבודה: תבנית Excel להורדה חינם (5 שבועות, 20 עובדים, סיכום שעות, סימון חוסרים, סיכום חודשי), כותרת ו-H1 חדשים ״טבלת סידור עבודה באקסל: תבנית מוכנה להורדה חינם״, שאלה נפוצה חדשה ועוגנים מעודכנים בדף הבית ובעמוד המערכות. בסיס 28 יום עד 29.12: 18 הופעות, קליק 1, מקום 29.9; ״סידור עבודה שבועי״ 67.5, ״טבלה לסידור עבודה״ 51, ״סידור עבודה חודשי״ 61",
+  "rollback": "להחזיר את העמוד לגרסה שלפני PR 383 ולמחוק את tools/files/shift-schedule-template.xlsx. השינוי ב-PR כולל עוד 2 עמודים, לכן לא revert מלא"
+ },
+ {
+  "id": "2026-12-31-callio-new_page--tamlul-hodaot-whatsapp",
+  "date": "2026-12-31",
+  "product": "callio",
+  "metric": "page",
+  "pr": "https://github.com/adir2112-blip/callio/pull/122",
+  "by": "claude",
+  "type": "new_page",
+  "page": "/tamlul-hodaot-whatsapp",
+  "what": "עמוד חדש ״תמלול הודעות קוליות בוואטסאפ בעברית״: כלי תמלול חינמי, הוראות לאייפון, אנדרואיד ומחשב, השוואה לתמלול המובנה ושאלות נפוצות. לפני: ביקוש גבוה בהשלמה האוטומטית של גוגל (ציון 21), אף עמוד שלנו לא הופיע.",
+  "rollback": "revert ל-callio#122 והפניה 308 ל-/tamlul-audio-letext"
+ },
+ {
+  "id": "2026-12-31-callio-cross_link--tamlul-audio-letext",
+  "date": "2026-12-31",
+  "product": "callio",
+  "metric": "page",
+  "pr": "https://github.com/adir2112-blip/callio/pull/122",
+  "by": "claude",
+  "type": "cross_link",
+  "page": "/tamlul-audio-letext",
+  "what": "קישורים בתוך הטקסט ל-/tamlul-audio-letext מ-3 פוסטים (ניתוח תמלולי שיחות, מרכזייה בענן, מדריך AI למוקד). לפני: 96 הופעות, מקום 23.4, קליק אחד (28 יום עד 29.12); ״תמלול הקלטות״ מקום 33.5, ״תמלול אודיו לטקסט״ מקום 34.8.",
+  "rollback": "להסיר את הקישורים מ-3 הפוסטים (callio#122)"
+ },
+ {
+  "id": "2026-12-31-stopzkor-pr166-internal-links",
+  "date": "2026-12-31",
+  "product": "stopzkor",
+  "metric": "page",
+  "by": "claude",
+  "pr": "https://github.com/azriasolutions-coder/stopzkor/pull/166",
+  "type": "technical",
+  "page": "/call-recording-apps-israel.html",
+  "what": "כיבוי Pretty URLs ב-Netlify: כל הקישורים הפנימיים באתר מובילים ישר לכתובת עם .html ולא דרך הפניה. לפני: גוגל הציג את הכתובת הישנה בלי .html (116 הופעות ב-7 ימים, מקום 20.4), והכתובת הנכונה עוד לא נסרקה",
+  "rollback": "למחוק את netlify.toml בריפו StopZkor ולפרוס מחדש"
+ },
+ {
+  "id": "2026-12-31-stopzkor-pr166-law",
+  "date": "2026-12-31",
+  "product": "stopzkor",
+  "metric": "page",
+  "by": "claude",
+  "pr": "https://github.com/azriasolutions-coder/stopzkor/pull/166",
+  "type": "strengthen_page",
+  "page": "/call-recording-law-israel.html",
+  "what": "דף החוק: כותרת לפי החיפוש 'האם מותר להקליט שיחה ללא ידיעת הצד השני', טבלת מותר/אסור לפי מצבים, חריג סעיף 3, עונש מדויק ומקור. לפני (28 יום): 6 הופעות, 0 לחיצות, מקום 79",
+  "rollback": "להחזיר את הקובץ landing/call-recording-law-israel.html לגרסה שלפני PR 166"
+ },
+ {
+  "id": "2026-12-31-stopzkor-pr166-transcription",
+  "date": "2026-12-31",
+  "product": "stopzkor",
+  "metric": "page",
+  "by": "claude",
+  "pr": "https://github.com/azriasolutions-coder/stopzkor/pull/166",
+  "type": "strengthen_page",
+  "page": "/blog/hebrew-call-transcription.html",
+  "what": "דף תמלול שיחות טלפון בעברית: 3 דרכים לתמלל, טבלת התאמה, שלבים להקלטה קיימת וקישור לתמלול החינמי של Callio. לפני: לא הופיע ברשימת הדפים ב-28 הימים האחרונים",
+  "rollback": "להחזיר את הקובץ landing/blog/hebrew-call-transcription.html לגרסה שלפני PR 166"
+ },
+ {
+  "id": "2026-12-31-al-vat-2027-refresh",
+  "type": "strengthen_page",
+  "date": "2026-12-31",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/vat-calculator.html",
+  "metric": "page",
+  "pr": "https://github.com/adir2112-blip/AL/pull/387",
+  "by": "claude",
+  "what": "מחשבון מע״מ: השנה בכותרת, ב-H1 ובתיאור עודכנה מ-2026 ל-2027, סעיף ושאלה נפוצה ״כמה מע״מ משלמים ב-2027״ (נשאר 18%, עם מקור). מבנה הכותרת מ-PR 303 לא שונה. בסיס 28 יום עד 29.12: 0 קליקים, ״הורדת מעמ״ 55.8, ״חישוב מעמ״ 50.5, ״מחשבון מעמ״ 72. בשבוע 23-29.12 ירד: ״הורדת מעמ״ 49 ל-60, ״חישוב מעמ״ 26 ל-71. גוגל סרק לאחרונה ב-25.12 בבוקר, אחרי PR 303 ולפני PR 350, ולכן PR 350 והשינוי הזה יימדדו יחד",
+  "rollback": "לא להחזיר את 2026 לכותרת. אם צריך: כותרת בלי שנה, כמו לפני PR 303"
+ },
+ {
+  "id": "2026-12-31-al-vat-excel-rate-buttons",
+  "type": "strengthen_page",
+  "date": "2026-12-31",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/vat-calculator.html",
+  "metric": "page",
+  "pr": "https://github.com/adir2112-blip/AL/pull/387",
+  "by": "claude",
+  "what": "מחשבון מע״מ: סעיף ״חישוב מע״מ באקסל״ עם 4 נוסחאות מוכנות ושאלה נפוצה, לפי ההשלמות של גוגל (״חישוב מעמ באקסל״, ״הוספת מעמ באקסל״), וכפתורי 18% ו-17% במחשבון. בסיס 28 יום עד 29.12: 0 קליקים, ״הורדת מעמ״ 55.8, ״חישוב מעמ״ 50.5, ״מחשבון מעמ״ 72. בשבוע 23-29.12 ירד: ״הורדת מעמ״ 49 ל-60, ״חישוב מעמ״ 26 ל-71. גוגל סרק לאחרונה ב-25.12 בבוקר, אחרי PR 303 ולפני PR 350, ולכן PR 350 והשינוי הזה יימדדו יחד",
+  "rollback": "להסיר את סעיף האקסל, את השאלה ואת כפתורי השיעור"
+ },
+ {
+  "id": "2026-12-31-al-vat-link-from-systems",
+  "type": "cross_link",
+  "date": "2026-12-31",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/vat-calculator.html",
+  "metric": "page",
+  "pr": "https://github.com/adir2112-blip/AL/pull/387",
+  "by": "claude",
+  "what": "קישור ״מחשבון מע״מ״ מתחתית עמוד המערכות, שקישר לכלים אחרים אבל לא אליו. בסיס 28 יום עד 29.12: 0 קליקים, ״הורדת מעמ״ 55.8, ״חישוב מעמ״ 50.5, ״מחשבון מעמ״ 72. בשבוע 23-29.12 ירד: ״הורדת מעמ״ 49 ל-60, ״חישוב מעמ״ 26 ל-71. גוגל סרק לאחרונה ב-25.12 בבוקר, אחרי PR 303 ולפני PR 350, ולכן PR 350 והשינוי הזה יימדדו יחד",
+  "rollback": "להסיר את הקישור מ-systems.html"
+ },
+ {
+  "id": "2026-12-31-al-work-hours-month-mode-2027",
+  "type": "strengthen_page",
+  "date": "2026-12-31",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/work-hours-calculator.html",
+  "metric": "page",
+  "pr": "https://github.com/adir2112-blip/AL/pull/388",
+  "by": "claude",
+  "what": "מחשבון שעות עבודה: חישוב לחודש שלם בתוך הכלי (שורה לכל תאריך, מילוי מהיר, בדיקת 42 שעות לכל שבוע בנפרד), סיכום בשעות עשרוניות, שאלה נפוצה חדשה ורענון הכותרת והתיאור ל-2027. מכוון ל״חישוב שעות עבודה חודשיות״ (16.5) ול״חישוב שעות עבודה״. בסיס 28 יום עד 29.12: 375 הופעות, קליק 1, מקום 63.3. שבוע אחרון מול קודם: ״מחשבון שעות עבודה״ 62.3 (64), ״מחשבון שעות נוספות״ 69.8 (80.9), ״חישוב שעות עבודה״ 71.8 (79.7). נמדד יחד עם PR 352 (גוגל סרק לאחרונה ב-25.12)",
+  "rollback": "להסיר את מצב החודש ולהחזיר את הסעיף הקודם על שעות חודשיות"
+ },
+ {
+  "id": "2026-12-31-al-work-hours-time-clock",
+  "type": "strengthen_page",
+  "date": "2026-12-31",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/work-hours-calculator.html",
+  "metric": "page",
+  "pr": "https://github.com/adir2112-blip/AL/pull/388",
+  "by": "claude",
+  "what": "מחשבון שעות עבודה: כפתורי ״כניסה עכשיו״ ו״יציאה עכשיו״ עם יומן שנשמר רק במכשיר, סעיף ושאלה נפוצה לחיפוש ״שעון שעות עבודה״ (45 הופעות, מקום 73.4; בשבוע האחרון 66.5). בסיס 28 יום עד 29.12: 375 הופעות, קליק 1, מקום 63.3. שבוע אחרון מול קודם: ״מחשבון שעות עבודה״ 62.3 (64), ״מחשבון שעות נוספות״ 69.8 (80.9), ״חישוב שעות עבודה״ 71.8 (79.7). נמדד יחד עם PR 352 (גוגל סרק לאחרונה ב-25.12)",
+  "rollback": "להסיר את כפתורי השעון, הסעיף והשאלה"
+ },
+ {
+  "id": "2026-12-31-al-work-hours-links-home-systems",
+  "type": "cross_link",
+  "date": "2026-12-31",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/work-hours-calculator.html",
+  "metric": "page",
+  "pr": "https://github.com/adir2112-blip/AL/pull/388",
+  "by": "claude",
+  "what": "קישור ״מחשבון שעות עבודה״ מתחתית דף הבית ועמוד המערכות, שקישרו לכלים אחרים אבל לא אליו. בסיס 28 יום עד 29.12: 375 הופעות, קליק 1, מקום 63.3. שבוע אחרון מול קודם: ״מחשבון שעות עבודה״ 62.3 (64), ״מחשבון שעות נוספות״ 69.8 (80.9), ״חישוב שעות עבודה״ 71.8 (79.7). נמדד יחד עם PR 352 (גוגל סרק לאחרונה ב-25.12)",
+  "rollback": "להסיר את הקישור מ-index.html ומ-systems.html"
+ },
+ {
+  "id": "2027-01-01-al-barcode-print-labels",
+  "type": "strengthen_page",
+  "date": "2027-01-01",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/barcode-generator.html",
+  "metric": "page",
+  "pr": "https://github.com/adir2112-blip/AL/pull/389",
+  "by": "claude",
+  "what": "מחולל ברקודים: מילוי מספר רץ ושם מוצר מתחת לברקוד ברשימת המדבקות, סעיף ושאלה נפוצה ל״הדפסת ברקוד חינם״ (מקום 59), ותיקון שוליים סביב QR. בסיס 28 יום עד 29.12: 0 קליקים, 121 הופעות, מקום 61.6. שבוע אחרון מול קודם: ״ייצור ברקוד״ 64.5 (86.6). הכותרת וה-H1 לא שונו. PR 338 מ-24.12 עדיין במדידה, ולכן שני השינויים יימדדו יחד",
+  "rollback": "להסיר את מילוי המספר הרץ, שמות המוצרים, הסעיף והשאלה (את תיקון שולי ה-QR להשאיר)"
+ },
+ {
+  "id": "2027-01-01-al-barcode-software-section",
+  "type": "strengthen_page",
+  "date": "2027-01-01",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/barcode-generator.html",
+  "metric": "page",
+  "pr": "https://github.com/adir2112-blip/AL/pull/389",
+  "by": "claude",
+  "what": "מחולל ברקודים: סעיף עם טבלה ושאלה נפוצה ״תוכנת ברקוד להתקנה או מחולל בדפדפן״, לחיפוש ״תוכנת ברקוד״ (4 הופעות, מקום 39.2). בסיס 28 יום עד 29.12: 0 קליקים, 121 הופעות, מקום 61.6. שבוע אחרון מול קודם: ״ייצור ברקוד״ 64.5 (86.6). הכותרת וה-H1 לא שונו. PR 338 מ-24.12 עדיין במדידה, ולכן שני השינויים יימדדו יחד",
+  "rollback": "להסיר את הסעיף והשאלה על תוכנת ברקוד"
+ },
+ {
+  "id": "2027-01-01-al-barcode-links-qr-tools",
+  "type": "cross_link",
+  "date": "2027-01-01",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/barcode-generator.html",
+  "metric": "page",
+  "pr": "https://github.com/adir2112-blip/AL/pull/389",
+  "by": "claude",
+  "what": "קישורים למחולל הברקודים מתוך הטקסט בכלי קישור לוואטסאפ ובכרטיס ביקור דיגיטלי (לפני: רק כרטיס בתחתית), ותיאור חדש לכרטיס שלו בעמוד הכלים. בסיס 28 יום עד 29.12: 0 קליקים, 121 הופעות, מקום 61.6. שבוע אחרון מול קודם: ״ייצור ברקוד״ 64.5 (86.6). הכותרת וה-H1 לא שונו. PR 338 מ-24.12 עדיין במדידה, ולכן שני השינויים יימדדו יחד",
+  "rollback": "להסיר את שני הקישורים ולהחזיר את תיאור הכרטיס"
+ },
+ {
+  "id": "2027-01-01-al-pdf-editor-link-from-quote",
+  "date": "2027-01-01",
+  "type": "cross_link",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/pdf-editor.html",
+  "metric": "page",
+  "what": "קישור מתוך הטקסט במחולל הצעת המחיר, מתחת לטופס ה-PDF הריק, לעורך ה-PDF (עוגן: עורך PDF חינמי למילוי טפסים וחתימה). לפני: רק כרטיס בתחתית. בסיס 28 יום עד 30.12 לעורך ה-PDF: 106 הופעות, 2 קליקים (שניהם ב-9.12), מקום 50-83. ״תוכנה למילוי טפסים״ 48 הופעות ב-90 יום, מקום 81.2; ״עריכת pdf חינם״ 37.6, ״עריכת פי די אף״ 39.7, ״מילוי טופס״ 48.5. גוגל סרק את העמוד לאחרונה ב-4.12, ולכן PR 298, 357 ו-390 יימדדו יחד",
+  "pr": "https://github.com/adir2112-blip/AL/pull/390",
+  "by": "claude",
+  "rollback": "להסיר את המשפט עם הקישור מ-tools/quote-generator.html"
+ },
+ {
+  "id": "2027-01-01-al-pdf-editor-tools-hub-card",
+  "date": "2027-01-01",
+  "type": "strengthen_page",
+  "product": "al",
+  "track": "tools",
+  "page": "/tools/pdf-editor.html",
+  "metric": "page",
+  "what": "כרטיס עורך ה-PDF בעמוד הכלים (/tools/): כותרת ״עריכת PDF, מילוי טפסים וחתימה״ וטקסט עם עברית, סימון V וטלפון, ורענון lastmod במפת האתר. גם /tools/ לא נסרק מאז 4.12. בקשת אינדוקס ל-pdf-editor, /tools/ ו-quote-generator נדחתה ב-1.1 (המכסה היומית נגמרה) ותישלח ב-2.1. בסיס 28 יום עד 30.12 לעורך ה-PDF: 106 הופעות, 2 קליקים (שניהם ב-9.12), מקום 50-83. ״תוכנה למילוי טפסים״ 48 הופעות ב-90 יום, מקום 81.2; ״עריכת pdf חינם״ 37.6, ״עריכת פי די אף״ 39.7, ״מילוי טופס״ 48.5. גוגל סרק את העמוד לאחרונה ב-4.12, ולכן PR 298, 357 ו-390 יימדדו יחד",
+  "pr": "https://github.com/adir2112-blip/AL/pull/390",
+  "by": "claude",
+  "rollback": "להחזיר את הכותרת ״עריכת PDF וחתימה״ ואת הטקסט הקודם ב-tools/index.html"
  }
 ]

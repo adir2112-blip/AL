@@ -110,6 +110,26 @@ async function fetchSearchConsoleData() {
     return r ? { impressions: r.impressions, clicks: r.clicks, position: Math.round(r.position * 10) / 10 } : null;
   };
   const tracked = TRACKED_QUERIES.map((q) => ({ query: q, current: pick(curRows, q), previous: pick(prevRows, q) }));
+  // Same two settled weeks for the top-queries table, so the dashboard can
+  // show "this week vs last week" next to the 90-day average.
+  const pickExact = (rows, q) => {
+    const r = rows.find((x) => x.query === q);
+    return r ? { impressions: r.impressions, clicks: r.clicks, position: Math.round(r.position * 10) / 10 } : null;
+  };
+
+  // And per page: one page-dimension query per settled week.
+  const [pgCur, pgPrev] = await Promise.all(
+    [wins.current, wins.previous].map((w) =>
+      searchconsole.searchanalytics.query({
+        siteUrl: SITE_URL,
+        requestBody: { startDate: w.from, endDate: w.to, dimensions: ["page"], rowLimit: 1000 },
+      })
+    )
+  );
+  const pageWeek = (res, page) => {
+    const r = (res.data.rows || []).find((x) => x.keys[0] === page);
+    return r ? { impressions: r.impressions, clicks: r.clicks, position: Math.round(r.position * 10) / 10 } : null;
+  };
 
   // Where a small push is most likely to move us up (see opportunities.mjs).
   const oppStart = new Date(end); oppStart.setDate(oppStart.getDate() - 31);
@@ -191,6 +211,8 @@ async function fetchSearchConsoleData() {
     .sort((a, b) => b.impressions - a.impressions)
     .slice(0, 10);
 
+  for (const q of queries) q.week = { current: pickExact(curRows, q.query), previous: pickExact(prevRows, q.query) };
+
   const pageBreakdown = [];
   for (const r of topPages) {
     const page = r.keys[0];
@@ -211,6 +233,7 @@ async function fetchSearchConsoleData() {
       clicks: r.clicks,
       impressions: r.impressions,
       position: Math.round(r.position * 10) / 10,
+      week: { current: pageWeek(pgCur, page), previous: pageWeek(pgPrev, page) },
       topQueries: (byPageQuery.data.rows || []).map((q) => ({
         query: q.keys[0],
         clicks: q.clicks,

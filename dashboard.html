@@ -153,6 +153,13 @@
   .bell span{ position:absolute; top:-6px; left:-6px; min-width:20px; height:20px; padding:0 5px; box-sizing:border-box; border-radius:10px; background:#b3453a; color:#fff; font-family:var(--font-label); font-size:.72rem; font-weight:700; display:flex; align-items:center; justify-content:center; }
   .bell span.calm, .side-badge.calm{ background:var(--gold-deep); }
   .td-toast{ position:fixed; bottom:22px; left:22px; z-index:90; max-width:340px; background:var(--ink); color:#fff; border-radius:14px; padding:12px 16px; box-shadow:0 12px 30px rgba(0,0,0,.25); font-size:.9rem; cursor:pointer; animation:panelIn .3s ease; }
+  .rm-bg{ position:fixed; inset:0; z-index:300; background:rgba(14,30,51,.55); display:flex; align-items:center; justify-content:center; padding:16px; }
+  .rm-box{ background:#fff; color:var(--ink); border-radius:18px; border-top:5px solid var(--gold-deep); width:100%; max-width:520px; max-height:86vh; overflow:auto; padding:20px; box-shadow:0 24px 60px rgba(0,0,0,.35); animation:panelIn .3s ease; }
+  .rm-box h3{ margin:0 0 12px; font-size:1.25rem; }
+  .rm-item{ border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:10px; }
+  .rm-item b{ display:block; line-height:1.45; } .rm-item small{ display:block; opacity:.75; margin:4px 0 10px; }
+  .rm-btns{ display:flex; flex-wrap:wrap; gap:8px; } .rm-btns .pj-btn{ min-height:42px; } .rm-btns .rm-go{ flex:1 1 100%; font-size:.95rem; }
+  .rm-foot{ text-align:center; margin-top:4px; }
   .td-toast small{ display:block; opacity:.75; font-family:var(--font-label); font-size:.76rem; margin-bottom:2px; }
   @media (max-width:900px){
     .side-group{ display:none; }
@@ -255,6 +262,11 @@
   .td-health.gray{ background:var(--gold-wash); color:var(--ink-faint); }
   .td-health.red{ background:#fbe4e1; color:#8f2f25; border:1px solid #f0b8b0; }
   .td-health span{ background:#fff; border-radius:20px; padding:2px 10px; }
+  .td-mech{ margin:-8px 0 18px; } .td-mech > button.mech-sum{ width:100%; text-align:right; font:inherit; font-family:var(--font-label); font-size:.86rem; border-radius:14px; padding:10px 16px; cursor:pointer; border:1px solid transparent; }
+  .td-mech > button.mech-sum.ok{ background:#eaf5ec; color:#245c33; } .td-mech > button.mech-sum.red{ background:#fbe4e1; color:#8f2f25; border-color:#f0b8b0; } .td-mech > button.mech-sum.gray{ background:var(--gold-wash); color:var(--ink-faint); }
+  .td-mech table{ width:100%; border-collapse:collapse; margin-top:8px; font-size:.82rem; background:#fff; border-radius:12px; overflow:hidden; }
+  .td-mech th, .td-mech td{ padding:7px 10px; border-bottom:1px solid var(--line); text-align:right; vertical-align:top; } .td-mech th{ background:#f8f9fc; font-weight:700; }
+  .td-mech tr.grp td{ background:#f3f4f8; font-weight:800; font-size:.78rem; } .td-mech .m-ok{ color:#1e7d3a; font-weight:800; } .td-mech .m-bad{ color:#b3261e; font-weight:800; } .td-mech-wrap{ overflow-x:auto; }
   .td-sec-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:10px; flex-wrap:wrap; margin:26px 0 12px; }
   .td-sec-head .td-h{ margin:0; }
   .td-h small{ font-family:var(--font-label); font-size:.76rem; font-weight:400; color:var(--ink-faint); margin-inline-start:8px; }
@@ -283,7 +295,7 @@
   .pos-b.go{ background:linear-gradient(135deg,#7c6fff,#5b4dff); color:#fff; border-color:transparent; } .pos-b:disabled{ opacity:.6; cursor:default; }
   .td-pos tr.pos-acts td{ background:#f8f9fc; font-size:.8rem; text-align:right; } .td-pos tr.pos-acts ul{ margin:4px 0; padding-inline-start:18px; } .td-pos tr.pos-acts li{ margin:3px 0; line-height:1.5; }
   .td-pos td b{ font-variant-numeric:tabular-nums; } .td-pos td.pos-na{ color:var(--ink-faint); }
-  .td-posbox{ margin:18px 0; } .td-pos tr.pos-tool td:first-child{ padding-inline-start:22px; }
+  .td-posbox{ margin:18px 0; } .pos-mv{ font-size:.72rem; font-weight:800; margin-inline-start:4px; } .pos-mv.up{ color:#1e7d3a; } .pos-mv.down{ color:#b3261e; } .pos-mv.flat{ color:var(--ink-faint); } .td-pos tr.pos-tool td:first-child{ padding-inline-start:22px; }
   .td-off{ display:none !important; }
   .td-subnav{ display:flex; gap:6px; flex-wrap:wrap; margin:4px 0 16px; }
   .td-subnav a{ text-decoration:none; font-weight:700; font-size:.86rem; padding:7px 14px; border-radius:10px; border:1px solid var(--line); background:#fff; color:var(--ink); }
@@ -319,7 +331,11 @@
   .pj-reply{ width:100%; box-sizing:border-box; min-height:70px; border:1px solid var(--line); border-radius:10px; padding:9px; font:inherit; font-size:.88rem; margin-top:4px; }
   .pj-btn.run{ background:var(--gold-wash); border-color:var(--gold-deep); color:var(--gold-deep); }
   .pj-res{ font-family:var(--font-label); font-size:.78rem; border-radius:8px; padding:5px 9px; background:#eaf5ec; color:#245c33; }
-  .pj-res.bad{ background:#fbe4e1; color:#8f2f25; } .pj-res.wait{ background:#eef0f3; color:#4a5260; } .pj-res.need{ background:#fdf1d8; color:#7a5410; }
+  .pj-res.bad{ background:#fbe4e1; color:#8f2f25; } .pj-later{ margin: 10px 0 4px; font-size: .9rem; color: #5b6472; }
+.pj-later summary{ cursor: pointer; padding: 6px 0; }
+.pj-later-i{ display: flex; justify-content: space-between; gap: 10px; padding: 5px 2px; border-bottom: 1px dashed #e3e6ea; }
+.pj-later-i small{ white-space: nowrap; }
+.pj-res.wait{ background:#eef0f3; color:#4a5260; } .pj-res.need{ background:#fdf1d8; color:#7a5410; }
   .td-dot.ok{ background:#3c9a57; } .td-dot.bad{ background:#c2453a; } .td-dot.need{ background:#d9a23a; } .td-dot.results{ background:#6d5bd0; }
   .td-item.td-res{ border-inline-start:3px solid #3c9a57; } .td-item.td-res.bad{ border-inline-start-color:#c2453a; } .td-item.td-res.need{ border-inline-start-color:#d9a23a; }
   .td-act{ font-family:var(--font-label); font-size:.78rem; font-weight:700; border:1px solid var(--line); background:#fff; border-radius:10px; padding:6px 10px; cursor:pointer; white-space:nowrap; }
@@ -409,6 +425,9 @@
   .rk-do{ margin-top:9px; padding-top:8px; border-top:1px dashed var(--line); font-size:0.88rem; line-height:1.5; }
   .rk-do b{ color:#1d4f91; } .rk-do .st{ display:inline-block; font-size:0.75rem; border-radius:4px; padding:0 6px; margin-inline-end:5px; background:#e8eef8; color:#1d4f91; }
   .rk-do .st.owner{ background:#fff3d6; color:#8a5a00; }
+  .rk-money{ background:#fffaf0; border:1px solid #f0dfb8; border-radius:var(--radius-sm); padding:12px 14px; margin:0 0 14px; }
+  .rk-money h4{ margin:0 0 8px; font-size:1rem; } .rk-money h4 small{ font-weight:400; color:var(--muted, #667); }
+  .rk-spark{ display:inline-flex; align-items:flex-end; gap:2px; height:24px; } .rk-spark i{ display:block; width:6px; background:#1d4f91; border-radius:2px 2px 0 0; }
   .rk-ov{ margin:0 0 26px; } .rk-ov h3{ margin:0 0 8px; font-size:1.15rem; }
   .rk-ov-table td, .rk-ov-table th{ text-align:center; vertical-align:middle; } .rk-ov-table td:first-child, .rk-ov-table th:first-child{ text-align:right; }
   .rk-ov-table small{ display:block; color:var(--ink-faint); font-size:0.78rem; }
@@ -601,6 +620,7 @@
   .soc-brand-top{ display:flex; align-items:center; gap:12px; padding:14px 16px; background:linear-gradient(135deg, var(--gold-wash), #fff); border-bottom:1px solid var(--line); }
   .soc-mark{ width:38px; height:38px; border-radius:11px; display:flex; align-items:center; justify-content:center; color:#fff; font-family:var(--font-display); font-size:1.15rem; font-weight:700; background:linear-gradient(135deg, var(--gold-bright), var(--gold-deep)); box-shadow:0 6px 14px -8px rgba(156,117,48,.8); }
   .soc-mark.stopzkor{ background:linear-gradient(135deg, #3f6fd8, #1f3f8f); box-shadow:0 6px 14px -8px rgba(31,63,143,.8); }
+  .soc-mark.al{ background:linear-gradient(135deg, #e8c27a, #b8862f); box-shadow:0 6px 14px -8px rgba(184,134,47,.8); }
   .soc-mark.parkingcar{ background:linear-gradient(135deg, #f2b33d, #c97a10); box-shadow:0 6px 14px -8px rgba(201,122,16,.8); }
   .soc-brand-top b{ display:block; font-size:1.02rem; color:var(--ink); }
   .soc-brand-top small{ font-family:var(--font-label); font-size:.78rem; color:var(--ink-faint); }
@@ -1058,6 +1078,7 @@
           <nav class="td-subnav"><a href="#today" data-tdsub="main">מחכה לך והשגרה</a><a href="#today-google" data-tdsub="google">מיקום בגוגל</a><a href="#today-proj" data-tdsub="proj">הפרויקטים</a><a href="#today-week" data-tdsub="week">השבוע במספרים</a><a href="#today-areas" data-tdsub="areas">כל האזורים</a></nav>
           <div class="td-kpis" id="tdKpis" data-tdsec="main"></div>
           <div class="td-health gray" id="tdHealth" data-tdsec="main">בודק תקינות...</div>
+          <div class="td-mech" id="tdMech" data-tdsec="main"></div>
           <div class="td-cols" data-tdsec="main">
             <section class="td-box">
               <div class="td-box-head"><h3>מחכה לך</h3><div class="td-chips" id="tdChips"></div></div>
@@ -1213,6 +1234,7 @@
                       <label><input type="radio" name="socBrand" value="callio" checked><span class="soc-mark">C</span> Callio</label>
                       <label><input type="radio" name="socBrand" value="stopzkor"><span class="soc-mark stopzkor">S</span> StopZkor</label>
                       <label><input type="radio" name="socBrand" value="parkingcar"><span class="soc-mark parkingcar">P</span> ParkingCar</label>
+                      <label><input type="radio" name="socBrand" value="al"><span class="soc-mark al">A</span> A.L Systems</label>
                     </div>
                   </div>
                 </div>
@@ -1306,6 +1328,7 @@
                 <label><input type="radio" name="socInsBrand" value="all" checked> הכל</label>
                 <label><input type="radio" name="socInsBrand" value="callio"> Callio</label>
                 <label><input type="radio" name="socInsBrand" value="stopzkor"> StopZkor</label>
+                <label><input type="radio" name="socInsBrand" value="al"> A.L Systems</label>
                 <label><input type="radio" name="socInsBrand" value="parkingcar"> ParkingCar</label>
               </div>
             </div>
@@ -2061,15 +2084,24 @@
       fetch('data/growth/actions.json?t=' + Date.now()).then(r => r.ok ? r.json() : []).catch(() => [])]);
     posActs = Array.isArray(acts) ? acts : [];
     if (!h || !h.days) { el.innerHTML = '<tbody><tr><td>אין נתונים מגוגל כרגע.</td></tr></tbody>'; return; }
-    const end = dayAdd(ilDay(), -3), W = [['שבוע אחרון', 0, 6], ['חודש אחרון', 0, 27], ['לפני חודשיים', 28, 55], ['לפני 3 חודשים', 56, 83]];
+    const end = dayAdd(ilDay(), -3), W = [['השבוע', 0, 6], ['שבוע קודם', 7, 13], ['חודש אחרון', 0, 27], ['לפני חודשיים', 28, 55], ['לפני 3 חודשים', 56, 83]];
     const avg = (k, a, b) => { let imp = 0, sum = 0; for (let i = a; i <= b; i++) { const d = h.days[dayAdd(end, -i)] || {}, tp = posTool(k), v = tp ? (d.al_tool_pages || {})[tp] : d[k]; if (v && v.impressions) { imp += v.impressions; sum += v.position * v.impressions; } } return imp ? sum / imp : null; };
+    const impOf = (k, a, b) => { let imp = 0; for (let i = a; i <= b; i++) { const d = h.days[dayAdd(end, -i)] || {}, tp = posTool(k), v = tp ? (d.al_tool_pages || {})[tp] : d[k]; if (v && v.impressions) imp += v.impressions; } return imp; };
+    // this week vs last week: lower position = better; under 5 impressions in either week is too thin to call
+    const move = (k, cur, prev) => {
+      if (cur == null || prev == null) return '';
+      if (impOf(k, 0, 6) < 5 || impOf(k, 7, 13) < 5) return ' <small class="pos-mv flat" title="מעט מדי הופעות כדי לקבוע">·</small>';
+      const diff = Math.round((prev - cur) * 10) / 10;
+      if (Math.abs(diff) < 0.5) return ' <small class="pos-mv flat" title="ללא שינוי מהשבוע הקודם">=</small>';
+      return ' <small class="pos-mv ' + (diff > 0 ? 'up' : 'down') + '" title="' + (diff > 0 ? 'עלינו ' : 'ירדנו ') + Math.abs(diff) + ' מקומות מהשבוע הקודם">' + (diff > 0 ? '▲' : '▼') + Math.abs(diff) + '</small>';
+    };
     const cell = v => v == null ? '<td class="pos-na">—</td>' : '<td><b>' + v.toFixed(1) + '</b></td>';
-    el.innerHTML = '<thead><tr><th>שם מוצר</th>' + W.map(w => '<th>מיקום ממוצע ' + w[0] + '</th>').join('') + '<th></th></tr></thead><tbody>' +
+    el.innerHTML = '<thead><tr><th>שם מוצר</th>' + W.map(w => '<th>' + (w[1] < 7 && w[2] === 6 ? 'מיקום ' : w[1] === 7 ? '' : 'מיקום ממוצע ') + w[0] + '</th>').join('') + '<th></th></tr></thead><tbody>' +
       POS_ROWS.map(([k, name]) => { const v = W.map(([, a, b]) => avg(k, a, b)), n = posActsOf(k).length;
-        return '<tr' + (posTool(k) ? ' class="pos-tool"' : '') + '><td>' + esc(name) + '</td>' + v.map(cell).join('') +
+        return '<tr' + (posTool(k) ? ' class="pos-tool"' : '') + '><td>' + esc(name) + '</td>' + v.map((x, i) => i === 0 && x != null ? '<td><b>' + x.toFixed(1) + '</b>' + move(k, v[0], v[1]) + '</td>' : cell(x)).join('') +
           '<td class="pos-btns"><button type="button" class="pos-b" data-posacts="' + k + '" title="מה עשיתי לאחרונה כדי לשפר את הדפים והמיקום">📋 פעולות (' + n + ')</button>' +
           '<button type="button" class="pos-b go" data-poscheck="' + k + '" data-name="' + esc(name) + '" title="קלוד בודק מה אפשר לשפר, מבצע בעצמו שיפורי תוכן וקידום ורושם אותם במנוע הצמיחה">🔎 בדוק מה לשפר</button>' + posCheckStatus(name) + '</td></tr>' +
-          '<tr class="pos-acts" data-for="' + k + '" hidden><td colspan="6"></td></tr>'; }).join('') + '</tbody>';
+          '<tr class="pos-acts" data-for="' + k + '" hidden><td colspan="7"></td></tr>'; }).join('') + '</tbody>';
   }
   document.getElementById('tdPos').addEventListener('click', async e => {
     const a = e.target.closest('[data-posacts]'), c = e.target.closest('[data-poscheck]');
@@ -2093,6 +2125,7 @@
       q(sb.from('ops_runs').select('routine,run_date,status').gte('run_date', from14))]);
     const seenRows = await q(sb.from('ops_seen').select('id,until')); tdSeen = {}; seenRows.forEach(x => { tdSeen[x.id] = x.until ? new Date(x.until).getTime() : 0; });
     Object.assign(tdBoard, { projects, health, actions, money: mon });
+    showReminders();
     loadPositions();
     const ORDER = { red: 0, yellow: 1, green: 2, gray: 3 };
     tdBoard.projects.sort((a, b) => ORDER[a.light] - ORDER[b.light] || b.open_items - a.open_items || a.name.localeCompare(b.name));
@@ -2121,9 +2154,31 @@
     if (actions.some(a => a.status === 'pending' || a.status === 'running')) pollActions();
     if (tdBoard.openProj) openProject(tdBoard.openProj, true);
   }
+  // every mechanism that runs by itself (owner 27.12.2026), from C:\ClaudeHub\ops\mechanisms.mjs via ops_health "mech:" rows
+  let mechOpen = false;
+  function renderMech(){
+    const el = document.getElementById('tdMech'); if (!el) return;
+    const M = tdBoard.health.filter(x => String(x.id).startsWith('mech:')).map(x => { const [last, res, url, every] = String(x.detail || '').split('|'); return { ...x, last, res, url, every }; });
+    if (!M.length) { el.innerHTML = '<button type="button" class="mech-sum gray" disabled>⚙ טבלת המנגנונים תתמלא בבדיקה הבאה מהמחשב (עד 30 דקות)</button>'; return; }
+    const bad = M.filter(x => !x.ok), checked = M.reduce((m, x) => Math.max(m, new Date(x.checked_at).getTime()), 0);
+    const age = s => { if (!s) return '—'; const t = new Date(s).getTime(), m = Math.round((Date.now() - t) / 60000); return m < 60 ? 'לפני ' + m + ' דק׳' : m < 1440 ? 'לפני ' + Math.round(m / 60) + ' שע׳' : ddmm(new Date(t).toLocaleDateString('en-CA', { timeZone: 'Asia/Jerusalem' })) + ' (לפני ' + Math.round(m / 1440) + ' ימים)'; };
+    let html = '<button type="button" class="mech-sum ' + (bad.length ? 'red' : 'ok') + '" data-mech>' + (bad.length
+      ? '⚙ <b>' + bad.length + ' מתוך ' + M.length + ' מנגנונים דורשים טיפול:</b> ' + bad.map(x => esc(x.name)).join(' · ')
+      : '⚙ כל ' + M.length + ' המנגנונים רצים כמו שצריך') + ' · נבדק ' + tdAge(checked) + ' · ' + (mechOpen ? 'הסתר ▲' : 'לפירוט ▼') + '</button>';
+    if (mechOpen) {
+      const groups = [...new Set(M.map(x => x.project))];
+      html += '<div class="td-mech-wrap"><table><thead><tr><th>מנגנון</th><th>כל כמה</th><th>ריצה אחרונה</th><th>תוצאה</th><th>מצב</th></tr></thead><tbody>' +
+        groups.map(g => '<tr class="grp"><td colspan="5">' + esc(g) + '</td></tr>' + M.filter(x => x.project === g).sort((a, b) => a.ok - b.ok).map(x =>
+          '<tr><td>' + (x.url ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.name) + '</a>' : esc(x.name)) + '</td><td>' + esc(x.every || '') + '</td><td>' + age(x.last) + '</td><td>' + esc(x.res || '—') + '</td><td class="' + (x.ok ? 'm-ok">✓ תקין' : 'm-bad">✗ לבדוק') + '</td></tr>').join('')).join('') +
+        '</tbody></table></div>';
+    }
+    el.innerHTML = html;
+  }
+  document.getElementById('tdMech').addEventListener('click', e => { if (e.target.closest('[data-mech]')) { mechOpen = !mechOpen; renderMech(); } });
   function renderProjBoard(){
     // is everything up
-    const hEl = document.getElementById('tdHealth'), h = tdBoard.health, bad = h.filter(x => !x.ok);
+    const hEl = document.getElementById('tdHealth'), h = tdBoard.health.filter(x => !String(x.id).startsWith('mech:')), bad = h.filter(x => !x.ok);
+    renderMech();
     const last = h.reduce((m, x) => Math.max(m, new Date(x.checked_at).getTime()), 0), stale = last && Date.now() - last > 40 * 60000;
     hEl.className = 'td-health ' + (!h.length ? 'gray' : bad.length ? 'red' : stale ? 'gray' : 'ok');
     hEl.innerHTML = !h.length ? 'בדיקת התקינות עוד לא רצה.'
@@ -2168,6 +2223,46 @@
     if (error) { alert('לא נשמר: ' + error.message); return null; }
     tdBoard.actions.unshift(data); return data;
   }
+  // ---------- reminders Adir asked for ("תזכיר לי ב-5.1", 1.1.2027): hub.mjs --remind <date> ----------
+  // From their day they pop up over every tab, and come back until they are done or moved to another day.
+  // ops_seen keeps the pause, so the phone and the computer agree.
+  const rmKey = id => 'rmd-' + id;
+  const remindersDue = () => tdBoard.projects.flatMap(p => (p.items || []).filter(i => i.remind && i.due && i.due <= ilDay() && !(tdSeen[rmKey(i.id)] > Date.now())).map(i => ({ ...i, project: p.id, pname: p.name })))
+    .sort((a, b) => a.due.localeCompare(b.due));
+  function showReminders(){
+    const old = document.querySelector('.rm-bg'), L = dashOn ? remindersDue() : [];
+    if (old && old.dataset.busy) return; // a click is being saved
+    if (!L.length) { if (old) old.remove(); return; }
+    const key = L.map(i => i.id + i.due + i.title).join('|');
+    if (old && old.dataset.key === key) return;
+    if (old) old.remove();
+    const bg = document.createElement('div'); bg.className = 'rm-bg'; bg.dataset.key = key;
+    bg.innerHTML = '<div class="rm-box" role="alertdialog" aria-modal="true" aria-labelledby="rmTitle"><h3 id="rmTitle">🔔 ' + (L.length === 1 ? 'תזכורת' : L.length + ' תזכורות') + '</h3>' +
+      L.map(i => '<div class="rm-item" data-item="' + esc(i.id) + '" data-proj="' + esc(i.project) + '"><b>' + esc(i.title) + '</b><small>' + esc(i.pname) + ' · ' + (i.due < ilDay() ? 'מ-' + ddmm(i.due) : 'היום') + '</small>' +
+        '<div class="rm-btns"><button type="button" class="pj-btn ok rm-go" data-rm="cowork">טיפול מיידי</button>' +
+        '<button type="button" class="pj-btn" data-rm="done">✓ בוצע</button><button type="button" class="pj-btn" data-rm="snooze">מחר</button></div></div>').join('') +
+      '<div class="rm-foot"><button type="button" class="pj-btn" data-rm="later">תזכיר לי שוב בעוד שעה</button></div></div>';
+    bg.addEventListener('click', async e => {
+      const b = e.target.closest('[data-rm]'); if (!b || bg.dataset.busy) return;
+      const kind = b.dataset.rm, row = b.closest('.rm-item');
+      bg.dataset.busy = '1'; bg.querySelectorAll('button').forEach(x => { x.disabled = true; });
+      let ok = true;
+      if (kind === 'later') await seenSet(L.map(i => rmKey(i.id)), Date.now() + 36e5);
+      else {
+        const act = { kind, item_id: row.dataset.item, project: row.dataset.proj }; if (kind === 'snooze') act.due = dayAdd(ilDay(), 1);
+        ok = !!(await addAction(act));
+        // the computer applies it within 2 minutes; if it does not, the reminder comes back
+        if (ok) { await seenSet([rmKey(row.dataset.item)], Date.now() + (kind === 'cowork' ? 2 * 36e5 : 30 * 6e4));
+          tdToast({ title: kind === 'cowork' ? 'חלון קלוד ייפתח במחשב תוך 2 דקות' : kind === 'done' ? 'יסומן כבוצע תוך 2 דקות' : 'התזכורת תחזור מחר' }, 1); pollActions(); }
+      }
+      delete bg.dataset.busy;
+      if (ok) bg.remove(); else bg.querySelectorAll('button').forEach(x => { x.disabled = false; });
+      showReminders();
+    });
+    document.body.appendChild(bg); bg.querySelector('.rm-go').focus();
+  }
+  // an open tab also checks by itself every minute (a pause that ended, a new day)
+  setInterval(() => { if (document.visibilityState === 'visible') showReminders(); }, 60000);
   const ACT_L = { done: 'סימון כבוצע', snooze: 'דחייה', note: 'הערה', ask: 'הוראה לקלוד', verify: 'בדיקה אם בוצע', run: 'ביצוע עכשיו', reply: 'תשובה לקלוד', cowork: 'עבודה משותפת' };
   const ACT_ST = { pending: 'ממתין למחשב (עד 2 דק׳)', running: 'קלוד עובד על זה', applied: 'הסתיים', failed: 'נכשל' };
   function openProject(id, keep){
@@ -2179,13 +2274,15 @@
     tdBoard.openProj = id;
     const busy = itemBusy(), res = itemResult(), tom = dayAdd(ilDay(), 1);
     const acts = tdBoard.actions.filter(a => a.project === id || p.items.some(i => i.id === a.item_id)).slice(0, 8);
+    // tasks dated in the future stay out of the way until their day (Adir 25.12)
+    const today0 = ilDay(), nowItems = p.items.filter(i => !(i.due && i.due > today0)), laterItems = p.items.filter(i => i.due && i.due > today0).sort((x, y) => x.due.localeCompare(y.due));
     const bg = document.createElement('div'); bg.className = 'lead-drawer-bg pj-drawer-bg'; bg.addEventListener('click', closeProject);
     const d = document.createElement('div'); d.className = 'lead-drawer pj-drawer'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', p.name);
     d.innerHTML = '<div class="lead-drawer-top"><div><span class="pj-dot pj-' + p.light + '"></span> <b style="font-size:1.15rem">' + esc(p.name) + '</b></div><button type="button" data-pclose aria-label="סגור">✕</button></div>' +
       '<p class="pj-dwhy pj-' + p.light + '">' + LIGHT[p.light] + ' · ' + esc(p.why || '') + '</p>' +
       (p.url ? '<p class="pj-link"><a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.url.replace(/^https?:\/\//, '')) + ' ↗</a></p>' : '') +
-      '<h4 class="pj-h">משימות פתוחות (' + p.open_items + ')</h4>' +
-      (p.items.length ? p.items.map(i => { const late = i.due && i.due < ilDay(), bz = busy.get(i.id), pd = !!bz, rs = res.get(i.id);
+      '<h4 class="pj-h">משימות פתוחות (' + nowItems.length + ')</h4>' +
+      (nowItems.length ? nowItems.map(i => { const late = i.due && i.due < ilDay(), bz = busy.get(i.id), pd = !!bz, rs = res.get(i.id);
         return '<div class="pj-item' + (pd ? ' pend' : '') + '" data-item="' + esc(i.id) + '"><div class="pj-item-t"><b>' + esc(i.title) + '</b><small>' + (OWNER_L[i.owner] || i.owner || '') + (i.due ? ' · <span class="' + (late ? 'late' : '') + '">' + (i.type === 'check' ? 'בדיקה ' : 'עד ') + ddmm(i.due) + '</span>' : '') + ' · ' + esc(i.id) + '</small></div>' +
           (rs && !bz ? '<small class="pj-res ' + resOutcome(rs) + '">' + (resOutcome(rs) === 'wait' ? '⏳ ממתין, ייבדק שוב לבד: ' : rs.kind === 'verify' ? 'תוצאת הבדיקה: ' : rs.kind === 'reply' ? 'הטיפול בתשובה: ' : 'תוצאת הביצוע: ') + esc(rs.result || '') + '</small>' : '') +
           (pd ? '<span class="pj-pend">' + bz + '</span>' : '<div class="pj-item-a">' + (i.owner === 'adir' && /^לאישורך/.test(i.title) ? '<button type="button" class="pj-btn run" data-act="approve" title="קלוד יבצע את מה שהציע">✓ מאשר</button><button type="button" class="pj-btn" data-act="reject" title="קלוד ישאיר את זה כמו שזה">✗ לא מאשר</button>' : '') +
@@ -2197,7 +2294,8 @@
             (i.detail ? '<div class="pj-det-t">' + esc(i.detail) + '</div>' : '') +
             (pd ? '' : '<textarea class="pj-reply" maxlength="1000" placeholder="התשובה שלך, למשל: 1 סגור, 3 בצע, 7 השאר"></textarea><div class="pj-send"><button type="button" class="pj-btn ok" data-act="reply">שלח תשובה לקלוד</button></div>') + '</details>' : '') +
           '</div>'; }).join('')
-        : '<div class="td-empty">אין משימות פתוחות.</div>') +
+        : '<div class="td-empty">אין משימות פתוחות להיום.</div>') +
+      (laterItems.length ? '<details class="pj-later"><summary>ועוד ' + laterItems.length + ' משימות לתאריך עתידי · יופיעו כאן ביום שלהן</summary>' + laterItems.map(i => '<div class="pj-later-i"><span>' + esc(i.title) + '</span><small>' + ddmm(i.due) + '</small></div>').join('') + '</details>' : '') +
       '<h4 class="pj-h">לכתוב לקלוד על ' + esc(p.name) + '</h4>' +
       '<textarea class="pj-text" maxlength="1000" placeholder="למשל: תבדוק למה הטופס לא שולח מייל, או: החלטתי שלא ממשיכים עם ספק X"></textarea>' +
       '<div class="pj-send"><button type="button" class="pj-btn run" data-act="runnow">▶ שלח וקלוד מתחיל עכשיו</button><button type="button" class="pj-btn ok" data-act="ask">הוסף כמשימה לקלוד</button><button type="button" class="pj-btn" data-act="note">שמור כהערה ביומן</button></div>' +
@@ -2748,7 +2846,7 @@
   document.querySelectorAll('[data-ico]').forEach(el => { el.innerHTML = NET_GLYPH[el.dataset.ico] || ''; });
   const POST_ST = { review: ['ממתין לאישור', 'pending'], scheduled: ['מתוזמן', 'pending'], publishing: ['בפרסום...', 'processing'], done: ['עלה בכל הרשתות', 'published'], partial: ['עלה חלקית', 'failed'], failed: ['נכשל', 'failed'], canceled: ['בוטל', ''] };
   const TGT_ST = { pending: 'ממתין', processing: 'בעיבוד', published: 'עלה', failed: 'נכשל' };
-  let socRoutes = { callio: ['instagram', 'tiktok', 'facebook', 'youtube', 'linkedin'], stopzkor: ['instagram', 'tiktok', 'facebook'], parkingcar: ['facebook', 'tiktok'] };
+  let socRoutes = { callio: ['instagram', 'tiktok', 'facebook', 'youtube', 'linkedin'], stopzkor: ['instagram', 'tiktok', 'facebook'], parkingcar: ['facebook', 'tiktok'], al: ['facebook'] };
   let socAccounts = [];
   let socTimer = null;
   const socNote = (text, ok) => { const el = document.getElementById('socialNote'); el.textContent = text || ''; el.style.color = ok ? '#1e7d3a' : '#b3261e'; };
@@ -3749,7 +3847,7 @@
   }
 
   // ---------- weekly: missing demand + link opportunities (data/growth/demand.json, links.json) ----------
-  const LK_STATUS = { new: 'מחכה לשליחה', sent: 'נשלח', replied: '<b>ענו</b>', linked: '<span class="gr-up">קיבלנו קישור</span>', rejected: 'נדחה', no_reply: 'לא ענו' };
+  const LK_STATUS = { pending_approval: '<b>מחכה לאישור שלך</b>', new: 'מחכה לשליחה', sent: 'נשלח', replied: '<b>ענו</b>', linked: '<span class="gr-up">קיבלנו קישור</span>', rejected: 'נדחה', no_reply: 'לא ענו' };
   async function loadWeekly(){
     const get = f => fetch('data/growth/' + f + '?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null);
     const [dm, lk] = await Promise.all([get('demand.json'), get('links.json')]);
@@ -3762,16 +3860,25 @@
     const items = lk ? lk.items || [] : [];
     if (!items.length) { ls.innerHTML = ''; lt.innerHTML = '<tbody><tr><td>החיפוש הראשון ירוץ ביום שני הקרוב.</td></tr></tbody>'; return; }
     const c = st => items.filter(x => x.status === st).length;
-    ls.innerHTML = '<span>מחכות לשליחה: ' + c('new') + '</span><span>נשלחו: ' + c('sent') + '</span><span class="gr-up">קישורים שהתקבלו: ' + c('linked') + '</span>';
-    const order = { new: 0, replied: 1, sent: 2, linked: 3, no_reply: 4, rejected: 5 };
+    ls.innerHTML = (c('pending_approval') ? '<span><b>שת"פ מחכים לאישור שלך: ' + c('pending_approval') + '</b></span>' : '') + '<span>מחכות לשליחה: ' + c('new') + '</span><span>נשלחו: ' + c('sent') + '</span><span class="gr-up">קישורים שהתקבלו: ' + c('linked') + '</span>';
+    const order = { pending_approval: -1, new: 0, replied: 1, sent: 2, linked: 3, no_reply: 4, rejected: 5 };
     lt.innerHTML = '<thead><tr><th>אתר</th><th>לעמוד שלנו</th><th>למה מתאים</th><th>טיוטת פנייה</th><th>מצב</th></tr></thead><tbody>' +
       items.slice().sort((a, b) => (order[a.status] ?? 9) - (order[b.status] ?? 9) || b.date.localeCompare(a.date)).map(x =>
         '<tr><td><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.site || x.domain) + '</a><small>' + esc(x.kind || '') + (x.contact ? ' · ' + esc(x.contact) : ' · אין פרטי קשר גלויים') + '</small></td>' +
         '<td>' + esc(TG_NAMES[x.product] || x.product) + '<small>' + esc(x.page) + '</small><small>״' + esc(x.query) + '״</small></td>' +
         '<td>' + esc(x.why || '') + '</td>' +
         '<td><b>' + esc(x.subject || '') + '</b><small style="white-space:pre-wrap">' + esc(x.draft || '') + '</small></td>' +
-        '<td>' + (LK_STATUS[x.status] || esc(x.status)) + '</td></tr>').join('') + '</tbody>';
+        '<td>' + (LK_STATUS[x.status] || esc(x.status)) + (x.status === 'pending_approval' ? '<div class="lk-acts"><button type="button" class="pos-b go" data-lkok="' + esc(x.id) + '">✓ לשלוח</button><button type="button" class="pos-b" data-lkno="' + esc(x.id) + '">✗ לא</button></div>' : '') + '</td></tr>').join('') + '</tbody>';
   }
+
+  // partnership offers (kind swap) wait for Adir: ✓ -> status new (the link-send routine sends it), ✗ -> rejected
+  document.getElementById('lkTable').addEventListener('click', async e => {
+    const b = e.target.closest('[data-lkok],[data-lkno]'); if (!b) return;
+    const ok = !!b.dataset.lkok, id = b.dataset.lkok || b.dataset.lkno;
+    b.disabled = true;
+    const text = (ok ? 'אישור הצעת שת"פ קישורים: ' : 'דחיית הצעת שת"פ קישורים: ') + 'ב-data/growth/links.json לשנות את הפריט ' + id + ' ל-status ' + (ok ? '"new" (שגרת link-send תשלח אותו כמו שהוא)' : '"rejected" עם note "אדיר דחה"') + ', לשמור, לעשות commit ו-push ל-main.';
+    if (await addAction({ kind: 'run', project: 'al-site', text })) { b.parentNode.innerHTML = ok ? '✓ אושר, יישלח' : '✗ נדחה'; } else b.disabled = false;
+  });
 
   // ---------- routine table (data/ops/routines.json + Supabase ops_runs, owner 18.12.2026) ----------
   const ilDay = (d = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem' }).format(d);
@@ -4353,6 +4460,16 @@
     else txt = (good ? '▲ ' : '▼ ') + '<bdi dir="ltr">' + (diff > 0 ? '+' : '') + diff + (prev > 0 ? ' (' + (diff > 0 ? '+' : '') + Math.round(diff / prev * 100) + '%)' : '') + '</bdi>';
     return '<span class="delta ' + (good ? 'up' : 'down') + '">' + txt + '</span>';
   }
+  // "this week / last week / change" cells for the query and page tables.
+  // A week with under 3 impressions is too thin to call a move either way.
+  function weekCells(w){
+    if (!w) return '<td>—</td><td>—</td><td><span class="delta flat">—</span></td>';
+    const c = w.current, p = w.previous;
+    const cp = c ? c.position : null, pp = p ? p.position : null;
+    const thin = (c && c.impressions < 3) || (p && p.impressions < 3);
+    const delta = (cp != null && pp != null && thin) ? '<span class="delta flat" title="מעט מדי הופעות כדי לקבוע">מעט נתונים</span>' : deltaHtml(cp, pp, true);
+    return '<td>' + (cp ?? '—') + '</td><td>' + (pp ?? '—') + '</td><td>' + delta + '</td>';
+  }
   function renderWeekly(data){
     const wrap = document.getElementById('weekWrap');
     const w = data.weekly;
@@ -4486,7 +4603,19 @@
           '<div class="rk-do"><b>מה עושים כדי לעלות:</b>' + acts + next + '</div></div>';
       }).join('');
       const other = p.other && p.other.length ? '<p class="rk-meta" style="margin-top:4px">חיפושים נוספים שגוגל מציג אותנו עליהם: ' + p.other.map(o => esc(o.q) + (o.pos != null ? ' (מקום ' + pl(o.pos) + (o.was != null ? ', היה ' + pl(o.was) : '') + ')' : '')).join(' · ') + '</p>' : '';
-      return '<div class="rk-prod"><div class="rk-prod-head"><h3><a href="' + esc(p.host) + '" target="_blank" rel="noopener">' + esc(p.name) + '</a></h3><span>השבוע: ' + num(t.now.c, t.week.c, 'קליקים') + ' · ' + num(t.now.i, t.week.i, 'הופעות') + '</span></div>' + rows + other + '</div>';
+      // money searches: judged by clicks from Google, not by average place (hub callio-027)
+      const mo = p.money;
+      const sumW = (wk, k, a, b) => (wk || []).slice(a, b).reduce((x, w) => x + (w[k] || 0), 0);
+      const money = !mo ? '' : '<div class="rk-money"><h4>💰 חיפושי הכסף: קליקים מגוגל <small>(זה המדד הקובע, לא המקום הממוצע)</small></h4>' +
+        '<div style="overflow-x:auto"><table class="dash-table rk-ov-table"><thead><tr><th>חיפוש</th><th>קליקים 28 ימים<small>(28 ימים קודמים)</small></th><th>הופעות 28 ימים<small>(28 ימים קודמים)</small></th><th>קליקים השבוע<small>(שבוע קודם)</small></th><th>קליקים בכל שבוע<small>12 שבועות</small></th></tr></thead><tbody>' +
+        mo.groups.map(g => { const wk = g.weekly || [], mx = Math.max(1, ...wk.map(w => w.c));
+          return '<tr><td><b>' + esc(g.name) + '</b>' + (g.now && g.now.top ? '<small>הכי נפוץ השבוע: ' + esc(g.now.top) + '</small>' : '') + '</td>' +
+            '<td>' + num(sumW(wk, 'c', -4), sumW(wk, 'c', -8, -4), '') + '</td><td>' + num(sumW(wk, 'i', -4), sumW(wk, 'i', -8, -4), '') + '</td>' +
+            '<td>' + num(g.now.c, g.week.c, '') + '</td>' +
+            '<td><span class="rk-spark" title="' + wk.map(w => d(w.from) + ': ' + w.c + ' קליקים, ' + w.i + ' הופעות').join(' | ') + '">' + wk.map(w => '<i style="height:' + (w.c ? 4 + Math.round(w.c / mx * 18) : 2) + 'px"></i>').join('') + '</span></td></tr>'; }).join('') +
+        '<tr><td><b>סה"כ</b></td><td>' + num(mo.clicks28, mo.clicks28_prev, '') + '</td><td>' + num(mo.groups.reduce((x, g) => x + sumW(g.weekly, 'i', -4), 0), mo.groups.reduce((x, g) => x + sumW(g.weekly, 'i', -8, -4), 0), '') + '</td><td>' + num(mo.totals.now.c, mo.totals.week.c, '') + '</td><td></td></tr>' +
+        '</tbody></table></div><p class="rk-meta">כל חיפוש כולל את הגרסאות שלו (למשל "תמלול הקלטה לטקסט" נספר ב"תמלול הקלטות"). חיפושים נדירים שגוגל מסתיר לא נספרים. פניות והרשמות לא נמדדות ב-Search Console.</p></div>';
+      return '<div class="rk-prod"><div class="rk-prod-head"><h3><a href="' + esc(p.host) + '" target="_blank" rel="noopener">' + esc(p.name) + '</a></h3><span>השבוע: ' + num(t.now.c, t.week.c, 'קליקים') + ' · ' + num(t.now.i, t.week.i, 'הופעות') + '</span></div>' + money + rows + other + '</div>';
     }).join('');
   }
 
@@ -4532,9 +4661,9 @@
       if (!queries.length) {
         wrap.innerHTML = '<p class="dash-empty">עדיין אין נתוני שאילתות (ייתכן שהאתר עדיין נאסף לאינדקס).</p>';
       } else {
-        let html = '<table class="dash-table"><thead><tr><th>שאילתה</th><th>הופעות</th><th>קליקים</th><th>מיקום ממוצע</th></tr></thead><tbody>';
+        let html = '<table class="dash-table"><thead><tr><th>שאילתה</th><th>מיקום השבוע</th><th>שבוע קודם</th><th>שינוי</th><th>הופעות</th><th>קליקים</th><th>מיקום ממוצע (90 יום)</th></tr></thead><tbody>';
         queries.forEach(q => {
-          html += `<tr><td>${escapeHtml(q.query)}</td><td>${q.impressions}</td><td>${q.clicks}</td><td>${q.position}</td></tr>`;
+          html += `<tr><td>${escapeHtml(q.query)}</td>${weekCells(q.week)}<td>${q.impressions}</td><td>${q.clicks}</td><td>${q.position}</td></tr>`;
         });
         html += '</tbody></table>';
         wrap.innerHTML = html;
@@ -4546,12 +4675,12 @@
         pageWrap.innerHTML = '<p class="dash-empty">עדיין אין נתוני דפים.</p>';
         return;
       }
-      let pageHtml = '<table class="dash-table"><thead><tr><th>דף</th><th>מיקום ממוצע</th><th>הופעות</th><th>קליקים</th><th>שאילתות מובילות</th></tr></thead><tbody>';
+      let pageHtml = '<table class="dash-table"><thead><tr><th>דף</th><th>מיקום השבוע</th><th>שבוע קודם</th><th>שינוי</th><th>מיקום ממוצע (90 יום)</th><th>הופעות</th><th>קליקים</th><th>שאילתות מובילות</th></tr></thead><tbody>';
       pages.forEach(p => {
         const label = p.page.replace('https://al-systems.co.il/', '') || 'דף הבית';
         const posClass = p.position <= 10 ? 'color:#2f7a4f;font-weight:600;' : (p.position <= 20 ? 'color:#b3863a;font-weight:600;' : '');
         const qs = (p.topQueries || []).map(q => escapeHtml(q.query)).join(', ') || '—';
-        pageHtml += `<tr><td>${escapeHtml(label)}</td><td style="${posClass}">${p.position}</td><td>${p.impressions}</td><td>${p.clicks}</td><td>${qs}</td></tr>`;
+        pageHtml += `<tr><td>${escapeHtml(label)}</td>${weekCells(p.week)}<td style="${posClass}">${p.position}</td><td>${p.impressions}</td><td>${p.clicks}</td><td>${qs}</td></tr>`;
       });
       pageHtml += '</tbody></table>';
       pageWrap.innerHTML = pageHtml;
@@ -4591,7 +4720,7 @@
 </script>
 <script src="js/studio-render.js?v=9"></script>
 <script src="js/studio-pdf.js?v=11"></script>
-<script src="js/studio.js?v=16"></script>
+<script src="js/studio.js?v=17"></script>
 <script src="js/sales-admin.js?v=5"></script>
 <script src="js/partners.js?v=4"></script>
 <script src="js/partners-tom.js?v=1"></script>

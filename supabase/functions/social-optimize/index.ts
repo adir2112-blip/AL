@@ -32,6 +32,10 @@ const BRANDS: Record<string, string> = {
 מנוי ₪19.90 לחודש, 10 שעות מתנה בכל חודש, חודש ראשון חינם. כל בקשה לחנות באישור בעל החנייה.
 קהל: דיירים בבניינים עם חניונים משותפים ונהגים שמחפשים חנייה בעיר.
 החשבונות שלנו: עמוד פייסבוק ParkingCar וחשבון טיקטוק של ParkingCar.`,
+  al: `A.L Systems (al-systems.co.il): בונה לעסקים מערכות עבודה בהתאמה אישית: CRM, סידור עבודה (משמרות), ניהול ידע והדרכות, ניהול פניות ומסמכים, סוכני AI ואוטומציות. יש הדגמה חיה לכל מערכת באתר.
+באתר יש כלים חינמיים לעסקים, בלי הרשמה: מחשבון מע"מ, איחוד/פיצול/עריכת PDF, המרת PDF לתמונה ותמונה ל-PDF, מחולל הצעת מחיר, מחשבון שעות עבודה, כרטיס ביקור דיגיטלי, מחולל ברקודים, קישור לוואטסאפ עם QR, תמלול הקלטות. בכלי ה-PDF הקבצים לא עולים לשום שרת.
+קהל: בעלי עסקים קטנים ובינוניים בישראל. טלפון: 050-9143496.
+החשבונות שלנו: עמוד פייסבוק A.L Systems.`,
 }
 
 const RULES = `כללי כל רשת (לסרטון קצר אנכי):
@@ -353,9 +357,14 @@ Deno.serve(async (req) => {
       betas: ['server-side-fallback-2026-07-01'],
       fallbacks: 'default',
       output_config: { effort: 'medium', format: { type: 'json_schema', schema: SCHEMA } },
-      system: `אתה מנהל הסושיאל של A.L Systems. אתה מכין לכל סרטון גרסה מותאמת לכל רשת, כדי שיגיע לכמה שיותר אנשים מהקהל הנכון. אדיר מאשר כל טקסט לפני פרסום.\n\n${RULES}`,
+      // the system prompt (rules per network) is the same in every call: cached for 5 minutes
+      system: [{
+        type: 'text', cache_control: { type: 'ephemeral' },
+        text: `אתה מנהל הסושיאל של A.L Systems. אתה מכין לכל סרטון גרסה מותאמת לכל רשת, כדי שיגיע לכמה שיותר אנשים מהקהל הנכון. אדיר מאשר כל טקסט לפני פרסום.\n\n${RULES}`,
+      }],
       messages: [{ role: 'user', content }],
     })
+    console.log('social-optimize usage', JSON.stringify(msg.usage))
     if (msg.stop_reason === 'refusal') return json({ ok: false, error: 'הבקשה נדחתה. נסה לנסח את התיאור אחרת.' }, 422)
     const text = msg.content.filter((b: any) => b.type === 'text').map((b: any) => b.text).join('')
     const out = JSON.parse(text)

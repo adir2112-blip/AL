@@ -9,6 +9,9 @@
 //     parent deck left out (result.missing) as extra slides. The dashboard starts
 //     it by itself when a deck comes back with missing data.
 //   {action:"cancel", id}
+//   {action:"pc_fallback", id}: the dashboard asks while a job waits for the owner's computer
+//   {action:"pc_claim"} / {action:"pc_complete", id, text | error}: the owner's computer
+//     (C:\ClaudeHub\ops\studio-runner.mjs), header x-ops-key. See "the owner's computer" below.
 // Claude writes only the CONTENT, as JSON in one of two shapes:
 //   deck (deck_new / deck_upgrade / deck_editable) and doc (everything else).
 // The design is fixed in js/studio-render.js, so every file looks the same.
@@ -25,10 +28,11 @@ import { CORS, isOwner, json, patch, rest } from '../_shared/social.ts'
 const client = new Anthropic({ apiKey: Deno.env.get('ANTHROPIC_API_KEY') || '' })
 const DAILY_USD = Number(Deno.env.get('STUDIO_DAILY_USD') || 15)
 
-const MODELS: Record<string, { id: string; inUsd: number; outUsd: number }> = {
-  opus: { id: 'claude-opus-5-5', inUsd: 4, outUsd: 20 },
-  fable: { id: 'claude-fable-5-2', inUsd: 10, outUsd: 50 },
-  sonnet: { id: 'claude-sonnet-5-5', inUsd: 2, outUsd: 10 },
+// readUsd: price of a cache read per 1M tokens (Opus 5.5 / Fable 5.2: $0.20, Sonnet 5.5: $0.10)
+const MODELS: Record<string, { id: string; inUsd: number; outUsd: number; readUsd: number }> = {
+  opus: { id: 'claude-opus-5-5', inUsd: 4, outUsd: 20, readUsd: 0.2 },
+  fable: { id: 'claude-fable-5-2', inUsd: 8, outUsd: 40, readUsd: 0.2 },
+  sonnet: { id: 'claude-sonnet-5-5', inUsd: 2, outUsd: 10, readUsd: 0.1 },
 }
 const KINDS = ['deck_new', 'deck_upgrade', 'deck_editable', 'doc', 'analyze', 'kb', 'research', 'free'] as const
 type Kind = typeof KINDS[number]
@@ -72,6 +76,9 @@ ${AL_FACTS}
 - דוח, ניתוח או מחקר: תקציר מנהלים (callout) בהתחלה, אחר כך חלקים עם כותרות, טבלאות כשיש נתונים, ובסוף "המלצות" (bullets). מחקר: כל כתובת שהשתמשת בה ב-sources.
 - to ו-date רק במסמך שנשלח למישהו (הצעה, מכתב). date בפורמט 19.11.2026.
 - שדות שלא שייכים ל-kind: ריקים.`
+// the system prompt is the same in every call: cached (5 minutes), so the calls of one job
+// (research rounds, deck outline and parts, fill) and jobs close together read it at 5% of the price
+const SYSTEM_CACHED = [{ type: 'text', text: SYSTEM, cache_control: { type: 'ephemeral' } }]
 
 const TASK: Record<Kind, string> = {
   deck_new: 'בנה מצגת חדשה לפי הבקשה והקבצים.',
@@ -236,22 +243,29 @@ type Run = { cost: number }
 function addCost(run: Run, model: string, usage: any) {
   const m = MODELS[model]
   if (!usage) return
-  const inTok = (usage.input_tokens || 0) + (usage.cache_creation_input_tokens || 0) * 1.25 + (usage.cache_read_input_tokens || 0) * 0.1
-  run.cost += (inTok * m.inUsd + (usage.output_tokens || 0) * m.outUsd) / 1e6
+  console.log('studio usage', model, JSON.stringify(usage))
+  // cache writes: 1.25x the input price for the 5-minute cache, 2x for the 1-hour one
+  const write = usage.cache_creation_input_tokens || 0
+  const write1h = Math.min(write, usage.cache_creation?.ephemeral_1h_input_tokens || 0)
+  const inTok = (usage.input_tokens || 0) + (write - write1h) * 1.25 + write1h * 2
+  run.cost += (inTok * m.inUsd + (usage.cache_read_input_tokens || 0) * m.readUsd + (usage.output_tokens || 0) * m.outUsd) / 1e6
   run.cost += (usage.server_tool_use?.web_search_requests || 0) * 0.01
 }
 
 // Web research: free text notes with sources, before the structured answer.
+const RESEARCH_ASK = 'חפש באינטרנט את המידע שצריך למשימה הזו. כתוב סיכום עובדתי מפורט בעברית: ממצאים, מספרים ותאריכים, ולכל עובדה את כתובת המקור. אל תכתוב עדיין את התוצר הסופי.'
+const NOTES_BLOCK = (notes: string) => `<research_notes>\n${notes}\n</research_notes>\nעכשיו כתוב את התוצר הסופי לפי ההערות האלה.`
 async function research(run: Run, model: string, content: any[]): Promise<string> {
+  // the request is cached up to its end, so each pause_turn round reads the previous one
   const messages: any[] = [{
     role: 'user',
-    content: [...content, { type: 'text', text: 'חפש באינטרנט את המידע שצריך למשימה הזו. כתוב סיכום עובדתי מפורט בעברית: ממצאים, מספרים ותאריכים, ולכל עובדה את כתובת המקור. אל תכתוב עדיין את התוצר הסופי.' }],
+    content: [...content, { type: 'text', text: RESEARCH_ASK, cache_control: { type: 'ephemeral' } }],
   }]
   for (let round = 0; round < 4; round++) {
     const msg = await client.messages.stream({
       model: MODELS[model].id,
       max_tokens: 16000,
-      system: SYSTEM,
+      system: SYSTEM_CACHED,
       tools: [{ type: 'web_search_20260209', name: 'web_search', max_uses: 8 } as any],
       messages,
     } as any).finalMessage()
@@ -272,7 +286,7 @@ async function structured(run: Run, model: string, content: any[], schema: unkno
     betas: ['server-side-fallback-2026-07-01'],
     fallbacks: 'default',
     output_config: { effort: 'medium', format: { type: 'json_schema', schema } },
-    system: SYSTEM,
+    system: SYSTEM_CACHED,
     messages: [{ role: 'user', content }],
   } as any, signal ? { signal } : undefined).finalMessage()
   addCost(run, model, msg.usage)
@@ -375,15 +389,17 @@ const missingCount = (m: Missing[]) => m.reduce((n, x) => n + x.values.length, 0
 const FILL_MIN = 3
 
 // one short call: extra slides with the missing data (the source slides go in the prompt)
-async function fillSlides(run: Run, model: string, deck: any, missing: Missing[], signal?: AbortSignal): Promise<any[]> {
+function fillAsk(deck: any, missing: Missing[]): string {
   const titles = (Array.isArray(deck.slides) ? deck.slides : []).map((s: any) => s.title).filter(Boolean).join(' | ')
   const src = missing.map((m) => `<source_slide n="${m.slide}" missing="${m.values.join(', ')}">\n${m.text}\n</source_slide>`).join('\n').slice(0, 60000)
-  const out = await structured(run, model, [{ type: 'text', text:
-    `המצגת "${deck.title}" כבר כתובה. אלה השקפים הקיימים (כותרות): ${titles}\n\n` +
+  return `המצגת "${deck.title}" כבר כתובה. אלה השקפים הקיימים (כותרות): ${titles}\n\n` +
     `בבדיקה מול החומר המקורי נמצא שהמספרים האלה לא נכנסו למצגת (ליד כל שקף מקור: אילו מספרים חסרים):\n${src}\n\n` +
     'כתוב שקפים נוספים (dashboard, table, chart או stats) שמכניסים את כל הנתונים החסרים בדיוק כמו במקור, עם ההקשר שלהם (שם השורה, העמודה והתקופה). ' +
-    'טבלה מהמקור: העתק אותה שלמה. אל תחזור על נתונים שכבר במצגת, ואל תוסיף שקפי cover או closing. כל הכללים למצגת חלים.' }], SLIDES_SCHEMA, 16000, signal)
-  return (Array.isArray(out?.slides) ? out.slides : []).filter((s: any) => s && s.layout !== 'cover' && s.layout !== 'closing')
+    'טבלה מהמקור: העתק אותה שלמה. אל תחזור על נתונים שכבר במצגת, ואל תוסיף שקפי cover או closing. כל הכללים למצגת חלים.'
+}
+const fillOnly = (out: any): any[] => (Array.isArray(out?.slides) ? out.slides : []).filter((s: any) => s && s.layout !== 'cover' && s.layout !== 'closing')
+async function fillSlides(run: Run, model: string, deck: any, missing: Missing[], signal?: AbortSignal): Promise<any[]> {
+  return fillOnly(await structured(run, model, [{ type: 'text', text: fillAsk(deck, missing) }], SLIDES_SCHEMA, 16000, signal))
 }
 // new slides go before the closing slide
 function withSlides(deck: any, extra: any[]): any {
@@ -410,124 +426,308 @@ addEventListener('beforeunload', () => {
 
 type Extra = { template?: any; quote?: { no: string; client: any; rate: number; vat: number } | null; brandId?: number | null; fill?: boolean }
 
-async function runJob(job: any, files: InFile[], parent: any, extra: Extra = {}) {
+// What a job sends to Claude, built once: the API path and the owner's computer get the same content.
+type Prep = { kind: Kind; deck: boolean; images: Shot[]; content: any[]; source: string }
+
+// pictures kept with a document: the parent's, then the new ones; the model points at them by number
+function keptImages(kind: Kind, files: InFile[], parent: any): Shot[] {
+  const images: Shot[] = (Array.isArray(parent?.result?.images) ? parent.result.images.filter(okShot) : []).slice(0, MAX_SHOTS)
+  // slide pictures of a deck to copy ("הפיכה לעריכה") are material, not pictures to show
+  if (!(kind === 'deck_editable' && !parent)) for (const f of files) {
+    if (images.length >= MAX_SHOTS || !okShot(f.show)) continue
+    f.shot = images.length
+    images.push({ src: f.show.src, w: Math.round(Number(f.show.w)) || 0, h: Math.round(Number(f.show.h)) || 0, name: clip(f.name, 120) })
+  }
+  return images
+}
+
+function prepare(job: any, files: InFile[], parent: any, extra: Extra): Prep {
+  const kind = job.kind as Kind
+  const deckJob = isDeck(parent?.kind || kind)
+  const images = keptImages(kind, files, parent)
+  const content: any[] = [...fileBlocks(files)]
+  const lean = (r: any) => { const c = { ...r }; delete c.images; return c }
+  let ask = `היום: ${today()}\nהמשימה: ${TASK[kind]}\n\nהבקשה של אדיר:\n${job.prompt || '(בלי הוראות נוספות)'}`
+  if (parent?.result) {
+    ask = `היום: ${today()}\nזו תוצאה שהכנת קודם (JSON):\n${JSON.stringify(lean(parent.result)).slice(0, 150000)}\n\n` +
+      `אדיר מבקש לשפר אותה כך:\n${job.prompt}\n\nהחזר את כל התוצר המעודכן (לא רק את השינויים), באותו מבנה.`
+  }
+  if (extra.template && !parent) {
+    const t = extra.template
+    ask += `\n\nתבנית קבועה "${t.name}": בנה את המצגת באותו מבנה בדיוק כמו המבנה המצורף (אותם שקפים, אותו סדר, אותם סוגי שקפים וכותרות), עם הנתונים החדשים מהקבצים ומהבקשה. ` +
+      `שקף שאין לו נתונים חדשים: השאר אותו וכתוב [להשלים]. נתונים חדשים שאין להם מקום: הוסף שקף לפני הסיום.\n<structure>\n${JSON.stringify(t.structure).slice(0, 80000)}\n</structure>`
+    if (t.last_result) {
+      ask += `\n\nאלה הנתונים מהפעם הקודמת. השווה אליהם: בשקפי stats כתוב ב-note את השינוי (למשל "+11.6% לעומת ספטמבר"), ובטבלאות הוסף עמודת שינוי כשזה מועיל.\n<previous>\n${JSON.stringify(t.last_result).slice(0, 80000)}\n</previous>`
+    }
+  }
+  if (extra.quote) {
+    const q = extra.quote, c = q.client || {}
+    ask += `\n\nזו הצעת מחיר מספר ${q.no}. התעריף לשעה: ${q.rate} ₪ לפני מע"מ (אלא אם אדיר כתב אחרת). מע"מ: ${q.vat}%.` +
+      (q.client ? `\nהלקוח: ${c.name}${c.company_no ? `, ח.פ ${c.company_no}` : ''}${c.contact ? `, איש קשר: ${c.contact}` : ''}${c.address ? `, ${c.address}` : ''}${c.notes ? `\nהערות על הלקוח: ${c.notes}` : ''}. to = שם הלקוח.` : '')
+  }
+  if (images.length && deckJob) {
+    const fresh = files.filter((f) => f.shot != null).length
+    ask += `
+
+למצגת שמורות ${images.length} תמונות שאפשר להציג בשקפים (מספרים 0 עד ${images.length - 1}${fresh ? ', כל תמונה חדשה מסומנת ליד הקובץ שלה' : ''}). ` +
+      images.map((im, i) => `תמונה ${i}: ${im.name || 'ללא שם'}`).join('; ') + '. ' +
+      `כשאדיר מבקש תמונות, או כשתמונה מתאימה לתוכן של שקף, הצב אותה בשדה image של השקף (image = מספר התמונה). כשאדיר אומר לאיזה שקף או נושא התמונה שייכת, שים אותה בדיוק שם. ` +
+      `תמונה שעומדת לבד (צילום מסך, מוצר, לוגו של לקוח עם הסבר): layout=image. תמונה לצד נקודות: bullets עם image. כל תמונה שאדיר צירף מופיעה לפחות פעם אחת, אלא אם ביקש אחרת. שקפים קיימים שכבר יש בהם image: להשאיר את אותו מספר. אל תמציא מספרים שאין.`
+  } else if (images.length) {
+    const fresh = files.filter((f) => f.shot != null).length
+    ask += `\n\nלמסמך שמורות ${images.length} תמונות שאפשר להציג בו (מספרים 0 עד ${images.length - 1}${fresh ? ', כל תמונה חדשה מסומנת ליד הקובץ שלה' : ', כבר מופיעות בתוצאה הקודמת'}). ` +
+      `אם הן צילומי מסך של מערכת, מוצר או עבודה שרלוונטיים לקורא, הוסף section מסוג gallery: heading קצר (למשל "כך תיראה המערכת"), paragraphs ריק או משפט אחד, ו-gallery עם {image: מספר, title: כותרת קצרה, caption: משפט אחד שמסביר מה רואים ומה זה נותן ללקוח} לכל תמונה רלוונטית. ` +
+      `בהצעת מחיר: מיד אחרי "על ההצעה". תמונה כפולה (אותו מסך פעמיים) או לא רלוונטית: לא לכלול. אל תמציא תמונות שאין.`
+  }
+  content.push({ type: 'text', text: ask })
+  const deck = isDeck(parent?.kind || kind)
+  // every number from the source text must be in the deck
+  const source = deck ? files.filter((f) => f.text != null).map((f) => String(f.text)).join('\n\n') : ''
+  return { kind, deck, images, content, source }
+}
+
+const ms = (s: number) => Math.round(s * 10000) / 10000
+
+// The same post-processing for every job, whoever wrote the content (API or the owner's computer).
+// pc: written by Claude Code on the owner's computer (his subscription): no API cost, and no
+// inline fill call (a fill job follows, like a deck that ran out of time).
+async function finish(job: any, run: Run, started: number, prep: Prep, raw: any, parent: any, extra: Extra, pc = false) {
+  let result = raw
+  const { deck, images, source } = prep
+  result.type = deck ? 'deck' : 'doc'
+  if (source) {
+    let missing = missingData(source, result)
+    const elapsed = (Date.now() - started) / 1000
+    if (!pc && missingCount(missing) >= FILL_MIN && elapsed < FILL_START_BY_S) {
+      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), (WORKER_S - elapsed) * 1000)
+      try {
+        const added = await fillSlides(run, job.model, result, missing, ctl.signal)
+        if (added.length) {
+          result = withSlides(result, added)
+          result.summary = `${result.summary || ''} הוספתי ${added.length} שקפים עם נתונים שחסרו בגרסה הראשונה.`
+          missing = missingData(source, result)
+        }
+      } catch (e) { console.error('studio fill', job.id, e) } finally { clearTimeout(timer) }
+    }
+    if (missing.length) {
+      if (missingCount(missing) >= FILL_MIN) result.missing = missing // the dashboard starts a fill job
+      result.summary = `${result.summary || ''} ${missingNote(missing)}`.trim()
+    }
+  }
+  if (images.length) result.images = images
+  if (extra.quote) {
+    result.quote_no = extra.quote.no
+    result.vat_pct = extra.quote.vat
+    if (extra.quote.client?.company_no) result.to_company_no = extra.quote.client.company_no
+  } else if (parent?.result?.quote_no) {
+    result.quote_no = parent.result.quote_no; result.vat_pct = parent.result.vat_pct; result.to_company_no = parent.result.to_company_no
+  }
+  if (result.vat_pct == null) result.vat_pct = 18
+  const brandId = extra.brandId ?? parent?.result?.brand_id ?? extra.template?.structure?.brand_id ?? null
+  if (deck && brandId) result.brand_id = brandId
+  if (pc) result.ran_on = 'pc'
+  // a job the owner cancelled meanwhile stays cancelled
+  await patch('studio_jobs', `id=eq.${job.id}&status=eq.running`, {
+    status: 'done', result, cost_usd: pc ? 0 : ms(run.cost), duration_s: Math.round((Date.now() - started) / 1000),
+  })
+  // the template remembers this run, so next month compares to it
+  if (extra.template && !parent) await patch('studio_templates', `id=eq.${extra.template.id}`, { last_result: result }).catch(() => {})
+}
+
+// follow-up: only the slides with the data the parent deck left out
+async function finishFill(job: any, run: Run, started: number, parent: any, added: any[], pc = false) {
+  const base = parent.result, missing: Missing[] = Array.isArray(base.missing) ? base.missing : []
+  const result = withSlides(base, added)
+  const left = missingData(missing.map((m) => `--- שקף ${m.slide} ---\n${m.text}`).join('\n\n'), result)
+  delete result.missing
+  result.fill_done = true
+  if (pc) result.ran_on = 'pc'
+  else delete result.ran_on
+  result.summary = `${clip(String(base.summary || '').replace(/ ?נתונים מהמקור שלא נכנסו:.*$/, ''), 1500)} הוספתי ${added.length} שקפים עם נתונים שחסרו במצגת.` + (left.length ? ' ' + missingNote(left) : '')
+  await patch('studio_jobs', `id=eq.${job.id}&status=eq.running`, {
+    status: 'done', result, cost_usd: pc ? 0 : ms(run.cost), duration_s: Math.round((Date.now() - started) / 1000),
+  })
+}
+
+async function failJob(job: any, run: Run, started: number, e: unknown) {
+  console.error('studio job', job.id, e)
+  await patch('studio_jobs', `id=eq.${job.id}&status=eq.running`, {
+    status: 'error', error: clip((e as Error).message, 900), cost_usd: ms(run.cost),
+    duration_s: Math.round((Date.now() - started) / 1000),
+  }).catch(() => {})
+}
+
+// The API path (Anthropic credits): runs in this worker.
+async function runJob(job: any, prep: Prep | null, parent: any, extra: Extra = {}) {
   active.add(job.id)
   const started = Date.now()
   const run: Run = { cost: 0 }
   try {
-    const kind = job.kind as Kind
     if (extra.fill && parent?.result) {
-      // follow-up: only the slides with the data the parent deck left out
-      const base = parent.result, missing: Missing[] = Array.isArray(base.missing) ? base.missing : []
-      const added = await fillSlides(run, job.model, base, missing)
-      const result = withSlides(base, added)
-      const left = missingData(missing.map((m) => `--- שקף ${m.slide} ---\n${m.text}`).join('\n\n'), result)
-      delete result.missing
-      result.fill_done = true
-      result.summary = `${clip(String(base.summary || '').replace(/ ?נתונים מהמקור שלא נכנסו:.*$/, ''), 1500)} הוספתי ${added.length} שקפים עם נתונים שחסרו במצגת.` + (left.length ? ' ' + missingNote(left) : '')
-      await patch('studio_jobs', `id=eq.${job.id}&status=eq.running`, {
-        status: 'done', result, cost_usd: Math.round(run.cost * 10000) / 10000, duration_s: Math.round((Date.now() - started) / 1000),
-      })
+      const missing: Missing[] = Array.isArray(parent.result.missing) ? parent.result.missing : []
+      await finishFill(job, run, started, parent, await fillSlides(run, job.model, parent.result, missing))
       return
     }
-    const deckJob = isDeck(parent?.kind || kind)
-    // pictures kept with a document: the parent's, then the new ones; the model points at them by number
-    const images: Shot[] = (Array.isArray(parent?.result?.images) ? parent.result.images.filter(okShot) : []).slice(0, MAX_SHOTS)
-    // slide pictures of a deck to copy ("הפיכה לעריכה") are material, not pictures to show
-    if (!(kind === 'deck_editable' && !parent)) for (const f of files) {
-      if (images.length >= MAX_SHOTS || !okShot(f.show)) continue
-      f.shot = images.length
-      images.push({ src: f.show.src, w: Math.round(Number(f.show.w)) || 0, h: Math.round(Number(f.show.h)) || 0, name: clip(f.name, 120) })
-    }
-    const content: any[] = [...fileBlocks(files)]
-    const lean = (r: any) => { const c = { ...r }; delete c.images; return c }
-    let ask = `היום: ${today()}\nהמשימה: ${TASK[kind]}\n\nהבקשה של אדיר:\n${job.prompt || '(בלי הוראות נוספות)'}`
-    if (parent?.result) {
-      ask = `היום: ${today()}\nזו תוצאה שהכנת קודם (JSON):\n${JSON.stringify(lean(parent.result)).slice(0, 150000)}\n\n` +
-        `אדיר מבקש לשפר אותה כך:\n${job.prompt}\n\nהחזר את כל התוצר המעודכן (לא רק את השינויים), באותו מבנה.`
-    }
-    if (extra.template && !parent) {
-      const t = extra.template
-      ask += `\n\nתבנית קבועה "${t.name}": בנה את המצגת באותו מבנה בדיוק כמו המבנה המצורף (אותם שקפים, אותו סדר, אותם סוגי שקפים וכותרות), עם הנתונים החדשים מהקבצים ומהבקשה. ` +
-        `שקף שאין לו נתונים חדשים: השאר אותו וכתוב [להשלים]. נתונים חדשים שאין להם מקום: הוסף שקף לפני הסיום.\n<structure>\n${JSON.stringify(t.structure).slice(0, 80000)}\n</structure>`
-      if (t.last_result) {
-        ask += `\n\nאלה הנתונים מהפעם הקודמת. השווה אליהם: בשקפי stats כתוב ב-note את השינוי (למשל "+11.6% לעומת ספטמבר"), ובטבלאות הוסף עמודת שינוי כשזה מועיל.\n<previous>\n${JSON.stringify(t.last_result).slice(0, 80000)}\n</previous>`
-      }
-    }
-    if (extra.quote) {
-      const q = extra.quote, c = q.client || {}
-      ask += `\n\nזו הצעת מחיר מספר ${q.no}. התעריף לשעה: ${q.rate} ₪ לפני מע"מ (אלא אם אדיר כתב אחרת). מע"מ: ${q.vat}%.` +
-        (q.client ? `\nהלקוח: ${c.name}${c.company_no ? `, ח.פ ${c.company_no}` : ''}${c.contact ? `, איש קשר: ${c.contact}` : ''}${c.address ? `, ${c.address}` : ''}${c.notes ? `\nהערות על הלקוח: ${c.notes}` : ''}. to = שם הלקוח.` : '')
-    }
-    if (images.length && deckJob) {
-      const fresh = files.filter((f) => f.shot != null).length
-      ask += `
-
-למצגת שמורות ${images.length} תמונות שאפשר להציג בשקפים (מספרים 0 עד ${images.length - 1}${fresh ? ', כל תמונה חדשה מסומנת ליד הקובץ שלה' : ''}). ` +
-        images.map((im, i) => `תמונה ${i}: ${im.name || 'ללא שם'}`).join('; ') + '. ' +
-        `כשאדיר מבקש תמונות, או כשתמונה מתאימה לתוכן של שקף, הצב אותה בשדה image של השקף (image = מספר התמונה). כשאדיר אומר לאיזה שקף או נושא התמונה שייכת, שים אותה בדיוק שם. ` +
-        `תמונה שעומדת לבד (צילום מסך, מוצר, לוגו של לקוח עם הסבר): layout=image. תמונה לצד נקודות: bullets עם image. כל תמונה שאדיר צירף מופיעה לפחות פעם אחת, אלא אם ביקש אחרת. שקפים קיימים שכבר יש בהם image: להשאיר את אותו מספר. אל תמציא מספרים שאין.`
-    } else if (images.length) {
-      const fresh = files.filter((f) => f.shot != null).length
-      ask += `\n\nלמסמך שמורות ${images.length} תמונות שאפשר להציג בו (מספרים 0 עד ${images.length - 1}${fresh ? ', כל תמונה חדשה מסומנת ליד הקובץ שלה' : ', כבר מופיעות בתוצאה הקודמת'}). ` +
-        `אם הן צילומי מסך של מערכת, מוצר או עבודה שרלוונטיים לקורא, הוסף section מסוג gallery: heading קצר (למשל "כך תיראה המערכת"), paragraphs ריק או משפט אחד, ו-gallery עם {image: מספר, title: כותרת קצרה, caption: משפט אחד שמסביר מה רואים ומה זה נותן ללקוח} לכל תמונה רלוונטית. ` +
-        `בהצעת מחיר: מיד אחרי "על ההצעה". תמונה כפולה (אותו מסך פעמיים) או לא רלוונטית: לא לכלול. אל תמציא תמונות שאין.`
-    }
-    content.push({ type: 'text', text: ask })
-    if (job.web || kind === 'research') {
+    if (!prep) throw new Error('חסר תוכן למשימה')
+    const content = prep.content.slice()
+    if (job.web || prep.kind === 'research') {
       const notes = await research(run, job.model, content)
-      content.push({ type: 'text', text: `<research_notes>\n${notes}\n</research_notes>\nעכשיו כתוב את התוצר הסופי לפי ההערות האלה.` })
+      content.push({ type: 'text', text: NOTES_BLOCK(notes) })
     }
-    const deck = isDeck(parent?.kind || kind)
-    let result = deck ? await deckInParts(run, job.model, content) : await structured(run, job.model, content, DOC_SCHEMA, 24000)
-    result.type = deck ? 'deck' : 'doc'
-    // every number from the source text must be in the deck
-    const source = deck ? files.filter((f) => f.text != null).map((f) => String(f.text)).join('\n\n') : ''
-    if (source) {
-      let missing = missingData(source, result)
-      const elapsed = (Date.now() - started) / 1000
-      if (missingCount(missing) >= FILL_MIN && elapsed < FILL_START_BY_S) {
-        const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), (WORKER_S - elapsed) * 1000)
-        try {
-          const added = await fillSlides(run, job.model, result, missing, ctl.signal)
-          if (added.length) {
-            result = withSlides(result, added)
-            result.summary = `${result.summary || ''} הוספתי ${added.length} שקפים עם נתונים שחסרו בגרסה הראשונה.`
-            missing = missingData(source, result)
-          }
-        } catch (e) { console.error('studio fill', job.id, e) } finally { clearTimeout(timer) }
-      }
-      if (missing.length) {
-        if (missingCount(missing) >= FILL_MIN) result.missing = missing // the dashboard starts a fill job
-        result.summary = `${result.summary || ''} ${missingNote(missing)}`.trim()
-      }
-    }
-    if (images.length) result.images = images
-    if (extra.quote) {
-      result.quote_no = extra.quote.no
-      result.vat_pct = extra.quote.vat
-      if (extra.quote.client?.company_no) result.to_company_no = extra.quote.client.company_no
-    } else if (parent?.result?.quote_no) {
-      result.quote_no = parent.result.quote_no; result.vat_pct = parent.result.vat_pct; result.to_company_no = parent.result.to_company_no
-    }
-    if (result.vat_pct == null) result.vat_pct = 18
-    const brandId = extra.brandId ?? parent?.result?.brand_id ?? extra.template?.structure?.brand_id ?? null
-    if (deck && brandId) result.brand_id = brandId
-    // a job the owner cancelled meanwhile stays cancelled
-    await patch('studio_jobs', `id=eq.${job.id}&status=eq.running`, {
-      status: 'done', result, cost_usd: Math.round(run.cost * 10000) / 10000, duration_s: Math.round((Date.now() - started) / 1000),
-    })
-    // the template remembers this run, so next month compares to it
-    if (extra.template && !parent) await patch('studio_templates', `id=eq.${extra.template.id}`, { last_result: result }).catch(() => {})
+    const result = prep.deck ? await deckInParts(run, job.model, content) : await structured(run, job.model, content, DOC_SCHEMA, 24000)
+    await finish(job, run, started, prep, result, parent, extra)
   } catch (e) {
-    console.error('studio job', job.id, e)
-    await patch('studio_jobs', `id=eq.${job.id}&status=eq.running`, {
-      status: 'error', error: clip((e as Error).message, 900), cost_usd: Math.round(run.cost * 10000) / 10000,
-      duration_s: Math.round((Date.now() - started) / 1000),
-    }).catch(() => {})
+    await failJob(job, run, started, e)
   } finally {
     active.delete(job.id)
   }
+}
+
+// ---------- the owner's computer (Claude Code on his Max subscription) ----------
+// When the computer is on (C:\ClaudeHub\ops\pulse.mjs rewrites ops_projects every 2 minutes),
+// "start" does not call Claude: it stores the exact request in result.pc (state "queued") and
+// C:\ClaudeHub\ops\studio-runner.mjs takes it (pc_claim), runs `claude -p` and sends the text
+// back (pc_complete). The rest (missing data, images, quote, brand, template) runs here as usual.
+// Falls back to the API by itself when: the computer is off, the job has images/PDFs, nobody
+// claimed it within 3 minutes, the computer did not answer within 18 minutes, or it failed.
+// STUDIO_PC=off turns the computer path off.
+const PC_ON = Deno.env.get('STUDIO_PC') !== 'off'
+const PC_ALIVE_MS = 5 * 60e3, PC_CLAIM_MS = 3 * 60e3, PC_RUN_MS = 18 * 60e3, PC_STALE_MS = 60 * 60e3
+
+async function pcAlive(): Promise<boolean> {
+  if (!PC_ON) return false
+  try {
+    const rows = await rest('ops_projects?select=updated_at&order=updated_at.desc&limit=1')
+    const t = Date.parse(rows?.[0]?.updated_at || '')
+    return Number.isFinite(t) && Date.now() - t < PC_ALIVE_MS
+  } catch { return false }
+}
+
+// the computer's key (~/.al-growth-key.secret), checked by the database (same key as pulse.mjs)
+async function opsKeyOk(req: Request): Promise<boolean> {
+  const key = req.headers.get('x-ops-key') || ''
+  if (key.length < 16 || key.length > 512) return false
+  try { return (await rest('rpc/ops_key_ok', { method: 'POST', body: JSON.stringify({ p_key: key }) })) === true } catch { return false }
+}
+
+// claude -p reads text only: jobs with images or PDFs stay on the API
+const pcFits = (files: InFile[]) => files.every((f) => f.text != null && !f.data && !f.show)
+
+function pcRequest(job: any, prep: Prep | null, parent: any) {
+  const base = { model: MODELS[job.model].id, system: SYSTEM, effort: 'medium' }
+  if (!prep) {
+    // fill job
+    return { ...base, content: [fillAsk(parent.result, parent.result.missing || [])], schema: SLIDES_SCHEMA, research: null, notes_block: null }
+  }
+  return {
+    ...base,
+    content: prep.content.map((b) => b.text),
+    schema: prep.deck ? DECK_SCHEMA : DOC_SCHEMA,
+    research: job.web || prep.kind === 'research' ? RESEARCH_ASK : null,
+    notes_block: NOTES_BLOCK('{{NOTES}}'),
+  }
+}
+
+async function queueForPc(job: any, prep: Prep | null, parent: any, extra: Extra) {
+  const pc = {
+    state: 'queued', at: new Date().toISOString(),
+    request: pcRequest(job, prep, parent),
+    ctx: { fill: !!extra.fill, source: prep?.source || '', quote: extra.quote || null, brandId: extra.brandId, deck: prep?.deck ?? true, kind: prep?.kind || job.kind },
+  }
+  await patch('studio_jobs', `id=eq.${job.id}&status=eq.running`, { result: { pc } })
+}
+
+const loadJob = async (id: number) => (await rest(`studio_jobs?id=eq.${id}&select=*`))?.[0]
+
+// rebuild what the job needs from what was stored for the computer
+async function fromStored(job: any) {
+  const pc = job.result.pc, ctx = pc.ctx || {}
+  const parent = job.parent_id ? await loadJob(job.parent_id) : null
+  const extra: Extra = { fill: !!ctx.fill, quote: ctx.quote || null }
+  if (ctx.brandId !== undefined) extra.brandId = ctx.brandId
+  if (job.template_id && !parent) extra.template = (await rest(`studio_templates?id=eq.${Number(job.template_id)}&select=*`))?.[0]
+  const prep: Prep | null = ctx.fill ? null : {
+    kind: ctx.kind, deck: !!ctx.deck, source: ctx.source || '',
+    images: keptImages(ctx.kind, [], parent),
+    content: (pc.request.content || []).map((text: string) => ({ type: 'text', text })),
+  }
+  return { parent, extra, prep }
+}
+
+// the computer did not take it or failed: the same job runs on the API (once)
+async function pcFallback(job: any, why: string): Promise<boolean> {
+  const pc = job.result?.pc
+  if (!pc) return false
+  const upd = await rest(`studio_jobs?id=eq.${job.id}&status=eq.running&result->pc->>state=in.(queued,claimed)`, {
+    method: 'PATCH', headers: { Prefer: 'return=representation' },
+    body: JSON.stringify({ result: { pc: { ...pc, state: 'api', why: clip(why, 300) } } }),
+  })
+  if (!upd?.length) return false
+  console.log('studio pc fallback', job.id, why)
+  const { parent, extra, prep } = await fromStored(job)
+  // @ts-ignore EdgeRuntime is provided by Supabase
+  EdgeRuntime.waitUntil(runJob(job, prep, parent, extra))
+  return true
+}
+
+function pcDue(job: any): string {
+  const pc = job.result?.pc
+  if (!pc) return ''
+  if (pc.state === 'queued' && Date.now() - Date.parse(pc.at) > PC_CLAIM_MS) return 'המחשב לא לקח את המשימה תוך 3 דקות'
+  if (pc.state === 'claimed' && Date.now() - Date.parse(pc.claimed_at || pc.at) > PC_RUN_MS) return 'המחשב לא סיים תוך 18 דקות'
+  return ''
+}
+
+// computer jobs nobody took (the dashboard was closed): recent ones go to the API, old ones fail
+async function sweepPc() {
+  const rows = await rest(`studio_jobs?status=eq.running&result->pc->>state=in.(queued,claimed)&select=id,parent_id,template_id,kind,model,web,prompt,created_at,result&order=id.asc&limit=5`) || []
+  for (const job of rows) {
+    const why = pcDue(job)
+    if (!why) continue
+    if (Date.now() - Date.parse(job.created_at) > PC_STALE_MS) {
+      await patch('studio_jobs', `id=eq.${job.id}&status=eq.running`, { status: 'error', error: 'המשימה חיכתה למחשב ולא רצה. אפשר להפעיל אותה שוב.' })
+    } else await pcFallback(job, why)
+  }
+}
+
+async function pcClaim() {
+  for (let i = 0; i < 3; i++) {
+    const row = (await rest('studio_jobs?status=eq.running&result->pc->>state=eq.queued&select=id,result&order=id.asc&limit=1'))?.[0]
+    if (!row) return null
+    const pc = row.result.pc
+    const upd = await rest(`studio_jobs?id=eq.${row.id}&status=eq.running&result->pc->>state=eq.queued`, {
+      method: 'PATCH', headers: { Prefer: 'return=representation' },
+      body: JSON.stringify({ result: { pc: { ...pc, state: 'claimed', claimed_at: new Date().toISOString() } } }),
+    })
+    if (upd?.length) return { id: row.id, request: pc.request }
+  }
+  return null
+}
+
+async function pcComplete(body: any) {
+  const id = Number(body.id)
+  const job = await loadJob(id)
+  if (!job || job.status !== 'running' || job.result?.pc?.state !== 'claimed') return { ok: false, error: 'not_claimed' }
+  if (body.error) {
+    await pcFallback(job, 'המחשב נכשל: ' + clip(body.error, 250))
+    return { ok: true, fallback: true }
+  }
+  let raw: any
+  try { raw = typeof body.result === 'object' && body.result ? body.result : JSON.parse(String(body.text || '')) } catch { raw = null }
+  if (!raw || typeof raw !== 'object') {
+    await pcFallback(job, 'המחשב החזיר תשובה לא תקינה')
+    return { ok: true, fallback: true }
+  }
+  const { parent, extra, prep } = await fromStored(job)
+  const started = Date.parse(job.created_at), run: Run = { cost: 0 }
+  try {
+    if (extra.fill) await finishFill(job, run, started, parent, fillOnly(raw), true)
+    else await finish(job, run, started, prep!, raw, parent, extra, true)
+  } catch (e) {
+    await failJob(job, run, started, e)
+    return { ok: false, error: (e as Error).message.slice(0, 200) }
+  }
+  return { ok: true }
 }
 
 // ---------- a client's brand from its website ----------
@@ -643,10 +843,31 @@ Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS })
   if (req.method !== 'POST') return json({ ok: false, error: 'method_not_allowed' }, 405)
   if (!Deno.env.get('ANTHROPIC_API_KEY')) return json({ ok: false, error: 'ANTHROPIC_API_KEY חסר ב-Supabase' }, 500)
-  if (!(await isOwner(req))) return json({ ok: false, error: 'unauthorized' }, 401)
   const body = await req.json().catch(() => ({}))
 
+  // the owner's computer (studio-runner.mjs): header x-ops-key, not the owner's login
+  if (body.action === 'pc_claim' || body.action === 'pc_complete') {
+    if (!(await opsKeyOk(req))) return json({ ok: false, error: 'unauthorized' }, 401)
+    try {
+      if (body.action === 'pc_claim') return json({ ok: true, job: await pcClaim() })
+      const r = await pcComplete(body)
+      return json(r, r.ok ? 200 : 409)
+    } catch (e) {
+      console.error('studio', body.action, e)
+      return json({ ok: false, error: (e as Error).message.slice(0, 300) }, 502)
+    }
+  }
+
+  if (!(await isOwner(req))) return json({ ok: false, error: 'unauthorized' }, 401)
+
   try {
+    // the dashboard asks while a computer job waits: past its time it moves to the API
+    if (body.action === 'pc_fallback') {
+      const job = await loadJob(Number(body.id))
+      const why = job && job.status === 'running' ? pcDue(job) : ''
+      return json({ ok: true, fallback: why ? await pcFallback(job, why) : false })
+    }
+
     if (body.action === 'site_brand') return json({ ok: true, ...(await siteBrand(String(body.url || ''))) })
 
     if (body.action === 'cancel') {
@@ -702,8 +923,14 @@ Deno.serve(async (req) => {
           template_id: extra.template?.id || null, quote_no: quoteNo, client_id: clientId,
         }),
       })
+      await sweepPc().catch((e) => console.error('studio sweep', e))
+      const prep = fill ? null : prepare(job, files, parent, extra)
+      if (pcFits(files) && await pcAlive()) {
+        const queued = await queueForPc(job, prep, parent, extra).then(() => true, (e) => { console.error('studio pc queue', job.id, e); return false })
+        if (queued) return json({ ok: true, id: job.id, quote_no: quoteNo, pc: true })
+      }
       // @ts-ignore EdgeRuntime is provided by Supabase
-      EdgeRuntime.waitUntil(runJob(job, files, parent, extra))
+      EdgeRuntime.waitUntil(runJob(job, prep, parent, extra))
       return json({ ok: true, id: job.id, quote_no: quoteNo })
     }
 

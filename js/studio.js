@@ -681,16 +681,30 @@
     busy(true, msg || (state.web || state.kind === 'research' ? 'מחפש באינטרנט וכותב... (מחקר לוקח כמה דקות)' : 'Claude כותב... (משימה גדולה יכולה לקחת כמה דקות)'));
     if (!msg) $('stResult').classList.add('st-hide');
     loadHist();
+    // a job on the owner's computer (his Claude subscription) waits for it; past its time the server moves it to the API
+    var pcSeen = false, tLimit = 480, lastAsk = 0;
     state.poll = setInterval(async function () {
       var s = Math.round((Date.now() - t0) / 1000);
       var c = $('stClock'); if (c) c.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
       if (s % 3) return;
-      var q = await D.sb.from('studio_jobs').select('*').eq('id', id).maybeSingle();
+      // light poll: the stored request of a computer job can be large
+      var q = await D.sb.from('studio_jobs').select('id,status,pc_state:result->pc->>state').eq('id', id).maybeSingle();
       var row = q.data;
       if (!row || row.status === 'running') {
-        if (s > 480) { stopPoll(); busy(false); err('המשימה לא הסתיימה אחרי 8 דקות. נסה שוב, או בקש תוצר קצר יותר.'); }
+        var pcs = row && row.pc_state;
+        if (pcs === 'queued' || pcs === 'claimed') {
+          if (!pcSeen) { pcSeen = true; tLimit = s + 25 * 60; }
+          var m = $('stRunMsg'); if (m) m.textContent = pcs === 'queued' ? 'רץ על המחשב (מנוי): ממתין שהמחשב ייקח את המשימה...' : 'רץ על המחשב (מנוי): Claude כותב...';
+          if (s >= 180 && s - lastAsk >= 30) { lastAsk = s; call({ action: 'pc_fallback', id: id }).catch(function () { /* next poll asks again */ }); }
+        } else if (pcSeen) {
+          // moved to the API: a fresh clock for it
+          pcSeen = false; tLimit = s + 480;
+          var m2 = $('stRunMsg'); if (m2) m2.textContent = 'המחשב לא זמין, ממשיך ב-API: Claude כותב...';
+        }
+        if (s > tLimit) { stopPoll(); busy(false); err('המשימה לא הסתיימה בזמן. נסה שוב, או בקש תוצר קצר יותר.'); }
         return;
       }
+      row = (await D.sb.from('studio_jobs').select('*').eq('id', id).maybeSingle()).data || row;
       stopPoll(); busy(false); loadHist();
       if (row.status === 'done') {
         show(row);
@@ -711,7 +725,7 @@
     var res = row.result || {}, el = $('stResult'), ed = state.editing;
     var head = '<div class="st-res-head"><div><span class="st-kind">' + esc(KIND_LABEL[row.kind] || '') + '</span><h3>' + esc(res.title || row.title) + '</h3>' +
       (res.summary ? '<p>' + esc(res.summary) + '</p>' : '') +
-      '<small>' + (row.duration_s ? Math.round(row.duration_s / 6) / 10 + ' דק\' · ' : '') + 'עלות ' + money(row.cost_usd) + ' · ' + esc(row.model) + '</small></div></div>';
+      '<small>' + (row.duration_s ? Math.round(row.duration_s / 6) / 10 + ' דק\' · ' : '') + (res.ran_on === 'pc' ? 'רץ על המחשב (מנוי), בלי עלות API' : 'עלות ' + money(row.cost_usd) + ' (API)') + ' · ' + esc(row.model) + '</small></div></div>';
     var actions, body;
     if (res.type === 'deck') {
       var br = brandOf(res);

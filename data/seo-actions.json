@@ -87,7 +87,7 @@
       "page": "https://al-systems.co.il/blog/entrepreneur-dashboards-business-control.html",
       "query": "דשבורדים ליזמים",
       "proposedAt": "2026-12-09",
-      "status": "live",
+      "status": "measured",
       "branch": "auto/loop-ctr-entrepreneur-dashboards-business-control",
       "baseline": {
         "impressions": 31,
@@ -107,7 +107,18 @@
       "reason": "הכותרת הנוכחית כבר מכילה את הביטוי המדויק וממוקמת ראשונה, אבל \"לראות את העסק במבט אחד\" לא מבטיחה תועלת קונקרטית ולא יוצרת סיבה ללחוץ כשהתוצאה כבר מופיעה. התיאור החדש מציג תועלת ברורה ומוחשית (מניעת בעיה לפני שהיא קורית) שמופיעה בפועל בתוכן, בלי מספרים או הבטחות שלא נכתבו.",
       "engine": "לכתוב כותרת ותיאור מטא חדשים שמבטיחים תועלת ברורה לבעל עסק, למשל ״דשבורדים ליזמים: לראות את כל העסק במסך אחד (עם דוגמאות)״. בנוסף להוסיף בראש העמוד קריאה לפעולה לשיחת ייעוץ או לכלי החינמי.",
       "pr": 239,
-      "liveAt": "2026-12-10"
+      "liveAt": "2026-12-10",
+      "result": {
+        "impressions": 23,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 11,
+        "perDay": 1.5,
+        "from": "2026-12-13",
+        "to": "2026-12-27"
+      },
+      "verdict": "flat",
+      "measuredAt": "2026-12-30"
     }
   ],
   "lastOpportunities": [
@@ -115,55 +126,46 @@
       "kind": "strengthen",
       "page": "https://al-systems.co.il/blog/how-to-choose-knowledge-management-system.html",
       "query": "איך בוחרים מערכת ניהול מסמכים",
-      "position": 13.6,
-      "impressions": 57,
+      "position": 11.3,
+      "impressions": 76,
       "clicks": 0,
-      "score": 424
+      "score": 736
     },
     {
       "kind": "strengthen",
       "page": "https://al-systems.co.il/blog/electronic-document-management.html",
       "query": "איך בוחרים מערכת ניהול מסמכים",
-      "position": 9.1,
-      "impressions": 26,
+      "position": 8.1,
+      "impressions": 23,
       "clicks": 0,
-      "score": 309
+      "score": 297
     },
     {
       "kind": "strengthen",
       "page": "https://al-systems.co.il/",
       "query": "סוכן ai לעסק",
-      "position": 8.9,
-      "impressions": 20,
+      "position": 8.6,
+      "impressions": 14,
       "clicks": 0,
-      "score": 242
+      "score": 174
     },
     {
       "kind": "strengthen",
       "page": "https://al-systems.co.il/",
       "query": "al",
-      "position": 11.9,
-      "impressions": 14,
+      "position": 10.9,
+      "impressions": 16,
       "clicks": 0,
-      "score": 128
-    },
-    {
-      "kind": "strengthen",
-      "page": "https://al-systems.co.il/blog/crm-recommended-small-business-comparison.html",
-      "query": "מערכת לניהול לקוחות",
-      "position": 16.7,
-      "impressions": 15,
-      "clicks": 0,
-      "score": 64
+      "score": 162
     },
     {
       "kind": "ctr",
       "page": "https://al-systems.co.il/blog/entrepreneur-dashboards-business-control.html",
       "query": "דשבורדים ליזמים",
-      "position": 4.8,
-      "impressions": 35,
+      "position": 7.3,
+      "impressions": 37,
       "clicks": 0,
-      "score": 52.5
+      "score": 55.5
     },
     {
       "kind": "strengthen",
@@ -176,21 +178,12 @@
     },
     {
       "kind": "strengthen",
-      "page": "https://al-systems.co.il/blog/crm-recommended-small-business-comparison.html",
-      "query": "מערכת לניהול מכירות",
-      "position": 14,
-      "impressions": 6,
-      "clicks": 0,
-      "score": 42
-    },
-    {
-      "kind": "strengthen",
-      "page": "https://al-systems.co.il/blog/crm-recommended-small-business-comparison.html",
-      "query": "פיתוח מערכת crm",
-      "position": 14,
+      "page": "https://al-systems.co.il/tools/whatsapp-link-generator.html",
+      "query": "מחולל קישור לוואטסאפ",
+      "position": 13,
       "impressions": 3,
       "clicks": 0,
-      "score": 21
+      "score": 24
     },
     {
       "kind": "strengthen",
@@ -200,7 +193,16 @@
       "impressions": 7,
       "clicks": 0,
       "score": 14
+    },
+    {
+      "kind": "strengthen",
+      "page": "https://al-systems.co.il/blog/crm-recommended-small-business-comparison.html",
+      "query": "מערכת לניהול מכירות",
+      "position": 20,
+      "impressions": 4,
+      "clicks": 0,
+      "score": 4
     }
   ],
-  "updatedAt": "2026-12-23T14:40:46.083Z"
+  "updatedAt": "2026-12-30T14:54:31.998Z"
 }

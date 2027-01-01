@@ -9,6 +9,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import Anthropic from "@anthropic-ai/sdk";
+import { llmClient, llmAvailable } from "../lib/llm.mjs";
 import { google } from "googleapis";
 import { competitorBrief, briefText } from "./serp.mjs";
 
@@ -24,7 +25,7 @@ const daysAgo = (n) => fmt(Date.now() - n * 864e5);
 const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch { return d; } };
 const writeJson = (f, v) => fs.writeFileSync(f, JSON.stringify(v, null, 1) + "\n");
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const inline = (s) => esc(s).replace(/&lt;(\/?)strong&gt;/g, "<$1strong>");
+const inline = (s) => esc(s).replace(/&lt;(\/?)strong&gt;/g, "<$1strong>").replace(/&lt;br\s*\/?&gt;/g, "<br>");
 const words = (html) => (html.match(/<main[\s\S]*?<\/main>/)?.[0] || html).replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
 const plain = (html) => (html.match(/<main[^>]*>([\s\S]*?)<\/main>/)?.[1] || html)
   .replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<style[\s\S]*?<\/style>/g, " ")
@@ -102,7 +103,7 @@ async function draft(page, html, targets, queries, otherTools) {
   // improvement 1: look at the pages that rank before writing (main target = most impressions)
   const main = [...targets].sort((a, b) => b.impr - a.impr)[0];
   let brief = null; try { brief = await competitorBrief(main.q, "https://al-systems.co.il" + page, plain(html)); } catch (e) { console.warn("brief:", e.message); }
-  const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+  const anthropic = llmClient(Anthropic);
   const title = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1]?.replace(/<[^>]+>/g, "").trim() || page;
   const prompt = `אתה מחזק עמוד של כלי חינמי באתר A.L Systems (al-systems.co.il). הכלי עצמו עובד; אתה מוסיף רק טקסט הסבר ושאלות נפוצות, כדי שהעמוד יעלה בגוגל בחיפושים שבהם הוא כבר מופיע.
 
@@ -155,7 +156,7 @@ function apply(html, out) {
     const end = html.indexOf("</section>", list);
     const last = html.lastIndexOf("</details>", end);
     if (last > list) {
-      const items = faq.map((f) => `${nl}        <details class="faq-item">${nl}          <summary>${esc(f.question)}${nl}            <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>${nl}          </summary>${nl}          <p class="faq-answer">${esc(f.answer)}</p>${nl}        </details>`).join("");
+      const items = faq.map((f) => `${nl}        <details class="faq-item">${nl}          <summary>${esc(f.question)}${nl}            <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>${nl}          </summary>${nl}          <p class="faq-answer">${inline(f.answer)}</p>${nl}        </details>`).join("");
       html = html.slice(0, last + 10) + items + html.slice(last + 10);
       const me = html.indexOf('"mainEntity": [');
       if (me !== -1) {

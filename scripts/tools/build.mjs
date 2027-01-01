@@ -1,6 +1,8 @@
-// Builds the free-tools pages (tools/*.html) from scripts/tools/pages/*.mjs.
+// Creates a NEW free-tool page (tools/<slug>.html) from scripts/tools/pages/<slug>.mjs.
+// The live tools/*.html files are the source of truth: once a page exists, edit the HTML directly.
+// Existing pages are never overwritten. The older files in pages/ are only the first draft of each page.
 // Each page module exports default { slug, title, desc, eyebrow, h1, intro, tool, article, faq, cta, style?, head?, script? }.
-// Run: node scripts/tools/build.mjs   (safe to re-run; it overwrites tools/<slug>.html)
+// Run: node scripts/tools/build.mjs   (safe to re-run; it skips every page that already exists)
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -282,14 +284,29 @@ function card(c) {
 }
 export { card };
 
+// Header, footer and asset versions (tools.css?v=N) come from a live tool page, so a new page matches the site.
+function withLiveShell(html) {
+  const live = fs.readFileSync(path.join(OUT, "vat-calculator.html"), "utf8").replace(/\r\n/g, "\n");
+  for (const re of [/<header class="site-header">[\s\S]*?<\/header>/, /<footer class="site-footer">[\s\S]*?<\/footer>/]) {
+    const block = live.match(re)?.[0];
+    if (!block || !re.test(html)) throw new Error("shell block not found: " + re);
+    html = html.replace(re, () => block);
+  }
+  const versions = new Map([...live.matchAll(/(?:href|src)="([^"?]+)\?v=(\d+)"/g)].map((m) => [m[1], m[2]]));
+  return html.replace(/((?:href|src)=")([^"?]+)(?:\?v=\d+)?"/g, (all, attr, file) => versions.has(file) ? `${attr}${file}?v=${versions.get(file)}"` : all);
+}
+
 const pagesDir = path.join(HERE, "pages");
 const files = fs.readdirSync(pagesDir).filter((f) => f.endsWith(".mjs")).sort();
 for (const f of files) {
+  const name = path.basename(f, ".mjs") + ".html";
+  if (fs.existsSync(path.join(OUT, name))) { console.log("skip (already live, edit the HTML):", "tools/" + name); continue; }
   const mod = await import(pathToFileURL(path.join(pagesDir, f)).href);
   const p = mod.default;
   if (p.tool) p.tool = p.tool.replace("{{CARDS}}", TOOL_CARDS.map(card).join("\n"));
-  const html = page(p);
+  const html = withLiveShell(page(p));
   const out = path.join(OUT, p.slug === "index" ? "index.html" : p.slug + ".html");
-  fs.writeFileSync(out, html.replace(/\r\n/g, "\n"));
+  // "wx" fails if the file exists, so a slug that differs from its file name can't overwrite a page either.
+  fs.writeFileSync(out, html.replace(/\r\n/g, "\n"), { flag: "wx" });
   console.log("wrote", path.relative(ROOT, out), (html.length / 1024).toFixed(1) + "KB");
 }

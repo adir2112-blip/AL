@@ -7,6 +7,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import Anthropic from "@anthropic-ai/sdk";
+import { llmClient, llmAvailable } from "../lib/llm.mjs";
 
 const CACHE = path.resolve(import.meta.dirname, "..", "..", "data", "growth", "serp-cache.json");
 const TTL_DAYS = 14;
@@ -25,9 +26,9 @@ export async function competitorBrief(query, ourUrl, ourText = "") {
   const cache = readCache();
   const hit = cache[key];
   if (hit && (new Date(today()) - new Date(hit.date)) / 864e5 < TTL_DAYS) return hit.brief;
-  if (!process.env.ANTHROPIC_API_KEY) return null;
+  if (!llmAvailable()) return null;
 
-  const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+  const client = llmClient(Anthropic);
   const prompt = `חפש בעברית, כמו גולש בישראל, את החיפוש: "${query}".
 קרא את 3 עד 5 העמודים החזקים ביותר שעונים עליו (לא פורומים ולא פרסומות), והשווה אותם לעמוד שלנו: ${ourUrl}
 ${ourText ? `\nהטקסט של העמוד שלנו:\n${ourText.slice(0, 6000)}\n` : ""}

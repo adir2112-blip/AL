@@ -2533,7 +2533,7 @@
     "avgPosition": 43.6,
     "clicks": 0,
     "impressions": 68,
-    "provisional": true,
+    "provisional": false,
     "queries": 33,
     "top10": 4,
     "topQueries": [
@@ -2566,6 +2566,334 @@
         "clicks": 0,
         "impressions": 3,
         "position": 49.7
+      }
+    ]
+  },
+  {
+    "date": "2026-12-23",
+    "avgPosition": 42.5,
+    "clicks": 1,
+    "impressions": 77,
+    "provisional": false,
+    "queries": 31,
+    "top10": 4,
+    "topQueries": [
+      {
+        "query": "הורדת מעמ",
+        "clicks": 0,
+        "impressions": 3,
+        "position": 68
+      },
+      {
+        "query": "ייצור ברקוד",
+        "clicks": 0,
+        "impressions": 3,
+        "position": 85
+      },
+      {
+        "query": "מחשבון שעות נוספות",
+        "clicks": 0,
+        "impressions": 3,
+        "position": 83.7
+      },
+      {
+        "query": "מחשבון שעות עבודה",
+        "clicks": 0,
+        "impressions": 3,
+        "position": 75.3
+      },
+      {
+        "query": "al",
+        "clicks": 0,
+        "impressions": 2,
+        "position": 6.5
+      }
+    ]
+  },
+  {
+    "date": "2026-12-24",
+    "avgPosition": 44.8,
+    "clicks": 0,
+    "impressions": 110,
+    "provisional": false,
+    "queries": 41,
+    "top10": 4,
+    "topQueries": [
+      {
+        "query": "מחשבון שעות עבודה",
+        "clicks": 0,
+        "impressions": 5,
+        "position": 73.2
+      },
+      {
+        "query": "מייצר ברקודים",
+        "clicks": 0,
+        "impressions": 5,
+        "position": 39.6
+      },
+      {
+        "query": "חישוב שעות עבודה",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 62.5
+      },
+      {
+        "query": "תוכנה למילוי טפסים",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 80.3
+      },
+      {
+        "query": "איך בוחרים מערכת ניהול מסמכים",
+        "clicks": 0,
+        "impressions": 3,
+        "position": 10.3
+      }
+    ]
+  },
+  {
+    "date": "2026-12-25",
+    "avgPosition": 52.9,
+    "clicks": 1,
+    "impressions": 104,
+    "provisional": false,
+    "queries": 49,
+    "top10": 6,
+    "topQueries": [
+      {
+        "query": "איך בוחרים מערכת ניהול מסמכים",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 6.5
+      },
+      {
+        "query": "תוכנה למילוי טפסים",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 80.8
+      },
+      {
+        "query": "איך מחשבים שעות עבודה",
+        "clicks": 0,
+        "impressions": 3,
+        "position": 46
+      },
+      {
+        "query": "מחשבון שעות ודקות",
+        "clicks": 0,
+        "impressions": 3,
+        "position": 49.3
+      },
+      {
+        "query": "איחוד pdf חינם",
+        "clicks": 0,
+        "impressions": 2,
+        "position": 59
+      }
+    ]
+  },
+  {
+    "date": "2026-12-26",
+    "avgPosition": 52.6,
+    "clicks": 0,
+    "impressions": 102,
+    "provisional": false,
+    "queries": 38,
+    "top10": 3,
+    "topQueries": [
+      {
+        "query": "crm לעסקים קטנים",
+        "clicks": 0,
+        "impressions": 14,
+        "position": 75.4
+      },
+      {
+        "query": "איך בוחרים מערכת ניהול מסמכים",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 10.3
+      },
+      {
+        "query": "חישוב מעמ",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 75
+      },
+      {
+        "query": "שעון שעות עבודה",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 52.8
+      },
+      {
+        "query": "תוכנת crm לעסק קטן",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 73.8
+      }
+    ]
+  },
+  {
+    "date": "2026-12-27",
+    "avgPosition": 52.9,
+    "clicks": 1,
+    "impressions": 95,
+    "provisional": false,
+    "queries": 35,
+    "top10": 4,
+    "topQueries": [
+      {
+        "query": "crm לעסקים קטנים",
+        "clicks": 0,
+        "impressions": 13,
+        "position": 76.7
+      },
+      {
+        "query": "תוכנה למילוי טפסים",
+        "clicks": 0,
+        "impressions": 5,
+        "position": 83.8
+      },
+      {
+        "query": "חישוב מעמ",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 64.3
+      },
+      {
+        "query": "מערכת crm לעסקים קטנים",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 81.3
+      },
+      {
+        "query": "מחיר השכרת חניה בבית משותף",
+        "clicks": 1,
+        "impressions": 3,
+        "position": 4
+      }
+    ]
+  },
+  {
+    "date": "2026-12-28",
+    "avgPosition": 55.2,
+    "clicks": 1,
+    "impressions": 109,
+    "provisional": false,
+    "queries": 40,
+    "top10": 3,
+    "topQueries": [
+      {
+        "query": "crm לעסקים קטנים",
+        "clicks": 0,
+        "impressions": 14,
+        "position": 76.2
+      },
+      {
+        "query": "סוכן ai לעסק",
+        "clicks": 0,
+        "impressions": 8,
+        "position": 72.5
+      },
+      {
+        "query": "טופס הצעת מחיר לרכישת דירה",
+        "clicks": 0,
+        "impressions": 5,
+        "position": 83.2
+      },
+      {
+        "query": "מחשבון מעמ",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 71.5
+      },
+      {
+        "query": "תוכנה למילוי טפסים",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 86.8
+      }
+    ]
+  },
+  {
+    "date": "2026-12-29",
+    "avgPosition": 59.1,
+    "clicks": 0,
+    "impressions": 98,
+    "provisional": false,
+    "queries": 40,
+    "top10": 1,
+    "topQueries": [
+      {
+        "query": "crm לעסקים קטנים",
+        "clicks": 0,
+        "impressions": 12,
+        "position": 74.3
+      },
+      {
+        "query": "סוכן ai לעסק",
+        "clicks": 0,
+        "impressions": 6,
+        "position": 82.8
+      },
+      {
+        "query": "הורדת מעמ",
+        "clicks": 0,
+        "impressions": 5,
+        "position": 53.6
+      },
+      {
+        "query": "חישוב מעמ",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 78.5
+      },
+      {
+        "query": "השכרת חניה בבניין משותף",
+        "clicks": 0,
+        "impressions": 3,
+        "position": 21
+      }
+    ]
+  },
+  {
+    "date": "2026-12-30",
+    "avgPosition": 62.5,
+    "clicks": 1,
+    "impressions": 129,
+    "provisional": true,
+    "queries": 53,
+    "top10": 2,
+    "topQueries": [
+      {
+        "query": "crm לעסקים קטנים",
+        "clicks": 0,
+        "impressions": 20,
+        "position": 73.9
+      },
+      {
+        "query": "סוכן ai לעסק",
+        "clicks": 0,
+        "impressions": 5,
+        "position": 83.4
+      },
+      {
+        "query": "מחשבון מעמ",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 79.5
+      },
+      {
+        "query": "תוכנה למילוי טפסים",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 82
+      },
+      {
+        "query": "מחולל ברקודים",
+        "clicks": 0,
+        "impressions": 3,
+        "position": 67.7
       }
     ]
   }
