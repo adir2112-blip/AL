@@ -397,6 +397,19 @@ const metric = (d: any, name: string): number | null => {
   return typeof v === 'number' ? v : null
 }
 
+// Storage on the free plan (owner 1.1.2027): a post that ended "partial" or "failed" keeps its
+// file for a retry; two weeks after its time the file is deleted. "done" posts delete it already
+// (finalizePosts), canceled ones when the owner cancels in the dashboard.
+async function cleanupOldVideos() {
+  const cutoff = new Date(Date.now() - 14 * 864e5).toISOString()
+  const posts = await rest(`social_posts?status=in.(partial,failed)&scheduled_at=lt.${encodeURIComponent(cutoff)}&select=id,video_path,options&limit=10`)
+  for (const p of posts || []) {
+    if (!p.video_path || p.options?.video_deleted) continue
+    await deleteVideo(p.video_path)
+    await patch('social_posts', `id=eq.${p.id}`, { options: { ...(p.options || {}), video_deleted: true } })
+  }
+}
+
 async function collectStats(deadline: number) {
   const since = new Date(Date.now() - 60 * 864e5).toISOString()
   const list: StatTarget[] = await rest(
@@ -496,6 +509,7 @@ Deno.serve(async (req) => {
     await activateDuePosts()
     await workTargets(deadline)
     await finalizePosts()
+    await cleanupOldVideos().catch((e) => console.log('cleanupOldVideos:', (e as Error).message))
     return json({ ok: true })
   } catch (e) {
     console.error('social-publish', e)
