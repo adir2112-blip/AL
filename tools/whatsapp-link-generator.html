@@ -127,6 +127,22 @@
         "@type": "Answer",
         "text": "לא. הקישור וקוד ה-QR נוצרים בדפדפן שלכם, ושום פרט לא נשלח אלינו."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "איך שמים קישור לוואטסאפ בסטטוס?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "יוצרים את הקישור במחולל, מעתיקים אותו ומדביקים בסטטוס טקסט חדש. מי שרואה את הסטטוס לוחץ על הקישור ומגיע לצ'אט איתכם, עם ההודעה המוכנה."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "אפשר ליצור כאן קישור לקבוצת וואטסאפ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "לא. קישור wa.me פותח צ'אט עם מספר אחד. קישור לקבוצה יוצרים בתוך וואטסאפ: נכנסים לפרטי הקבוצה ובוחרים הזמנה באמצעות קישור."
+      }
     }
   ]
 }
@@ -138,6 +154,7 @@
 .wa-qr .ph{ color:var(--ink-faint); font-size:.9rem; text-align:center; }
 .wa-link{ direction:ltr; text-align:left; background:rgba(251,248,242,.08); border:1px solid rgba(251,248,242,.18); border-radius:12px; padding:10px 12px; font-family:ui-monospace,Consolas,monospace; font-size:.85rem; word-break:break-all; color:#fff; min-height:42px; }
 .wa-err{ color:#b3261e; font-size:.86rem; min-height:1.2em; margin:-6px 0 8px; }
+.wa-code{ direction:ltr; text-align:left; background:#f4f5f8; border:1px solid #d9dce5; border-radius:12px; padding:12px 14px; margin:0 0 18px; font-family:ui-monospace,Consolas,monospace; font-size:.85rem; line-height:1.6; white-space:pre-wrap; word-break:break-word; color:#1b2440; }
 .wa-presets{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
 </style>
 </head>
@@ -248,6 +265,25 @@
         <p>קישור wa.me הוא קישור רשמי של וואטסאפ שפותח צ'אט עם מספר מסוים, בלי שהלקוח צריך לשמור אתכם באנשי הקשר. אם מוסיפים לו הודעה מוכנה, הלקוח רואה אותה כתובה בתיבת ההודעה ורק צריך ללחוץ "שליחה". זו הדרך הכי קצרה להפוך מבקר באתר או עוקב באינסטגרם לשיחה.</p>
         <p>מבנה הקישור פשוט: <bdi dir="ltr">https://wa.me/972501234567?text=...</bdi>. המספר נכתב בפורמט בינלאומי, בלי האפס שבהתחלה ובלי מקפים, וההודעה מקודדת כך שגם עברית ורווחים יעברו נכון. המחולל עושה את שני הדברים לבד.</p>
 
+        <h2>יצירת קישור לווצאפ עם הודעה, שלב אחר שלב</h2>
+        <ol>
+          <li>מקלידים במחולל את מספר הוואטסאפ של העסק, כמו שרגילים לכתוב אותו: 050-1234567.</li>
+          <li>כותבים את ההודעה שהלקוח ישלח, או בוחרים אחד מהרעיונות המוכנים.</li>
+          <li>לוחצים על "בדיקה: פתיחה בוואטסאפ" ומוודאים שנפתח הצ'אט הנכון.</li>
+          <li>מעתיקים את הקישור, או מורידים את קוד ה-QR.</li>
+        </ol>
+        <p>מעדיפים לכתוב את הקישור ביד? כך הוא נראה עם ההודעה "היי, אשמח לפרטים". בין מילה למילה כותבים <bdi dir="ltr">%20</bdi> במקום רווח:</p>
+        <div class="wa-code">https://wa.me/972501234567?text=<bdi>היי,%20אשמח%20לפרטים</bdi></div>
+        <p>ואם יש לכם אתר, זה הקוד לכפתור וואטסאפ פשוט. מחליפים את הכתובת בקישור שיצרתם כאן:</p>
+        <div class="wa-code">&lt;a href="https://wa.me/972501234567" target="_blank" rel="noopener"&gt;<bdi>דברו איתנו בוואטסאפ</bdi>&lt;/a&gt;</div>
+
+        <h2>קישור לסטטוס, לקבוצה או לצ'אט: מה ההבדל?</h2>
+        <ul>
+          <li><strong>קישור לצ'אט:</strong> זה מה שהמחולל יוצר. הלקוח לוחץ ומגיע לשיחה פרטית עם העסק.</li>
+          <li><strong>קישור בסטטוס בוואטסאפ:</strong> מעתיקים את הקישור מהמחולל ומדביקים אותו בסטטוס טקסט. כדאי להוסיף שורה שמסבירה למה ללחוץ, למשל "להזמנות לשבת לחצו כאן", ולהכין הודעה מוכנה שמזכירה את הסטטוס. כך תדעו שהפנייה הגיעה משם.</li>
+          <li><strong>קישור לקבוצת וואטסאפ:</strong> נוצר רק בתוך וואטסאפ, בפרטי הקבוצה, באפשרות להזמין באמצעות קישור. כל מי שהקישור מגיע אליו יכול לנסות להצטרף, ולכן לא כדאי לפרסם קישור של קבוצה פרטית. אם הוא הגיע לידיים הלא נכונות, מאפסים אותו באותו מסך.</li>
+        </ul>
+
         <h2>איפה כדאי לשים את הקישור?</h2>
         <ul>
           <li><strong>באתר:</strong> כפתור צף או כפתור "דברו איתנו בוואטסאפ" ליד טופס יצירת הקשר.</li>
@@ -299,6 +335,18 @@
             <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>
           </summary>
           <p class="faq-answer">לא. הקישור וקוד ה-QR נוצרים בדפדפן שלכם, ושום פרט לא נשלח אלינו.</p>
+        </details>
+        <details class="faq-item">
+          <summary>איך שמים קישור לוואטסאפ בסטטוס?
+            <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>
+          </summary>
+          <p class="faq-answer">יוצרים את הקישור במחולל, מעתיקים אותו ומדביקים בסטטוס טקסט חדש. מי שרואה את הסטטוס לוחץ על הקישור ומגיע לצ'אט איתכם, עם ההודעה המוכנה.</p>
+        </details>
+        <details class="faq-item">
+          <summary>אפשר ליצור כאן קישור לקבוצת וואטסאפ?
+            <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>
+          </summary>
+          <p class="faq-answer">לא. קישור wa.me פותח צ'אט עם מספר אחד. קישור לקבוצה יוצרים בתוך וואטסאפ: נכנסים לפרטי הקבוצה ובוחרים הזמנה באמצעות קישור.</p>
         </details>
       </div>
     </div>
