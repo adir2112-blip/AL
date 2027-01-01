@@ -276,6 +276,22 @@
     "scope": "page"
    },
    "verdict": "better"
+  },
+  "check28": {
+   "at": "2027-01-01",
+   "before": {
+    "clicks": 0,
+    "impressions": 114,
+    "position": 64.3,
+    "scope": "page"
+   },
+   "after": {
+    "clicks": 2,
+    "impressions": 65,
+    "position": 69.8,
+    "scope": "page"
+   },
+   "verdict": "better"
   }
  },
  {
@@ -346,7 +362,23 @@
   "by": "executor",
   "rollback": "להחזיר את ה-PR (revert)",
   "pr_opened": "2026-12-13",
-  "note": "עלה לאוויר ב-15.12 (המדידה מיום העלייה)"
+  "note": "עלה לאוויר ב-15.12 (המדידה מיום העלייה)",
+  "check14": {
+   "at": "2027-01-01",
+   "before": {
+    "clicks": 0,
+    "impressions": 16,
+    "position": 49.6,
+    "scope": "page"
+   },
+   "after": {
+    "clicks": 0,
+    "impressions": 8,
+    "position": 10.6,
+    "scope": "page"
+   },
+   "verdict": "worse"
+  }
  },
  {
   "id": "2026-12-13-stopzkor-strengthen_page--blog-tirshom-tazkir-li",
@@ -360,7 +392,23 @@
   "by": "executor",
   "rollback": "להחזיר את ה-PR (revert)",
   "pr_opened": "2026-12-13",
-  "note": "עלה לאוויר ב-15.12 (המדידה מיום העלייה)"
+  "note": "עלה לאוויר ב-15.12 (המדידה מיום העלייה)",
+  "check14": {
+   "at": "2027-01-01",
+   "before": {
+    "clicks": 0,
+    "impressions": 5,
+    "position": 12.6,
+    "scope": "page"
+   },
+   "after": {
+    "clicks": 0,
+    "impressions": 0,
+    "position": null,
+    "scope": "page"
+   },
+   "verdict": "flat"
+  }
  },
  {
   "id": "2026-12-15-callio-ctr_fix--contact",
@@ -372,7 +420,23 @@
   "what": "להחליף את הכותרת ״צור קשר · Callio״ ב״Callio - תמלול וניתוח שיחות למוקדים | צור קשר ו-10 דקות חינם״. התיאור ייפתח ב״Callio מתמללת ומנתחת שיחות טלפון בעברית: מעלים הקלטה ומקבלים תמלול, סיכום וציון איכות. 10 דקות חינם, או דברו איתנו בטלפון ובמייל.״",
   "pr": "https://github.com/adir2112-blip/callio/pull/98",
   "by": "executor",
-  "rollback": "להחזיר את ה-PR (revert)"
+  "rollback": "להחזיר את ה-PR (revert)",
+  "check14": {
+   "at": "2027-01-01",
+   "before": {
+    "clicks": 0,
+    "impressions": 5,
+    "position": 7.4,
+    "scope": "page"
+   },
+   "after": {
+    "clicks": 0,
+    "impressions": 1,
+    "position": 33,
+    "scope": "page"
+   },
+   "verdict": "worse"
+  }
  },
  {
   "id": "2026-12-15-stopzkor-new_page--call-recording-android-html",
@@ -384,7 +448,23 @@
   "what": "לאשר ולמזג היום את ה-PR שבתור באתר StopZkor לעמוד ״הקלטת שיחות באנדרואיד: איך מפעילים הקלטה אוטומטית ומקבלים תמלול וסיכום בעברית״, לחיפושים ״הקלטת שיחות אנדרואיד״ ו״הקלטת שיחות בטלפון״. העמוד כולל הוראות לשיאומי, לפיקסל ולסמסונג (עם קישור ל-/call-recording-samsung.html), כפתור התקנה בגוגל פליי בראש העמוד ובסופו, והוספה ל-sitemap.",
   "pr": "https://github.com/azriasolutions-coder/stopzkor/pull/141",
   "by": "executor",
-  "rollback": "להחזיר את ה-PR (revert)"
+  "rollback": "להחזיר את ה-PR (revert)",
+  "check14": {
+   "at": "2027-01-01",
+   "before": {
+    "clicks": 0,
+    "impressions": 0,
+    "position": null,
+    "scope": "page"
+   },
+   "after": {
+    "clicks": 0,
+    "impressions": 0,
+    "position": null,
+    "scope": "page"
+   },
+   "verdict": "flat"
+  }
  },
  {
   "id": "2026-12-15-parkingcar-new_page--hashkarat-chanaya-lefi-shaa",
@@ -410,7 +490,23 @@
   "pr": "https://github.com/adir2112-blip/callio/pull/99",
   "by": "claude",
   "rollback": "revert ל-callio#99",
-  "id": "2026-12-15-callio-new_free_tool--tamlul-hakladot-bechinam"
+  "id": "2026-12-15-callio-new_free_tool--tamlul-hakladot-bechinam",
+  "check14": {
+   "at": "2027-01-01",
+   "before": {
+    "clicks": 0,
+    "impressions": 51,
+    "position": 42.5,
+    "scope": "page"
+   },
+   "after": {
+    "clicks": 0,
+    "impressions": 20,
+    "position": 69.5,
+    "scope": "page"
+   },
+   "verdict": "worse"
+  }
  },
  {
   "date": "2026-12-15",
@@ -422,7 +518,24 @@
   "pr": "https://github.com/adir2112-blip/AL/pull/261",
   "by": "claude",
   "rollback": "revert ל-AL#261",
-  "id": "2026-12-15-callio-cross_link--tamlul-sichot-telefon"
+  "id": "2026-12-15-callio-cross_link--tamlul-sichot-telefon",
+  "check14": {
+   "at": "2027-01-01",
+   "before": {
+    "clicks": 0,
+    "impressions": 12,
+    "position": 50.7,
+    "scope": "page"
+   },
+   "after": {
+    "clicks": 0,
+    "impressions": 9,
+    "position": 76.2,
+    "scope": "page"
+   },
+   "verdict": "worse"
+  },
+  "rollback_pr": "failed: 2027-01-01"
  },
  {
   "id": "2026-12-16-callio-strengthen_page--landing",
