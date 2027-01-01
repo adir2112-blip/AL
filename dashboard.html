@@ -1897,7 +1897,9 @@
         ageText: t > Date.now() ? 'היום ' + new Date(t).toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' }) : '', href: '#lead-' + l.id, act: 'פתח' }); });
     if (opps.length) items.push({ id: 'opps-' + opps.length, cat: 'leads', title: opps.length + ' פוסטים ברשתות שכדאי להגיב עליהם', meta: 'טיוטות תגובה מוכנות', at: Math.min(...opps.map(o => new Date(o.created_at).getTime())), href: '#opps', act: 'פתח' });
     posts.filter(p => p.status === 'review').forEach(p => items.push({ id: 'soc-' + p.id, cat: 'approve', title: 'סרטון מחכה לאישור שלך: ' + (p.title || OP_BRAND[p.brand] || p.brand), meta: 'פרסומים · ' + (OP_BRAND[p.brand] || p.brand || ''), at: new Date(p.created_at).getTime(), href: '#social', act: 'לאישור' }));
-    if (prs.length) items.push({ id: 'prs-' + prs.length, cat: 'approve', title: prs.length + ' טיוטות פוסט לבלוג מחכות לבדיקה', meta: 'ניתוח SEO', at: Math.min(...prs.map(p => new Date(p.created_at).getTime())), href: '#seo', act: 'פתח' });
+    // 1.1.2027: Claude's daily al-blog-review routine reviews and publishes drafts. Adir sees them only if one is stuck 2+ days.
+    const stuckPrs = prs.filter(p => Date.now() - new Date(p.created_at).getTime() > 2 * 864e5);
+    if (stuckPrs.length) items.push({ id: 'prs-' + stuckPrs.length, cat: 'routine', title: stuckPrs.length + ' טיוטות בלוג תקועות מעל יומיים (הבדיקה האוטומטית לא טיפלה)', meta: 'ניתוח SEO', at: Math.min(...stuckPrs.map(p => new Date(p.created_at).getTime())), href: '#seo', act: 'פתח' });
     const latest = new Map(); runs.forEach(x => { if (!latest.has(x.routine) || x.run_date > latest.get(x.routine).run_date) latest.set(x.routine, x); });
     const failed = [...latest.values()].filter(x => x.status === 'failed' && x.run_date >= yest);
     failed.forEach(x => items.push({ routine: x.routine, id: 'fail-' + x.routine + '-' + x.run_date, cat: 'routine', urgent: true, title: 'נכשל: ' + rname(x.routine), meta: opClean(x.summary) || 'שגרה', at: new Date(x.updated_at || (x.run_date + 'T12:00:00Z')).getTime(), href: '#routine', act: 'פרטים' }));
