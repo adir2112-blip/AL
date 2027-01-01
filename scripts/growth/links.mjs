@@ -73,7 +73,8 @@ export async function runLinks() {
   if (!llmAvailable()) { fs.writeFileSync(FILE, JSON.stringify(led, null, 1) + "\n"); return led; }
   const t = readJson(path.join(DIR, "targets.json"), { products: {} });
   // the searches closest to page 1 first (pos 4-40), one list per product, round-robin
-  const lists = Object.entries(t.products || {}).map(([p, l]) => l.filter((x) => x.last?.pos != null && x.last.pos > 3 && x.last.pos <= 60).sort((a, b) => a.last.pos - b.last.pos).map((x) => ({ p, x })));
+  // tools (1.1.2027): free tools sit at 60-75 and got no link outreach at all (work-hours calculator 62-72), so they get a wider window
+  const lists = Object.entries(t.products || {}).map(([p, l]) => l.filter((x) => x.last?.pos != null && x.last.pos > 3 && x.last.pos <= (p === "tools" ? 80 : 60)).sort((a, b) => a.last.pos - b.last.pos).map((x) => ({ p, x })));
   const queue = [];
   for (let i = 0; queue.length < 60 && lists.some((l) => l[i]); i++) for (const l of lists) if (l[i]) queue.push(l[i]);
   if (!queue.length) { fs.writeFileSync(FILE, JSON.stringify(led, null, 1) + "\n"); return led; }
