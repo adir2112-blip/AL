@@ -205,11 +205,11 @@ function israelParts(d: Date) {
 
 // Two streams per brand, each on its own days: "main" (series episodes and
 // what the owner uploads) and "shorts" (the studio's automatic Callio Shorts,
-// social_cadence.shorts_days, default Mon/Wed/Fri).
+// social_cadence.shorts_days, default Mon/Wed; never Fri/Sat).
 async function pickDay(brand: string, stream = 'main'): Promise<{ date: string; day: string; why: string; nowHm: string }> {
   const cadence = await rest(`site_settings?key=eq.social_cadence&select=value`).then((r) => r?.[0]?.value).catch(() => null)
   const days: number[] = stream === 'shorts'
-    ? (Array.isArray(cadence?.shorts_days) ? cadence.shorts_days : [1, 3, 5])
+    ? (Array.isArray(cadence?.shorts_days) ? cadence.shorts_days : [1, 3])
     : (Array.isArray(cadence?.days) ? cadence.days : [0, 2, 4])
   // days already taken by this brand's scheduled or running posts of the same stream
   const all = await rest(`social_posts?brand=eq.${encodeURIComponent(brand)}&status=in.(review,scheduled,publishing)&select=scheduled_at,platform_times,meta`).catch(() => [])
