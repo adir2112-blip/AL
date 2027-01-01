@@ -153,6 +153,13 @@
   .bell span{ position:absolute; top:-6px; left:-6px; min-width:20px; height:20px; padding:0 5px; box-sizing:border-box; border-radius:10px; background:#b3453a; color:#fff; font-family:var(--font-label); font-size:.72rem; font-weight:700; display:flex; align-items:center; justify-content:center; }
   .bell span.calm, .side-badge.calm{ background:var(--gold-deep); }
   .td-toast{ position:fixed; bottom:22px; left:22px; z-index:90; max-width:340px; background:var(--ink); color:#fff; border-radius:14px; padding:12px 16px; box-shadow:0 12px 30px rgba(0,0,0,.25); font-size:.9rem; cursor:pointer; animation:panelIn .3s ease; }
+  .rm-bg{ position:fixed; inset:0; z-index:300; background:rgba(14,30,51,.55); display:flex; align-items:center; justify-content:center; padding:16px; }
+  .rm-box{ background:#fff; color:var(--ink); border-radius:18px; border-top:5px solid var(--gold-deep); width:100%; max-width:520px; max-height:86vh; overflow:auto; padding:20px; box-shadow:0 24px 60px rgba(0,0,0,.35); animation:panelIn .3s ease; }
+  .rm-box h3{ margin:0 0 12px; font-size:1.25rem; }
+  .rm-item{ border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:10px; }
+  .rm-item b{ display:block; line-height:1.45; } .rm-item small{ display:block; opacity:.75; margin:4px 0 10px; }
+  .rm-btns{ display:flex; flex-wrap:wrap; gap:8px; } .rm-btns .pj-btn{ min-height:42px; } .rm-btns .rm-go{ flex:1 1 100%; font-size:.95rem; }
+  .rm-foot{ text-align:center; margin-top:4px; }
   .td-toast small{ display:block; opacity:.75; font-family:var(--font-label); font-size:.76rem; margin-bottom:2px; }
   @media (max-width:900px){
     .side-group{ display:none; }
@@ -2118,6 +2125,7 @@
       q(sb.from('ops_runs').select('routine,run_date,status').gte('run_date', from14))]);
     const seenRows = await q(sb.from('ops_seen').select('id,until')); tdSeen = {}; seenRows.forEach(x => { tdSeen[x.id] = x.until ? new Date(x.until).getTime() : 0; });
     Object.assign(tdBoard, { projects, health, actions, money: mon });
+    showReminders();
     loadPositions();
     const ORDER = { red: 0, yellow: 1, green: 2, gray: 3 };
     tdBoard.projects.sort((a, b) => ORDER[a.light] - ORDER[b.light] || b.open_items - a.open_items || a.name.localeCompare(b.name));
@@ -2215,6 +2223,46 @@
     if (error) { alert('לא נשמר: ' + error.message); return null; }
     tdBoard.actions.unshift(data); return data;
   }
+  // ---------- reminders Adir asked for ("תזכיר לי ב-5.1", 1.1.2027): hub.mjs --remind <date> ----------
+  // From their day they pop up over every tab, and come back until they are done or moved to another day.
+  // ops_seen keeps the pause, so the phone and the computer agree.
+  const rmKey = id => 'rmd-' + id;
+  const remindersDue = () => tdBoard.projects.flatMap(p => (p.items || []).filter(i => i.remind && i.due && i.due <= ilDay() && !(tdSeen[rmKey(i.id)] > Date.now())).map(i => ({ ...i, project: p.id, pname: p.name })))
+    .sort((a, b) => a.due.localeCompare(b.due));
+  function showReminders(){
+    const old = document.querySelector('.rm-bg'), L = dashOn ? remindersDue() : [];
+    if (old && old.dataset.busy) return; // a click is being saved
+    if (!L.length) { if (old) old.remove(); return; }
+    const key = L.map(i => i.id + i.due + i.title).join('|');
+    if (old && old.dataset.key === key) return;
+    if (old) old.remove();
+    const bg = document.createElement('div'); bg.className = 'rm-bg'; bg.dataset.key = key;
+    bg.innerHTML = '<div class="rm-box" role="alertdialog" aria-modal="true" aria-labelledby="rmTitle"><h3 id="rmTitle">🔔 ' + (L.length === 1 ? 'תזכורת' : L.length + ' תזכורות') + '</h3>' +
+      L.map(i => '<div class="rm-item" data-item="' + esc(i.id) + '" data-proj="' + esc(i.project) + '"><b>' + esc(i.title) + '</b><small>' + esc(i.pname) + ' · ' + (i.due < ilDay() ? 'מ-' + ddmm(i.due) : 'היום') + '</small>' +
+        '<div class="rm-btns"><button type="button" class="pj-btn ok rm-go" data-rm="cowork">טיפול מיידי</button>' +
+        '<button type="button" class="pj-btn" data-rm="done">✓ בוצע</button><button type="button" class="pj-btn" data-rm="snooze">מחר</button></div></div>').join('') +
+      '<div class="rm-foot"><button type="button" class="pj-btn" data-rm="later">תזכיר לי שוב בעוד שעה</button></div></div>';
+    bg.addEventListener('click', async e => {
+      const b = e.target.closest('[data-rm]'); if (!b || bg.dataset.busy) return;
+      const kind = b.dataset.rm, row = b.closest('.rm-item');
+      bg.dataset.busy = '1'; bg.querySelectorAll('button').forEach(x => { x.disabled = true; });
+      let ok = true;
+      if (kind === 'later') await seenSet(L.map(i => rmKey(i.id)), Date.now() + 36e5);
+      else {
+        const act = { kind, item_id: row.dataset.item, project: row.dataset.proj }; if (kind === 'snooze') act.due = dayAdd(ilDay(), 1);
+        ok = !!(await addAction(act));
+        // the computer applies it within 2 minutes; if it does not, the reminder comes back
+        if (ok) { await seenSet([rmKey(row.dataset.item)], Date.now() + (kind === 'cowork' ? 2 * 36e5 : 30 * 6e4));
+          tdToast({ title: kind === 'cowork' ? 'חלון קלוד ייפתח במחשב תוך 2 דקות' : kind === 'done' ? 'יסומן כבוצע תוך 2 דקות' : 'התזכורת תחזור מחר' }, 1); pollActions(); }
+      }
+      delete bg.dataset.busy;
+      if (ok) bg.remove(); else bg.querySelectorAll('button').forEach(x => { x.disabled = false; });
+      showReminders();
+    });
+    document.body.appendChild(bg); bg.querySelector('.rm-go').focus();
+  }
+  // an open tab also checks by itself every minute (a pause that ended, a new day)
+  setInterval(() => { if (document.visibilityState === 'visible') showReminders(); }, 60000);
   const ACT_L = { done: 'סימון כבוצע', snooze: 'דחייה', note: 'הערה', ask: 'הוראה לקלוד', verify: 'בדיקה אם בוצע', run: 'ביצוע עכשיו', reply: 'תשובה לקלוד', cowork: 'עבודה משותפת' };
   const ACT_ST = { pending: 'ממתין למחשב (עד 2 דק׳)', running: 'קלוד עובד על זה', applied: 'הסתיים', failed: 'נכשל' };
   function openProject(id, keep){
