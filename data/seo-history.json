@@ -2820,7 +2820,7 @@
     "avgPosition": 59.1,
     "clicks": 0,
     "impressions": 98,
-    "provisional": true,
+    "provisional": false,
     "queries": 40,
     "top10": 1,
     "topQueries": [
@@ -2853,6 +2853,47 @@
         "clicks": 0,
         "impressions": 3,
         "position": 21
+      }
+    ]
+  },
+  {
+    "date": "2026-12-30",
+    "avgPosition": 62.5,
+    "clicks": 1,
+    "impressions": 129,
+    "provisional": true,
+    "queries": 53,
+    "top10": 2,
+    "topQueries": [
+      {
+        "query": "crm לעסקים קטנים",
+        "clicks": 0,
+        "impressions": 20,
+        "position": 73.9
+      },
+      {
+        "query": "סוכן ai לעסק",
+        "clicks": 0,
+        "impressions": 5,
+        "position": 83.4
+      },
+      {
+        "query": "מחשבון מעמ",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 79.5
+      },
+      {
+        "query": "תוכנה למילוי טפסים",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 82
+      },
+      {
+        "query": "מחולל ברקודים",
+        "clicks": 0,
+        "impressions": 3,
+        "position": 67.7
       }
     ]
   }
