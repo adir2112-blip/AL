@@ -151,6 +151,22 @@
         "@type": "Answer",
         "text": "כן, עד 120 ברקודים בכל פעם. עוברים ל\"רשימה (מדבקות)\", מדביקים ערך אחד בכל שורה, למשל עמודה מאקסל, ומדפיסים דף מדבקות או מורידים את כולם בקובץ ZIP."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "צריך להתקין תוכנת ברקוד?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ברוב המקרים לא. ברקוד בודד או דף מדבקות עד 120 ברקודים אפשר להפיק כאן בדפדפן, בלי התקנה. תוכנה מותקנת מתאימה כשמדפיסים מאות מדבקות ביום על גליל, או כשהמדבקה צריכה להגיע אוטומטית ממערכת המלאי."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "איך מדפיסים ברקודים עם מספר רץ ושם מוצר?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "עוברים ל\"רשימה (מדבקות)\". למספר רץ ממלאים קידומת, מספר ראשון וכמות, ולוחצים \"מילוי הרשימה\". לשם מוצר מעתיקים מאקסל שתי עמודות צמודות, קוד ושם, והשם מודפס מתחת לברקוד."
+      }
     }
   ]
 }
@@ -170,6 +186,10 @@
 .bc-check{ display: flex; align-items: center; gap: 8px; font-size: .92rem; color: var(--ink-soft); margin: 4px 0 14px; cursor: pointer; }
 .bc-check input{ width: 18px; height: 18px; accent-color: var(--gold); }
 .bc-mode{ margin-bottom: 16px; }
+.bc-serial{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 14px; }
+.bc-serial label span{ display: block; font-size: .8rem; color: var(--ink-soft); margin-bottom: 3px; }
+.bc-serial input{ width: 100%; box-sizing: border-box; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font: inherit; font-size: .92rem; text-align: right; background: #fff; color: var(--ink); }
+.bc-serial .btn{ grid-column: 1 / -1; justify-content: center; }
 .bc-prev{ background: #fff; border-radius: 14px; padding: 18px; min-height: 200px; display: flex; align-items: center; justify-content: center; margin: 10px 0 14px; overflow: auto; }
 .bc-prev > svg{ max-width: 100%; height: auto; }
 .bc-prev .ph{ color: var(--ink-faint); font-size: .9rem; text-align: center; }
@@ -249,7 +269,13 @@
           <span class="tl-lbl">סוג הברקוד</span>
           <div class="bc-fmt" id="bFmt" role="group" aria-label="סוג הברקוד"><button type="button" data-f="CODE128" class="on" aria-pressed="true">CODE128<small>כללי ומלאי</small></button><button type="button" data-f="EAN13" aria-pressed="false">EAN-13<small>מוצרים בחנויות</small></button><button type="button" data-f="EAN8" aria-pressed="false">EAN-8<small>מוצר קטן</small></button><button type="button" data-f="UPC" aria-pressed="false">UPC-A<small>ארה"ב</small></button><button type="button" data-f="CODE39" aria-pressed="false">CODE39<small>תעשייה</small></button><button type="button" data-f="QR" aria-pressed="false">QR<small>קישור או עברית</small></button></div>
           <label class="tl-field" data-show="one"><span>הערך בברקוד</span><input type="text" id="bVal" dir="ltr" style="text-align:right" autocomplete="off" spellcheck="false"></label>
-          <label class="tl-field" data-show="list" hidden><span>ערך אחד בכל שורה (עד 120)</span><textarea id="bList" dir="ltr" style="text-align:right;min-height:150px" spellcheck="false" placeholder="SKU-1001&#10;SKU-1002&#10;SKU-1003"></textarea></label>
+          <label class="tl-field" data-show="list" hidden><span>ערך אחד בכל שורה (עד 120)</span><textarea id="bList" dir="ltr" style="text-align:right;min-height:150px" spellcheck="false" placeholder="SKU-1001&#10;SKU-1002&#10;SKU-1003"></textarea><small>רוצים גם שם מוצר? העתיקו מאקסל שתי עמודות צמודות: קוד ושם.</small></label>
+          <div class="bc-serial" id="bSerial" data-show="list" role="group" aria-label="מילוי מספר רץ" hidden>
+            <label><span>קידומת</span><input type="text" id="bsPre" dir="ltr" value="SKU-" maxlength="20" autocomplete="off"></label>
+            <label><span>מספר ראשון</span><input type="text" id="bsFrom" dir="ltr" inputmode="numeric" value="1001" maxlength="12" autocomplete="off"></label>
+            <label><span>כמות (עד 120)</span><input type="number" id="bsQty" min="1" max="120" value="24"></label>
+            <button type="button" class="btn btn-gold" id="bsGo">מילוי הרשימה</button>
+          </div>
           <p class="bc-err" id="bErr" role="alert"></p>
           <p class="tl-field" style="margin-top:-6px"><small id="bHint"></small></p>
           <div class="tl-field" id="bHrow"><span>גובה הקווים</span><div class="bc-range"><input type="range" id="bH" min="30" max="160" value="80" oninput="this.nextElementSibling.value=this.value"><output>80</output></div></div>
@@ -300,6 +326,16 @@
           <li>מורידים PNG לשימוש במסמכים ובאתר, או SVG לדפוס. לכמה מוצרים יחד עוברים ל<strong>רשימה (מדבקות)</strong>, מדביקים ערך בכל שורה ומדפיסים דף שלם.</li>
         </ol>
 
+        <h2 id="print-labels">הדפסת ברקוד חינם: דף מדבקות מאקסל או מספר רץ</h2>
+        <p>להדפסת ברקודים לא צריך מדפסת מיוחדת. מדפסת רגילה ודף מדבקות A4 מספיקים למלאי, למדפים ולציוד:</p>
+        <ol>
+          <li><strong>עוברים ל"רשימה (מדבקות)"</strong> ומדביקים עמודת קודים מאקסל, עד 120 בכל פעם.</li>
+          <li><strong>רוצים גם שם מוצר?</strong> מעתיקים שתי עמודות צמודות, קוד ושם. השם מודפס מתחת לברקוד.</li>
+          <li><strong>אין לכם עדיין קודים?</strong> ממלאים קידומת, מספר ראשון וכמות, והמחולל כותב את הרשימה. למשל <bdi dir="ltr">SKU-1001</bdi> עד <bdi dir="ltr">SKU-1024</bdi>.</li>
+          <li><strong>בוחרים 2 עד 5 ברקודים בשורה</strong> ולוחצים "הדפסת דף מדבקות". בחלון ההדפסה משאירים גודל 100%.</li>
+        </ol>
+        <p>לפני שמדפיסים על דף מדבקות, הדפיסו על דף רגיל והחזיקו אותו מול המדבקות כדי לראות שהמיקום מתאים. אם הגודל של המדבקות לא תואם, אפשר להוריד את הברקודים ב-ZIP ולשבץ אותם בתבנית המדבקות של Word.</p>
+
         <h2>איזה סוג ברקוד לבחור?</h2>
         <ul>
           <li><strong>EAN-13:</strong> הברקוד שעל רוב המוצרים בסופר ובחנויות. 13 ספרות, האחרונה היא ספרת ביקורת שהמחולל מחשב לבד.</li>
@@ -313,6 +349,22 @@
         <h2>ברקוד למוצר שנמכר ברשתות</h2>
         <p>כדי שמוצר ייכנס לרשתות השיווק, הברקוד שלו צריך להיות מספר EAN-13 שהוקצה לעסק על ידי GS1 ישראל. ברקודים ישראליים מתחילים ב-729. את המספר מקבלים מ-GS1, ואת הברקוד עצמו להדפסה על האריזה אפשר להפיק כאן.</p>
         <p>לשימוש פנימי בעסק, כמו מלאי, מק"טים או סימון ציוד, לא צריך שום רישום. כל מספר או קוד שתבחרו יעבוד עם כל סורק.</p>
+
+        <h2 id="barcode-software">תוכנת ברקוד להתקנה או מחולל בדפדפן?</h2>
+        <p>לרוב העסקים הקטנים מספיק מחולל בדפדפן. תוכנת ברקוד מותקנת משתלמת כשמדפיסים הרבה, כל יום, ממדפסת מדבקות ייעודית.</p>
+        <div class="compare-card">
+          <table class="compare-table">
+            <thead><tr><th>מה צריך</th><th>מחולל בדפדפן</th><th>תוכנה מותקנת</th></tr></thead>
+            <tbody>
+              <tr><td>ברקוד אחד לאריזה או לקטלוג</td><td>מתאים: מורידים PNG או SVG</td><td>לא נחוצה</td></tr>
+              <tr><td>עשרות מדבקות למלאי או למדפים</td><td>מתאים: רשימה ודף A4</td><td>לא חובה</td></tr>
+              <tr><td>מאות מדבקות ביום על גליל</td><td>פחות נוח</td><td>מתאימה, יחד עם מדפסת מדבקות</td></tr>
+              <tr><td>עיצוב מדבקה עם לוגו, מחיר ורכיבים</td><td>רק ברקוד ושם מוצר</td><td>מתאימה</td></tr>
+              <tr><td>הדפסה אוטומטית מהזמנה או מקבלת סחורה</td><td>לא</td><td>מתאימה כשהיא מחוברת למערכת המלאי</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>כבר יש לכם מדפסת מדבקות? בדקו קודם אם הגיעה איתה תוכנה בסיסית של היצרן, לפני שקונים תוכנה נפרדת.</p>
 
         <h2>איך מחשבים את ספרת הביקורת של EAN-13</h2>
         <p>הספרה ה-13 מאפשרת לסורק לגלות טעות בקריאה. המחולל מוסיף אותה לבד, אבל כך אפשר לבדוק מספר שקיבלתם. דוגמה עם <bdi dir="ltr">729000000000</bdi>:</p>
@@ -410,6 +462,18 @@
             <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>
           </summary>
           <p class="faq-answer">כן, עד 120 ברקודים בכל פעם. עוברים ל"רשימה (מדבקות)", מדביקים ערך אחד בכל שורה, למשל עמודה מאקסל, ומדפיסים דף מדבקות או מורידים את כולם בקובץ ZIP.</p>
+        </details>
+        <details class="faq-item">
+          <summary>צריך להתקין תוכנת ברקוד?
+            <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>
+          </summary>
+          <p class="faq-answer">ברוב המקרים לא. ברקוד בודד או דף מדבקות עד 120 ברקודים אפשר להפיק כאן בדפדפן, בלי התקנה. תוכנה מותקנת מתאימה כשמדפיסים מאות מדבקות ביום על גליל, או כשהמדבקה צריכה להגיע אוטומטית ממערכת המלאי.</p>
+        </details>
+        <details class="faq-item">
+          <summary>איך מדפיסים ברקודים עם מספר רץ ושם מוצר?
+            <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>
+          </summary>
+          <p class="faq-answer">עוברים ל"רשימה (מדבקות)". למספר רץ ממלאים קידומת, מספר ראשון וכמות, ולוחצים "מילוי הרשימה". לשם מוצר מעתיקים מאקסל שתי עמודות צמודות, קוד ושם, והשם מודפס מתחת לברקוד.</p>
         </details>
       </div>
     </div>
@@ -606,10 +670,10 @@
     var o = opts();
     if (fmt === 'QR') {
       var q = qrcode(0, 'M'); q.addData(unescape(encodeURIComponent(v))); q.make();
-      var box = document.createElement('div'); box.innerHTML = q.createSvgTag({ cellSize: Math.max(4, o.width * 3), margin: 3 });
+      var cell = Math.max(4, o.width * 3), box = document.createElement('div'); box.innerHTML = q.createSvgTag({ cellSize: cell, margin: cell * 4 });
       var s = box.firstChild; s.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
       if (o.displayValue && v.length <= 40) { // caption under the QR
-        var n = q.getModuleCount() * Math.max(4, o.width * 3) + Math.max(4, o.width * 3) * 6, fs = Math.max(12, Math.round(n / 14));
+        var n = (q.getModuleCount() + 8) * cell, fs = Math.max(12, Math.round(n / 14));
         s.setAttribute('height', n + fs + 8); s.setAttribute('viewBox', '0 0 ' + n + ' ' + (n + fs + 8));
         var bg = document.createElementNS('http://www.w3.org/2000/svg', 'rect'); bg.setAttribute('x', 0); bg.setAttribute('y', n); bg.setAttribute('width', n); bg.setAttribute('height', fs + 8); bg.setAttribute('fill', '#fff'); s.appendChild(bg);
         var t = document.createElementNS('http://www.w3.org/2000/svg', 'text'); t.setAttribute('x', n / 2); t.setAttribute('y', n + fs); t.setAttribute('text-anchor', 'middle'); t.setAttribute('font-family', 'Arial, sans-serif'); t.setAttribute('font-size', fs); t.textContent = v; s.appendChild(t);
@@ -620,6 +684,16 @@
     JsBarcode(svg, v, { format: fmt, height: o.height, width: o.width, displayValue: o.displayValue, margin: 12, font: 'Arial', fontSize: 18, background: '#ffffff', lineColor: '#000000', valid: function(x){ ok = x; } });
     if (!ok) return null;
     svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    return svg;
+  }
+  // product name under the barcode (list mode, second column from Excel)
+  function addName(svg, name){
+    var NS = 'http://www.w3.org/2000/svg', w = parseFloat(svg.getAttribute('width')), h = parseFloat(svg.getAttribute('height'));
+    var max = Math.max(6, Math.floor(w * 1.7 / 11)); if (name.length > max) name = name.slice(0, max - 1) + '…';
+    var fs = Math.max(11, Math.min(18, Math.floor(w * 1.7 / name.length))), nh = h + fs + 8;
+    var bg = document.createElementNS(NS, 'rect'); bg.setAttribute('x', 0); bg.setAttribute('y', h); bg.setAttribute('width', w); bg.setAttribute('height', fs + 8); bg.setAttribute('style', 'fill:#fff'); svg.appendChild(bg);
+    var t = document.createElementNS(NS, 'text'); t.setAttribute('x', w / 2); t.setAttribute('y', h + fs); t.setAttribute('text-anchor', 'middle'); t.setAttribute('font-family', 'Arial, sans-serif'); t.setAttribute('font-size', fs); t.textContent = name; svg.appendChild(t);
+    svg.setAttribute('height', nh); svg.setAttribute('viewBox', '0 0 ' + w + ' ' + nh);
     return svg;
   }
   function svgText(svg){ return new XMLSerializer().serializeToString(svg); }
@@ -659,9 +733,9 @@
       }
       ['bPng', 'bSvg'].forEach(function(id){ $(id).disabled = !cur; });
     } else {
-      var lines = $('bList').value.split(/\r?\n/).map(clean).filter(Boolean).slice(0, 120), bad = [];
+      var lines = $('bList').value.split(/\r?\n/).map(function(l){ var p = l.split('\t'); return { v: clean(p[0]), name: p.slice(1).join(' ').trim() }; }).filter(function(r){ return r.v; }).slice(0, 120), bad = [];
       list = [];
-      lines.forEach(function(v, i){ var p = problem(v), s = null; if (!p) { try { s = draw(v); } catch (e) {} } if (s) list.push({ v: v, svg: s }); else bad.push((i + 1) + ': ' + (p || 'ערך לא תקין')); });
+      lines.forEach(function(r, i){ var v = r.v, p = problem(v), s = null; if (!p) { try { s = draw(v); if (s && r.name) addName(s, r.name); } catch (e) { s = null; } } if (s) list.push({ v: v, svg: s }); else bad.push((i + 1) + ': ' + (p || 'ערך לא תקין')); });
       prev.innerHTML = '';
       if (!list.length) prev.innerHTML = '<span class="ph">הברקודים יופיעו כאן. ערך אחד בכל שורה</span>';
       else { var g = document.createElement('div'); g.className = 'bc-grid'; list.forEach(function(it){ var c = document.createElement('div'); c.className = 'bc-cell'; c.appendChild(it.svg); g.appendChild(c); }); prev.appendChild(g); if (byUser) alToolUsed('barcode-list'); }
@@ -683,6 +757,15 @@
     mode = b.dataset.m; [].forEach.call(this.querySelectorAll('button'), function(x){ x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
     document.querySelectorAll('[data-show]').forEach(function(el){ el.hidden = el.getAttribute('data-show') !== mode; });
     build(false);
+  });
+  $('bsGo').addEventListener('click', function(){
+    var from = $('bsFrom').value.trim(), qty = Math.min(120, Math.max(1, Math.floor(+$('bsQty').value) || 1)), err = $('bErr');
+    if (!digits(from)) { err.textContent = 'במספר הראשון יש לכתוב ספרות בלבד'; return; }
+    if ($('bList').value.trim() && $('bList').value !== this._last && !this._sure) { this._sure = true; this.textContent = 'להחליף את הרשימה הקיימת?'; return; }
+    this._sure = false; this.textContent = 'מילוי הרשימה'; $('bsQty').value = qty;
+    var out = []; for (var i = 0; i < qty; i++) out.push($('bsPre').value.trim() + String(+from + i).padStart(from.length, '0'));
+    $('bList').value = this._last = out.join('\n');
+    build(true);
   });
   $('bPng').addEventListener('click', function(){
     if (!cur) return;
