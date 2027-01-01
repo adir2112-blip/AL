@@ -34,6 +34,9 @@ const BRAND_HE: Record<string, string> = { callio: 'Callio', stopzkor: 'StopZkor
 const NOT_CONNECTED: Record<string, string> = {}
 
 const now = () => new Date().toISOString()
+// Owner rule (1.1.2027): publish only Sunday-Thursday, Israel time. On Friday and
+// Saturday nothing new starts; due posts simply wait and go out on Sunday.
+const isWeekendIL = () => ['Fri', 'Sat'].includes(new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Jerusalem', weekday: 'short' }).format(new Date()))
 const later = (sec: number) => new Date(Date.now() + sec * 1000).toISOString()
 
 type Target = {
@@ -48,6 +51,7 @@ type Target = {
 
 // ---------- 1) activate due posts ----------
 async function activateDuePosts() {
+  if (isWeekendIL()) return
   const due = await rest(`social_posts?status=eq.scheduled&scheduled_at=lte.${encodeURIComponent(now())}&select=id,brand,platforms,platform_times&order=scheduled_at&limit=20`)
   for (const p of due || []) {
     // Atomic: only the run that flips scheduled -> publishing creates targets.
@@ -328,6 +332,7 @@ async function workTargets(deadline: number) {
   for (const t of list || []) {
     if (Date.now() > deadline) break
     if (t.post?.status !== 'publishing') continue
+    if (t.status === 'pending' && isWeekendIL()) continue
     if (!(await claim(t.id))) continue
     if (!t.account?.token) { await fail(t, 'החשבון נותק. חבר אותו מחדש בממשק.'); continue }
     const caption = (t.post.captions?.[t.platform] || t.post.caption || '').trim()
