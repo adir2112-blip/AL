@@ -1,17 +1,17 @@
 {
- "date": "2027-01-01",
- "checked": 47,
- "indexed": 45,
+ "date": "2027-01-02",
+ "checked": 49,
+ "indexed": 47,
  "pages": [
   {
    "page": "https://al-systems.co.il/",
    "firstSeen": "2000-01-01",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
    "coverageHe": "באינדקס",
    "lastCrawl": "2026-12-30",
-   "impr14": 93,
+   "impr14": 92,
    "imprBefore": 120,
    "topQuery": {
     "query": "סוכן ai לעסק",
@@ -22,13 +22,13 @@
   {
    "page": "https://al-systems.co.il/systems.html",
    "firstSeen": "2000-01-01",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
    "coverageHe": "באינדקס",
    "lastCrawl": "2026-12-23",
    "impr14": 23,
-   "imprBefore": 20,
+   "imprBefore": 17,
    "topQuery": {
     "query": "al systems",
     "position": 4.8
@@ -38,23 +38,23 @@
   {
    "page": "https://al-systems.co.il/ai-agent-for-business.html",
    "firstSeen": "2000-01-01",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
    "coverageHe": "באינדקס",
    "lastCrawl": "2026-12-25",
    "impr14": 26,
-   "imprBefore": 39,
+   "imprBefore": 44,
    "topQuery": {
     "query": "סוכן ai לעסק",
-    "position": 81.7
+    "position": 81.8
    },
    "problem": null
   },
   {
    "page": "https://al-systems.co.il/shift-scheduling-system.html",
    "firstSeen": "2000-01-01",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
    "coverageHe": "באינדקס",
@@ -70,13 +70,13 @@
   {
    "page": "https://al-systems.co.il/about.html",
    "firstSeen": "2000-01-01",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
    "coverageHe": "באינדקס",
    "lastCrawl": "2026-12-09",
-   "impr14": 25,
-   "imprBefore": 24,
+   "impr14": 23,
+   "imprBefore": 21,
    "topQuery": {
     "query": "al systems",
     "position": 13.7
@@ -86,7 +86,7 @@
   {
    "page": "https://al-systems.co.il/publish.html",
    "firstSeen": "2026-12-14",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
    "coverageHe": "באינדקס",
@@ -98,13 +98,13 @@
   {
    "page": "https://al-systems.co.il/contact.html",
    "firstSeen": "2000-01-01",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
    "coverageHe": "באינדקס",
    "lastCrawl": "2026-12-23",
    "impr14": 4,
-   "imprBefore": 7,
+   "imprBefore": 5,
    "topQuery": {
     "query": "al systems",
     "position": 9.5
@@ -114,13 +114,13 @@
   {
    "page": "https://al-systems.co.il/blog.html",
    "firstSeen": "2000-01-01",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
    "coverageHe": "באינדקס",
    "lastCrawl": "2026-12-25",
    "impr14": 2,
-   "imprBefore": 12,
+   "imprBefore": 11,
    "topQuery": {
     "query": "דשבורדים ליזמים",
     "position": 53.2
@@ -130,7 +130,7 @@
   {
    "page": "https://al-systems.co.il/blog/is-recording-business-calls-legal-israel.html",
    "firstSeen": "2000-01-01",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
    "coverageHe": "באינדקס",
@@ -143,7 +143,7 @@
    },
    "problem": "no_impressions",
    "since": "2027-01-01",
-   "days": 0,
+   "days": 1,
    "resubmitted": {
     "date": "2027-01-01",
     "sitemap": true,
@@ -154,7 +154,7 @@
   {
    "page": "https://al-systems.co.il/blog/business-automation-ai.html",
    "firstSeen": "2000-01-01",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
    "coverageHe": "באינדקס",
@@ -170,29 +170,29 @@
   {
    "page": "https://al-systems.co.il/blog/whatsapp-bot-for-business.html",
    "firstSeen": "2000-01-01",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
    "coverageHe": "באינדקס",
    "lastCrawl": "2026-12-21",
-   "impr14": 19,
+   "impr14": 22,
    "imprBefore": 0,
    "topQuery": {
     "query": "בוט ווטסאפ לעסק",
-    "position": 76.7
+    "position": 77.8
    },
    "problem": null
   },
   {
    "page": "https://al-systems.co.il/blog/document-management-alerts.html",
    "firstSeen": "2000-01-01",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
    "coverageHe": "באינדקס",
    "lastCrawl": "2026-12-30",
    "impr14": 4,
-   "imprBefore": 73,
+   "imprBefore": 71,
    "topQuery": {
     "query": "ניהול מסמכים",
     "position": 88
@@ -202,7 +202,7 @@
   {
    "page": "https://al-systems.co.il/blog/shift-scheduling-excel-breaks.html",
    "firstSeen": "2000-01-01",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
    "coverageHe": "באינדקס",
@@ -218,7 +218,7 @@
   {
    "page": "https://al-systems.co.il/blog/knowledge-base-tribal-knowledge.html",
    "firstSeen": "2000-01-01",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
    "coverageHe": "באינדקס",
@@ -230,13 +230,13 @@
   {
    "page": "https://al-systems.co.il/blog/hidden-cost-of-no-automation.html",
    "firstSeen": "2000-01-01",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
    "coverageHe": "באינדקס",
    "lastCrawl": "2026-12-24",
-   "impr14": 14,
-   "imprBefore": 14,
+   "impr14": 16,
+   "imprBefore": 13,
    "topQuery": {
     "query": "כמה עולה אוטומציה",
     "position": 79.8
@@ -246,7 +246,7 @@
   {
    "page": "https://al-systems.co.il/blog/how-to-choose-ai-systems-vendor.html",
    "firstSeen": "2000-01-01",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
    "coverageHe": "באינדקס",
@@ -262,7 +262,7 @@
   {
    "page": "https://al-systems.co.il/blog/ai-call-center-analytics.html",
    "firstSeen": "2000-01-01",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
    "coverageHe": "באינדקס",
@@ -274,7 +274,7 @@
   {
    "page": "https://al-systems.co.il/blog/call-quality-score-ai.html",
    "firstSeen": "2000-01-01",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
    "coverageHe": "באינדקס",
@@ -286,7 +286,7 @@
   {
    "page": "https://al-systems.co.il/blog/customer-sentiment-analysis-calls.html",
    "firstSeen": "2000-01-01",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "verdict": "NEUTRAL",
    "coverage": "Crawled - currently not indexed",
    "coverageHe": "נסרק - לא נכלל באינדקס",
@@ -299,7 +299,7 @@
    },
    "problem": "not_indexed",
    "since": "2026-12-15",
-   "days": 17,
+   "days": 18,
    "resubmitted": {
     "date": "2026-12-15",
     "sitemap": true,
@@ -310,7 +310,7 @@
   {
    "page": "https://al-systems.co.il/blog/real-time-call-center-dashboard.html",
    "firstSeen": "2000-01-01",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
    "coverageHe": "באינדקס",
@@ -322,7 +322,7 @@
   {
    "page": "https://al-systems.co.il/blog/whatsapp-call-summary-customer-service.html",
    "firstSeen": "2000-01-01",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
    "coverageHe": "באינדקס",
@@ -334,7 +334,7 @@
   {
    "page": "https://al-systems.co.il/blog/ai-agent-for-small-business-guide.html",
    "firstSeen": "2000-01-01",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
    "coverageHe": "באינדקס",
@@ -347,7 +347,7 @@
    },
    "problem": "no_impressions",
    "since": "2027-01-01",
-   "days": 0,
+   "days": 1,
    "resubmitted": {
     "date": "2027-01-01",
     "sitemap": true,
@@ -358,7 +358,7 @@
   {
    "page": "https://al-systems.co.il/blog/ai-agent-vs-business-consultant.html",
    "firstSeen": "2000-01-01",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
    "coverageHe": "באינדקס",
@@ -370,7 +370,7 @@
   {
    "page": "https://al-systems.co.il/blog/ai-agent-roi-small-business.html",
    "firstSeen": "2000-01-01",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
    "coverageHe": "באינדקס",
@@ -382,23 +382,23 @@
   {
    "page": "https://al-systems.co.il/blog/entrepreneur-dashboards-business-control.html",
    "firstSeen": "2000-01-01",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
    "coverageHe": "באינדקס",
    "lastCrawl": "2026-12-21",
-   "impr14": 22,
-   "imprBefore": 30,
+   "impr14": 24,
+   "imprBefore": 28,
    "topQuery": {
     "query": "דשבורדים ליזמים",
-    "position": 3.4
+    "position": 3.3
    },
    "problem": null
   },
   {
    "page": "https://al-systems.co.il/blog/android-call-recording-for-business.html",
    "firstSeen": "2000-01-01",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
    "coverageHe": "באינדקס",
@@ -414,29 +414,29 @@
   {
    "page": "https://al-systems.co.il/blog/crm-recommended-small-business-comparison.html",
    "firstSeen": "2000-01-01",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
    "coverageHe": "באינדקס",
    "lastCrawl": "2026-12-25",
-   "impr14": 92,
-   "imprBefore": 777,
+   "impr14": 119,
+   "imprBefore": 734,
    "topQuery": {
     "query": "crm לעסקים קטנים",
-    "position": 83.5
+    "position": 82.8
    },
    "problem": null
   },
   {
    "page": "https://al-systems.co.il/blog/how-to-choose-knowledge-management-system.html",
    "firstSeen": "2000-01-01",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
    "coverageHe": "באינדקס",
    "lastCrawl": "2026-12-31",
-   "impr14": 52,
-   "imprBefore": 55,
+   "impr14": 49,
+   "imprBefore": 59,
    "topQuery": {
     "query": "איך בוחרים מערכת ניהול מסמכים",
     "position": 12.8
@@ -446,7 +446,7 @@
   {
    "page": "https://al-systems.co.il/blog/sla-customer-service-response-time.html",
    "firstSeen": "2000-01-01",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
    "coverageHe": "באינדקס",
@@ -458,12 +458,12 @@
   {
    "page": "https://al-systems.co.il/blog/voice-ai-agent-for-business-israel.html",
    "firstSeen": "2000-01-01",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
    "coverageHe": "באינדקס",
    "lastCrawl": "2026-12-06",
-   "impr14": 3,
+   "impr14": 4,
    "imprBefore": 2,
    "topQuery": {
     "query": "סוכן קולי ai",
@@ -474,12 +474,12 @@
   {
    "page": "https://al-systems.co.il/blog/how-much-to-charge-renting-parking-spot-apartment-building.html",
    "firstSeen": "2026-12-22",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
    "coverageHe": "באינדקס",
    "lastCrawl": "2026-12-31",
-   "impr14": 62,
+   "impr14": 69,
    "imprBefore": 0,
    "topQuery": {
     "query": "מחיר השכרת חניה בבית משותף",
@@ -490,11 +490,35 @@
   {
    "page": "https://al-systems.co.il/blog/crm-for-real-estate-agency-customer-management.html",
    "firstSeen": "2026-12-28",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
    "coverageHe": "באינדקס",
    "lastCrawl": "2026-12-27",
+   "impr14": 1,
+   "imprBefore": 0,
+   "problem": null
+  },
+  {
+   "page": "https://al-systems.co.il/blog/crm-insurance-agent-customer-management.html",
+   "firstSeen": "2027-01-02",
+   "checked": "2027-01-02",
+   "verdict": "PASS",
+   "coverage": "Submitted and indexed",
+   "coverageHe": "באינדקס",
+   "lastCrawl": "2027-01-01",
+   "impr14": 0,
+   "imprBefore": 0,
+   "problem": null
+  },
+  {
+   "page": "https://al-systems.co.il/blog/insurance-policy-renewal-tracking-crm.html",
+   "firstSeen": "2027-01-02",
+   "checked": "2027-01-02",
+   "verdict": "PASS",
+   "coverage": "Submitted and indexed",
+   "coverageHe": "באינדקס",
+   "lastCrawl": "2027-01-01",
    "impr14": 0,
    "imprBefore": 0,
    "problem": null
@@ -502,7 +526,7 @@
   {
    "page": "https://al-systems.co.il/privacy.html",
    "firstSeen": "2000-01-01",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
    "coverageHe": "באינדקס",
@@ -514,7 +538,7 @@
   {
    "page": "https://al-systems.co.il/terms.html",
    "firstSeen": "2000-01-01",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
    "coverageHe": "באינדקס",
@@ -526,7 +550,7 @@
   {
    "page": "https://al-systems.co.il/accessibility.html",
    "firstSeen": "2000-01-01",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
    "coverageHe": "באינדקס",
@@ -542,7 +566,7 @@
   {
    "page": "https://al-systems.co.il/tools/",
    "firstSeen": "2000-01-01",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
    "coverageHe": "באינדקס",
@@ -558,60 +582,60 @@
   {
    "page": "https://al-systems.co.il/tools/quote-generator.html",
    "firstSeen": "2000-01-01",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
    "coverageHe": "באינדקס",
    "lastCrawl": "2026-12-25",
-   "impr14": 31,
+   "impr14": 39,
    "imprBefore": 8,
    "topQuery": {
     "query": "טופס הצעת מחיר להורדה חינם",
-    "position": 52
+    "position": 46.5
    },
    "problem": null
   },
   {
    "page": "https://al-systems.co.il/tools/work-hours-calculator.html",
    "firstSeen": "2000-01-01",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
    "coverageHe": "באינדקס",
    "lastCrawl": "2026-12-31",
-   "impr14": 207,
-   "imprBefore": 168,
+   "impr14": 225,
+   "imprBefore": 171,
    "topQuery": {
     "query": "מחשבון שעות עבודה",
-    "position": 68.2
+    "position": 67.8
    },
    "problem": null
   },
   {
    "page": "https://al-systems.co.il/tools/vat-calculator.html",
    "firstSeen": "2000-01-01",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
    "coverageHe": "באינדקס",
    "lastCrawl": "2026-12-31",
-   "impr14": 175,
-   "imprBefore": 188,
+   "impr14": 189,
+   "imprBefore": 193,
    "topQuery": {
     "query": "הורדת מעמ",
-    "position": 55.8
+    "position": 55.6
    },
    "problem": null
   },
   {
    "page": "https://al-systems.co.il/tools/whatsapp-link-generator.html",
    "firstSeen": "2000-01-01",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
    "coverageHe": "באינדקס",
    "lastCrawl": "2026-12-07",
-   "impr14": 11,
+   "impr14": 12,
    "imprBefore": 5,
    "topQuery": {
     "query": "מחולל קישור לוואטסאפ",
@@ -622,13 +646,13 @@
   {
    "page": "https://al-systems.co.il/tools/merge-pdf.html",
    "firstSeen": "2000-01-01",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
    "coverageHe": "באינדקס",
    "lastCrawl": "2026-12-04",
-   "impr14": 66,
-   "imprBefore": 80,
+   "impr14": 69,
+   "imprBefore": 82,
    "topQuery": {
     "query": "מיזוג pdf",
     "position": 57.4
@@ -638,23 +662,23 @@
   {
    "page": "https://al-systems.co.il/tools/pdf-editor.html",
    "firstSeen": "2000-01-01",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
    "coverageHe": "באינדקס",
    "lastCrawl": "2026-12-04",
-   "impr14": 68,
-   "imprBefore": 31,
+   "impr14": 73,
+   "imprBefore": 33,
    "topQuery": {
     "query": "תוכנה למילוי טפסים",
-    "position": 81.1
+    "position": 81.2
    },
    "problem": null
   },
   {
    "page": "https://al-systems.co.il/tools/split-pdf.html",
    "firstSeen": "2000-01-01",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
    "coverageHe": "באינדקס",
@@ -670,12 +694,12 @@
   {
    "page": "https://al-systems.co.il/tools/image-to-pdf.html",
    "firstSeen": "2000-01-01",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
    "coverageHe": "באינדקס",
    "lastCrawl": "2026-12-04",
-   "impr14": 5,
+   "impr14": 6,
    "imprBefore": 42,
    "topQuery": {
     "query": "איך הופכים תמונה לקובץ",
@@ -686,7 +710,7 @@
   {
    "page": "https://al-systems.co.il/tools/pdf-to-image.html",
    "firstSeen": "2026-12-07",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "verdict": "NEUTRAL",
    "coverage": "Discovered - currently not indexed",
    "coverageHe": "התגלה - עוד לא נסרק",
@@ -695,7 +719,7 @@
    "imprBefore": 0,
    "problem": "not_indexed",
    "since": "2026-12-21",
-   "days": 11,
+   "days": 12,
    "resubmitted": {
     "date": "2026-12-21",
     "sitemap": true,
@@ -706,7 +730,7 @@
   {
    "page": "https://al-systems.co.il/tools/digital-business-card.html",
    "firstSeen": "2000-01-01",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
    "coverageHe": "באינדקס",
@@ -718,16 +742,16 @@
   {
    "page": "https://al-systems.co.il/tools/barcode-generator.html",
    "firstSeen": "2000-01-01",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "verdict": "PASS",
    "coverage": "Submitted and indexed",
    "coverageHe": "באינדקס",
    "lastCrawl": "2027-01-01",
-   "impr14": 76,
-   "imprBefore": 45,
+   "impr14": 83,
+   "imprBefore": 48,
    "topQuery": {
     "query": "ייצור ברקוד",
-    "position": 76.2
+    "position": 75.5
    },
    "problem": null
   }

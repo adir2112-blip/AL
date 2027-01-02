@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T09:19:02.663Z",
+  "generatedAt": "2027-01-02T08:48:03.734Z",
   "windowDays": 90,
   "queries": [
     {
@@ -63,18 +63,18 @@
     {
       "query": "מחשבון שעות עבודה",
       "clicks": 1,
-      "impressions": 63,
-      "position": 67.8,
+      "impressions": 66,
+      "position": 67.5,
       "week": {
         "current": {
-          "impressions": 19,
+          "impressions": 18,
           "clicks": 0,
-          "position": 62.3
+          "position": 59.4
         },
         "previous": {
-          "impressions": 16,
+          "impressions": 19,
           "clicks": 0,
-          "position": 64
+          "position": 65.8
         }
       }
     },
@@ -97,6 +97,20 @@
       "clicks": 0,
       "impressions": 1,
       "position": 91,
+      "week": {
+        "current": {
+          "impressions": 1,
+          "clicks": 0,
+          "position": 91
+        },
+        "previous": null
+      }
+    },
+    {
+      "query": "182 שעות עבודה בחודש",
+      "clicks": 0,
+      "impressions": 1,
+      "position": 78,
       "week": {
         "current": null,
         "previous": null
@@ -184,15 +198,11 @@
       "impressions": 17,
       "position": 11.1,
       "week": {
-        "current": {
-          "impressions": 2,
-          "clicks": 0,
-          "position": 6.5
-        },
+        "current": null,
         "previous": {
-          "impressions": 8,
+          "impressions": 7,
           "clicks": 0,
-          "position": 9.6
+          "position": 8.6
         }
       }
     },
@@ -232,11 +242,21 @@
       "impressions": 2,
       "position": 86.5,
       "week": {
-        "current": {
+        "current": null,
+        "previous": {
           "impressions": 2,
           "clicks": 0,
           "position": 86.5
-        },
+        }
+      }
+    },
+    {
+      "query": "al os",
+      "clicks": 0,
+      "impressions": 1,
+      "position": 55,
+      "week": {
+        "current": null,
         "previous": null
       }
     },
@@ -246,7 +266,11 @@
       "impressions": 1,
       "position": 88,
       "week": {
-        "current": null,
+        "current": {
+          "impressions": 1,
+          "clicks": 0,
+          "position": 88
+        },
         "previous": null
       }
     },
@@ -267,8 +291,8 @@
     {
       "query": "al system",
       "clicks": 0,
-      "impressions": 7,
-      "position": 67.4,
+      "impressions": 8,
+      "position": 67.8,
       "week": {
         "current": null,
         "previous": {
@@ -291,48 +315,24 @@
         },
         "previous": null
       }
-    },
-    {
-      "query": "aladdin systems",
-      "clicks": 0,
-      "impressions": 1,
-      "position": 74,
-      "week": {
-        "current": {
-          "impressions": 1,
-          "clicks": 0,
-          "position": 74
-        },
-        "previous": null
-      }
-    },
-    {
-      "query": "all system",
-      "clicks": 0,
-      "impressions": 2,
-      "position": 45.5,
-      "week": {
-        "current": null,
-        "previous": null
-      }
     }
   ],
   "pages": [
     {
       "page": "https://al-systems.co.il/blog/crm-recommended-small-business-comparison.html",
       "clicks": 0,
-      "impressions": 921,
-      "position": 73.2,
+      "impressions": 947,
+      "position": 73.3,
       "week": {
         "current": {
-          "impressions": 90,
+          "impressions": 118,
           "clicks": 0,
-          "position": 73.7
+          "position": 74.4
         },
         "previous": {
-          "impressions": 2,
+          "impressions": 1,
           "clicks": 0,
-          "position": 43.5
+          "position": 81
         }
       },
       "topQueries": [
@@ -363,8 +363,58 @@
         {
           "query": "crm לעסקים",
           "clicks": 0,
-          "impressions": 40,
-          "position": 89.9
+          "impressions": 42,
+          "position": 89.4
+        }
+      ]
+    },
+    {
+      "page": "https://al-systems.co.il/tools/work-hours-calculator.html",
+      "clicks": 1,
+      "impressions": 467,
+      "position": 62.9,
+      "week": {
+        "current": {
+          "impressions": 128,
+          "clicks": 0,
+          "position": 52.7
+        },
+        "previous": {
+          "impressions": 97,
+          "clicks": 0,
+          "position": 67.9
+        }
+      },
+      "topQueries": [
+        {
+          "query": "מחשבון שעות עבודה",
+          "clicks": 1,
+          "impressions": 66,
+          "position": 67.5
+        },
+        {
+          "query": "182 שעות עבודה בחודש",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 78
+        },
+        {
+          "query": "20 שעות",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 75
+        },
+        {
+          "query": "איך מחשבים שעות עבודה",
+          "clicks": 0,
+          "impressions": 3,
+          "position": 46
+        },
+        {
+          "query": "בדיקת שעות עבודה",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 76
         }
       ]
     },
@@ -421,18 +471,18 @@
     {
       "page": "https://al-systems.co.il/",
       "clicks": 27,
-      "impressions": 418,
-      "position": 9.3,
+      "impressions": 423,
+      "position": 9.4,
       "week": {
         "current": {
-          "impressions": 44,
+          "impressions": 42,
           "clicks": 2,
-          "position": 12.5
+          "position": 15
         },
         "previous": {
-          "impressions": 49,
+          "impressions": 50,
           "clicks": 2,
-          "position": 10.6
+          "position": 9.9
         }
       },
       "topQueries": [
@@ -469,70 +519,20 @@
       ]
     },
     {
-      "page": "https://al-systems.co.il/tools/work-hours-calculator.html",
-      "clicks": 1,
-      "impressions": 396,
-      "position": 63.2,
-      "week": {
-        "current": {
-          "impressions": 119,
-          "clicks": 0,
-          "position": 53.2
-        },
-        "previous": {
-          "impressions": 88,
-          "clicks": 0,
-          "position": 66.8
-        }
-      },
-      "topQueries": [
-        {
-          "query": "מחשבון שעות עבודה",
-          "clicks": 1,
-          "impressions": 63,
-          "position": 67.8
-        },
-        {
-          "query": "20 שעות",
-          "clicks": 0,
-          "impressions": 1,
-          "position": 75
-        },
-        {
-          "query": "איך מחשבים שעות עבודה",
-          "clicks": 0,
-          "impressions": 3,
-          "position": 46
-        },
-        {
-          "query": "בדיקת שעות עבודה",
-          "clicks": 0,
-          "impressions": 1,
-          "position": 76
-        },
-        {
-          "query": "בשעות",
-          "clicks": 0,
-          "impressions": 1,
-          "position": 65
-        }
-      ]
-    },
-    {
       "page": "https://al-systems.co.il/tools/vat-calculator.html",
       "clicks": 0,
-      "impressions": 382,
-      "position": 56.7,
+      "impressions": 395,
+      "position": 56.9,
       "week": {
         "current": {
-          "impressions": 91,
+          "impressions": 103,
           "clicks": 0,
-          "position": 63.9
+          "position": 65.7
         },
         "previous": {
-          "impressions": 84,
+          "impressions": 86,
           "clicks": 0,
-          "position": 44.8
+          "position": 46.1
         }
       },
       "topQueries": [
@@ -571,7 +571,7 @@
     {
       "page": "https://al-systems.co.il/blog/document-management-alerts.html",
       "clicks": 2,
-      "impressions": 283,
+      "impressions": 286,
       "position": 66.2,
       "week": {
         "current": {
@@ -617,18 +617,18 @@
     {
       "page": "https://al-systems.co.il/tools/merge-pdf.html",
       "clicks": 0,
-      "impressions": 151,
-      "position": 65.3,
+      "impressions": 159,
+      "position": 64.9,
       "week": {
         "current": {
-          "impressions": 46,
+          "impressions": 48,
           "clicks": 0,
-          "position": 59.8
+          "position": 62.1
         },
         "previous": {
-          "impressions": 20,
+          "impressions": 21,
           "clicks": 0,
-          "position": 57.2
+          "position": 59
         }
       },
       "topQueries": [
@@ -667,18 +667,18 @@
     {
       "page": "https://al-systems.co.il/tools/barcode-generator.html",
       "clicks": 0,
-      "impressions": 131,
-      "position": 61.5,
+      "impressions": 137,
+      "position": 61.2,
       "week": {
         "current": {
-          "impressions": 43,
+          "impressions": 44,
           "clicks": 0,
-          "position": 59.5
+          "position": 57.9
         },
         "previous": {
-          "impressions": 33,
+          "impressions": 39,
           "clicks": 0,
-          "position": 52.9
+          "position": 57.8
         }
       },
       "topQueries": [
@@ -717,26 +717,26 @@
     {
       "page": "https://al-systems.co.il/blog/how-to-choose-knowledge-management-system.html",
       "clicks": 0,
-      "impressions": 108,
-      "position": 23.7,
+      "impressions": 117,
+      "position": 25,
       "week": {
         "current": {
-          "impressions": 23,
+          "impressions": 22,
           "clicks": 0,
-          "position": 26
+          "position": 29.9
         },
         "previous": {
-          "impressions": 29,
+          "impressions": 27,
           "clicks": 0,
-          "position": 21.7
+          "position": 20
         }
       },
       "topQueries": [
         {
           "query": "איך בוחרים מערכת ניהול מסמכים",
           "clicks": 0,
-          "impressions": 82,
-          "position": 12.8
+          "impressions": 84,
+          "position": 12.7
         },
         {
           "query": "מערכות ניהול ידע",
@@ -747,14 +747,14 @@
         {
           "query": "מערכת לניהול ידע",
           "clicks": 0,
-          "impressions": 1,
-          "position": 87
+          "impressions": 4,
+          "position": 49.5
         },
         {
           "query": "מערכת ניהול ידע",
           "clicks": 0,
-          "impressions": 12,
-          "position": 64.3
+          "impressions": 16,
+          "position": 63.2
         },
         {
           "query": "מערכת ניהול ידע חינם",
@@ -766,19 +766,19 @@
     },
     {
       "page": "https://al-systems.co.il/tools/pdf-editor.html",
-      "clicks": 2,
-      "impressions": 106,
-      "position": 70,
+      "clicks": 3,
+      "impressions": 113,
+      "position": 69.2,
       "week": {
         "current": {
-          "impressions": 40,
+          "impressions": 42,
           "clicks": 0,
-          "position": 74.5
+          "position": 77.8
         },
         "previous": {
-          "impressions": 28,
+          "impressions": 31,
           "clicks": 0,
-          "position": 74
+          "position": 72.8
         }
       },
       "topQueries": [
@@ -816,11 +816,11 @@
     }
   ],
   "totals": {
-    "clicks": 39,
-    "impressions": 4345
+    "clicks": 41,
+    "impressions": 4534
   },
   "indexedPagesWithTraffic": 47,
-  "avgPosition": 51.2,
+  "avgPosition": 51.6,
   "dailyBreakdown": [
     {
       "date": "2026-10-15",
@@ -3684,7 +3684,7 @@
       "clicks": 1,
       "impressions": 129,
       "position": 62.5,
-      "provisional": true,
+      "provisional": false,
       "queries": 53,
       "top10": 2,
       "topQueries": [
@@ -3719,25 +3719,66 @@
           "position": 67.7
         }
       ]
+    },
+    {
+      "date": "2026-12-31",
+      "clicks": 2,
+      "impressions": 188,
+      "position": 59,
+      "provisional": true,
+      "queries": 70,
+      "top10": 1,
+      "topQueries": [
+        {
+          "query": "crm לעסקים קטנים",
+          "clicks": 0,
+          "impressions": 15,
+          "position": 74.5
+        },
+        {
+          "query": "חישוב שכר חודשי לפי שעה",
+          "clicks": 0,
+          "impressions": 12,
+          "position": 68.5
+        },
+        {
+          "query": "סוכן ai לעסק",
+          "clicks": 0,
+          "impressions": 9,
+          "position": 77.3
+        },
+        {
+          "query": "חישוב שכר לפי שעות עבודה",
+          "clicks": 0,
+          "impressions": 4,
+          "position": 63.5
+        },
+        {
+          "query": "חישוב שעות עבודה",
+          "clicks": 0,
+          "impressions": 4,
+          "position": 55.5
+        }
+      ]
     }
   ],
   "weekly": {
     "current": {
-      "from": "2026-12-23",
-      "to": "2026-12-29",
+      "from": "2026-12-24",
+      "to": "2026-12-30",
       "clicks": 1,
-      "impressions": 528,
-      "queries": 142,
-      "top10": 16,
-      "top20": 22
+      "impressions": 584,
+      "queries": 152,
+      "top10": 13,
+      "top20": 20
     },
     "previous": {
-      "from": "2026-12-16",
-      "to": "2026-12-22",
+      "from": "2026-12-17",
+      "to": "2026-12-23",
       "clicks": 1,
-      "impressions": 346,
-      "queries": 101,
-      "top10": 16,
+      "impressions": 373,
+      "queries": 110,
+      "top10": 17,
       "top20": 21
     }
   },
@@ -3745,14 +3786,14 @@
     {
       "query": "סוכן ai לעסק",
       "current": {
-        "impressions": 15,
+        "impressions": 20,
         "clicks": 0,
-        "position": 72.5
+        "position": 75.3
       },
       "previous": {
-        "impressions": 17,
+        "impressions": 12,
         "clicks": 0,
-        "position": 56.7
+        "position": 44.8
       }
     },
     {
@@ -3795,10 +3836,10 @@
       "current": {
         "impressions": 11,
         "clicks": 0,
-        "position": 95.3
+        "position": 96.2
       },
       "previous": {
-        "impressions": 2,
+        "impressions": 4,
         "clicks": 0,
         "position": 94
       }
@@ -3806,9 +3847,9 @@
     {
       "query": "כמה עולה אוטומציה",
       "current": {
-        "impressions": 13,
+        "impressions": 15,
         "clicks": 0,
-        "position": 69.5
+        "position": 70.7
       },
       "previous": null
     }
@@ -3818,10 +3859,10 @@
       "kind": "strengthen",
       "page": "https://al-systems.co.il/blog/how-to-choose-knowledge-management-system.html",
       "query": "איך בוחרים מערכת ניהול מסמכים",
-      "position": 11.1,
-      "impressions": 77,
+      "position": 10.5,
+      "impressions": 72,
       "clicks": 0,
-      "score": 765
+      "score": 758
     },
     {
       "kind": "strengthen",
@@ -3842,6 +3883,15 @@
       "score": 162
     },
     {
+      "kind": "strengthen",
+      "page": "https://al-systems.co.il/blog/document-management-alerts.html",
+      "query": "איך בוחרים מערכת ניהול מסמכים",
+      "position": 14.2,
+      "impressions": 11,
+      "clicks": 0,
+      "score": 75
+    },
+    {
       "kind": "ctr",
       "page": "https://al-systems.co.il/blog/entrepreneur-dashboards-business-control.html",
       "query": "דשבורדים ליזמים",
@@ -3849,15 +3899,6 @@
       "impressions": 37,
       "clicks": 0,
       "score": 55.5
-    },
-    {
-      "kind": "strengthen",
-      "page": "https://al-systems.co.il/",
-      "query": "al systems",
-      "position": 13.6,
-      "impressions": 7,
-      "clicks": 2,
-      "score": 52
     },
     {
       "kind": "strengthen",
@@ -3870,30 +3911,21 @@
     },
     {
       "kind": "strengthen",
+      "page": "https://al-systems.co.il/",
+      "query": "al systems",
+      "position": 15.5,
+      "impressions": 6,
+      "clicks": 1,
+      "score": 33
+    },
+    {
+      "kind": "strengthen",
       "page": "https://al-systems.co.il/tools/whatsapp-link-generator.html",
       "query": "מחולל קישור לוואטסאפ",
       "position": 13,
       "impressions": 3,
       "clicks": 0,
       "score": 24
-    },
-    {
-      "kind": "strengthen",
-      "page": "https://al-systems.co.il/about.html",
-      "query": "al systems",
-      "position": 19,
-      "impressions": 7,
-      "clicks": 0,
-      "score": 14
-    },
-    {
-      "kind": "strengthen",
-      "page": "https://al-systems.co.il/blog/crm-recommended-small-business-comparison.html",
-      "query": "מערכת לניהול מכירות",
-      "position": 20,
-      "impressions": 4,
-      "clicks": 0,
-      "score": 4
     }
   ],
   "longTail": [
@@ -3902,10 +3934,10 @@
       "page": "https://al-systems.co.il/blog/crm-recommended-small-business-comparison.html",
       "query": "מערכת crm לעסקים קטנים",
       "words": 4,
-      "position": 87.1,
-      "impressions": 44,
+      "position": 87.8,
+      "impressions": 38,
       "clicks": 0,
-      "score": 49.1
+      "score": 42.3
     },
     {
       "kind": "longtail",
@@ -3922,10 +3954,10 @@
       "page": "https://al-systems.co.il/blog/crm-recommended-small-business-comparison.html",
       "query": "תוכנת crm לעסק קטן",
       "words": 4,
-      "position": 86.7,
-      "impressions": 26,
+      "position": 86.1,
+      "impressions": 23,
       "clicks": 0,
-      "score": 29
+      "score": 25.7
     },
     {
       "kind": "longtail",
@@ -3942,7 +3974,7 @@
       "page": "https://al-systems.co.il/blog/crm-recommended-small-business-comparison.html",
       "query": "מערכת ניהול לקוחות לעסקים קטנים",
       "words": 5,
-      "position": 81.5,
+      "position": 80.4,
       "impressions": 14,
       "clicks": 0,
       "score": 15.7
@@ -3960,22 +3992,22 @@
     {
       "kind": "longtail",
       "page": "https://al-systems.co.il/tools/quote-generator.html",
+      "query": "טופס הצעת מחיר להורדה חינם",
+      "words": 5,
+      "position": 46.5,
+      "impressions": 6,
+      "clicks": 0,
+      "score": 7.3
+    },
+    {
+      "kind": "longtail",
+      "page": "https://al-systems.co.il/tools/quote-generator.html",
       "query": "תבנית הצעת מחיר להורדה",
       "words": 4,
       "position": 43.8,
       "impressions": 5,
       "clicks": 0,
       "score": 6.1
-    },
-    {
-      "kind": "longtail",
-      "page": "https://al-systems.co.il/tools/quote-generator.html",
-      "query": "טופס הצעת מחיר להורדה חינם",
-      "words": 5,
-      "position": 52,
-      "impressions": 5,
-      "clicks": 0,
-      "score": 6
     },
     {
       "kind": "longtail",

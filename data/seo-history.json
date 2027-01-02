@@ -2861,7 +2861,7 @@
     "avgPosition": 62.5,
     "clicks": 1,
     "impressions": 129,
-    "provisional": true,
+    "provisional": false,
     "queries": 53,
     "top10": 2,
     "topQueries": [
@@ -2894,6 +2894,47 @@
         "clicks": 0,
         "impressions": 3,
         "position": 67.7
+      }
+    ]
+  },
+  {
+    "date": "2026-12-31",
+    "avgPosition": 59,
+    "clicks": 2,
+    "impressions": 188,
+    "provisional": true,
+    "queries": 70,
+    "top10": 1,
+    "topQueries": [
+      {
+        "query": "crm לעסקים קטנים",
+        "clicks": 0,
+        "impressions": 15,
+        "position": 74.5
+      },
+      {
+        "query": "חישוב שכר חודשי לפי שעה",
+        "clicks": 0,
+        "impressions": 12,
+        "position": 68.5
+      },
+      {
+        "query": "סוכן ai לעסק",
+        "clicks": 0,
+        "impressions": 9,
+        "position": 77.3
+      },
+      {
+        "query": "חישוב שכר לפי שעות עבודה",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 63.5
+      },
+      {
+        "query": "חישוב שעות עבודה",
+        "clicks": 0,
+        "impressions": 4,
+        "position": 55.5
       }
     ]
   }
