@@ -1,6 +1,6 @@
 {
- "date": "2027-01-01",
- "data_until": "2026-12-29",
+ "date": "2027-01-02",
+ "data_until": "2026-12-30",
  "pages": [
   {
    "id": "2026-12-15-parkingcar-new_page--hashkarat-chanaya-lefi-shaa",
@@ -9,7 +9,7 @@
    "url": "https://parkingcar-9mp.pages.dev/hashkarat-chanaya-lefi-shaa",
    "since": "2026-12-21",
    "live": 200,
-   "days": 9,
+   "days": 10,
    "after": {
     "clicks": 0,
     "impressions": 0,
@@ -20,27 +20,6 @@
     "clicks": 0,
     "impressions": 0,
     "position": null,
-    "scope": "page"
-   }
-  },
-  {
-   "id": "2026-12-16-callio-strengthen_page--landing",
-   "product": "callio",
-   "page": "/landing",
-   "url": "https://callio-ai.com/landing",
-   "since": "2026-12-16",
-   "live": 200,
-   "days": 14,
-   "after": {
-    "clicks": 0,
-    "impressions": 13,
-    "position": 19.3,
-    "scope": "page"
-   },
-   "before": {
-    "clicks": 1,
-    "impressions": 12,
-    "position": 29.8,
     "scope": "page"
    }
   },
@@ -51,7 +30,7 @@
    "url": "https://stopzkor.co.il/call-recording-apps-israel.html",
    "since": "2026-12-17",
    "live": 200,
-   "days": 13,
+   "days": 14,
    "after": {
     "clicks": 0,
     "impressions": 0,
@@ -72,7 +51,7 @@
    "url": "https://al-systems.co.il/llms.txt",
    "since": "2026-12-17",
    "live": 200,
-   "days": 13,
+   "days": 14,
    "after": {
     "clicks": 0,
     "impressions": 0,
@@ -93,7 +72,7 @@
    "url": "https://callio-ai.com/llms.txt",
    "since": "2026-12-17",
    "live": 200,
-   "days": 13,
+   "days": 14,
    "after": {
     "clicks": 0,
     "impressions": 0,
@@ -114,7 +93,7 @@
    "url": "https://callio-ai.com/nituach-sichot-mechira",
    "since": "2026-12-19",
    "live": 200,
-   "days": 11,
+   "days": 12,
    "after": {
     "clicks": 0,
     "impressions": 0,
@@ -135,7 +114,7 @@
    "url": "https://parkingcar-9mp.pages.dev/kama-ole-lehaskir-chanaya-bebinyan",
    "since": "2026-12-21",
    "live": 200,
-   "days": 9,
+   "days": 10,
    "after": {
     "clicks": 0,
     "impressions": 0,
@@ -156,7 +135,7 @@
    "url": "https://stopzkor.co.il/call-summary-ai.html",
    "since": "2026-12-20",
    "live": 200,
-   "days": 10,
+   "days": 11,
    "after": {
     "clicks": 0,
     "impressions": 0,
@@ -177,17 +156,17 @@
    "url": "https://al-systems.co.il/tools/work-hours-calculator.html",
    "since": "2026-12-18",
    "live": 200,
-   "days": 12,
+   "days": 13,
    "after": {
     "clicks": 0,
-    "impressions": 164,
-    "position": 61.6,
+    "impressions": 180,
+    "position": 61.7,
     "scope": "page"
    },
    "before": {
     "clicks": 1,
-    "impressions": 153,
-    "position": 73.5,
+    "impressions": 167,
+    "position": 73.1,
     "scope": "page"
    }
   },
@@ -198,17 +177,17 @@
    "url": "https://al-systems.co.il/tools/vat-calculator.html",
    "since": "2026-12-18",
    "live": 200,
-   "days": 12,
+   "days": 13,
    "after": {
     "clicks": 0,
-    "impressions": 140,
-    "position": 56.2,
+    "impressions": 158,
+    "position": 58,
     "scope": "page"
    },
    "before": {
     "clicks": 0,
-    "impressions": 178,
-    "position": 57.1,
+    "impressions": 197,
+    "position": 57.2,
     "scope": "page"
    }
   },
@@ -219,17 +198,17 @@
    "url": "https://al-systems.co.il/tools/merge-pdf.html",
    "since": "2026-12-18",
    "live": 200,
-   "days": 12,
+   "days": 13,
    "after": {
     "clicks": 0,
-    "impressions": 54,
-    "position": 60.1,
+    "impressions": 59,
+    "position": 60.8,
     "scope": "page"
    },
    "before": {
     "clicks": 0,
-    "impressions": 65,
-    "position": 69.1,
+    "impressions": 74,
+    "position": 68,
     "scope": "page"
    }
   },
@@ -240,7 +219,7 @@
    "url": "https://parkingcar-9mp.pages.dev/haskarat-chanaya-pratit",
    "since": "2026-12-21",
    "live": 200,
-   "days": 9,
+   "days": 10,
    "after": {
     "clicks": 0,
     "impressions": 0,
@@ -261,17 +240,17 @@
    "url": "https://al-systems.co.il/tools/vat-calculator.html",
    "since": "2026-12-21",
    "live": 200,
-   "days": 9,
+   "days": 10,
    "after": {
     "clicks": 0,
-    "impressions": 106,
-    "position": 61.3,
+    "impressions": 124,
+    "position": 62.9,
     "scope": "page"
    },
    "before": {
     "clicks": 0,
-    "impressions": 96,
-    "position": 43,
+    "impressions": 110,
+    "position": 43.5,
     "scope": "page"
    }
   },
@@ -282,11 +261,11 @@
    "url": "https://al-systems.co.il/tools/whatsapp-link-generator.html",
    "since": "2026-12-21",
    "live": 200,
-   "days": 9,
+   "days": 10,
    "after": {
     "clicks": 0,
-    "impressions": 3,
-    "position": 9.7,
+    "impressions": 4,
+    "position": 24,
     "scope": "page"
    },
    "before": {
@@ -303,7 +282,7 @@
    "url": "https://al-systems.co.il/blog/shift-scheduling-excel-breaks.html",
    "since": "2026-12-21",
    "live": 200,
-   "days": 9,
+   "days": 10,
    "after": {
     "clicks": 0,
     "impressions": 4,
@@ -324,7 +303,7 @@
    "url": "https://al-systems.co.il/blog/business-automation-ai.html",
    "since": "2026-12-21",
    "live": 200,
-   "days": 9,
+   "days": 10,
    "after": {
     "clicks": 0,
     "impressions": 5,
@@ -345,17 +324,17 @@
    "url": "https://al-systems.co.il/blog/entrepreneur-dashboards-business-control.html",
    "since": "2026-12-21",
    "live": 200,
-   "days": 9,
+   "days": 10,
    "after": {
     "clicks": 0,
-    "impressions": 10,
-    "position": 10.9,
+    "impressions": 11,
+    "position": 10,
     "scope": "page"
    },
    "before": {
     "clicks": 0,
-    "impressions": 16,
-    "position": 9.3,
+    "impressions": 17,
+    "position": 8.8,
     "scope": "page"
    }
   },
@@ -366,7 +345,7 @@
    "url": "https://stopzkor.co.il/call-recording-xiaomi.html",
    "since": "2026-12-21",
    "live": 200,
-   "days": 9,
+   "days": 10,
    "after": {
     "clicks": 0,
     "impressions": 3,
@@ -375,8 +354,8 @@
    },
    "before": {
     "clicks": 0,
-    "impressions": 4,
-    "position": 5.8,
+    "impressions": 5,
+    "position": 6,
     "scope": "page"
    }
   },
@@ -387,11 +366,11 @@
    "url": "https://stopzkor.co.il/call-recording-oneplus.html",
    "since": "2026-12-21",
    "live": 200,
-   "days": 9,
+   "days": 10,
    "after": {
     "clicks": 0,
-    "impressions": 3,
-    "position": 5.7,
+    "impressions": 4,
+    "position": 4.5,
     "scope": "page"
    },
    "before": {
@@ -408,7 +387,7 @@
    "url": "https://stopzkor.co.il/call-recording-apps-israel.html",
    "since": "2026-12-21",
    "live": 200,
-   "days": 9,
+   "days": 10,
    "after": {
     "clicks": 0,
     "impressions": 0,
@@ -429,7 +408,7 @@
    "url": "https://stopzkor.co.il/blog/tirshom-tazkir-li.html",
    "since": "2026-12-21",
    "live": 200,
-   "days": 9,
+   "days": 10,
    "after": {
     "clicks": 0,
     "impressions": 3,
@@ -450,7 +429,7 @@
    "url": "https://stopzkor.co.il/call-summary-ai.html",
    "since": "2026-12-21",
    "live": 200,
-   "days": 9,
+   "days": 10,
    "after": {
     "clicks": 0,
     "impressions": 0,
@@ -471,7 +450,7 @@
    "url": "https://stopzkor.co.il/call-recording-apps-israel.html",
    "since": "2026-12-21",
    "live": 200,
-   "days": 9,
+   "days": 10,
    "after": {
     "clicks": 0,
     "impressions": 0,
@@ -492,7 +471,7 @@
    "url": "https://parkingcar-9mp.pages.dev/",
    "since": "2026-12-21",
    "live": 200,
-   "days": 9,
+   "days": 10,
    "after": {
     "clicks": 0,
     "impressions": 12,
@@ -513,7 +492,7 @@
    "url": "https://stopzkor.co.il/call-summary-ai.html",
    "since": "2026-12-21",
    "live": 200,
-   "days": 9,
+   "days": 10,
    "after": {
     "clicks": 0,
     "impressions": 0,
@@ -534,7 +513,7 @@
    "url": "https://callio-ai.com/landing",
    "since": "2026-12-21",
    "live": 200,
-   "days": 9,
+   "days": 10,
    "after": {
     "clicks": 0,
     "impressions": 0,
@@ -555,7 +534,7 @@
    "url": "https://callio-ai.com/tamlul-sichot-telefon",
    "since": "2026-12-21",
    "live": 200,
-   "days": 9,
+   "days": 10,
    "after": {
     "clicks": 0,
     "impressions": 5,
@@ -576,17 +555,17 @@
    "url": "https://callio-ai.com/tamlul-hakladot-bechinam",
    "since": "2026-12-21",
    "live": 200,
-   "days": 9,
+   "days": 10,
    "after": {
     "clicks": 0,
-    "impressions": 11,
-    "position": 70.4,
+    "impressions": 12,
+    "position": 69.5,
     "scope": "page"
    },
    "before": {
     "clicks": 0,
-    "impressions": 19,
-    "position": 57.6,
+    "impressions": 21,
+    "position": 53.3,
     "scope": "page"
    }
   },
@@ -597,7 +576,7 @@
    "url": "https://callio-ai.com/blog/customer-segmentation-from-phone-calls",
    "since": "2026-12-21",
    "live": 200,
-   "days": 9,
+   "days": 10,
    "after": {
     "clicks": 0,
     "impressions": 11,
@@ -606,8 +585,8 @@
    },
    "before": {
     "clicks": 0,
-    "impressions": 18,
-    "position": 29.8,
+    "impressions": 22,
+    "position": 27,
     "scope": "page"
    }
   },
@@ -618,17 +597,17 @@
    "url": "https://stopzkor.co.il/call-recording-samsung.html",
    "since": "2026-12-21",
    "live": 200,
-   "days": 9,
+   "days": 10,
    "after": {
     "clicks": 0,
-    "impressions": 36,
-    "position": 64.5,
+    "impressions": 37,
+    "position": 64.4,
     "scope": "page"
    },
    "before": {
     "clicks": 0,
-    "impressions": 9,
-    "position": 74.2,
+    "impressions": 11,
+    "position": 71.7,
     "scope": "page"
    }
   },
@@ -639,7 +618,7 @@
    "url": "https://stopzkor.co.il/blog/whatsapp-call-recording-android.html",
    "since": "2026-12-21",
    "live": 200,
-   "days": 9,
+   "days": 10,
    "after": {
     "clicks": 0,
     "impressions": 10,
@@ -660,7 +639,7 @@
    "url": "https://stopzkor.co.il/blog/whatsapp-call-recording-android.html",
    "since": "2026-12-21",
    "live": 200,
-   "days": 9,
+   "days": 10,
    "after": {
     "clicks": 0,
     "impressions": 10,
@@ -681,7 +660,7 @@
    "url": "https://parkingcar-9mp.pages.dev/",
    "since": "2026-12-21",
    "live": 200,
-   "days": 9,
+   "days": 10,
    "after": {
     "clicks": 0,
     "impressions": 12,
@@ -702,17 +681,17 @@
    "url": "https://al-systems.co.il/tools/pdf-editor.html",
    "since": "2026-12-20",
    "live": 200,
-   "days": 10,
+   "days": 11,
    "after": {
     "clicks": 0,
-    "impressions": 48,
-    "position": 75.9,
+    "impressions": 54,
+    "position": 76.2,
     "scope": "page"
    },
    "before": {
-    "clicks": 0,
-    "impressions": 29,
-    "position": 63.5,
+    "clicks": 2,
+    "impressions": 35,
+    "position": 65.1,
     "scope": "page"
    }
   },
@@ -723,17 +702,17 @@
    "url": "https://al-systems.co.il/tools/image-to-pdf.html",
    "since": "2026-12-20",
    "live": 200,
-   "days": 10,
+   "days": 11,
    "after": {
     "clicks": 0,
-    "impressions": 3,
-    "position": 70,
+    "impressions": 4,
+    "position": 71.3,
     "scope": "page"
    },
    "before": {
     "clicks": 0,
-    "impressions": 20,
-    "position": 63.4,
+    "impressions": 29,
+    "position": 66.6,
     "scope": "page"
    }
   },
@@ -744,17 +723,17 @@
    "url": "https://al-systems.co.il/tools/pdf-editor.html",
    "since": "2026-12-21",
    "live": 200,
-   "days": 9,
+   "days": 10,
    "after": {
     "clicks": 0,
-    "impressions": 44,
-    "position": 74.5,
+    "impressions": 50,
+    "position": 75,
     "scope": "page"
    },
    "before": {
     "clicks": 0,
-    "impressions": 25,
-    "position": 71.9,
+    "impressions": 27,
+    "position": 70.1,
     "scope": "page"
    }
   },
@@ -765,11 +744,11 @@
    "url": "https://callio-ai.com/tamlul-audio-letext",
    "since": "2026-12-21",
    "live": 200,
-   "days": 9,
+   "days": 10,
    "after": {
     "clicks": 1,
-    "impressions": 41,
-    "position": 38.2,
+    "impressions": 48,
+    "position": 39.6,
     "scope": "page"
    },
    "before": {
@@ -786,7 +765,7 @@
    "url": "https://callio-ai.com/nituach-sichot-mechira",
    "since": "2026-12-21",
    "live": 200,
-   "days": 9,
+   "days": 10,
    "after": {
     "clicks": 0,
     "impressions": 0,
@@ -795,8 +774,8 @@
    },
    "before": {
     "clicks": 0,
-    "impressions": 0,
-    "position": null,
+    "impressions": 1,
+    "position": 98,
     "scope": "page"
    }
   },
@@ -807,7 +786,7 @@
    "url": "https://stopzkor.co.il/call-recorder-free.html",
    "since": "2026-12-24",
    "live": 200,
-   "days": 6,
+   "days": 7,
    "after": {
     "clicks": 0,
     "impressions": 0,
@@ -828,7 +807,7 @@
    "url": "https://al-systems.co.il/tools/pdf-to-image.html",
    "since": "2026-12-24",
    "live": 200,
-   "days": 6,
+   "days": 7,
    "after": {
     "clicks": 0,
     "impressions": 0,
@@ -849,17 +828,17 @@
    "url": "https://al-systems.co.il/tools/barcode-generator.html",
    "since": "2026-12-24",
    "live": 200,
-   "days": 6,
+   "days": 7,
    "after": {
     "clicks": 0,
-    "impressions": 26,
-    "position": 62.8,
+    "impressions": 35,
+    "position": 63.6,
     "scope": "page"
    },
    "before": {
     "clicks": 0,
-    "impressions": 20,
-    "position": 79.3,
+    "impressions": 25,
+    "position": 81.4,
     "scope": "page"
    }
   },
@@ -870,11 +849,11 @@
    "url": "https://al-systems.co.il/blog/hidden-cost-of-no-automation.html",
    "since": "2026-12-24",
    "live": 200,
-   "days": 6,
+   "days": 7,
    "after": {
     "clicks": 0,
-    "impressions": 14,
-    "position": 70.3,
+    "impressions": 16,
+    "position": 71.3,
     "scope": "page"
    },
    "before": {
@@ -891,11 +870,11 @@
    "url": "https://stopzkor.co.il/",
    "since": "2026-12-24",
    "live": 200,
-   "days": 6,
+   "days": 7,
    "after": {
     "clicks": 0,
-    "impressions": 6,
-    "position": 13.7,
+    "impressions": 8,
+    "position": 12.5,
     "scope": "page"
    },
    "before": {
@@ -912,7 +891,7 @@
    "url": "https://stopzkor.co.il/blog/how-to-record-phone-call.html",
    "since": "2026-12-24",
    "live": 200,
-   "days": 6,
+   "days": 7,
    "after": {
     "clicks": 0,
     "impressions": 15,
@@ -933,7 +912,7 @@
    "url": "https://parkingcar-9mp.pages.dev/heskem-haskarat-chanaya",
    "since": "2026-12-25",
    "live": 200,
-   "days": 5,
+   "days": 6,
    "after": {
     "clicks": 0,
     "impressions": 0,
@@ -954,17 +933,17 @@
    "url": "https://al-systems.co.il/blog/how-to-choose-knowledge-management-system.html",
    "since": "2026-12-21",
    "live": 200,
-   "days": 9,
+   "days": 10,
    "after": {
     "clicks": 0,
-    "impressions": 34,
-    "position": 25.1,
+    "impressions": 35,
+    "position": 26.6,
     "scope": "page"
    },
    "before": {
     "clicks": 0,
-    "impressions": 32,
-    "position": 14.3,
+    "impressions": 34,
+    "position": 13.9,
     "scope": "page"
    }
   },
@@ -975,17 +954,17 @@
    "url": "https://al-systems.co.il/tools/work-hours-calculator.html",
    "since": "2026-12-21",
    "live": 200,
-   "days": 9,
+   "days": 10,
    "after": {
     "clicks": 0,
-    "impressions": 123,
-    "position": 57.1,
+    "impressions": 139,
+    "position": 57.8,
     "scope": "page"
    },
    "before": {
     "clicks": 1,
-    "impressions": 109,
-    "position": 75.4,
+    "impressions": 118,
+    "position": 73.7,
     "scope": "page"
    }
   },
@@ -996,11 +975,11 @@
    "url": "https://al-systems.co.il/blog/whatsapp-bot-for-business.html",
    "since": "2026-12-21",
    "live": 200,
-   "days": 9,
+   "days": 10,
    "after": {
     "clicks": 0,
-    "impressions": 19,
-    "position": 95,
+    "impressions": 22,
+    "position": 95.4,
     "scope": "page"
    },
    "before": {
@@ -1017,17 +996,17 @@
    "url": "https://callio-ai.com/tamlul-hakladot-bechinam",
    "since": "2026-12-25",
    "live": 200,
-   "days": 5,
+   "days": 6,
    "after": {
     "clicks": 0,
-    "impressions": 7,
-    "position": 63.4,
+    "impressions": 8,
+    "position": 63,
     "scope": "page"
    },
    "before": {
     "clicks": 0,
-    "impressions": 5,
-    "position": 77.8,
+    "impressions": 7,
+    "position": 76.1,
     "scope": "page"
    }
   },
@@ -1038,17 +1017,17 @@
    "url": "https://callio-ai.com/tamlul-hakladot-bechinam",
    "since": "2026-12-25",
    "live": 200,
-   "days": 5,
+   "days": 6,
    "after": {
     "clicks": 0,
-    "impressions": 7,
-    "position": 63.4,
+    "impressions": 8,
+    "position": 63,
     "scope": "page"
    },
    "before": {
     "clicks": 0,
-    "impressions": 5,
-    "position": 77.8,
+    "impressions": 7,
+    "position": 76.1,
     "scope": "page"
    }
   },
@@ -1059,7 +1038,7 @@
    "url": "https://callio-ai.com/tamlul-sichot-telefon",
    "since": "2026-12-25",
    "live": 200,
-   "days": 5,
+   "days": 6,
    "after": {
     "clicks": 0,
     "impressions": 3,
@@ -1080,17 +1059,17 @@
    "url": "https://al-systems.co.il/tools/vat-calculator.html",
    "since": "2026-12-25",
    "live": 200,
-   "days": 5,
+   "days": 6,
    "after": {
     "clicks": 0,
-    "impressions": 74,
-    "position": 64.3,
+    "impressions": 92,
+    "position": 65.9,
     "scope": "page"
    },
    "before": {
     "clicks": 0,
-    "impressions": 41,
-    "position": 52.2,
+    "impressions": 53,
+    "position": 51.4,
     "scope": "page"
    }
   },
@@ -1101,17 +1080,17 @@
    "url": "https://al-systems.co.il/tools/work-hours-calculator.html",
    "since": "2026-12-25",
    "live": 200,
-   "days": 5,
+   "days": 6,
    "after": {
     "clicks": 0,
-    "impressions": 72,
-    "position": 53.4,
+    "impressions": 88,
+    "position": 55,
     "scope": "page"
    },
    "before": {
     "clicks": 0,
-    "impressions": 62,
-    "position": 64.4,
+    "impressions": 79,
+    "position": 66.6,
     "scope": "page"
    }
   },
@@ -1122,17 +1101,17 @@
    "url": "https://al-systems.co.il/tools/quote-generator.html",
    "since": "2026-12-25",
    "live": 200,
-   "days": 5,
+   "days": 6,
    "after": {
     "clicks": 0,
-    "impressions": 13,
-    "position": 55.2,
+    "impressions": 19,
+    "position": 55.6,
     "scope": "page"
    },
    "before": {
     "clicks": 0,
-    "impressions": 7,
-    "position": 64.1,
+    "impressions": 8,
+    "position": 68.5,
     "scope": "page"
    }
   },
@@ -1143,17 +1122,17 @@
    "url": "https://al-systems.co.il/tools/pdf-editor.html",
    "since": "2026-12-25",
    "live": 200,
-   "days": 5,
+   "days": 6,
    "after": {
     "clicks": 0,
-    "impressions": 26,
-    "position": 76.7,
+    "impressions": 32,
+    "position": 77.2,
     "scope": "page"
    },
    "before": {
     "clicks": 0,
-    "impressions": 22,
-    "position": 74.9,
+    "impressions": 27,
+    "position": 76,
     "scope": "page"
    }
   },
@@ -1164,17 +1143,17 @@
    "url": "https://al-systems.co.il/tools/pdf-editor.html",
    "since": "2026-12-25",
    "live": 200,
-   "days": 5,
+   "days": 6,
    "after": {
     "clicks": 0,
-    "impressions": 26,
-    "position": 76.7,
+    "impressions": 32,
+    "position": 77.2,
     "scope": "page"
    },
    "before": {
     "clicks": 0,
-    "impressions": 22,
-    "position": 74.9,
+    "impressions": 27,
+    "position": 76,
     "scope": "page"
    }
   },
@@ -1185,11 +1164,11 @@
    "url": "https://al-systems.co.il/tools/image-to-pdf.html",
    "since": "2026-12-25",
    "live": 200,
-   "days": 5,
+   "days": 6,
    "after": {
     "clicks": 0,
-    "impressions": 1,
-    "position": 51,
+    "impressions": 2,
+    "position": 63,
     "scope": "page"
    },
    "before": {
@@ -1206,11 +1185,11 @@
    "url": "https://al-systems.co.il/tools/image-to-pdf.html",
    "since": "2026-12-25",
    "live": 200,
-   "days": 5,
+   "days": 6,
    "after": {
     "clicks": 0,
-    "impressions": 1,
-    "position": 51,
+    "impressions": 2,
+    "position": 63,
     "scope": "page"
    },
    "before": {
@@ -1227,11 +1206,11 @@
    "url": "https://al-systems.co.il/tools/image-to-pdf.html",
    "since": "2026-12-25",
    "live": 200,
-   "days": 5,
+   "days": 6,
    "after": {
     "clicks": 0,
-    "impressions": 1,
-    "position": 51,
+    "impressions": 2,
+    "position": 63,
     "scope": "page"
    },
    "before": {
@@ -1248,7 +1227,7 @@
    "url": "https://al-systems.co.il/tools/split-pdf.html",
    "since": "2026-12-25",
    "live": 200,
-   "days": 5,
+   "days": 6,
    "after": {
     "clicks": 0,
     "impressions": 2,
@@ -1269,7 +1248,7 @@
    "url": "https://al-systems.co.il/tools/split-pdf.html",
    "since": "2026-12-25",
    "live": 200,
-   "days": 5,
+   "days": 6,
    "after": {
     "clicks": 0,
     "impressions": 2,
@@ -1290,7 +1269,7 @@
    "url": "https://al-systems.co.il/tools/split-pdf.html",
    "since": "2026-12-25",
    "live": 200,
-   "days": 5,
+   "days": 6,
    "after": {
     "clicks": 0,
     "impressions": 2,
@@ -1311,17 +1290,17 @@
    "url": "https://al-systems.co.il/tools/merge-pdf.html",
    "since": "2026-12-25",
    "live": 200,
-   "days": 5,
+   "days": 6,
    "after": {
     "clicks": 0,
-    "impressions": 30,
-    "position": 56.9,
+    "impressions": 35,
+    "position": 58.5,
     "scope": "page"
    },
    "before": {
     "clicks": 0,
-    "impressions": 20,
-    "position": 65.6,
+    "impressions": 23,
+    "position": 66,
     "scope": "page"
    }
   },
@@ -1332,17 +1311,17 @@
    "url": "https://al-systems.co.il/tools/merge-pdf.html",
    "since": "2026-12-25",
    "live": 200,
-   "days": 5,
+   "days": 6,
    "after": {
     "clicks": 0,
-    "impressions": 30,
-    "position": 56.9,
+    "impressions": 35,
+    "position": 58.5,
     "scope": "page"
    },
    "before": {
     "clicks": 0,
-    "impressions": 20,
-    "position": 65.6,
+    "impressions": 23,
+    "position": 66,
     "scope": "page"
    }
   },
@@ -1353,17 +1332,17 @@
    "url": "https://al-systems.co.il/tools/merge-pdf.html",
    "since": "2026-12-25",
    "live": 200,
-   "days": 5,
+   "days": 6,
    "after": {
     "clicks": 0,
-    "impressions": 30,
-    "position": 56.9,
+    "impressions": 35,
+    "position": 58.5,
     "scope": "page"
    },
    "before": {
     "clicks": 0,
-    "impressions": 20,
-    "position": 65.6,
+    "impressions": 23,
+    "position": 66,
     "scope": "page"
    }
   },
@@ -1374,7 +1353,7 @@
    "url": "https://al-systems.co.il/tools/pdf-to-image.html",
    "since": "2026-12-26",
    "live": 200,
-   "days": 4,
+   "days": 5,
    "after": {
     "clicks": 0,
     "impressions": 0,
@@ -1395,7 +1374,7 @@
    "url": "https://al-systems.co.il/tools/pdf-to-image.html",
    "since": "2026-12-26",
    "live": 200,
-   "days": 4,
+   "days": 5,
    "after": {
     "clicks": 0,
     "impressions": 0,
@@ -1416,7 +1395,7 @@
    "url": "https://al-systems.co.il/tools/pdf-to-image.html",
    "since": "2026-12-26",
    "live": 200,
-   "days": 4,
+   "days": 5,
    "after": {
     "clicks": 0,
     "impressions": 0,
@@ -1437,11 +1416,11 @@
    "url": "https://stopzkor.co.il/",
    "since": "2026-12-27",
    "live": 200,
-   "days": 3,
+   "days": 4,
    "after": {
     "clicks": 0,
-    "impressions": 1,
-    "position": 6,
+    "impressions": 3,
+    "position": 8,
     "scope": "page"
    },
    "before": {
@@ -1458,7 +1437,7 @@
    "url": "https://parkingcar-9mp.pages.dev/chanaya-pratit-bebinyan-meshutaf",
    "since": "2026-12-29",
    "live": 404,
-   "days": 1,
+   "days": 2,
    "after": {
     "clicks": 0,
     "impressions": 0,
@@ -1639,6 +1618,177 @@
    "product": "al",
    "page": "/tools/pdf-editor.html",
    "url": "https://al-systems.co.il/tools/pdf-editor.html",
+   "since": "2027-01-01",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2027-01-01-al-quote-excel-template",
+   "product": "al",
+   "page": "/tools/quote-generator.html",
+   "url": "https://al-systems.co.il/tools/quote-generator.html",
+   "since": "2027-01-01",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2027-01-01-al-quote-word-example",
+   "product": "al",
+   "page": "/tools/quote-generator.html",
+   "url": "https://al-systems.co.il/tools/quote-generator.html",
+   "since": "2027-01-01",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2027-01-01-al-quote-links-docs-hub",
+   "product": "al",
+   "page": "/tools/quote-generator.html",
+   "url": "https://al-systems.co.il/tools/quote-generator.html",
+   "since": "2027-01-01",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2027-01-01-al-business-card-examples",
+   "product": "al",
+   "page": "/tools/digital-business-card.html",
+   "url": "https://al-systems.co.il/tools/digital-business-card.html",
+   "since": "2027-01-01",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2027-01-01-al-business-card-free-vs-paid",
+   "product": "al",
+   "page": "/tools/digital-business-card.html",
+   "url": "https://al-systems.co.il/tools/digital-business-card.html",
+   "since": "2027-01-01",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2027-01-01-al-business-card-links",
+   "product": "al",
+   "page": "/tools/digital-business-card.html",
+   "url": "https://al-systems.co.il/tools/digital-business-card.html",
+   "since": "2027-01-01",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2027-01-01-al-whatsapp-link-howto",
+   "product": "al",
+   "page": "/tools/whatsapp-link-generator.html",
+   "url": "https://al-systems.co.il/tools/whatsapp-link-generator.html",
+   "since": "2027-01-01",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2027-01-01-al-whatsapp-link-status-group",
+   "product": "al",
+   "page": "/tools/whatsapp-link-generator.html",
+   "url": "https://al-systems.co.il/tools/whatsapp-link-generator.html",
+   "since": "2027-01-01",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2027-01-01-al-whatsapp-link-links",
+   "product": "al",
+   "page": "/tools/whatsapp-link-generator.html",
+   "url": "https://al-systems.co.il/tools/whatsapp-link-generator.html",
+   "since": "2027-01-01",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2027-01-01-al-merge-pdf-group-docs",
+   "product": "al",
+   "page": "/tools/merge-pdf.html",
+   "url": "https://al-systems.co.il/tools/merge-pdf.html",
+   "since": "2027-01-01",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2027-01-01-al-merge-pdf-software-compare",
+   "product": "al",
+   "page": "/tools/merge-pdf.html",
+   "url": "https://al-systems.co.il/tools/merge-pdf.html",
+   "since": "2027-01-01",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2027-01-01-al-merge-pdf-text-links",
+   "product": "al",
+   "page": "/tools/merge-pdf.html",
+   "url": "https://al-systems.co.il/tools/merge-pdf.html",
+   "since": "2027-01-01",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2027-01-01-al-split-pdf-pages-section",
+   "product": "al",
+   "page": "/tools/split-pdf.html",
+   "url": "https://al-systems.co.il/tools/split-pdf.html",
+   "since": "2027-01-01",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2027-01-01-al-split-pdf-free-compare",
+   "product": "al",
+   "page": "/tools/split-pdf.html",
+   "url": "https://al-systems.co.il/tools/split-pdf.html",
+   "since": "2027-01-01",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2027-01-01-al-split-pdf-text-links",
+   "product": "al",
+   "page": "/tools/split-pdf.html",
+   "url": "https://al-systems.co.il/tools/split-pdf.html",
+   "since": "2027-01-01",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2027-01-01-al-image-to-pdf-device-steps",
+   "product": "al",
+   "page": "/tools/image-to-pdf.html",
+   "url": "https://al-systems.co.il/tools/image-to-pdf.html",
+   "since": "2027-01-01",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2027-01-01-al-image-to-pdf-free-compare",
+   "product": "al",
+   "page": "/tools/image-to-pdf.html",
+   "url": "https://al-systems.co.il/tools/image-to-pdf.html",
+   "since": "2027-01-01",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2027-01-01-al-image-to-pdf-text-links",
+   "product": "al",
+   "page": "/tools/image-to-pdf.html",
+   "url": "https://al-systems.co.il/tools/image-to-pdf.html",
+   "since": "2027-01-01",
+   "live": 200,
+   "days": 0
+  },
+  {
+   "id": "2027-01-01-al-about-what-is-al",
+   "product": "al",
+   "page": "/about.html",
+   "url": "https://al-systems.co.il/about.html",
    "since": "2027-01-01",
    "live": 200,
    "days": 0
