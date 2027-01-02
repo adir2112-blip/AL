@@ -2191,12 +2191,21 @@
       const groups = [...new Set(M.map(x => x.project))];
       html += '<div class="td-mech-wrap"><table><thead><tr><th>מנגנון</th><th>כל כמה</th><th>ריצה אחרונה</th><th>תוצאה</th><th>מצב</th></tr></thead><tbody>' +
         groups.map(g => '<tr class="grp"><td colspan="5">' + esc(g) + '</td></tr>' + M.filter(x => x.project === g).sort((a, b) => a.ok - b.ok).map(x =>
-          '<tr><td>' + (x.url ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.name) + '</a>' : esc(x.name)) + '</td><td>' + esc(x.every || '') + '</td><td>' + age(x.last) + '</td><td>' + esc(x.res || '—') + '</td><td class="' + (x.ok ? 'm-ok">✓ תקין' : 'm-bad">✗ לבדוק') + '</td></tr>').join('')).join('') +
+          '<tr><td>' + (x.url ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.name) + '</a>' : esc(x.name)) + '</td><td>' + esc(x.every || '') + '</td><td>' + age(x.last) + '</td><td>' + esc(x.res || '—') + '</td><td class="' + (x.ok ? 'm-ok">✓ תקין' : 'm-bad">✗ תקול' + (tdBoard.actions.some(a => a.kind === 'run' && (a.status === 'pending' || a.status === 'running') && (a.text || '').indexOf(x.name) === 0)
+            ? ' · 🛠 קלוד מטפל' : ' <button type="button" class="td-fix" data-mfix="' + esc(x.id) + '">🛠 בדוק ותקן</button>')) + '</td></tr>').join('')).join('') +
         '</tbody></table></div>';
     }
     el.innerHTML = html;
   }
-  document.getElementById('tdMech').addEventListener('click', e => { if (e.target.closest('[data-mech]')) { mechOpen = !mechOpen; renderMech(); } });
+  document.getElementById('tdMech').addEventListener('click', async e => {
+    // owner 2.1.2027: a red mechanism needs a button, not just "לבדוק"
+    const f = e.target.closest('[data-mfix]');
+    if (f) { const x = tdBoard.health.find(h => h.id === f.dataset.mfix); if (!x) return; f.disabled = true;
+      const [last, res] = String(x.detail || '').split('|');
+      if (await addAction({ kind: 'run', project: 'claude-hub', text: x.name + ' מסומן תקול בטבלת המנגנונים (ריצה אחרונה ' + (last || '—') + ', ' + (res || '') + '). לבדוק אם זו תקלה אמיתית או אזעקת שווא, לתקן, ולדווח בקצרה. לפני דפלוי לפרודקשן או שינוי הגדרות לעצור ולבקש אישור.' })) {
+        tdToast({ title: 'קלוד מתחיל לבדוק ולתקן תוך 2 דקות' }, 1); renderMech(); pollActions(); } else f.disabled = false;
+      return; }
+    if (e.target.closest('[data-mech]')) { mechOpen = !mechOpen; renderMech(); } });
   function renderProjBoard(){
     // is everything up
     const hEl = document.getElementById('tdHealth'), h = tdBoard.health.filter(x => !String(x.id).startsWith('mech:')), bad = h.filter(x => !x.ok);
